@@ -9,6 +9,7 @@
 // 4) 문제가 여러 개인 자료(문제 이동 버튼이 있는 TOEIC·독해형): 펜·붙여넣기를 문제마다 따로 저장,
 //    마지막 문제에서만 플레이어의 '닫기' 버튼이 보이도록 플레이어에 알림
 // 5) 한 페이지 자료(화학·독해 등 문제 이동이 없는 것): 펜 필기를 저장해 다시 열어도 남게
+// 6) Part 가 여럿인 문제 이동형 자료(TOEIC 등): 위쪽 문제 번호 칸을 Part 탭 + 그 Part 번호만으로
 //    예전 버전은 글상자 크기·줄 길이를 바꿀 수 없고, 설정 창이 글상자를 덮고,
 //    사이트에서는 저장 키가 열 때마다 바뀌어 다시 열면 붙여 넣은 글이 사라졌다.
 //
@@ -16,7 +17,7 @@
 
 /** START 플레이어용: 필기 도구 개선을 적용한 HTML (해당 도구가 없으면 그대로) */
 export function upgradeHtmlTools(html: string): string {
-  return addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(upgradePasteNoteTool(html)))));
+  return addPartTabs(addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(upgradePasteNoteTool(html))))));
 }
 
 // ── 1) 펜 툴바·펜 설정 창 작게 ─────────────────────────────────────────────
@@ -295,6 +296,73 @@ export function addPenSave(html: string): string {
   if (html.includes("pnsave v1") || isQuizTemplate(html)) return html;
   if (html.split(PEN_SAVE_ANCHOR).length !== 2) return html;
   return html.replace(PEN_SAVE_ANCHOR, () => PEN_SAVE_ANCHOR + "\n" + PEN_SAVE_CODE);
+}
+
+// ── 6) 문제 번호 칸을 Part 탭으로 ────────────────────────────────────────────
+// 문제 번호(칩)가 60개 넘게 한꺼번에 보여 위쪽이 복잡했다.
+// → 'Part 5 · 9/16 | Part 6 · 0/16 | Part 7 · 0/28' 탭 한 줄 + 고른 Part 의 번호만.
+//   탭을 누르면 그 Part 의 안 푼 첫 문제로 이동, 이전/다음으로 Part 가 바뀌면 탭도 따라감.
+//   본 문서의 renderChips(전역 함수)를 바꿔 끼우는 방식이라 원래 코드는 건드리지 않는다.
+export const PART_TABS_SCRIPT_ID = "pentool-parts";
+export const PART_TABS_SCRIPT = String.raw`(function(){
+/* pnparts v1 — 문제 번호 칸을 Part 탭으로 (AllMyExam) */
+if(typeof renderChips!=="function" || typeof QS==="undefined" || typeof SETS==="undefined" || typeof go!=="function") return;
+var parts=[]; SETS.forEach(function(s){ if(s.gl && parts.indexOf(s.gl)<0) parts.push(s.gl); });
+if(parts.length<2) return;
+var css=document.createElement("style"); css.id="pnparts-css";
+css.textContent=[
+"#chips.pparts{display:block}",
+".ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}",
+".ptab{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line,#d0d7de);background:var(--surface,#fff);font-weight:700;font-size:.88rem;color:var(--ink,#1f2328)}",
+".ptab small{font-family:var(--mono,monospace);font-weight:500;font-size:.75rem;color:var(--muted,#6b7280)}",
+".ptab[aria-current='true']{background:var(--ink,#1f2328);border-color:var(--ink,#1f2328);color:#fff}",
+".ptab[aria-current='true'] small{color:rgb(255 255 255/.75)}",
+".ptab.done:not([aria-current='true']){border-color:var(--ok,#1a7f37);color:var(--ok,#1a7f37)}",
+".ptab:focus-visible{outline:2px solid var(--accent,#0969da);outline-offset:2px}",
+".pchips{display:flex;flex-wrap:wrap;gap:6px 12px}"
+].join("\n");
+document.head.append(css);
+function label(gl){ var m=/^P(\d+)$/.exec(gl); return m ? "Part "+m[1] : gl; }
+function idxOf(gl){ var a=[]; QS.forEach(function(q,i){ if(SETS[q.si] && SETS[q.si].gl===gl) a.push(i); }); return a; }
+function solved(i){ var st=store[qk(i)]; return !!(st && st.pick!=null); }
+var view=null, lastQ=-1;
+renderChips=function(){
+  var box=document.getElementById("chips"); if(!box) return;
+  var cur=SETS[QS[Q].si].gl;
+  if(Q!==lastQ){ view=cur; lastQ=Q; }
+  var tabs=parts.map(function(gl){
+    var idx=idxOf(gl), done=idx.filter(solved).length;
+    return '<button type="button" class="ptab'+(done===idx.length?" done":"")+'" data-gl="'+gl+'" aria-current="'+(gl===view)+'">'+label(gl)+' <small>'+done+'/'+idx.length+'</small></button>';
+  }).join("");
+  var html="", lastS=-1;
+  QS.forEach(function(q,i){
+    if(SETS[q.si].gl!==view) return;
+    if(q.si!==lastS){ if(lastS>=0) html+="</span>"; html+='<span class="cgrp" title="'+(SETS[q.si].domain||"")+'">'; lastS=q.si; }
+    var st=store[qk(i)], c=""; if(st && st.pick!=null) c=st.pick===q.a ? "ok" : "bad";
+    html+='<button class="chip '+c+'" type="button" data-q="'+i+'" aria-current="'+(i===Q)+'" aria-label="'+q.n+'번">'+q.n+'</button>';
+  });
+  if(lastS>=0) html+="</span>";
+  box.classList.add("pparts");
+  box.innerHTML='<div class="ptabs">'+tabs+'</div><div class="pchips">'+html+'</div>';
+  box.querySelectorAll(".chip").forEach(function(b){ b.onclick=function(){ go(+b.dataset.q); }; });
+  box.querySelectorAll(".ptab").forEach(function(b){ b.onclick=function(){
+    var gl=b.dataset.gl;
+    if(gl===SETS[QS[Q].si].gl){ view=gl; renderChips(); return; }
+    var idx=idxOf(gl), t=idx.filter(function(i){ return !solved(i); })[0];
+    go(t!=null ? t : idx[0]);
+  }; });
+};
+try{ renderChips(); }catch(e){}
+})();`;
+
+/** Part 가 둘 이상인 문제 이동형 자료에 Part 탭 스크립트를 넣는다 (이미 있으면 그대로) */
+export function addPartTabs(html: string): string {
+  if (html.includes("pnparts v1") || !isQuizTemplate(html) || !/function renderChips\(/.test(html)) return html;
+  const gls = new Set([...html.matchAll(/["']?\bgl["']?\s*:\s*["'](P\d+)["']/g)].map((m) => m[1]));
+  if (gls.size < 2) return html;
+  const tag = `<script id="${PART_TABS_SCRIPT_ID}">\n${PART_TABS_SCRIPT}\n</script>\n`;
+  const end = html.toLowerCase().lastIndexOf("</body>");
+  return end >= 0 ? html.slice(0, end) + tag + html.slice(end) : html + tag;
 }
 
 // ── 2) 붙여넣기 글상자 도구 교체 ──────────────────────────────────────────

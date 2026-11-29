@@ -1,10 +1,10 @@
 # HTML 자료 필기 도구 변경 안내
 
-펜 툴바, 펜 모드의 두 손가락 스크롤, 붙여넣기 글상자(툴바의 **T** 버튼), 문제별 필기, 한 페이지 자료의 펜 필기 저장을 고쳤습니다.
+펜 툴바, 펜 모드의 두 손가락 스크롤, 붙여넣기 글상자(툴바의 **T** 버튼), 문제별 필기, 한 페이지 자료의 펜 필기 저장, Part 탭(문제 번호 칸 정리)을 고쳤습니다.
 **사이트(START)에서는 이미 자동으로 적용**됩니다. 올려 둔 파일은 그대로 두고, 열 때만 바꿔서 실행합니다.
 아래 내용은 **파일 자체를 고칠 때** 쓰세요. 새 자료를 만들 때나, 사이트 밖에서 파일을 열 때도 똑같이 동작하게 하려면 필요합니다.
 
-> **예전 안내대로 이미 고친 파일이 있다면:** 2단계(붙여넣기 글상자) 코드를 이 문서의 새 코드로 다시 바꾸고, 3~5단계 중 그 파일에 해당하는데 아직 없는 것을 추가해 주세요. 1단계는 그대로 두면 됩니다.
+> **예전 안내대로 이미 고친 파일이 있다면:** 2단계(붙여넣기 글상자) 코드를 이 문서의 새 코드로 다시 바꾸고, 3~6단계 중 그 파일에 해당하는데 아직 없는 것을 추가해 주세요. 1단계는 그대로 두면 됩니다.
 
 ## 무엇이 바뀌었나
 
@@ -23,6 +23,7 @@
 | 필기 저장 (문제 이동형 자료) | **쓴 위치로 나눠 저장**: 지문 영역에 쓴 것(밑줄·동그라미·지문 위 글상자)은 **세트 공유**(예: 149–151 세 문제 모두에서 보임), 문제·선택지 쪽에 쓴 것은 **문제별**. Part 5처럼 문제마다 문장이 다른 곳은 전부 문제별. 다른 문제에 갔다 와도, 다시 열어도 그대로 |
 | 필기 지우기 (문제 이동형 자료) | 지우개 설정 창의 **이 문제 필기 지우기**는 그 문제의 문제 쪽 필기만 지움. 세트 지문이면 **지문 필기 지우기 (149–151 공통)** 버튼이 따로 있음. 글상자의 **이 문제 글상자 지우기**도 그 문제 것만 |
 | 펜 필기 저장 (한 페이지 자료) | 화학·독해처럼 문제 이동이 없는 자료도 펜으로 쓴 것이 저장되어, 닫았다가 다시 열어도 남음. '필기 모두 지우기'를 누르면 저장된 것도 지워짐 |
+| 문제 번호 칸 (Part 가 여럿인 자료) | 위쪽에 번호가 60개 넘게 한꺼번에 보이던 것을 **Part 5 · 9/16 · Part 6 · 0/16 · Part 7 · 0/28** 탭 한 줄 + 고른 Part 의 번호만 보이게. 탭을 누르면 그 Part 의 안 푼 첫 문제로 이동, 이전/다음으로 Part 가 바뀌면 탭도 따라감. 다 푼 Part 탭은 초록색 |
 | 닫기 버튼 (문제 이동형 자료) | 사이트 플레이어의 **닫기**는 **마지막 문제에서만** 보임. 문제 이동이 없는 자료는 지금처럼 항상 보임 |
 
 > 팁: 접히면 첫 줄이 제목처럼 보입니다. 해설을 붙여 넣을 때는 첫 줄에 "3번 해설"처럼 짧은 제목이 오게 하면 깔끔합니다.
@@ -655,6 +656,67 @@ window.addEventListener("pagehide",pnsaveNow);
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") pnsaveNow(); });
 ```
 
+### 6단계 — 문제 번호 칸을 Part 탭으로 (Part 가 둘 이상인 문제 이동형 자료만)
+
+TOEIC처럼 문제 번호 칸 앞에 **P5 · P6 · P7** 같은 Part 표시가 두 개 이상 있는 자료에 넣습니다. (Part 가 하나뿐인 자료에는 넣지 않습니다)
+
+`</body>` 바로 앞(4단계 스크립트 다음)에 아래 코드를 그대로 붙여 넣습니다.
+
+```html
+<script id="pentool-parts">
+(function(){
+/* pnparts v1 — 문제 번호 칸을 Part 탭으로 (AllMyExam) */
+if(typeof renderChips!=="function" || typeof QS==="undefined" || typeof SETS==="undefined" || typeof go!=="function") return;
+var parts=[]; SETS.forEach(function(s){ if(s.gl && parts.indexOf(s.gl)<0) parts.push(s.gl); });
+if(parts.length<2) return;
+var css=document.createElement("style"); css.id="pnparts-css";
+css.textContent=[
+"#chips.pparts{display:block}",
+".ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}",
+".ptab{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line,#d0d7de);background:var(--surface,#fff);font-weight:700;font-size:.88rem;color:var(--ink,#1f2328)}",
+".ptab small{font-family:var(--mono,monospace);font-weight:500;font-size:.75rem;color:var(--muted,#6b7280)}",
+".ptab[aria-current='true']{background:var(--ink,#1f2328);border-color:var(--ink,#1f2328);color:#fff}",
+".ptab[aria-current='true'] small{color:rgb(255 255 255/.75)}",
+".ptab.done:not([aria-current='true']){border-color:var(--ok,#1a7f37);color:var(--ok,#1a7f37)}",
+".ptab:focus-visible{outline:2px solid var(--accent,#0969da);outline-offset:2px}",
+".pchips{display:flex;flex-wrap:wrap;gap:6px 12px}"
+].join("\n");
+document.head.append(css);
+function label(gl){ var m=/^P(\d+)$/.exec(gl); return m ? "Part "+m[1] : gl; }
+function idxOf(gl){ var a=[]; QS.forEach(function(q,i){ if(SETS[q.si] && SETS[q.si].gl===gl) a.push(i); }); return a; }
+function solved(i){ var st=store[qk(i)]; return !!(st && st.pick!=null); }
+var view=null, lastQ=-1;
+renderChips=function(){
+  var box=document.getElementById("chips"); if(!box) return;
+  var cur=SETS[QS[Q].si].gl;
+  if(Q!==lastQ){ view=cur; lastQ=Q; }
+  var tabs=parts.map(function(gl){
+    var idx=idxOf(gl), done=idx.filter(solved).length;
+    return '<button type="button" class="ptab'+(done===idx.length?" done":"")+'" data-gl="'+gl+'" aria-current="'+(gl===view)+'">'+label(gl)+' <small>'+done+'/'+idx.length+'</small></button>';
+  }).join("");
+  var html="", lastS=-1;
+  QS.forEach(function(q,i){
+    if(SETS[q.si].gl!==view) return;
+    if(q.si!==lastS){ if(lastS>=0) html+="</span>"; html+='<span class="cgrp" title="'+(SETS[q.si].domain||"")+'">'; lastS=q.si; }
+    var st=store[qk(i)], c=""; if(st && st.pick!=null) c=st.pick===q.a ? "ok" : "bad";
+    html+='<button class="chip '+c+'" type="button" data-q="'+i+'" aria-current="'+(i===Q)+'" aria-label="'+q.n+'번">'+q.n+'</button>';
+  });
+  if(lastS>=0) html+="</span>";
+  box.classList.add("pparts");
+  box.innerHTML='<div class="ptabs">'+tabs+'</div><div class="pchips">'+html+'</div>';
+  box.querySelectorAll(".chip").forEach(function(b){ b.onclick=function(){ go(+b.dataset.q); }; });
+  box.querySelectorAll(".ptab").forEach(function(b){ b.onclick=function(){
+    var gl=b.dataset.gl;
+    if(gl===SETS[QS[Q].si].gl){ view=gl; renderChips(); return; }
+    var idx=idxOf(gl), t=idx.filter(function(i){ return !solved(i); })[0];
+    go(t!=null ? t : idx[0]);
+  }; });
+};
+try{ renderChips(); }catch(e){}
+})();
+</script>
+```
+
 ### (선택) 붙여넣기 버튼이 없는 파일에 새로 넣기
 
 펜 툴바(`id="pbar"`)와 본문 `<main>` 이 있는 파일이면 됩니다. `</body>` 바로 앞에 아래 두 가지를 순서대로 넣습니다.
@@ -695,6 +757,7 @@ body.pendraw .pnote{pointer-events:none}
 - [ ] (문제 이동형) 지우개 설정 창에 '이 문제 필기 지우기'와 '지문 필기 지우기 (… 공통)'가 따로 있다
 - [ ] (문제 이동형) 사이트에서 열면 마지막 문제에서만 **닫기**가 보인다
 - [ ] (한 페이지 자료) 펜으로 쓰고 닫았다가 다시 열어도 그대로 있다
+- [ ] (Part 가 여럿인 자료) 위쪽에 Part 탭이 있고, 고른 Part 의 번호만 보인다. 탭을 누르면 그 Part 로 이동한다
 
 ## 참고
 
@@ -704,4 +767,5 @@ body.pendraw .pnote{pointer-events:none}
   - 3단계: 파일에 `__pnScroll` 이 있으면 건너뜀
   - 4단계: 파일에 `pnpage v2` 가 있으면 건너뜀 (`pnpage v1` 이 있으면 새 버전으로 바꿔 실행)
   - 5단계: 파일에 `pnsave v1` 이 있거나 문제 이동형 자료면 건너뜀
+  - 6단계: 파일에 `pnparts v1` 이 있거나 Part 가 하나뿐이면 건너뜀
 - 이 안내의 코드는 사이트 코드 `src/components/utils/htmlPenTools.ts` 와 같습니다.
