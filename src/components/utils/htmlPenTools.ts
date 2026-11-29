@@ -10,14 +10,22 @@
 //    마지막 문제에서만 플레이어의 '닫기' 버튼이 보이도록 플레이어에 알림
 // 5) 한 페이지 자료(화학·독해 등 문제 이동이 없는 것): 펜 필기를 저장해 다시 열어도 남게
 // 6) Part 가 여럿인 문제 이동형 자료(TOEIC 등): 위쪽 문제 번호 칸을 Part 탭 + 그 Part 번호만으로
+// 7) 필기 도구가 있는 모든 자료: 학습 도구 맨 끝에 '💾 PDF' 탭 — 필기 포함 PDF 를 'HTML 파일 이름.pdf' 로 저장
 //    예전 버전은 글상자 크기·줄 길이를 바꿀 수 없고, 설정 창이 글상자를 덮고,
 //    사이트에서는 저장 키가 열 때마다 바뀌어 다시 열면 붙여 넣은 글이 사라졌다.
 //
 // 파일 자체를 고칠 때 쓰는 안내: docs/HTML-필기도구-변경.md (이 파일의 코드와 같은 내용)
 
+export type HtmlToolOptions = {
+  /** 올린 HTML 파일 이름 — PDF 저장 이름으로 씀 (확장자만 .pdf) */
+  fileName?: string;
+  /** PDF 캡처 도구(html2canvas) 주소 — 사이트에 같이 올려 둔 파일 */
+  html2canvasUrl?: string;
+};
+
 /** START 플레이어용: 필기 도구 개선을 적용한 HTML (해당 도구가 없으면 그대로) */
-export function upgradeHtmlTools(html: string): string {
-  return addPartTabs(addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(upgradePasteNoteTool(html))))));
+export function upgradeHtmlTools(html: string, opts: HtmlToolOptions = {}): string {
+  return addPdfTool(addPartTabs(addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(upgradePasteNoteTool(html)))))), opts);
 }
 
 // ── 1) 펜 툴바·펜 설정 창 작게 ─────────────────────────────────────────────
@@ -361,6 +369,283 @@ export function addPartTabs(html: string): string {
   const gls = new Set([...html.matchAll(/["']?\bgl["']?\s*:\s*["'](P\d+)["']/g)].map((m) => m[1]));
   if (gls.size < 2) return html;
   const tag = `<script id="${PART_TABS_SCRIPT_ID}">\n${PART_TABS_SCRIPT}\n</script>\n`;
+  const end = html.toLowerCase().lastIndexOf("</body>");
+  return end >= 0 ? html.slice(0, end) + tag + html.slice(end) : html + tag;
+}
+
+// ── 7) 필기 포함 PDF 저장 탭 ────────────────────────────────────────────────
+// 학습 도구(오른쪽 아래 탭 줄) 맨 끝에 '💾 PDF' 탭. 누르면 필기(펜 선·붙여넣기 글상자)를 포함해 PDF 로 저장.
+//   · 문제 이동형(TOEIC·독해형): 필기한 문제만 골라 문제마다 한 쪽씩 (지문에만 쓴 세트는 첫 문제 쪽)
+//   · 한 페이지 자료: 본문 전체를 A4 비율로 나눠 여러 쪽
+//   · 자료 속에 이미 '필기 포함 PDF로 저장'이 있으면(화학) 그 기능을 그대로 쓰고 이름만 바꿈
+//   저장 이름은 올린 HTML 파일 이름(.html → .pdf, 끝의 ' (1)' 같은 번호는 뺌). 직접 연 파일이면 그 파일 이름.
+//   캡처 도구(html2canvas 1.4.1, MIT)는 사이트의 /vendor 파일 → 안 되면 cdnjs 에서 불러온다.
+//   필기 도구가 없는 자료(펜 툴바·붙여넣기 글상자·저장 버튼이 모두 없음)에는 넣지 않는다.
+export const PDF_SCRIPT_ID = "pentool-pdf";
+export const PDF_CONFIG_ID = "pentool-pdfcfg";
+export const HTML2CANVAS_PATH = "/vendor/html2canvas-1.4.1.min.js";
+export const PDF_SCRIPT = String.raw`(function(){
+/* pnpdf v1 — 필기 포함 PDF 저장 탭 (AllMyExam) */
+if(document.getElementById("pnpdf-tab")) return;
+var CFG=window.__pnPdf||{};
+var H2C_CDN="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+var TKEY=(/^(blob|about|data):$/.test(location.protocol)?"":location.pathname.split("/").pop())+":"+document.title;
+
+/* 저장 이름: 사이트가 알려 준 HTML 파일 이름 → 직접 연 파일 이름 → 제목 (확장자만 .pdf 로) */
+function pdfName(){
+  var n=CFG.name||"";
+  if(!n){ try{ var f=decodeURIComponent(location.pathname.split("/").pop()||""); if(/^(file|https?):$/.test(location.protocol) && /\.html?$/i.test(f)) n=f; }catch(e){} }
+  if(!n) n=document.title||"필기";
+  n=String(n).replace(/\.html?$/i,"").replace(/\s*\(\d+\)$/,"").replace(/[\\\/:*?"<>|\u0000-\u001f]+/g," ").replace(/\s+/g," ").trim()||"필기";
+  return n+".pdf";
+}
+
+/* ---- 탭: 학습 도구(오른쪽 아래) 맨 끝. 도구 줄이 없으면 오른쪽 아래 작은 버튼 ---- */
+var css=document.createElement("style"); css.id="pnpdf-css";
+css.textContent=[
+"#pnpdf-tab.pnpdf-float{position:fixed;right:12px;bottom:12px;z-index:30;padding:8px 12px;border-radius:12px;border:1px solid #d0d7de;background:#fff;color:#1f2328;font:600 13px/1 system-ui,-apple-system,'Malgun Gothic',sans-serif;box-shadow:0 4px 14px rgb(0 0 0/.15);cursor:pointer}",
+"#pnpdf-tab[disabled]{opacity:.5;cursor:progress}",
+"#pnpdf-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;max-width:90vw;background:#25272c;color:#fff;padding:9px 16px;border-radius:999px;font:600 13px/1.4 system-ui,-apple-system,'Malgun Gothic',sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.25);text-align:center}",
+"#pnpdf-toast[hidden]{display:none}",
+"@media print{#pnpdf-tab,#pnpdf-toast{display:none!important}}"
+].join("\n");
+document.head.append(css);
+var fab=document.querySelector(".fab"), tab=document.createElement("button");
+tab.type="button"; tab.id="pnpdf-tab"; tab.title="필기 포함 PDF로 저장 · "+pdfName(); tab.setAttribute("aria-label","필기 포함 PDF로 저장");
+var tabs=fab ? Array.prototype.filter.call(fab.children,function(el){ return el.classList.contains("tab"); }) : [];
+if(tabs.length){ tab.className="tab"; tab.innerHTML='<span class="ic">💾</span>PDF'; tabs[tabs.length-1].after(tab); }
+else { tab.className="pnpdf-float"; tab.textContent="💾 PDF"; document.body.append(tab); }
+
+var toast=null, toastT=0;
+function say(t,stay){
+  if(!toast){ toast=document.createElement("div"); toast.id="pnpdf-toast"; toast.setAttribute("role","status"); document.body.append(toast); }
+  toast.textContent=t; toast.hidden=false; clearTimeout(toastT);
+  if(!stay) toastT=setTimeout(function(){ toast.hidden=true; },3500);
+}
+function wait(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+
+/* ---- html2canvas: 이미 있으면 그것, 자료 속에 들어 있으면(화학) 그것, 아니면 사이트 → CDN ---- */
+function loadScript(src){ return new Promise(function(res,rej){ var s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=rej; document.head.append(s); }); }
+function getH2C(){
+  if(typeof window.html2canvas==="function") return Promise.resolve(window.html2canvas);
+  var emb=document.getElementById("h2csrc");
+  if(emb){ try{ (0,eval)(emb.textContent); }catch(e){} if(typeof window.html2canvas==="function") return Promise.resolve(window.html2canvas); }
+  return (CFG.h2c ? loadScript(CFG.h2c) : Promise.reject()).catch(function(){ return loadScript(H2C_CDN); }).then(function(){
+    if(typeof window.html2canvas!=="function") throw new Error("저장 도구를 불러오지 못했습니다");
+    return window.html2canvas;
+  }, function(){ throw new Error("저장 도구를 불러오지 못했습니다 (인터넷 연결 확인)"); });
+}
+
+/* ---- PDF 만들기: 그림 한 장 = 한 쪽 (가로는 A4 폭) ---- */
+function jpeg(canvas){ var d=canvas.toDataURL("image/jpeg",0.88), b=atob(d.split(",")[1]), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+function makePdf(pages){
+  var enc=new TextEncoder(), parts=[], off=0, offs=[], W=595.28;
+  function add(x){ var u=typeof x==="string"?enc.encode(x):x; parts.push(u); off+=u.length; }
+  function obj(id,body){ offs[id]=off; add(id+" 0 obj\n"); if(typeof body==="function") body(); else add(body); add("\nendobj\n"); }
+  add("%PDF-1.4\n");
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Kids ["+pages.map(function(_,k){ return (3+3*k)+" 0 R"; }).join(" ")+"] /Count "+pages.length+" >>");
+  pages.forEach(function(p,k){
+    var H=W*p.h/p.w, cs="q "+W.toFixed(2)+" 0 0 "+H.toFixed(2)+" 0 0 cm /Im"+k+" Do Q";
+    obj(3+3*k,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W.toFixed(2)+" "+H.toFixed(2)+"] /Resources << /XObject << /Im"+k+" "+(4+3*k)+" 0 R >> >> /Contents "+(5+3*k)+" 0 R >>");
+    obj(4+3*k,function(){ add("<< /Type /XObject /Subtype /Image /Width "+p.w+" /Height "+p.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+p.img.length+" >>\nstream\n"); add(p.img); add("\nendstream"); });
+    obj(5+3*k,"<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream");
+  });
+  var total=3+3*pages.length, xref=off;
+  add("xref\n0 "+total+"\n0000000000 65535 f \n");
+  for(var i=1;i<total;i++) add(String(offs[i]).padStart(10,"0")+" 00000 n \n");
+  add("trailer\n<< /Size "+total+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF");
+  return new Blob(parts,{type:"application/pdf"});
+}
+function download(blob,name){
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); },30000);
+}
+/* 긴 그림은 A4 비율로 잘라 여러 쪽으로 */
+function slice(c){
+  var ph=Math.round(c.width*297/210), out=[];
+  for(var y=0;y<c.height;y+=ph){
+    var h=Math.min(ph,c.height-y); if(h<24 && out.length) break;
+    var p=document.createElement("canvas"); p.width=c.width; p.height=h;
+    var g=p.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,p.width,h); g.drawImage(c,0,y,c.width,h,0,0,c.width,h);
+    out.push({img:jpeg(p),w:p.width,h:h});
+  }
+  return out;
+}
+/* 펜 선(문서 좌표)을 그림 위에 다시 그림 — 자료의 펜과 같은 모양(부드러운 곡선·필압 굵기) */
+function mid(a,b){ return [(a[0]+b[0])/2,(a[1]+b[1])/2,((a[2]||0.5)+(b[2]||0.5))/2]; }
+function segW(s,a,b){ return s.m ? s.w : s.w*(0.55+0.9*(((a[2]||0.5)+(b[2]||0.5))/2)); }
+function drawStrokes(g,list,ox,oy,sc){
+  g.save(); g.setTransform(sc,0,0,sc,-ox*sc,-oy*sc); g.lineCap="round"; g.lineJoin="round";
+  list.forEach(function(s){
+    var P=s&&s.pts; if(!P||!P.length) return;
+    g.strokeStyle=s.c; g.fillStyle=s.c;
+    if(P.length===1){ g.globalAlpha=s.m?0.35:1; g.beginPath(); g.arc(P[0][0],P[0][1],segW(s,P[0],P[0])/2,0,Math.PI*2); g.fill(); g.globalAlpha=1; return; }
+    if(s.m){ g.globalAlpha=0.35; g.lineWidth=s.w; g.beginPath(); g.moveTo(P[0][0],P[0][1]); for(var i=1;i<P.length-1;i++){ var m=mid(P[i],P[i+1]); g.quadraticCurveTo(P[i][0],P[i][1],m[0],m[1]); } g.lineTo(P[P.length-1][0],P[P.length-1][1]); g.stroke(); g.globalAlpha=1; return; }
+    g.globalAlpha=1; var a=P[0];
+    for(var j=1;j<P.length;j++){ var b=j<P.length-1 ? mid(P[j],P[j+1]) : P[j]; g.lineWidth=segW(s,P[j-1],P[j]); g.beginPath(); g.moveTo(a[0],a[1]); g.quadraticCurveTo(P[j][0],P[j][1],b[0],b[1]); g.stroke(); a=b; }
+  });
+  g.restore();
+}
+function readJSON(k,d){ try{ return JSON.parse(localStorage.getItem(k)||"null")||d; }catch(e){ return d; } }
+function globalStrokes(){ try{ return (typeof strokes!=="undefined" && Array.isArray(strokes)) ? strokes : null; }catch(e){ return null; } }
+
+/* 찍을 범위(문서 좌표): 본문 + 그 밖에 쓴 펜 선·글상자까지 */
+function area(list,padX){
+  var el=document.querySelector("main")||document.body, r=el.getBoundingClientRect(), X=window.scrollX, Y=window.scrollY;
+  var b={x0:r.left+X-padX,y0:r.top+Y-8,x1:r.right+X+padX,y1:r.bottom+Y+8};
+  (list||[]).forEach(function(s){ (s.pts||[]).forEach(function(p){ var m=(s.w||2)+6; b.x0=Math.min(b.x0,p[0]-m); b.y0=Math.min(b.y0,p[1]-m); b.x1=Math.max(b.x1,p[0]+m); b.y1=Math.max(b.y1,p[1]+m); }); });
+  document.querySelectorAll(".pnote").forEach(function(n){ var q=n.getBoundingClientRect(); if(!q.width||!q.height) return; b.x0=Math.min(b.x0,q.left+X-6); b.y0=Math.min(b.y0,q.top+Y-6); b.x1=Math.max(b.x1,q.right+X+6); b.y1=Math.max(b.y1,q.bottom+Y+6); });
+  var W=document.documentElement.scrollWidth, H=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
+  var x=Math.max(0,Math.floor(b.x0)), y=Math.max(0,Math.floor(b.y0));
+  return {x:x,y:y,w:Math.min(W,Math.ceil(b.x1))-x,h:Math.min(H,Math.ceil(b.y1))-y};
+}
+var HIDE=".fab,#pbar,.npop,.pnframe,.modal,.hlpop,.dmenu,#ink,#pnpdf-toast,#pnpdf-tab";
+/* 캡처용 복사본 손보기: 도구 숨기기 · 접힌 <details> 속 내용 숨기기 · 가운데 정렬 그림(SVG)이 밀리지 않게 */
+function fixClone(d){
+  d.querySelectorAll(HIDE).forEach(function(el){ el.style.visibility="hidden"; });
+  d.querySelectorAll(".pnote.sel,.pnote.edit").forEach(function(el){ el.classList.remove("sel","edit"); });
+  d.querySelectorAll("details:not([open])").forEach(function(det){ Array.prototype.forEach.call(det.children,function(ch){ if(ch.tagName!=="SUMMARY") ch.style.display="none"; }); });
+  var o=document.querySelectorAll("svg"), c=d.querySelectorAll("svg");
+  if(o.length!==c.length) return;
+  Array.prototype.forEach.call(c,function(sv,i){
+    var ov=o[i], par=ov.parentElement; if(!par || !sv.parentElement) return;
+    var r=ov.getBoundingClientRect(); if(!r.width) return;
+    var pr=par.getBoundingClientRect(), L=r.left-pr.left, R=pr.right-r.right;
+    if(getComputedStyle(ov).display==="block" && getComputedStyle(par).display==="block" && L>2 && Math.abs(L-R)<3){
+      var cp=sv.parentElement; cp.style.display="flex"; cp.style.flexDirection="column"; cp.style.alignItems="center";
+      sv.style.margin="0"; sv.style.width=r.width+"px"; sv.style.height=r.height+"px"; sv.style.maxWidth="none";
+    }
+  });
+}
+function shoot(h2c,x,y,w,h,sc){
+  /* 창 크기는 실제 화면 그대로 (vh 단위 높이가 달라져 내용이 밀리지 않게) */
+  return h2c(document.body,{backgroundColor:"#ffffff",scale:sc,x:x,y:y,width:w,height:h,scrollX:0,scrollY:0,
+    windowWidth:window.innerWidth,windowHeight:window.innerHeight,useCORS:true,logging:false,onclone:fixClone});
+}
+/* 아주 길어도 메모리가 넘치지 않게 한 번에 찍는 높이를 나눔 */
+async function shootArea(h2c,A,list,label,layer){
+  var sc=1.5, ph=Math.round(A.w*297/210), per=Math.max(1,Math.floor(12e6/(A.w*sc*A.w*sc*297/210))), step=per*ph, out=[], total=Math.max(1,Math.ceil(A.h/ph));
+  for(var y=A.y;y<A.y+A.h;y+=step){
+    if(label) say(label(Math.min(total,Math.round((y-A.y)/ph)+per),total),true);
+    await wait(30);
+    var h=Math.min(step,A.y+A.h-y), c=await shoot(h2c,A.x,y,A.w,h,sc);
+    if(list && list.length) drawStrokes(c.getContext("2d"),list,A.x,y,sc);
+    else if(layer) copyLayer(c.getContext("2d"),layer,A.x,y,A.w,h,c.width,c.height);
+    out=out.concat(slice(c));
+  }
+  return out;
+}
+
+/* 문제 이동형(TOEIC·독해 등): 펜·글상자로 필기한 문제만 골라 문제마다 한 쪽씩 */
+function qKey(i){ var q=QS[i]; return "q"+(q && q.n!=null ? q.n : i); }
+function sKey(i){
+  try{ var q=QS[i], st=(typeof SETS!=="undefined" && q.si!=null) ? SETS[q.si] : null; if(st && st.html && st.qs && st.qs.length>1) return "s"+(st.id!=null ? st.id : q.si); }catch(e){}
+  return qKey(i);
+}
+async function quizPages(h2c){
+  try{ window.dispatchEvent(new Event("pagehide")); }catch(e){}
+  await wait(450);
+  var ink=readJSON("pnink:"+TKEY,{}), nd=readJSON("pnotes:"+TKEY,{}), notes=(nd && nd.notes)||[], want={}, keys={};
+  Object.keys(ink).forEach(function(k){ if((ink[k]||[]).length) keys[k]=1; });
+  notes.forEach(function(n){ if(!("pg" in n)) want[Q]=1; else if(n.pg) keys[n.pg]=1; });
+  var cur=globalStrokes(); if(cur && cur.length) want[Q]=1;
+  QS.forEach(function(_,i){ if(keys[qKey(i)]) want[i]=1; });
+  /* 지문(세트 공통)에만 쓴 경우: 그 세트의 첫 문제 쪽으로 */
+  Object.keys(keys).forEach(function(k){
+    if(k[0]!=="s") return;
+    var idx=[]; QS.forEach(function(_,i){ if(sKey(i)===k) idx.push(i); });
+    if(idx.length && !idx.some(function(i){ return want[i]; })) want[idx[0]]=1;
+  });
+  var list=Object.keys(want).map(Number).sort(function(a,b){ return a-b; });
+  if(!list.length) return null;
+  var back=Q, pages=[];
+  try{
+    for(var n=0;n<list.length;n++){
+      say("PDF 만드는 중… "+(n+1)+" / "+list.length+" 문제",true);
+      if(Q!==list[n]){ go(list[n]); await wait(600); }
+      window.scrollTo(0,0); await wait(60);
+      var sl=globalStrokes()||[];
+      pages=pages.concat(await shootArea(h2c,area(sl,8),sl,null));
+    }
+  }finally{ if(Q!==back) go(back); }
+  return pages;
+}
+/* 펜 선을 저장하지 않는 예전 펜(문서 전체 크기 캔버스): 캔버스 그림을 그대로 옮겨 그림 */
+function docLayer(){
+  var cv=document.getElementById("ink");
+  if(!cv || cv.tagName!=="CANVAS" || !cv.width || getComputedStyle(cv).position==="fixed") return null;
+  var r=cv.getBoundingClientRect();
+  return r.width ? {cv:cv,x:r.left+window.scrollX,y:r.top+window.scrollY,kx:cv.width/r.width,ky:cv.height/r.height} : null;
+}
+function copyLayer(g,L,x,y,w,h,cw,ch){
+  try{ g.drawImage(L.cv,(x-L.x)*L.kx,(y-L.y)*L.ky,w*L.kx,h*L.ky,0,0,cw,ch); }catch(e){}
+}
+/* 한 페이지 자료: 본문 전체 + 저장된 펜 선 */
+async function wholePage(h2c){
+  try{ window.dispatchEvent(new Event("pagehide")); }catch(e){}
+  var list=readJSON("pnpen:"+TKEY,[]);
+  if(!Array.isArray(list)) list=[];
+  window.scrollTo(0,0); await wait(60);
+  return shootArea(h2c,area(list,16),list,function(a,b){ return "PDF 만드는 중… "+a+" / "+b+" 쪽"; },list.length ? null : docLayer());
+}
+
+/* 화학처럼 자료에 '필기 포함 PDF로 저장'이 이미 있으면 그것을 쓰고, 파일 이름만 바꿈 */
+var own=document.getElementById("savepdf"), watching=false;
+if(own){
+  var click0=HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click=function(){ try{ if(this.download && /\.pdf$/i.test(this.download)) this.download=pdfName(); }catch(e){} return click0.apply(this,arguments); };
+  var st=document.getElementById("savest"), fin=/✓|실패|못했/;
+  if(st && window.MutationObserver) new MutationObserver(function(){ var t=st.textContent||""; if(!watching || !t) return; say(t,!fin.test(t)); if(fin.test(t)) watching=false; }).observe(st,{childList:true,characterData:true,subtree:true});
+}
+var busy=false;
+tab.addEventListener("click",async function(e){
+  e.preventDefault(); e.stopPropagation();
+  if(busy) return;
+  if(own){ watching=true; say("PDF 준비 중…",true); own.click(); return; }
+  busy=true; tab.disabled=true;
+  var sx=window.scrollX, sy=window.scrollY;
+  try{
+    say("PDF 준비 중…",true);
+    var h2c=await getH2C();
+    var quiz=false; try{ quiz=typeof QS!=="undefined" && Array.isArray(QS) && QS.length>0 && typeof go==="function" && typeof Q==="number"; }catch(e2){}
+    var pages=quiz ? await quizPages(h2c) : await wholePage(h2c);
+    if(!pages || !pages.length){ say("아직 필기한 문제가 없습니다. 펜이나 붙여넣기로 쓴 뒤 다시 눌러 주세요."); return; }
+    say("PDF 만드는 중… 거의 다 됐어요",true);
+    await wait(30);
+    download(makePdf(pages),pdfName());
+    say("✓ 저장했습니다 · "+pdfName()+" ("+pages.length+"쪽)");
+  }catch(err){
+    console.error(err); say("저장하지 못했습니다: "+(err&&err.message?err.message:err));
+  }finally{
+    busy=false; tab.disabled=false; window.scrollTo(sx,sy);
+  }
+},true);
+})();`;
+
+/** 필기 도구가 있는 자료인지 (펜 툴바 · 붙여넣기 글상자 · 자료 속 PDF 저장 버튼) */
+export function hasNoteTools(html: string): boolean {
+  return /id=["']pbar["']/.test(html) || html.includes(TOOL_MARKER) || /id=["']savepdf["']/.test(html);
+}
+
+/** <script> 안에 넣을 JSON (</script> 로 끝나지 않게) */
+function scriptJson(v: unknown): string {
+  return JSON.stringify(v).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+}
+
+/** 필기 도구가 있는 자료에 PDF 저장 탭을 넣는다 (이미 있으면 그대로). 파일 이름·도구 주소는 설정 스크립트로 */
+export function addPdfTool(html: string, opts: HtmlToolOptions = {}): string {
+  const cfg: Record<string, string> = {};
+  if (opts.fileName) cfg.name = opts.fileName;
+  if (opts.html2canvasUrl) cfg.h2c = opts.html2canvasUrl;
+  const pre = Object.keys(cfg).length ? `<script id="${PDF_CONFIG_ID}">window.__pnPdf=${scriptJson(cfg)};</script>\n` : "";
+  if (html.includes("pnpdf v1")) {
+    // 파일에 이미 넣어 둔 경우: 설정만 그 스크립트 바로 앞에 (이름을 올린 파일 이름으로)
+    const at = html.indexOf(`<script id="${PDF_SCRIPT_ID}">`);
+    return pre && at >= 0 && !html.includes(`id="${PDF_CONFIG_ID}"`) ? html.slice(0, at) + pre + html.slice(at) : html;
+  }
+  if (!hasNoteTools(html)) return html;
+  const tag = `${pre}<script id="${PDF_SCRIPT_ID}">\n${PDF_SCRIPT}\n</script>\n`;
   const end = html.toLowerCase().lastIndexOf("</body>");
   return end >= 0 ? html.slice(0, end) + tag + html.slice(end) : html + tag;
 }

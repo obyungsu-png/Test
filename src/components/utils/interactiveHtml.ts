@@ -3,7 +3,7 @@
 // 보조자료 탭에 올리는 .html 자료는 다운로드/PDF 뷰어가 아니라
 // 사이트 안 전체화면 플레이어(InteractiveHtmlPlayer)에서 그대로 실행된다.
 
-import { upgradeHtmlTools } from "./htmlPenTools";
+import { HTML2CANVAS_PATH, upgradeHtmlTools } from "./htmlPenTools";
 
 /** START 버튼만 보여 줄 탭 (원래 탭 이름 기준) */
 export const START_ONLY_TAB = "보조자료";
@@ -38,11 +38,15 @@ export async function loadHtmlBlob(fileData: string): Promise<Blob> {
 /**
  * START 플레이어용 HTML — 자료 속 필기 도구(펜 툴바 크기·붙여넣기 글상자)를 개선판으로 바꿔 실행한다.
  * 저장된 파일은 그대로 두고, 해당 도구가 없거나 다른 버전이면 원본 그대로 실행.
+ * fileName: 올린 HTML 파일 이름 — 'PDF' 탭이 이 이름(.pdf)으로 저장한다.
  */
-export async function loadHtmlForPlayer(fileData: string): Promise<Blob> {
+export async function loadHtmlForPlayer(fileData: string, fileName?: string): Promise<Blob> {
   const blob = await loadHtmlBlob(fileData);
   const html = await blob.text();
-  const upgraded = upgradeHtmlTools(html);
+  const upgraded = upgradeHtmlTools(html, {
+    fileName: fileName || undefined,
+    html2canvasUrl: new URL(HTML2CANVAS_PATH, window.location.origin).href,
+  });
   return upgraded === html ? blob : new Blob([upgraded], { type: "text/html;charset=utf-8" });
 }
 

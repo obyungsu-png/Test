@@ -25,6 +25,7 @@ const SANDBOX = [
  */
 export function InteractiveHtmlPlayer({ material, onClose }: InteractiveHtmlPlayerProps) {
   const fileData: string | undefined = material?.uploadData?.fileData;
+  const fileName: string | undefined = material?.uploadData?.fileName;
   const title: string = material?.title || "보조자료";
 
   const [src, setSrc] = useState<string | null>(null);
@@ -50,7 +51,7 @@ export function InteractiveHtmlPlayer({ material, onClose }: InteractiveHtmlPlay
     setLoaded(false);
     setFailed(false);
     setCloseVisible(true);
-    loadHtmlForPlayer(fileData)
+    loadHtmlForPlayer(fileData, fileName)
       .then((blob) => {
         if (!alive) return;
         url = URL.createObjectURL(blob);
@@ -64,7 +65,7 @@ export function InteractiveHtmlPlayer({ material, onClose }: InteractiveHtmlPlay
       alive = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [fileData]);
+  }, [fileData, fileName]);
 
   // 자료가 보내는 '닫기 보이기' 알림 — 이 플레이어의 iframe 에서 온 것만 받는다
   useEffect(() => {
