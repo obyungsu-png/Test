@@ -1,16 +1,17 @@
 # HTML 자료 필기 도구 변경 안내
 
-펜 툴바, 펜 모드의 두 손가락 스크롤, 붙여넣기 글상자(툴바의 **T** 버튼), 문제별 필기, 한 페이지 자료의 펜 필기 저장, Part 탭(문제 번호 칸 정리), 필기 포함 PDF 저장 탭을 고치거나 더했습니다.
+펜 툴바와 오른쪽 학습 도구 탭의 크기, 펜 모드의 두 손가락 스크롤, 붙여넣기 글상자(툴바의 **T** 버튼), 문제별 필기, 한 페이지 자료의 펜 필기 저장, Part 탭(문제 번호 칸 정리), 필기 포함 PDF 저장 탭을 고치거나 더했습니다.
 **사이트(START)에서는 이미 자동으로 적용**됩니다. 올려 둔 파일은 그대로 두고, 열 때만 바꿔서 실행합니다.
 아래 내용은 **파일 자체를 고칠 때** 쓰세요. 새 자료를 만들 때나, 사이트 밖에서 파일을 열 때도 똑같이 동작하게 하려면 필요합니다.
 
-> **예전 안내대로 이미 고친 파일이 있다면:** 2단계(붙여넣기 글상자) 코드를 이 문서의 새 코드로 다시 바꾸고, 3~7단계 중 그 파일에 해당하는데 아직 없는 것을 추가해 주세요. 1단계는 그대로 두면 됩니다.
+> **예전 안내대로 이미 고친 파일이 있다면:** 1단계(크기)와 2단계(붙여넣기 글상자) 코드를 이 문서의 새 코드로 다시 바꾸고, 3~7단계 중 그 파일에 해당하는데 아직 없는 것을 추가해 주세요. 기존 PDF 코드(`pnpdf v1`)는 7단계의 새 코드로 교체해야 마지막 문제 표시 규칙이 적용됩니다.
 
 ## 무엇이 바뀌었나
 
 | 부분 | 바뀐 점 |
 |---|---|
-| 펜 툴바 | 버튼 36px → 32px, 아이콘 19px → 17px. 전체가 조금 작아짐 |
+| 펜 툴바 | 버튼 36px → 30px, 아이콘 19px → 16px. 기존 개선판(32px)에서도 2px 더 줄여 모든 자료에 같은 크기 적용 |
+| 오른쪽 학습 도구 탭 | 펜·해설·분석·단어·마무리·PDF 탭을 44px → 40px, 아이콘 17px → 15px, 글자 11px → 10px, 탭 간격 8px → 6px로 통일. 시험마다 다른 크기도 실행 시 같은 공통 스타일로 교체 |
 | 그리기·형광펜·지우개 설정 창 | 폭 272px → 236px. 글자·버튼을 붙여넣기 설정 창과 같은 크기로 맞춤 |
 | 펜 모드 두 손가락 스크롤 | 예전에는 휴대폰에서 거의 움직이지 않았음(부드러운 스크롤 설정과 충돌). 이제 손가락을 그대로 따라가고, 손을 떼면 살짝 미끄러짐. 두 손가락으로 움직이는 동안에는 선이 그어지지 않음 |
 | 붙여넣기 – 긴 글 접기 | 3줄 이상이거나 60자가 넘는 글은 **접혀서 첫 줄만** 보임. **▸ +N줄**을 누르면 펼쳐지고, **▾ 접기**를 누르면 다시 접힘. 접힘 상태는 저장됨. **펼치면 연한 크림색 메모 카드**로 보여서 밑의 문제 글씨와 겹치지 않음 |
@@ -24,25 +25,28 @@
 | 필기 지우기 (문제 이동형 자료) | 지우개 설정 창의 **이 문제 필기 지우기**는 그 문제의 문제 쪽 필기만 지움. 세트 지문이면 **지문 필기 지우기 (149–151 공통)** 버튼이 따로 있음. 글상자의 **이 문제 글상자 지우기**도 그 문제 것만 |
 | 펜 필기 저장 (한 페이지 자료) | 화학·독해처럼 문제 이동이 없는 자료도 펜으로 쓴 것이 저장되어, 닫았다가 다시 열어도 남음. '필기 모두 지우기'를 누르면 저장된 것도 지워짐 |
 | 문제 번호 칸 (Part 가 여럿인 자료) | 위쪽에 번호가 60개 넘게 한꺼번에 보이던 것을 **Part 5 · 9/16 · Part 6 · 0/16 · Part 7 · 0/28** 탭 한 줄 + 고른 Part 의 번호만 보이게. 탭을 누르면 그 Part 의 안 푼 첫 문제로 이동, 이전/다음으로 Part 가 바뀌면 탭도 따라감. 다 푼 Part 탭은 초록색 |
-| 필기 포함 PDF 저장 (필기 도구가 있는 모든 자료) | 오른쪽 아래 학습 도구 줄 **맨 끝에 💾 PDF 탭**. 누르면 펜 선·붙여 넣은 글을 포함해 PDF 로 저장. 파일 이름은 **올린 HTML 파일 이름**(예: `TOEIC_Test05_P5-7_101-185.html` → `TOEIC_Test05_P5-7_101-185.pdf`, 끝의 ` (1)` 같은 번호는 뺌). 문제 이동형은 **필기한 문제만** 문제마다 한 쪽씩(지문에만 쓴 세트는 그 세트 첫 문제 쪽), 한 페이지 자료는 본문 전체를 A4 비율로 나눠 저장. 화학처럼 자료 안에 '필기 포함 PDF로 저장' 버튼이 이미 있으면 그 기능을 그대로 쓰고 이름만 바꿈 |
+| 필기 포함 PDF 저장 (필기 도구가 있는 모든 자료) | 오른쪽 아래 학습 도구 줄 **맨 끝에 💾 PDF 탭**. **문제 이동형은 마지막 문제에서만 보이고**, 한 페이지 자료는 그 화면이 마지막이므로 항상 보임. 누르면 펜 선·붙여 넣은 글을 포함해 PDF 로 저장. 파일 이름은 **올린 HTML 파일 이름**(예: `TOEIC_Test05_P5-7_101-185.html` → `TOEIC_Test05_P5-7_101-185.pdf`, 끝의 ` (1)` 같은 번호는 뺌). 문제 이동형은 **필기한 문제만** 문제마다 한 쪽씩(지문에만 쓴 세트는 그 세트 첫 문제 쪽), 한 페이지 자료는 본문 전체를 A4 비율로 나눠 저장. 화학처럼 자료 안에 '필기 포함 PDF로 저장' 버튼이 이미 있으면 그 기능을 그대로 쓰고 이름만 바꿈 |
 | 닫기 버튼 (문제 이동형 자료) | 사이트 플레이어의 **닫기**는 **마지막 문제에서만** 보임. 문제 이동이 없는 자료는 지금처럼 항상 보임 |
 
 > 팁: 접히면 첫 줄이 제목처럼 보입니다. 해설을 붙여 넣을 때는 첫 줄에 "3번 해설"처럼 짧은 제목이 오게 하면 깔끔합니다.
 
 ## 파일 고치는 방법
 
-### 1단계 — 펜 툴바·설정 창 작게 (펜 툴바가 있는 모든 파일)
+### 1단계 — 펜 툴바·오른쪽 학습 도구 탭·설정 창 작게 (펜 툴바가 있는 모든 파일)
 
 `</head>` 바로 앞에 아래 코드를 그대로 붙여 넣습니다.
 
 ```html
 <style id="pentool-compact">
-#pbar.pbar2{gap:1px;padding:4px;border-radius:11px}
-#pbar.pbar2 .pt{width:32px;height:32px;border-radius:8px}
-#pbar.pbar2 .pt svg{width:17px;height:17px}
+#pbar.pbar2{gap:1px;padding:3px;border-radius:10px}
+#pbar.pbar2 .pt{width:30px;height:30px;border-radius:7px}
+#pbar.pbar2 .pt svg{width:16px;height:16px}
 #pbar.pbar2 .pt.opt::after{right:2px;bottom:2px;border-width:2px}
-#pbar.pbar2 .psep{margin:2px 4px}
-#pbar.pbar2 .pdot{width:15px;height:15px}
+#pbar.pbar2 .psep{margin:2px 3px}
+#pbar.pbar2 .pdot{width:14px;height:14px}
+.fab{gap:6px}
+.fab .tab{box-sizing:border-box;width:40px;height:40px;border-radius:10px;font-size:10px;line-height:1.15}
+.fab .tab .ic{font-size:15px;line-height:1.05}
 /* 그리기·형광펜·지우개 설정 창 (붙여넣기 글상자 설정 창과 같은 크기) */
 .ppop:not(.npop){box-sizing:border-box;width:236px;padding:10px 12px;gap:5px;border-radius:14px;font-size:.78rem}
 .ppop:not(.npop) .pph{font-size:.72rem;font-weight:600;color:#aeb3bd}
@@ -718,16 +722,16 @@ try{ renderChips(); }catch(e){}
 </script>
 ```
 
-### 7단계 — 필기 포함 PDF 저장 탭 (필기 도구가 있는 모든 파일)
+### 7단계 — 마지막 문제에서만 보이는 필기 포함 PDF 저장 탭 (필기 도구가 있는 모든 파일)
 
-펜 툴바(`id="pbar"`)나 붙여넣기 글상자가 있는 파일에 넣습니다. 학습 도구 줄(`class="fab"`)이 있으면 그 맨 끝에 탭으로, 없으면 오른쪽 아래에 작은 버튼으로 생깁니다.
+펜 툴바(`id="pbar"`)나 붙여넣기 글상자가 있는 파일에 넣습니다. 학습 도구 줄(`class="fab"`)이 있으면 그 맨 끝에 탭으로, 없으면 오른쪽 아래에 작은 버튼으로 생깁니다. 문제 이동형 자료는 **마지막 문제에서만** PDF 탭이 보이며, 문제를 바꾸면 표시 상태도 따라 바뀝니다. 문제 이동이 없는 한 페이지 자료는 그 화면이 마지막이므로 항상 보입니다.
 
 `</body>` 바로 앞(다른 스크립트들 맨 뒤)에 아래 코드를 그대로 붙여 넣습니다.
 
 ```html
 <script id="pentool-pdf">
 (function(){
-/* pnpdf v1 — 필기 포함 PDF 저장 탭 (AllMyExam) */
+/* pnpdf v2 — 마지막 문제에서만 보이는 필기 포함 PDF 저장 탭 (AllMyExam) */
 if(document.getElementById("pnpdf-tab")) return;
 var CFG=window.__pnPdf||{};
 var H2C_CDN="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
@@ -746,6 +750,7 @@ function pdfName(){
 var css=document.createElement("style"); css.id="pnpdf-css";
 css.textContent=[
 "#pnpdf-tab.pnpdf-float{position:fixed;right:12px;bottom:12px;z-index:30;padding:8px 12px;border-radius:12px;border:1px solid #d0d7de;background:#fff;color:#1f2328;font:600 13px/1 system-ui,-apple-system,'Malgun Gothic',sans-serif;box-shadow:0 4px 14px rgb(0 0 0/.15);cursor:pointer}",
+"#pnpdf-tab[hidden]{display:none!important}",
 "#pnpdf-tab[disabled]{opacity:.5;cursor:progress}",
 "#pnpdf-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;max-width:90vw;background:#25272c;color:#fff;padding:9px 16px;border-radius:999px;font:600 13px/1.4 system-ui,-apple-system,'Malgun Gothic',sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.25);text-align:center}",
 "#pnpdf-toast[hidden]{display:none}",
@@ -757,6 +762,17 @@ tab.type="button"; tab.id="pnpdf-tab"; tab.title="필기 포함 PDF로 저장 ·
 var tabs=fab ? Array.prototype.filter.call(fab.children,function(el){ return el.classList.contains("tab"); }) : [];
 if(tabs.length){ tab.className="tab"; tab.innerHTML='<span class="ic">💾</span>PDF'; tabs[tabs.length-1].after(tab); }
 else { tab.className="pnpdf-float"; tab.textContent="💾 PDF"; document.body.append(tab); }
+var pdfVisible=null;
+function syncPdfVisibility(){
+  var visible=true;
+  try{ if(typeof QS!=="undefined" && Array.isArray(QS) && QS.length && typeof Q==="number") visible=Q===QS.length-1; }catch(e){}
+  if(visible===pdfVisible) return;
+  pdfVisible=visible; tab.hidden=!visible; tab.setAttribute("aria-hidden",visible?"false":"true");
+}
+syncPdfVisibility();
+document.addEventListener("pn:page",syncPdfVisibility);
+document.addEventListener("click",function(){ setTimeout(syncPdfVisibility,0); },true);
+setInterval(syncPdfVisibility,200);
 
 var toast=null, toastT=0;
 function say(t,stay){
@@ -997,7 +1013,7 @@ body.pendraw .pnote{pointer-events:none}
 
 ## 고친 뒤 확인
 
-- [ ] 펜 툴바가 조금 작아졌다
+- [ ] 펜 툴바 버튼이 모든 자료에서 30px로 같고, 오른쪽 학습 도구 탭도 40px로 일관되게 작아졌다
 - [ ] 휴대폰·태블릿에서 펜(그리기) 모드일 때 두 손가락으로 화면이 위아래로 움직이고, 그동안 선이 그어지지 않는다
 - [ ] 한 손가락으로는 그대로 필기가 된다
 - [ ] 툴바의 **T** 버튼(또는 PC에서 Ctrl+V)으로 붙여 넣으면 글상자가 생기고, 바로 끌어서 옮길 수 있다
@@ -1011,16 +1027,18 @@ body.pendraw .pnote{pointer-events:none}
 - [ ] (문제 이동형) 사이트에서 열면 마지막 문제에서만 **닫기**가 보인다
 - [ ] (한 페이지 자료) 펜으로 쓰고 닫았다가 다시 열어도 그대로 있다
 - [ ] (Part 가 여럿인 자료) 위쪽에 Part 탭이 있고, 고른 Part 의 번호만 보인다. 탭을 누르면 그 Part 로 이동한다
-- [ ] 학습 도구 줄 맨 끝에 **💾 PDF** 탭이 있고, 누르면 '파일 이름.pdf' 로 저장되며 펜 선·붙여 넣은 글이 함께 나온다
+- [ ] (문제 이동형) 처음·중간 문제에는 **💾 PDF** 탭이 안 보이고, 마지막 문제에서만 학습 도구 줄 맨 끝에 나타난다
+- [ ] (한 페이지 자료) **💾 PDF** 탭이 보인다
+- [ ] PDF 탭을 누르면 '파일 이름.pdf' 로 저장되며 펜 선·붙여 넣은 글이 함께 나온다
 
 ## 참고
 
 - 사이트는 이미 고친 부분은 다시 바꾸지 않습니다. 고친 파일을 올려도 겹치지 않습니다.
-  - 1단계: 파일에 `id="pentool-compact"` 가 있으면 건너뜀
+  - 1단계: 파일에 `id="pentool-compact"` 가 이미 있어도 새 공통 크기 스타일로 교체함
   - 2단계: 붙여넣기 코드가 이 문서의 새 버전(코드 안에 `pnote v6`)이면 건너뜀
   - 3단계: 파일에 `__pnScroll` 이 있으면 건너뜀
   - 4단계: 파일에 `pnpage v2` 가 있으면 건너뜀 (`pnpage v1` 이 있으면 새 버전으로 바꿔 실행)
   - 5단계: 파일에 `pnsave v1` 이 있거나 문제 이동형 자료면 건너뜀
   - 6단계: 파일에 `pnparts v1` 이 있거나 Part 가 하나뿐이면 건너뜀
-  - 7단계: 파일에 `pnpdf v1` 이 있으면 건너뜀 (저장 이름만 올린 파일 이름으로 알려 줌). 필기 도구가 없는 파일에는 넣지 않음
+  - 7단계: 파일에 기존 PDF 스크립트(`pnpdf v1`)가 있으면 `pnpdf v2`로 교체하고, 저장 이름은 올린 파일 이름으로 알려 줌. 필기 도구가 없는 파일에는 넣지 않음
 - 이 안내의 코드는 사이트 코드 `src/components/utils/htmlPenTools.ts` 와 같습니다.

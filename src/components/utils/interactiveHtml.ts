@@ -36,9 +36,9 @@ export async function loadHtmlBlob(fileData: string): Promise<Blob> {
 }
 
 /**
- * START 플레이어용 HTML — 자료 속 필기 도구(펜 툴바 크기·붙여넣기 글상자)를 개선판으로 바꿔 실행한다.
- * 저장된 파일은 그대로 두고, 해당 도구가 없거나 다른 버전이면 원본 그대로 실행.
- * fileName: 올린 HTML 파일 이름 — 'PDF' 탭이 이 이름(.pdf)으로 저장한다.
+ * START 플레이어용 HTML — 펜·오른쪽 학습 도구 크기와 붙여넣기 글상자를 공통 개선판으로 적용한다.
+ * 저장된 파일은 그대로 두고, 해당 도구가 없으면 원본 그대로 실행한다.
+ * fileName: 올린 HTML 파일 이름 — 마지막 문제에서 보이는 'PDF' 탭이 이 이름(.pdf)으로 저장한다.
  */
 export async function loadHtmlForPlayer(fileData: string, fileName?: string): Promise<Blob> {
   const blob = await loadHtmlBlob(fileData);
