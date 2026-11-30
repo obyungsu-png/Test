@@ -15,6 +15,7 @@ import {
   isHtmlFile,
   isInteractiveMaterial,
   loadHtmlBlob,
+  loadHtmlForPlayer,
   readFileAsDataUrl,
 } from "../utils/interactiveHtml";
 import {
@@ -301,7 +302,7 @@ export default function LMSHtmlResourceUpload({ materials, onChanged }: LMSHtmlR
     }
   };
 
-  // 올려 둔 HTML 원본을 다시 내려받기 (고쳐서 다시 올릴 때 등)
+  // 올려 둔 HTML 최신 공통 도구 적용본을 다시 내려받기 (고쳐서 다시 올릴 때 등)
   const downloadNameOf = (material: any) => {
     const name = String(material.uploadData?.fileName || "").trim();
     if (/\.html?$/i.test(name)) return name;
@@ -309,7 +310,7 @@ export default function LMSHtmlResourceUpload({ materials, onChanged }: LMSHtmlR
   };
   const handleDownload = async (material: any) => {
     try {
-      const blob = await loadHtmlBlob(material.uploadData.fileData);
+      const blob = await loadHtmlForPlayer(material.uploadData.fileData, downloadNameOf(material));
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;

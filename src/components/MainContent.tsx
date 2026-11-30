@@ -25,7 +25,7 @@ import { getFilteredMaterials } from "./utils/materialHelpers";
 import { getCategoryCustomName, updateUploadedMaterial } from "./utils/dataManager";
 import { DEFAULT_TABS, KOREAN_SCHOOL_TABS, INTERNATIONAL_SCHOOL_TABS, CERTIFICATION_TABS, CERTIFICATION_CONTENT_BY_TAB, CERTIFICATION_CONTENT_BY_SUBJECT_AND_CATEGORY } from "./constants/defaultContent";
 import { downloadFile, downloadDefaultFile, downloadAsWord } from "./utils/fileDownloader";
-import { INTERACTIVE_TAB, START_ONLY_SUBJECTS, START_ONLY_TAB, enterFullscreen, isInteractiveMaterial } from "./utils/interactiveHtml";
+import { INTERACTIVE_TAB, START_ONLY_SUBJECTS, START_ONLY_TAB, enterFullscreen, isHtmlFile, isInteractiveMaterial, loadHtmlForPlayer } from "./utils/interactiveHtml";
 import { PasswordModal } from "./PasswordModal";
 import {
   Dialog,
@@ -307,16 +307,11 @@ export function MainContent({ selectedSubject, selectedCategory, selectedSubCate
       const uploadData = material.uploadData;
       const safeName = material.title.replace(/\s+/g, '_').replace(/[^\w가-힣-]/g, '');
 
-      // ① 업로드된 파일이 있는 경우 — 원본 파일 그대로 다운로드
+      // ① 업로드된 파일이 있는 경우 — HTML은 최신 공통 도구를 적용해 다운로드
       if (material.isUploaded && uploadData && uploadData.fileData) {
-        const a = document.createElement('a');
-        a.href = uploadData.fileData;
         // 확장자 보존
         const ext = uploadData.fileName?.split('.').pop() || 'pdf';
-        a.download = `${safeName}.${ext}`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        await saveMaterialFile(uploadData, `${safeName}.${ext}`);
         toast.success(`"${material.title}" 다운로드를 시작합니다.`);
       } else {
         // ② 업로드 파일 없음 — 시험지 HTML 생성 후 .html 파일로 다운로드
@@ -366,14 +361,14 @@ export function MainContent({ selectedSubject, selectedCategory, selectedSubCate
     try {
       const uploadData = material.uploadData;
       if (uploadData?.fileData) {
-        // 원본 파일 있으면 선택한 형식의 파일을 그대로 다운로드
+        // 선택한 형식으로 다운로드하고, HTML이면 최신 공통 도구를 적용
         const file = getDownloadFile(material, format);
         if (!file) {
           toast.error(`이 자료에는 ${format === 'pdf' ? 'PDF' : editableFileLabel(null)} 파일이 없습니다.`);
           return;
         }
         const ext = file.fileName?.split('.').pop() || (format === 'pdf' ? 'pdf' : 'docx');
-        await saveFileAs(file.fileData, `${safeName}.${ext}`);
+        await saveMaterialFile(file, `${safeName}.${ext}`);
         toast.success(`"${material.title}" ${format === 'pdf' ? 'PDF' : editableFileLabel(file)} 다운로드를 시작합니다.`);
       } else {
         // 샘플 자료 → 문제 목록으로 파일 생성
@@ -1850,15 +1845,29 @@ function editableFileLabel(file: any): string {
   return 'Word';
 }
 
-// 파일 저장. 파일 저장소(다른 주소)의 파일은 링크로 열면 새 화면에서 열리므로 내려받아 저장
-async function saveFileAs(url: string, fileName: string) {
-  let href = url;
+// HTML은 최신 공통 도구를 적용하고, 다른 파일은 원본 그대로 저장. 파일 저장소(다른 주소)의 파일은 링크로 열면 새 화면에서 열리므로 내려받아 저장
+async function saveMaterialFile(file: any, fileName: string) {
+  if (isHtmlFile(file)) {
+    const blob = await loadHtmlForPlayer(file.fileData, file.fileName);
+    await saveFileAs(blob, fileName);
+    return;
+  }
+  await saveFileAs(file.fileData, fileName);
+}
+
+async function saveFileAs(url: string | Blob, fileName: string) {
+  let href = "";
   let objectUrl: string | null = null;
-  if (/^https?:/i.test(url) && new URL(url, window.location.href).origin !== window.location.origin) {
+  if (url instanceof Blob) {
+    objectUrl = URL.createObjectURL(url);
+    href = objectUrl;
+  } else if (/^https?:/i.test(url) && new URL(url, window.location.href).origin !== window.location.origin) {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`파일을 받지 못했습니다 (${res.status})`);
     objectUrl = URL.createObjectURL(await res.blob());
     href = objectUrl;
+  } else {
+    href = url;
   }
   const a = document.createElement('a');
   a.href = href;

@@ -1,17 +1,17 @@
 # HTML 자료 필기 도구 변경 안내
 
-펜 툴바와 오른쪽 학습 도구 탭의 크기, 펜 모드의 두 손가락 스크롤, 붙여넣기 글상자(툴바의 **T** 버튼), 문제별 필기, 한 페이지 자료의 펜 필기 저장, Part 탭(문제 번호 칸 정리), 필기 포함 PDF 저장 탭을 고치거나 더했습니다.
-**사이트(START)에서는 이미 자동으로 적용**됩니다. 올려 둔 파일은 그대로 두고, 열 때만 바꿔서 실행합니다.
+펜 툴바와 오른쪽 학습 도구 탭의 크기, 펜 모드의 두 손가락 스크롤, 붙여넣기 글상자(툴바의 **T** 버튼), 문제별 필기, 한 페이지 자료의 펜 필기 저장, Part 탭(문제 번호 칸 정리), 마무리 패널의 필기 저장 버튼, 변형 문제 보기 상자 고정, CMS HTML 다운로드를 고치거나 더했습니다.
+**사이트(START)와 CMS HTML 다운로드에는 자동으로 적용**됩니다. 저장소의 원본 파일은 그대로 두고, 열거나 다운로드할 때 최신 공통 도구를 넣습니다.
 아래 내용은 **파일 자체를 고칠 때** 쓰세요. 새 자료를 만들 때나, 사이트 밖에서 파일을 열 때도 똑같이 동작하게 하려면 필요합니다.
 
-> **예전 안내대로 이미 고친 파일이 있다면:** 1단계(크기)와 2단계(붙여넣기 글상자) 코드를 이 문서의 새 코드로 다시 바꾸고, 3~7단계 중 그 파일에 해당하는데 아직 없는 것을 추가해 주세요. 기존 PDF 코드(`pnpdf v1`)는 7단계의 새 코드로 교체해야 마지막 문제 표시 규칙이 적용됩니다.
+> **예전 안내대로 이미 고친 파일이 있다면:** 1단계(크기)와 2단계(붙여넣기 글상자) 코드를 이 문서의 새 코드로 다시 바꾸고, 3~7단계 중 그 파일에 해당하는데 아직 없는 것을 추가해 주세요. 기존 PDF 코드(`pnpdf v1`, `pnpdf v2`)는 7단계의 `pnpdf v3`로 교체해야 마무리 패널 안의 필기 저장 버튼이 적용됩니다.
 
 ## 무엇이 바뀌었나
 
 | 부분 | 바뀐 점 |
 |---|---|
 | 펜 툴바 | 버튼 36px → 30px, 아이콘 19px → 16px. 기존 개선판(32px)에서도 2px 더 줄여 모든 자료에 같은 크기 적용 |
-| 오른쪽 학습 도구 탭 | 펜·해설·분석·단어·마무리·PDF 탭을 44px → 40px, 아이콘 17px → 15px, 글자 11px → 10px, 탭 간격 8px → 6px로 통일. 시험마다 다른 크기도 실행 시 같은 공통 스타일로 교체 |
+| 오른쪽 학습 도구 탭 | 펜·해설·분석·단어·마무리 탭을 44px → 40px, 아이콘 17px → 15px, 글자 11px → 10px, 탭 간격 8px → 6px로 통일. 시험마다 다른 크기도 실행 시 같은 공통 스타일로 교체 |
 | 그리기·형광펜·지우개 설정 창 | 폭 272px → 236px. 글자·버튼을 붙여넣기 설정 창과 같은 크기로 맞춤 |
 | 펜 모드 두 손가락 스크롤 | 예전에는 휴대폰에서 거의 움직이지 않았음(부드러운 스크롤 설정과 충돌). 이제 손가락을 그대로 따라가고, 손을 떼면 살짝 미끄러짐. 두 손가락으로 움직이는 동안에는 선이 그어지지 않음 |
 | 붙여넣기 – 긴 글 접기 | 3줄 이상이거나 60자가 넘는 글은 **접혀서 첫 줄만** 보임. **▸ +N줄**을 누르면 펼쳐지고, **▾ 접기**를 누르면 다시 접힘. 접힘 상태는 저장됨. **펼치면 연한 크림색 메모 카드**로 보여서 밑의 문제 글씨와 겹치지 않음 |
@@ -25,10 +25,16 @@
 | 필기 지우기 (문제 이동형 자료) | 지우개 설정 창의 **이 문제 필기 지우기**는 그 문제의 문제 쪽 필기만 지움. 세트 지문이면 **지문 필기 지우기 (149–151 공통)** 버튼이 따로 있음. 글상자의 **이 문제 글상자 지우기**도 그 문제 것만 |
 | 펜 필기 저장 (한 페이지 자료) | 화학·독해처럼 문제 이동이 없는 자료도 펜으로 쓴 것이 저장되어, 닫았다가 다시 열어도 남음. '필기 모두 지우기'를 누르면 저장된 것도 지워짐 |
 | 문제 번호 칸 (Part 가 여럿인 자료) | 위쪽에 번호가 60개 넘게 한꺼번에 보이던 것을 **Part 5 · 9/16 · Part 6 · 0/16 · Part 7 · 0/28** 탭 한 줄 + 고른 Part 의 번호만 보이게. 탭을 누르면 그 Part 의 안 푼 첫 문제로 이동, 이전/다음으로 Part 가 바뀌면 탭도 따라감. 다 푼 Part 탭은 초록색 |
-| 필기 포함 PDF 저장 (필기 도구가 있는 모든 자료) | 오른쪽 아래 학습 도구 줄 **맨 끝에 💾 PDF 탭**. **문제 이동형은 마지막 문제에서만 보이고**, 한 페이지 자료는 그 화면이 마지막이므로 항상 보임. 누르면 펜 선·붙여 넣은 글을 포함해 PDF 로 저장. 파일 이름은 **올린 HTML 파일 이름**(예: `TOEIC_Test05_P5-7_101-185.html` → `TOEIC_Test05_P5-7_101-185.pdf`, 끝의 ` (1)` 같은 번호는 뺌). 문제 이동형은 **필기한 문제만** 문제마다 한 쪽씩(지문에만 쓴 세트는 그 세트 첫 문제 쪽), 한 페이지 자료는 본문 전체를 A4 비율로 나눠 저장. 화학처럼 자료 안에 '필기 포함 PDF로 저장' 버튼이 이미 있으면 그 기능을 그대로 쓰고 이름만 바꿈 |
+| 마무리 패널의 필기 저장 (필기 도구가 있는 모든 자료) | **마무리 패널 헤더 맨 위에 💾 필기 저장** 버튼을 배치. 별도 PDF 탭은 오른쪽 위젯에 추가하지 않음. **문제 이동형은 마지막 문제의 마무리 패널에서만 보이고**, 한 페이지 자료는 항상 보임. 누르면 펜 선·붙여 넣은 글을 포함해 PDF 로 저장. 파일 이름은 **올린 HTML 파일 이름**(예: `TOEIC_Test05_P5-7_101-185.html` → `TOEIC_Test05_P5-7_101-185.pdf`, 끝의 ` (1)` 같은 번호는 뺌). 문제 이동형은 **필기한 문제만** 문제마다 한 쪽씩(지문에만 쓴 세트는 그 세트 첫 문제 쪽), 한 페이지 자료는 본문 전체를 A4 비율로 나눠 저장. 화학처럼 자료 안에 '필기 포함 PDF로 저장' 버튼이 이미 있으면 그 기능을 그대로 쓰고 이름만 바꿈 |
+| 변형 문제 보기 상자 | 인쇄용 `.ws .bank`와 페이지 풀이용 `.wsp .wsbank`를 모두 `position: sticky`로 바꿔 보기가 있는 문제 세트를 푸는 동안 메뉴 아래에 계속 표시. 고1뿐 아니라 같은 변형 문제 형식의 모든 HTML에 적용되며, 인쇄할 때는 원래 위치로 출력 |
+| CMS HTML 다운로드 | 일반 자료 다운로드, HTML 자료 관리, 콘텐츠 관리에서 다운로드하는 HTML에도 START와 같은 최신 공통 도구를 모두 적용. 저장소 원본은 바꾸지 않고 다운로드용 Blob을 만들어 저장 |
 | 닫기 버튼 (문제 이동형 자료) | 사이트 플레이어의 **닫기**는 **마지막 문제에서만** 보임. 문제 이동이 없는 자료는 지금처럼 항상 보임 |
 
 > 팁: 접히면 첫 줄이 제목처럼 보입니다. 해설을 붙여 넣을 때는 첫 줄에 "3번 해설"처럼 짧은 제목이 오게 하면 깔끔합니다.
+
+## CMS에서 최신 HTML 다운로드
+
+일반 자료 다운로드, **HTML 자료 관리**, **콘텐츠 관리**에서 HTML을 다운로드하면 저장소 원본이 아니라 `loadHtmlForPlayer`로 만든 최신 적용본을 저장합니다. 따라서 위의 크기 통일, 붙여넣기, 필기 저장, 마무리 패널 버튼 및 기타 현재 공통 개선 사항이 다운로드한 파일에도 모두 포함됩니다. PDF·Word·이미지 등 HTML이 아닌 파일은 기존처럼 원본 그대로 다운로드합니다.
 
 ## 파일 고치는 방법
 
@@ -722,16 +728,16 @@ try{ renderChips(); }catch(e){}
 </script>
 ```
 
-### 7단계 — 마지막 문제에서만 보이는 필기 포함 PDF 저장 탭 (필기 도구가 있는 모든 파일)
+### 7단계 — 마무리 패널 상단의 필기 저장 버튼 (필기 도구가 있는 모든 파일)
 
-펜 툴바(`id="pbar"`)나 붙여넣기 글상자가 있는 파일에 넣습니다. 학습 도구 줄(`class="fab"`)이 있으면 그 맨 끝에 탭으로, 없으면 오른쪽 아래에 작은 버튼으로 생깁니다. 문제 이동형 자료는 **마지막 문제에서만** PDF 탭이 보이며, 문제를 바꾸면 표시 상태도 따라 바뀝니다. 문제 이동이 없는 한 페이지 자료는 그 화면이 마지막이므로 항상 보입니다. 비마지막 문제에서는 PDF 탭을 숨기기만 하지 않고 **위젯 목록(DOM)에서 제거**하므로 빈 자리가 남지 않습니다. 마지막 문제로 가면 맨 끝에 다시 넣고, 다른 문제로 가면 제거하여 나머지 탭이 원래 아래쪽 위치로 돌아갑니다.
+펜 툴바(`id="pbar"`)나 붙여넣기 글상자가 있는 파일에 넣습니다. 마무리 패널(`#mmodal .mm-hd`)이 있으면 그 헤더 맨 위에 전체 폭의 **💾 필기 저장** 버튼이 생기고, 없으면 오른쪽 아래에 작은 버튼으로 생깁니다. 문제 이동형 자료는 **마지막 문제의 마무리 패널에서만** 버튼이 보이며, 다른 문제에서는 버튼을 DOM에서 제거합니다. 한 페이지 자료는 항상 보입니다. 버튼을 클릭하면 편집 중인 글상자까지 저장한 뒤, 마무리 패널을 잠시 닫고 그동안 작성한 펜 선과 붙여 넣은 글을 포함한 PDF를 만든 뒤, 완료되면 패널을 다시 엽니다.
 
 `</body>` 바로 앞(다른 스크립트들 맨 뒤)에 아래 코드를 그대로 붙여 넣습니다.
 
 ```html
 <script id="pentool-pdf">
 (function(){
-/* pnpdf v2 — 마지막 문제에서만 보이는 필기 포함 PDF 저장 탭 (AllMyExam) */
+/* pnpdf v3 — 마무리 패널 상단의 필기 저장 버튼 (AllMyExam) */
 if(document.getElementById("pnpdf-tab")) return;
 var CFG=window.__pnPdf||{};
 var H2C_CDN="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
@@ -746,10 +752,11 @@ function pdfName(){
   return n+".pdf";
 }
 
-/* ---- 탭: 학습 도구(오른쪽 아래) 맨 끝. 도구 줄이 없으면 오른쪽 아래 작은 버튼 ---- */
+/* ---- 마무리 헤더 맨 위. 마무리 패널이 없으면 오른쪽 아래 작은 버튼 ---- */
 var css=document.createElement("style"); css.id="pnpdf-css";
 css.textContent=[
 "#pnpdf-tab.pnpdf-float{position:fixed;right:12px;bottom:12px;z-index:30;padding:8px 12px;border-radius:12px;border:1px solid #d0d7de;background:#fff;color:#1f2328;font:600 13px/1 system-ui,-apple-system,'Malgun Gothic',sans-serif;box-shadow:0 4px 14px rgb(0 0 0/.15);cursor:pointer}",
+"#pnpdf-tab.pnpdf-save{box-sizing:border-box;flex:0 0 100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;font-size:.86rem;text-align:center}",
 "#pnpdf-tab[hidden]{display:none!important}",
 "#pnpdf-tab[disabled]{opacity:.5;cursor:progress}",
 "#pnpdf-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;max-width:90vw;background:#25272c;color:#fff;padding:9px 16px;border-radius:999px;font:600 13px/1.4 system-ui,-apple-system,'Malgun Gothic',sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.25);text-align:center}",
@@ -757,21 +764,17 @@ css.textContent=[
 "@media print{#pnpdf-tab,#pnpdf-toast{display:none!important}}"
 ].join("\n");
 document.head.append(css);
-var fab=document.querySelector(".fab"), tab=document.createElement("button");
-tab.type="button"; tab.id="pnpdf-tab"; tab.title="필기 포함 PDF로 저장 · "+pdfName(); tab.setAttribute("aria-label","필기 포함 PDF로 저장");
-var tabs=fab ? Array.prototype.filter.call(fab.children,function(el){ return el.classList.contains("tab"); }) : [];
-if(tabs.length){ tab.className="tab"; tab.innerHTML='<span class="ic">💾</span>PDF'; tabs[tabs.length-1].after(tab); }
-else { tab.className="pnpdf-float"; tab.textContent="💾 PDF"; document.body.append(tab); }
+var host=document.querySelector("#mmodal .mm-hd")||document.querySelector(".mm-hd"), tab=document.createElement("button");
+tab.type="button"; tab.id="pnpdf-tab"; tab.title="지금까지 필기한 내용을 PDF로 저장 · "+pdfName(); tab.setAttribute("aria-label","지금까지 필기한 내용을 PDF로 저장");
+if(host){ tab.className="mm-btn pri pnpdf-save"; tab.innerHTML='<span class="ic">💾</span>필기 저장'; host.prepend(tab); }
+else { tab.className="pnpdf-float"; tab.textContent="💾 필기 저장"; document.body.append(tab); }
 function syncPdfVisibility(){
   var visible=true;
   try{ if(typeof QS!=="undefined" && Array.isArray(QS) && QS.length && typeof Q==="number") visible=Q===QS.length-1; }catch(e){}
   tab.hidden=!visible; tab.setAttribute("aria-hidden",visible?"false":"true");
   if(!visible){ tab.remove(); return; }
   if(tab.isConnected) return;
-  if(fab){
-    var now=Array.prototype.filter.call(fab.children,function(el){ return el.classList.contains("tab"); });
-    if(now.length) now[now.length-1].after(tab); else fab.appendChild(tab);
-  }else document.body.append(tab);
+  if(host) host.prepend(tab); else document.body.append(tab);
 }
 syncPdfVisibility();
 document.addEventListener("pn:page",syncPdfVisibility);
@@ -964,8 +967,11 @@ var busy=false;
 tab.addEventListener("click",async function(e){
   e.preventDefault(); e.stopPropagation();
   if(busy) return;
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
   if(own){ watching=true; say("PDF 준비 중…",true); own.click(); return; }
   busy=true; tab.disabled=true;
+  var panel=document.getElementById("mmodal"), reopen=panel&&!panel.hidden;
+  if(reopen) panel.hidden=true;
   var sx=window.scrollX, sy=window.scrollY;
   try{
     say("PDF 준비 중…",true);
@@ -980,7 +986,7 @@ tab.addEventListener("click",async function(e){
   }catch(err){
     console.error(err); say("저장하지 못했습니다: "+(err&&err.message?err.message:err));
   }finally{
-    busy=false; tab.disabled=false; window.scrollTo(sx,sy);
+    busy=false; tab.disabled=false; if(reopen) panel.hidden=false; window.scrollTo(sx,sy);
   }
 },true);
 })();
@@ -989,6 +995,18 @@ tab.addEventListener("click",async function(e){
 
 - 저장 이름: 사이트에서 열면 **올린 HTML 파일 이름**, 파일을 직접 열면 **그 파일 이름**(.html → .pdf).
 - 화면을 그림으로 바꾸는 도구(html2canvas)는 사이트에서는 사이트에 올려 둔 것을 쓰고, 파일을 직접 열었을 때는 인터넷(cdnjs)에서 불러옵니다. 화학 자료처럼 파일 안에 이미 들어 있으면 그것을 씁니다.
+
+### 8단계 — 변형 문제 보기 상자를 문제 세트 동안 화면에 고정
+
+`class="ws"`가 있는 내신 변형 문제의 인쇄용 보기(`.bank`)와 페이지 풀이용 보기(`.wsbank`)를 화면 위 메뉴 아래에 고정합니다. 문제와 선택지를 스크롤하는 동안에도 해당 세트의 보기가 사라지지 않으므로, 보기를 다시 찾아 위로 올라갈 필요가 없습니다. 페이지 풀이에서는 `display: contents`도 함께 적용해 보기가 A 섹션 안에서만 고정되고 끝나지 않도록 합니다. `</head>` 바로 앞에 다음 코드를 넣습니다.
+
+```html
+<style id="variant-bank-sticky">
+.wsp .wsAsec{display:contents}
+.ws .bank,.wsp .wsbank{position:sticky;top:calc(var(--barh,52px) + 4px);z-index:6;background:var(--surface,var(--bg,#fff));box-shadow:0 4px 10px -6px rgb(0 0 0/.25)}
+@media print{.ws .bank,.wsp .wsbank{position:static;box-shadow:none}}
+</style>
+```
 
 ### (선택) 붙여넣기 버튼이 없는 파일에 새로 넣기
 
@@ -1031,10 +1049,12 @@ body.pendraw .pnote{pointer-events:none}
 - [ ] (문제 이동형) 사이트에서 열면 마지막 문제에서만 **닫기**가 보인다
 - [ ] (한 페이지 자료) 펜으로 쓰고 닫았다가 다시 열어도 그대로 있다
 - [ ] (Part 가 여럿인 자료) 위쪽에 Part 탭이 있고, 고른 Part 의 번호만 보인다. 탭을 누르면 그 Part 로 이동한다
-- [ ] (문제 이동형) 처음·중간 문제에는 **💾 PDF** 탭이 안 보이고, 마지막 문제에서만 학습 도구 줄 맨 끝에 나타난다
-- [ ] 마지막 문제에서 다른 문제로 돌아가면 PDF의 빈 자리가 남지 않고, **마무리** 등 나머지 탭이 원래 아래쪽 위치로 돌아간다
-- [ ] (한 페이지 자료) **💾 PDF** 탭이 보인다
-- [ ] PDF 탭을 누르면 '파일 이름.pdf' 로 저장되며 펜 선·붙여 넣은 글이 함께 나온다
+- [ ] (문제 이동형) 처음·중간 문제의 마무리 패널에는 **💾 필기 저장** 버튼이 없고, 마지막 문제의 마무리 패널 헤더 맨 위에 나타난다
+- [ ] 오른쪽 위젯에는 별도 PDF 탭이 없어서 탭 위치가 바뀌지 않는다
+- [ ] (한 페이지 자료) 마무리 패널 헤더 맨 위에 **💾 필기 저장** 버튼이 보인다
+- [ ] **필기 저장**을 누르면 '파일 이름.pdf' 로 저장되며 펜 선·붙여 넣은 글이 함께 나온다
+
+- [ ] (변형 문제) 보기가 있는 세트에서 문제와 선택지를 스크롤할 때도 보기 상자가 메뉴 아래에 남아 있다
 
 ## 참고
 
@@ -1045,5 +1065,6 @@ body.pendraw .pnote{pointer-events:none}
   - 4단계: 파일에 `pnpage v2` 가 있으면 건너뜀 (`pnpage v1` 이 있으면 새 버전으로 바꿔 실행)
   - 5단계: 파일에 `pnsave v1` 이 있거나 문제 이동형 자료면 건너뜀
   - 6단계: 파일에 `pnparts v1` 이 있거나 Part 가 하나뿐이면 건너뜀
-  - 7단계: 파일에 기존 PDF 스크립트(`pnpdf v1`)가 있으면 `pnpdf v2`로 교체하고, 저장 이름은 올린 파일 이름으로 알려 줌. 필기 도구가 없는 파일에는 넣지 않음
+  - 7단계: 파일에 기존 PDF 스크립트(`pnpdf v1`, `pnpdf v2`)가 있으면 `pnpdf v3`로 교체하고, 저장 이름은 올린 파일 이름으로 알려 줌. 필기 도구가 없는 파일에는 넣지 않음
+  - 8단계: `class="ws"`인 변형 문제에만 적용하며, 기존 `id="variant-bank-sticky"` 스타일은 최신 고정 규칙으로 교체함
 - 이 안내의 코드는 사이트 코드 `src/components/utils/htmlPenTools.ts` 와 같습니다.

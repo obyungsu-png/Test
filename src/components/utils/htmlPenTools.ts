@@ -10,8 +10,9 @@
 //    마지막 문제에서만 플레이어의 '닫기' 버튼이 보이도록 플레이어에 알림
 // 5) 한 페이지 자료(화학·독해 등 문제 이동이 없는 것): 펜 필기를 저장해 다시 열어도 남게
 // 6) Part 가 여럿인 문제 이동형 자료(TOEIC 등): 위쪽 문제 번호 칸을 Part 탭 + 그 Part 번호만으로
-// 7) 필기 도구가 있는 모든 자료: 학습 도구 맨 끝에 '💾 PDF' 탭 — 필기 포함 PDF 를 'HTML 파일 이름.pdf' 로 저장
-//    문제 이동형은 마지막 문제에서만 PDF 탭 표시, 한 페이지 자료는 마지막 화면이므로 항상 표시
+// 7) 필기 도구가 있는 모든 자료: 마무리 패널 상단에 '💾 필기 저장' 버튼 — 필기 포함 PDF 를 'HTML 파일 이름.pdf' 로 저장
+//    문제 이동형은 마지막 문제의 마무리 패널에서만 버튼 표시, 한 페이지 자료는 마지막 화면이므로 항상 표시
+// 8) 내신 변형 문제: 보기(.ws .bank, .wsp .wsbank)를 해당 문제 세트를 푸는 동안 화면 위에 고정
 //    예전 버전은 글상자 크기·줄 길이를 바꿀 수 없고, 설정 창이 글상자를 덮고,
 //    사이트에서는 저장 키가 열 때마다 바뀌어 다시 열면 붙여 넣은 글이 사라졌다.
 //
@@ -26,10 +27,29 @@ export type HtmlToolOptions = {
 
 /** START 플레이어용: 필기 도구 개선을 적용한 HTML (해당 도구가 없으면 그대로) */
 export function upgradeHtmlTools(html: string, opts: HtmlToolOptions = {}): string {
-  return addPdfTool(addPartTabs(addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(upgradePasteNoteTool(html)))))), opts);
+  const withVariantBank = addVariantBankStyle(upgradePasteNoteTool(html));
+  return addPdfTool(addPartTabs(addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(withVariantBank))))), opts);
 }
 
 // ── 1) 펜 툴바·펜 설정 창·오른쪽 학습 도구 탭 작게 ─────────────────────────
+export const VARIANT_BANK_STYLE_ID = "variant-bank-sticky";
+export const VARIANT_BANK_CSS = [
+  ".wsp .wsAsec{display:contents}",
+  ".ws .bank,.wsp .wsbank{position:sticky;top:calc(var(--barh,52px) + 4px);z-index:6;background:var(--surface,var(--bg,#fff));box-shadow:0 4px 10px -6px rgb(0 0 0/.25)}",
+  "@media print{.ws .bank,.wsp .wsbank{position:static;box-shadow:none}}",
+].join("\n");
+
+export function addVariantBankStyle(html: string): string {
+  if (!/class=["'][^"']*\bws\b/.test(html)) return html;
+  const tag = `<style id="${VARIANT_BANK_STYLE_ID}">\n${VARIANT_BANK_CSS}\n</style>\n`;
+  const existing = new RegExp(`<style\\s+id=["']${VARIANT_BANK_STYLE_ID}["'][^>]*>[\\s\\S]*?<\\/style>\\s*`, "i");
+  if (existing.test(html)) return html.replace(existing, () => tag);
+  const at = html.search(/<\/head>/i);
+  if (at >= 0) return html.slice(0, at) + tag + html.slice(at);
+  const end = html.search(/<\/body>/i);
+  return end >= 0 ? html.slice(0, end) + tag + html.slice(end) : html + tag;
+}
+
 export const PEN_TOOLBAR_STYLE_ID = "pentool-compact";
 export const PEN_TOOLBAR_CSS = [
   "#pbar.pbar2{gap:1px;padding:3px;border-radius:10px}",
@@ -379,9 +399,9 @@ export function addPartTabs(html: string): string {
   return end >= 0 ? html.slice(0, end) + tag + html.slice(end) : html + tag;
 }
 
-// ── 7) 필기 포함 PDF 저장 탭 ────────────────────────────────────────────────
-// 학습 도구(오른쪽 아래 탭 줄) 맨 끝에 '💾 PDF' 탭. 누르면 필기(펜 선·붙여넣기 글상자)를 포함해 PDF 로 저장.
-//   · PDF 탭은 문제 이동형의 마지막 문제에서만 표시 (한 페이지 자료는 마지막 화면이므로 항상 표시)
+// ── 7) 마무리 패널의 필기 포함 PDF 저장 버튼 ────────────────────────────────
+// 마무리 패널 헤더 맨 위에 '💾 필기 저장' 버튼. 누르면 필기(펜 선·붙여넣기 글상자)를 포함해 PDF 로 저장.
+//   · 버튼은 문제 이동형의 마지막 문제에서만 표시 (한 페이지 자료는 마지막 화면이므로 항상 표시)
 //   · 문제 이동형(TOEIC·독해형): 필기한 문제만 골라 문제마다 한 쪽씩 (지문에만 쓴 세트는 첫 문제 쪽)
 //   · 한 페이지 자료: 본문 전체를 A4 비율로 나눠 여러 쪽
 //   · 자료 속에 이미 '필기 포함 PDF로 저장'이 있으면(화학) 그 기능을 그대로 쓰고 이름만 바꿈
@@ -392,7 +412,7 @@ export const PDF_SCRIPT_ID = "pentool-pdf";
 export const PDF_CONFIG_ID = "pentool-pdfcfg";
 export const HTML2CANVAS_PATH = "/vendor/html2canvas-1.4.1.min.js";
 export const PDF_SCRIPT = String.raw`(function(){
-/* pnpdf v2 — 마지막 문제에서만 보이는 필기 포함 PDF 저장 탭 (AllMyExam) */
+/* pnpdf v3 — 마무리 패널 상단의 필기 저장 버튼 (AllMyExam) */
 if(document.getElementById("pnpdf-tab")) return;
 var CFG=window.__pnPdf||{};
 var H2C_CDN="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
@@ -407,10 +427,11 @@ function pdfName(){
   return n+".pdf";
 }
 
-/* ---- 탭: 학습 도구(오른쪽 아래) 맨 끝. 도구 줄이 없으면 오른쪽 아래 작은 버튼 ---- */
+/* ---- 마무리 헤더 맨 위. 마무리 패널이 없으면 오른쪽 아래 작은 버튼 ---- */
 var css=document.createElement("style"); css.id="pnpdf-css";
 css.textContent=[
 "#pnpdf-tab.pnpdf-float{position:fixed;right:12px;bottom:12px;z-index:30;padding:8px 12px;border-radius:12px;border:1px solid #d0d7de;background:#fff;color:#1f2328;font:600 13px/1 system-ui,-apple-system,'Malgun Gothic',sans-serif;box-shadow:0 4px 14px rgb(0 0 0/.15);cursor:pointer}",
+"#pnpdf-tab.pnpdf-save{box-sizing:border-box;flex:0 0 100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;font-size:.86rem;text-align:center}",
 "#pnpdf-tab[hidden]{display:none!important}",
 "#pnpdf-tab[disabled]{opacity:.5;cursor:progress}",
 "#pnpdf-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;max-width:90vw;background:#25272c;color:#fff;padding:9px 16px;border-radius:999px;font:600 13px/1.4 system-ui,-apple-system,'Malgun Gothic',sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.25);text-align:center}",
@@ -418,21 +439,17 @@ css.textContent=[
 "@media print{#pnpdf-tab,#pnpdf-toast{display:none!important}}"
 ].join("\n");
 document.head.append(css);
-var fab=document.querySelector(".fab"), tab=document.createElement("button");
-tab.type="button"; tab.id="pnpdf-tab"; tab.title="필기 포함 PDF로 저장 · "+pdfName(); tab.setAttribute("aria-label","필기 포함 PDF로 저장");
-var tabs=fab ? Array.prototype.filter.call(fab.children,function(el){ return el.classList.contains("tab"); }) : [];
-if(tabs.length){ tab.className="tab"; tab.innerHTML='<span class="ic">💾</span>PDF'; tabs[tabs.length-1].after(tab); }
-else { tab.className="pnpdf-float"; tab.textContent="💾 PDF"; document.body.append(tab); }
+var host=document.querySelector("#mmodal .mm-hd")||document.querySelector(".mm-hd"), tab=document.createElement("button");
+tab.type="button"; tab.id="pnpdf-tab"; tab.title="지금까지 필기한 내용을 PDF로 저장 · "+pdfName(); tab.setAttribute("aria-label","지금까지 필기한 내용을 PDF로 저장");
+if(host){ tab.className="mm-btn pri pnpdf-save"; tab.innerHTML='<span class="ic">💾</span>필기 저장'; host.prepend(tab); }
+else { tab.className="pnpdf-float"; tab.textContent="💾 필기 저장"; document.body.append(tab); }
 function syncPdfVisibility(){
   var visible=true;
   try{ if(typeof QS!=="undefined" && Array.isArray(QS) && QS.length && typeof Q==="number") visible=Q===QS.length-1; }catch(e){}
   tab.hidden=!visible; tab.setAttribute("aria-hidden",visible?"false":"true");
   if(!visible){ tab.remove(); return; }
   if(tab.isConnected) return;
-  if(fab){
-    var now=Array.prototype.filter.call(fab.children,function(el){ return el.classList.contains("tab"); });
-    if(now.length) now[now.length-1].after(tab); else fab.appendChild(tab);
-  }else document.body.append(tab);
+  if(host) host.prepend(tab); else document.body.append(tab);
 }
 syncPdfVisibility();
 document.addEventListener("pn:page",syncPdfVisibility);
@@ -625,8 +642,11 @@ var busy=false;
 tab.addEventListener("click",async function(e){
   e.preventDefault(); e.stopPropagation();
   if(busy) return;
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
   if(own){ watching=true; say("PDF 준비 중…",true); own.click(); return; }
   busy=true; tab.disabled=true;
+  var panel=document.getElementById("mmodal"), reopen=panel&&!panel.hidden;
+  if(reopen) panel.hidden=true;
   var sx=window.scrollX, sy=window.scrollY;
   try{
     say("PDF 준비 중…",true);
@@ -641,7 +661,7 @@ tab.addEventListener("click",async function(e){
   }catch(err){
     console.error(err); say("저장하지 못했습니다: "+(err&&err.message?err.message:err));
   }finally{
-    busy=false; tab.disabled=false; window.scrollTo(sx,sy);
+    busy=false; tab.disabled=false; if(reopen) panel.hidden=false; window.scrollTo(sx,sy);
   }
 },true);
 })();`;
