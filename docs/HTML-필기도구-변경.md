@@ -724,7 +724,7 @@ try{ renderChips(); }catch(e){}
 
 ### 7단계 — 마지막 문제에서만 보이는 필기 포함 PDF 저장 탭 (필기 도구가 있는 모든 파일)
 
-펜 툴바(`id="pbar"`)나 붙여넣기 글상자가 있는 파일에 넣습니다. 학습 도구 줄(`class="fab"`)이 있으면 그 맨 끝에 탭으로, 없으면 오른쪽 아래에 작은 버튼으로 생깁니다. 문제 이동형 자료는 **마지막 문제에서만** PDF 탭이 보이며, 문제를 바꾸면 표시 상태도 따라 바뀝니다. 문제 이동이 없는 한 페이지 자료는 그 화면이 마지막이므로 항상 보입니다.
+펜 툴바(`id="pbar"`)나 붙여넣기 글상자가 있는 파일에 넣습니다. 학습 도구 줄(`class="fab"`)이 있으면 그 맨 끝에 탭으로, 없으면 오른쪽 아래에 작은 버튼으로 생깁니다. 문제 이동형 자료는 **마지막 문제에서만** PDF 탭이 보이며, 문제를 바꾸면 표시 상태도 따라 바뀝니다. 문제 이동이 없는 한 페이지 자료는 그 화면이 마지막이므로 항상 보입니다. 비마지막 문제에서는 PDF 탭을 숨기기만 하지 않고 **위젯 목록(DOM)에서 제거**하므로 빈 자리가 남지 않습니다. 마지막 문제로 가면 맨 끝에 다시 넣고, 다른 문제로 가면 제거하여 나머지 탭이 원래 아래쪽 위치로 돌아갑니다.
 
 `</body>` 바로 앞(다른 스크립트들 맨 뒤)에 아래 코드를 그대로 붙여 넣습니다.
 
@@ -762,12 +762,16 @@ tab.type="button"; tab.id="pnpdf-tab"; tab.title="필기 포함 PDF로 저장 ·
 var tabs=fab ? Array.prototype.filter.call(fab.children,function(el){ return el.classList.contains("tab"); }) : [];
 if(tabs.length){ tab.className="tab"; tab.innerHTML='<span class="ic">💾</span>PDF'; tabs[tabs.length-1].after(tab); }
 else { tab.className="pnpdf-float"; tab.textContent="💾 PDF"; document.body.append(tab); }
-var pdfVisible=null;
 function syncPdfVisibility(){
   var visible=true;
   try{ if(typeof QS!=="undefined" && Array.isArray(QS) && QS.length && typeof Q==="number") visible=Q===QS.length-1; }catch(e){}
-  if(visible===pdfVisible) return;
-  pdfVisible=visible; tab.hidden=!visible; tab.setAttribute("aria-hidden",visible?"false":"true");
+  tab.hidden=!visible; tab.setAttribute("aria-hidden",visible?"false":"true");
+  if(!visible){ tab.remove(); return; }
+  if(tab.isConnected) return;
+  if(fab){
+    var now=Array.prototype.filter.call(fab.children,function(el){ return el.classList.contains("tab"); });
+    if(now.length) now[now.length-1].after(tab); else fab.appendChild(tab);
+  }else document.body.append(tab);
 }
 syncPdfVisibility();
 document.addEventListener("pn:page",syncPdfVisibility);
@@ -1028,6 +1032,7 @@ body.pendraw .pnote{pointer-events:none}
 - [ ] (한 페이지 자료) 펜으로 쓰고 닫았다가 다시 열어도 그대로 있다
 - [ ] (Part 가 여럿인 자료) 위쪽에 Part 탭이 있고, 고른 Part 의 번호만 보인다. 탭을 누르면 그 Part 로 이동한다
 - [ ] (문제 이동형) 처음·중간 문제에는 **💾 PDF** 탭이 안 보이고, 마지막 문제에서만 학습 도구 줄 맨 끝에 나타난다
+- [ ] 마지막 문제에서 다른 문제로 돌아가면 PDF의 빈 자리가 남지 않고, **마무리** 등 나머지 탭이 원래 아래쪽 위치로 돌아간다
 - [ ] (한 페이지 자료) **💾 PDF** 탭이 보인다
 - [ ] PDF 탭을 누르면 '파일 이름.pdf' 로 저장되며 펜 선·붙여 넣은 글이 함께 나온다
 

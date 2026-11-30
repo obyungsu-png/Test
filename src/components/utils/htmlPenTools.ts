@@ -423,12 +423,16 @@ tab.type="button"; tab.id="pnpdf-tab"; tab.title="필기 포함 PDF로 저장 ·
 var tabs=fab ? Array.prototype.filter.call(fab.children,function(el){ return el.classList.contains("tab"); }) : [];
 if(tabs.length){ tab.className="tab"; tab.innerHTML='<span class="ic">💾</span>PDF'; tabs[tabs.length-1].after(tab); }
 else { tab.className="pnpdf-float"; tab.textContent="💾 PDF"; document.body.append(tab); }
-var pdfVisible=null;
 function syncPdfVisibility(){
   var visible=true;
   try{ if(typeof QS!=="undefined" && Array.isArray(QS) && QS.length && typeof Q==="number") visible=Q===QS.length-1; }catch(e){}
-  if(visible===pdfVisible) return;
-  pdfVisible=visible; tab.hidden=!visible; tab.setAttribute("aria-hidden",visible?"false":"true");
+  tab.hidden=!visible; tab.setAttribute("aria-hidden",visible?"false":"true");
+  if(!visible){ tab.remove(); return; }
+  if(tab.isConnected) return;
+  if(fab){
+    var now=Array.prototype.filter.call(fab.children,function(el){ return el.classList.contains("tab"); });
+    if(now.length) now[now.length-1].after(tab); else fab.appendChild(tab);
+  }else document.body.append(tab);
 }
 syncPdfVisibility();
 document.addEventListener("pn:page",syncPdfVisibility);
