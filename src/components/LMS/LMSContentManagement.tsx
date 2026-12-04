@@ -5,6 +5,7 @@ import TestFormBuilder from "./TestFormBuilder";
 import LMSHtmlResourceUpload from "./LMSHtmlResourceUpload";
 import { getUploadedMaterials, addUploadedMaterial, deleteUploadedMaterial, updateUploadedMaterial, getSubjectStructure } from "../utils/dataManager";
 import { KOREAN_SCHOOL_TABS, INTERNATIONAL_SCHOOL_TABS, CERTIFICATION_TABS } from "../constants/defaultContent";
+import { isHtmlFile, loadHtmlForPlayer } from "../utils/interactiveHtml";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
 import { FileText, Upload, Trash2, Download, Eye, Edit, File, BookOpen, Zap, Search, Filter, Image, X, ChevronDown, Pencil, Plus, FileCode2 } from "lucide-react";
@@ -232,13 +233,28 @@ export default function LMSContentManagement({ selectedSubject, onSubjectSelect 
     toast.success("자료가 삭제되었습니다.");
   };
 
-  const handleDownload = (material: any) => {
-    if (material.uploadData?.fileData) {
+  const handleDownload = async (material: any) => {
+    if (!material.uploadData?.fileData) return;
+    try {
+      const data = material.uploadData;
+      const fileName = data.fileName || `${material.title}.txt`;
+      let href = data.fileData;
+      let objectUrl: string | null = null;
+      if (isHtmlFile(data)) {
+        objectUrl = URL.createObjectURL(await loadHtmlForPlayer(data.fileData, fileName));
+        href = objectUrl;
+      }
       const link = document.createElement('a');
-      link.href = material.uploadData.fileData;
-      link.download = material.uploadData.fileName || `${material.title}.txt`;
+      link.href = href;
+      link.download = fileName;
+      document.body.appendChild(link);
       link.click();
+      link.remove();
+      if (objectUrl) setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
       toast.success("파일이 다운로드되었습니다.");
+    } catch (error) {
+      console.error(error);
+      toast.error("다운로드하지 못했습니다.");
     }
   };
 

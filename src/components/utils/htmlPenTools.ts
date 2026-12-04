@@ -1,16 +1,18 @@
 // 업로드한 HTML 자료 속 필기 도구(펜 툴바 · 붙여넣기 글상자) 개선
 //
 // 영어·화학 HTML 자료 여러 개에 같은 필기 도구가 들어 있다. 저장된 파일은 그대로 두고,
-// START 플레이어가 실행할 때만 아래 두 가지를 적용한다 (upgradeHtmlTools).
+// START 플레이어가 실행할 때만 아래 공통 개선 사항을 적용한다 (upgradeHtmlTools).
 //
-// 1) 펜 툴바·펜 설정 창 작게 — 펜 툴바(#pbar.pbar2)가 있는 모든 자료 (사이트 전체 통일)
+// 1) 펜 툴바·펜 설정 창·오른쪽 학습 도구 탭 작게 — 펜 툴바(#pbar.pbar2)가 있는 모든 자료 (사이트 전체 통일)
 // 2) 붙여넣기 글상자 도구 교체 — 알고 있는 예전 버전일 때만 (다른 버전이거나 손본 파일은 그대로)
 // 3) 펜 모드 두 손가락 스크롤 — 손가락을 그대로 따라가고 손을 떼면 살짝 미끄러지게
 // 4) 문제가 여러 개인 자료(문제 이동 버튼이 있는 TOEIC·독해형): 펜·붙여넣기를 문제마다 따로 저장,
 //    마지막 문제에서만 플레이어의 '닫기' 버튼이 보이도록 플레이어에 알림
 // 5) 한 페이지 자료(화학·독해 등 문제 이동이 없는 것): 펜 필기를 저장해 다시 열어도 남게
 // 6) Part 가 여럿인 문제 이동형 자료(TOEIC 등): 위쪽 문제 번호 칸을 Part 탭 + 그 Part 번호만으로
-// 7) 필기 도구가 있는 모든 자료: 학습 도구 맨 끝에 '💾 PDF' 탭 — 필기 포함 PDF 를 'HTML 파일 이름.pdf' 로 저장
+// 7) 필기 도구가 있는 모든 자료: 마무리 패널 상단에 '💾 필기 저장' 버튼 — 필기 포함 PDF 를 'HTML 파일 이름.pdf' 로 저장
+//    문제 이동형은 마지막 문제의 마무리 패널에서만 버튼 표시, 한 페이지 자료는 마지막 화면이므로 항상 표시
+// 8) 내신 변형 문제: 보기(.ws .bank, .wsp .wsbank)를 해당 문제 세트를 푸는 동안 화면 위에 고정
 //    예전 버전은 글상자 크기·줄 길이를 바꿀 수 없고, 설정 창이 글상자를 덮고,
 //    사이트에서는 저장 키가 열 때마다 바뀌어 다시 열면 붙여 넣은 글이 사라졌다.
 //
@@ -25,18 +27,40 @@ export type HtmlToolOptions = {
 
 /** START 플레이어용: 필기 도구 개선을 적용한 HTML (해당 도구가 없으면 그대로) */
 export function upgradeHtmlTools(html: string, opts: HtmlToolOptions = {}): string {
-  return addPdfTool(addPartTabs(addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(upgradePasteNoteTool(html)))))), opts);
+  const withVariantBank = addVariantBankStyle(upgradePasteNoteTool(html));
+  return addPdfTool(addPartTabs(addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(withVariantBank))))), opts);
 }
 
-// ── 1) 펜 툴바·펜 설정 창 작게 ─────────────────────────────────────────────
+// ── 1) 펜 툴바·펜 설정 창·오른쪽 학습 도구 탭 작게 ─────────────────────────
+export const VARIANT_BANK_STYLE_ID = "variant-bank-sticky";
+export const VARIANT_BANK_CSS = [
+  ".wsp .wsAsec{display:contents}",
+  ".ws .bank,.wsp .wsbank{position:sticky;top:calc(var(--barh,52px) + 4px);z-index:6;background:var(--surface,var(--bg,#fff));box-shadow:0 4px 10px -6px rgb(0 0 0/.25)}",
+  "@media print{.ws .bank,.wsp .wsbank{position:static;box-shadow:none}}",
+].join("\n");
+
+export function addVariantBankStyle(html: string): string {
+  if (!/class=["'][^"']*\bws\b/.test(html)) return html;
+  const tag = `<style id="${VARIANT_BANK_STYLE_ID}">\n${VARIANT_BANK_CSS}\n</style>\n`;
+  const existing = new RegExp(`<style\\s+id=["']${VARIANT_BANK_STYLE_ID}["'][^>]*>[\\s\\S]*?<\\/style>\\s*`, "i");
+  if (existing.test(html)) return html.replace(existing, () => tag);
+  const at = html.search(/<\/head>/i);
+  if (at >= 0) return html.slice(0, at) + tag + html.slice(at);
+  const end = html.search(/<\/body>/i);
+  return end >= 0 ? html.slice(0, end) + tag + html.slice(end) : html + tag;
+}
+
 export const PEN_TOOLBAR_STYLE_ID = "pentool-compact";
 export const PEN_TOOLBAR_CSS = [
-  "#pbar.pbar2{gap:1px;padding:4px;border-radius:11px}",
-  "#pbar.pbar2 .pt{width:32px;height:32px;border-radius:8px}",
-  "#pbar.pbar2 .pt svg{width:17px;height:17px}",
+  "#pbar.pbar2{gap:1px;padding:3px;border-radius:10px}",
+  "#pbar.pbar2 .pt{width:30px;height:30px;border-radius:7px}",
+  "#pbar.pbar2 .pt svg{width:16px;height:16px}",
   "#pbar.pbar2 .pt.opt::after{right:2px;bottom:2px;border-width:2px}",
-  "#pbar.pbar2 .psep{margin:2px 4px}",
-  "#pbar.pbar2 .pdot{width:15px;height:15px}",
+  "#pbar.pbar2 .psep{margin:2px 3px}",
+  "#pbar.pbar2 .pdot{width:14px;height:14px}",
+  ".fab{gap:6px}",
+  ".fab .tab{box-sizing:border-box;width:40px;height:40px;border-radius:10px;font-size:10px;line-height:1.15}",
+  ".fab .tab .ic{font-size:15px;line-height:1.05}",
   "/* 그리기·형광펜·지우개 설정 창 (붙여넣기 글상자 설정 창과 같은 크기) */",
   ".ppop:not(.npop){box-sizing:border-box;width:236px;padding:10px 12px;gap:5px;border-radius:14px;font-size:.78rem}",
   ".ppop:not(.npop) .pph{font-size:.72rem;font-weight:600;color:#aeb3bd}",
@@ -49,10 +73,12 @@ export const PEN_TOOLBAR_CSS = [
   ".ppop:not(.npop) .ppbtn{padding:6px 8px;font-size:.78rem}",
 ].join("\n");
 
-/** 펜 툴바가 있는 자료에 작은 툴바 스타일을 넣는다 (이미 들어 있으면 그대로) */
+/** 펜 툴바가 있는 자료의 크기 스타일을 넣거나 최신 공통 크기로 교체한다 */
 export function addPenToolbarStyle(html: string): string {
-  if (!html.includes('class="pbar2"') || html.includes(`id="${PEN_TOOLBAR_STYLE_ID}"`)) return html;
+  if (!/class=["'][^"']*\bpbar2\b/.test(html)) return html;
   const tag = `<style id="${PEN_TOOLBAR_STYLE_ID}">\n${PEN_TOOLBAR_CSS}\n</style>\n`;
+  const existing = new RegExp(`<style\\s+id=["']${PEN_TOOLBAR_STYLE_ID}["'][^>]*>[\\s\\S]*?<\\/style>\\s*`, "i");
+  if (existing.test(html)) return html.replace(existing, () => tag);
   const at = html.search(/<\/head>/i);
   if (at >= 0) return html.slice(0, at) + tag + html.slice(at);
   const end = html.search(/<\/body>/i);
@@ -373,8 +399,9 @@ export function addPartTabs(html: string): string {
   return end >= 0 ? html.slice(0, end) + tag + html.slice(end) : html + tag;
 }
 
-// ── 7) 필기 포함 PDF 저장 탭 ────────────────────────────────────────────────
-// 학습 도구(오른쪽 아래 탭 줄) 맨 끝에 '💾 PDF' 탭. 누르면 필기(펜 선·붙여넣기 글상자)를 포함해 PDF 로 저장.
+// ── 7) 마무리 패널의 필기 포함 PDF 저장 버튼 ────────────────────────────────
+// 마무리 패널 헤더 맨 위에 '💾 필기 저장' 버튼. 누르면 필기(펜 선·붙여넣기 글상자)를 포함해 PDF 로 저장.
+//   · 버튼은 문제 이동형의 마지막 문제에서만 표시 (한 페이지 자료는 마지막 화면이므로 항상 표시)
 //   · 문제 이동형(TOEIC·독해형): 필기한 문제만 골라 문제마다 한 쪽씩 (지문에만 쓴 세트는 첫 문제 쪽)
 //   · 한 페이지 자료: 본문 전체를 A4 비율로 나눠 여러 쪽
 //   · 자료 속에 이미 '필기 포함 PDF로 저장'이 있으면(화학) 그 기능을 그대로 쓰고 이름만 바꿈
@@ -385,7 +412,7 @@ export const PDF_SCRIPT_ID = "pentool-pdf";
 export const PDF_CONFIG_ID = "pentool-pdfcfg";
 export const HTML2CANVAS_PATH = "/vendor/html2canvas-1.4.1.min.js";
 export const PDF_SCRIPT = String.raw`(function(){
-/* pnpdf v1 — 필기 포함 PDF 저장 탭 (AllMyExam) */
+/* pnpdf v3 — 마무리 패널 상단의 필기 저장 버튼 (AllMyExam) */
 if(document.getElementById("pnpdf-tab")) return;
 var CFG=window.__pnPdf||{};
 var H2C_CDN="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
@@ -400,21 +427,34 @@ function pdfName(){
   return n+".pdf";
 }
 
-/* ---- 탭: 학습 도구(오른쪽 아래) 맨 끝. 도구 줄이 없으면 오른쪽 아래 작은 버튼 ---- */
+/* ---- 마무리 헤더 맨 위. 마무리 패널이 없으면 오른쪽 아래 작은 버튼 ---- */
 var css=document.createElement("style"); css.id="pnpdf-css";
 css.textContent=[
 "#pnpdf-tab.pnpdf-float{position:fixed;right:12px;bottom:12px;z-index:30;padding:8px 12px;border-radius:12px;border:1px solid #d0d7de;background:#fff;color:#1f2328;font:600 13px/1 system-ui,-apple-system,'Malgun Gothic',sans-serif;box-shadow:0 4px 14px rgb(0 0 0/.15);cursor:pointer}",
+"#pnpdf-tab.pnpdf-save{box-sizing:border-box;flex:0 0 100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;font-size:.86rem;text-align:center}",
+"#pnpdf-tab[hidden]{display:none!important}",
 "#pnpdf-tab[disabled]{opacity:.5;cursor:progress}",
 "#pnpdf-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;max-width:90vw;background:#25272c;color:#fff;padding:9px 16px;border-radius:999px;font:600 13px/1.4 system-ui,-apple-system,'Malgun Gothic',sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.25);text-align:center}",
 "#pnpdf-toast[hidden]{display:none}",
 "@media print{#pnpdf-tab,#pnpdf-toast{display:none!important}}"
 ].join("\n");
 document.head.append(css);
-var fab=document.querySelector(".fab"), tab=document.createElement("button");
-tab.type="button"; tab.id="pnpdf-tab"; tab.title="필기 포함 PDF로 저장 · "+pdfName(); tab.setAttribute("aria-label","필기 포함 PDF로 저장");
-var tabs=fab ? Array.prototype.filter.call(fab.children,function(el){ return el.classList.contains("tab"); }) : [];
-if(tabs.length){ tab.className="tab"; tab.innerHTML='<span class="ic">💾</span>PDF'; tabs[tabs.length-1].after(tab); }
-else { tab.className="pnpdf-float"; tab.textContent="💾 PDF"; document.body.append(tab); }
+var host=document.querySelector("#mmodal .mm-hd")||document.querySelector(".mm-hd"), tab=document.createElement("button");
+tab.type="button"; tab.id="pnpdf-tab"; tab.title="지금까지 필기한 내용을 PDF로 저장 · "+pdfName(); tab.setAttribute("aria-label","지금까지 필기한 내용을 PDF로 저장");
+if(host){ tab.className="mm-btn pri pnpdf-save"; tab.innerHTML='<span class="ic">💾</span>필기 저장'; host.prepend(tab); }
+else { tab.className="pnpdf-float"; tab.textContent="💾 필기 저장"; document.body.append(tab); }
+function syncPdfVisibility(){
+  var visible=true;
+  try{ if(typeof QS!=="undefined" && Array.isArray(QS) && QS.length && typeof Q==="number") visible=Q===QS.length-1; }catch(e){}
+  tab.hidden=!visible; tab.setAttribute("aria-hidden",visible?"false":"true");
+  if(!visible){ tab.remove(); return; }
+  if(tab.isConnected) return;
+  if(host) host.prepend(tab); else document.body.append(tab);
+}
+syncPdfVisibility();
+document.addEventListener("pn:page",syncPdfVisibility);
+document.addEventListener("click",function(){ setTimeout(syncPdfVisibility,0); },true);
+setInterval(syncPdfVisibility,200);
 
 var toast=null, toastT=0;
 function say(t,stay){
@@ -602,8 +642,11 @@ var busy=false;
 tab.addEventListener("click",async function(e){
   e.preventDefault(); e.stopPropagation();
   if(busy) return;
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
   if(own){ watching=true; say("PDF 준비 중…",true); own.click(); return; }
   busy=true; tab.disabled=true;
+  var panel=document.getElementById("mmodal"), reopen=panel&&!panel.hidden;
+  if(reopen) panel.hidden=true;
   var sx=window.scrollX, sy=window.scrollY;
   try{
     say("PDF 준비 중…",true);
@@ -618,7 +661,7 @@ tab.addEventListener("click",async function(e){
   }catch(err){
     console.error(err); say("저장하지 못했습니다: "+(err&&err.message?err.message:err));
   }finally{
-    busy=false; tab.disabled=false; window.scrollTo(sx,sy);
+    busy=false; tab.disabled=false; if(reopen) panel.hidden=false; window.scrollTo(sx,sy);
   }
 },true);
 })();`;
@@ -633,21 +676,26 @@ function scriptJson(v: unknown): string {
   return JSON.stringify(v).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 }
 
-/** 필기 도구가 있는 자료에 PDF 저장 탭을 넣는다 (이미 있으면 그대로). 파일 이름·도구 주소는 설정 스크립트로 */
+/** PDF 탭을 넣거나 최신 버전으로 교체한다. 파일 이름·도구 주소는 설정 스크립트로 전달한다 */
+const PDF_SCRIPT_PATTERN = /<script\s+id=["']pentool-pdf["'][^>]*>[\s\S]*?<\/script>\s*/i;
 export function addPdfTool(html: string, opts: HtmlToolOptions = {}): string {
   const cfg: Record<string, string> = {};
   if (opts.fileName) cfg.name = opts.fileName;
   if (opts.html2canvasUrl) cfg.h2c = opts.html2canvasUrl;
   const pre = Object.keys(cfg).length ? `<script id="${PDF_CONFIG_ID}">window.__pnPdf=${scriptJson(cfg)};</script>\n` : "";
-  if (html.includes("pnpdf v1")) {
-    // 파일에 이미 넣어 둔 경우: 설정만 그 스크립트 바로 앞에 (이름을 올린 파일 이름으로)
-    const at = html.indexOf(`<script id="${PDF_SCRIPT_ID}">`);
-    return pre && at >= 0 && !html.includes(`id="${PDF_CONFIG_ID}"`) ? html.slice(0, at) + pre + html.slice(at) : html;
+  const tag = `<script id="${PDF_SCRIPT_ID}">\n${PDF_SCRIPT}\n</script>\n`;
+  let out = html;
+  if (PDF_SCRIPT_PATTERN.test(out)) out = out.replace(PDF_SCRIPT_PATTERN, () => tag);
+  else {
+    if (!hasNoteTools(out)) return out;
+    const end = out.toLowerCase().lastIndexOf("</body>");
+    out = end >= 0 ? out.slice(0, end) + tag + out.slice(end) : out + tag;
   }
-  if (!hasNoteTools(html)) return html;
-  const tag = `${pre}<script id="${PDF_SCRIPT_ID}">\n${PDF_SCRIPT}\n</script>\n`;
-  const end = html.toLowerCase().lastIndexOf("</body>");
-  return end >= 0 ? html.slice(0, end) + tag + html.slice(end) : html + tag;
+  if (pre && !out.includes(`id="${PDF_CONFIG_ID}"`)) {
+    const at = out.indexOf(`<script id="${PDF_SCRIPT_ID}">`);
+    out = at >= 0 ? out.slice(0, at) + pre + out.slice(at) : pre + out;
+  }
+  return out;
 }
 
 // ── 2) 붙여넣기 글상자 도구 교체 ──────────────────────────────────────────
