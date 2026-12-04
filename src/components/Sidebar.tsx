@@ -285,7 +285,7 @@ export function Sidebar({ selectedSubject, selectedCategory, selectedSubCategory
       key={category || "all"}
       type="button"
       onClick={() => pickCategory(category)}
-      className={`text-xs sm:text-sm px-2.5 py-1 rounded-full border transition-colors ${
+      className={`text-sm px-2.5 py-1 rounded-full border transition-colors ${
         selectedCategory === category
           ? "bg-cyan-600 border-cyan-600 text-white font-medium"
           : "border-gray-200 text-gray-600 hover:border-cyan-300 hover:text-cyan-700"
@@ -303,7 +303,7 @@ export function Sidebar({ selectedSubject, selectedCategory, selectedSubCategory
             onClick={() => setExpandedCategory(expandedCategory === area ? null : area)}
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.99 }}
-            className="cursor-pointer text-sm sm:text-base lg:text-lg text-gray-800 hover:text-cyan-600 mb-2 pb-1.5 sm:pb-2 lg:pb-3 border-b border-gray-200 font-medium flex items-center justify-between transition-colors duration-200"
+            className="cursor-pointer text-base lg:text-lg text-gray-800 hover:text-cyan-600 mb-2 pb-1.5 sm:pb-2 lg:pb-3 border-b border-gray-200 font-medium flex items-center justify-between transition-colors duration-200"
           >
             <span>{area}</span>
             <motion.div animate={{ rotate: expandedCategory === area ? 90 : 0 }} transition={{ duration: 0.2 }} className="ml-2">
@@ -346,8 +346,8 @@ export function Sidebar({ selectedSubject, selectedCategory, selectedSubCategory
         whileHover={{ scale: 1.01 }}
         whileTap={{ scale: 0.99 }}
         className={nested
-          ? "cursor-pointer text-sm sm:text-base text-gray-700 hover:text-cyan-600 py-1.5 flex items-center justify-between transition-colors duration-200"
-          : "cursor-pointer text-sm sm:text-base lg:text-lg text-gray-800 hover:text-cyan-600 mb-2 sm:mb-3 lg:mb-4 pb-1.5 sm:pb-2 lg:pb-3 border-b border-gray-200 font-medium flex items-center justify-between transition-colors duration-200"}
+          ? "cursor-pointer text-base text-gray-700 hover:text-cyan-600 py-1.5 flex items-center justify-between transition-colors duration-200"
+          : "cursor-pointer text-base lg:text-lg text-gray-800 hover:text-cyan-600 mb-2 sm:mb-3 lg:mb-4 pb-1.5 sm:pb-2 lg:pb-3 border-b border-gray-200 font-medium flex items-center justify-between transition-colors duration-200"}
       >
         <span>{levelName}</span>
         <span className="flex items-center gap-1.5">
@@ -369,8 +369,8 @@ export function Sidebar({ selectedSubject, selectedCategory, selectedSubCategory
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3 }}
           className={nested
-            ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-0.5 pl-2 pb-1 text-xs sm:text-sm"
-            : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 sm:gap-2 lg:space-y-1.5 lg:space-x-0 text-xs sm:text-sm"}
+            ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-0.5 pl-2 pb-1 text-sm"
+            : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 sm:gap-2 lg:space-y-1.5 lg:space-x-0 text-sm"}
         >
           {(sections || [{ items: items.map((name) => ({ name })) }]).flatMap((section, si) => [
             section.title ? (
@@ -420,7 +420,7 @@ export function Sidebar({ selectedSubject, selectedCategory, selectedSubCategory
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.3 }}
-      className={`${hasTree ? "" : "hidden lg:block "}bg-white rounded-lg p-3 sm:p-4 lg:p-5 w-full h-fit`}
+      className={`${hasTree ? "" : "hidden lg:block "}bg-white rounded-lg border border-cyan-200 lg:border-0 p-3 sm:p-4 lg:p-5 w-full h-fit`}
     >
       {/* 작은 화면(lg 미만): 사이드바 대신 '학년 선택' 막대 → 누르면 아래에 학년 목록 */}
       <button
@@ -428,20 +428,24 @@ export function Sidebar({ selectedSubject, selectedCategory, selectedSubCategory
         onClick={() => setMobileOpen(!mobileOpen)}
         aria-expanded={mobileOpen}
         data-testid="mobile-grade-toggle"
-        className="lg:hidden w-full flex items-center justify-between gap-2 text-left min-h-10"
+        className="lg:hidden w-full flex items-center justify-between gap-2.5 text-left min-h-12"
       >
         <span className="flex items-center gap-2 min-w-0">
-          <span className="shrink-0 text-xs sm:text-sm font-bold text-white bg-cyan-600 rounded-full px-2.5 py-1">
-            {isCertificationMode ? "영역 선택" : "학년 선택"}
+          <span className="shrink-0 text-sm sm:text-base font-bold text-white bg-cyan-600 rounded-full px-3 py-1">
+            {isCertificationMode ? "영역" : "학년"}
           </span>
-          <span className="truncate text-sm sm:text-base font-medium text-gray-800">{selectionLabel}</span>
+          <span className="truncate text-base sm:text-lg font-bold text-gray-900">{selectionLabel}</span>
         </span>
-        <motion.span animate={{ rotate: mobileOpen ? 180 : 0 }} transition={{ duration: 0.2 }} className="shrink-0 text-gray-500">
-          <ChevronDown className="w-5 h-5" />
-        </motion.span>
+        {/* 화살표만으로는 눈에 안 띄어 글씨를 붙인 버튼 모양으로 */}
+        <span className="shrink-0 flex items-center gap-1 text-sm sm:text-base font-bold text-cyan-700 bg-cyan-50 border border-cyan-300 rounded-full pl-3 pr-2 py-1.5">
+          {mobileOpen ? "접기" : isCertificationMode ? "영역 선택" : "학년 선택"}
+          <motion.span animate={{ rotate: mobileOpen ? 180 : 0 }} transition={{ duration: 0.2 }} className="flex">
+            <ChevronDown className="w-5 h-5" strokeWidth={2.75} />
+          </motion.span>
+        </span>
       </button>
 
-      <h2 className="hidden lg:block text-sm sm:text-base lg:text-lg text-gray-800 mb-3 sm:mb-4 lg:mb-5 font-medium">{selectedSubject}</h2>
+      <h2 className="hidden lg:block text-base lg:text-lg text-gray-800 mb-3 sm:mb-4 lg:mb-5 font-medium">{selectedSubject}</h2>
       
       <div className={`${mobileOpen ? "block mt-3 pt-3 border-t border-gray-100" : "hidden"} lg:block lg:mt-0 lg:pt-0 lg:border-t-0 space-y-3 sm:space-y-4 lg:space-y-5`}>
         {isCertificationMode ? (
@@ -464,8 +468,8 @@ export function Sidebar({ selectedSubject, selectedCategory, selectedSubCategory
                   whileTap={{ scale: 0.99 }}
                   className={`cursor-pointer transition-all duration-200 mb-2 sm:mb-3 lg:mb-4 pb-1.5 sm:pb-2 lg:pb-3 border-b border-gray-200 flex items-center justify-between ${
                     selectedCategory === categoryName 
-                      ? "text-cyan-600 font-semibold text-sm sm:text-base lg:text-lg"
-                      : "text-gray-800 hover:text-cyan-600 font-medium text-sm sm:text-base lg:text-lg"
+                      ? "text-cyan-600 font-semibold text-base lg:text-lg"
+                      : "text-gray-800 hover:text-cyan-600 font-medium text-base lg:text-lg"
                   }`}
                 >
                   <span>{categoryName}</span>
@@ -522,7 +526,7 @@ export function Sidebar({ selectedSubject, selectedCategory, selectedSubCategory
                                   onClick={() => pickSubCategory(item)}
                                   whileHover={{ scale: 1.02 }}
                                   whileTap={{ scale: 0.98 }}
-                                  className={`cursor-pointer transition-all duration-200 text-xs sm:text-sm px-2 sm:px-3 py-1.5 rounded-lg ${
+                                  className={`cursor-pointer transition-all duration-200 text-sm px-2 sm:px-3 py-1.5 rounded-lg ${
                                     selectedSubCategory === item 
                                       ? "bg-cyan-100 text-cyan-800 font-medium border-l-4 border-cyan-600"
                                       : "text-gray-600 hover:text-gray-800 hover:bg-gray-50"
@@ -537,7 +541,7 @@ export function Sidebar({ selectedSubject, selectedCategory, selectedSubCategory
                       ))
                     ) : (
                       // Simple array structure (e.g., TOEFL)
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 sm:gap-2 lg:space-y-1.5 lg:space-x-0 text-xs sm:text-sm">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 sm:gap-2 lg:space-y-1.5 lg:space-x-0 text-sm">
                         {(subItems as string[]).map((subItem) => (
                           <motion.div
                             key={subItem}
@@ -574,7 +578,7 @@ export function Sidebar({ selectedSubject, selectedCategory, selectedSubCategory
                   onClick={() => setExpandedGroup(expandedGroup === group.name ? null : group.name)}
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.99 }}
-                  className="cursor-pointer text-sm sm:text-base lg:text-lg text-gray-800 hover:text-cyan-600 mb-2 sm:mb-3 pb-1.5 sm:pb-2 lg:pb-3 border-b border-gray-200 font-medium flex items-center justify-between transition-colors duration-200"
+                  className="cursor-pointer text-base lg:text-lg text-gray-800 hover:text-cyan-600 mb-2 sm:mb-3 pb-1.5 sm:pb-2 lg:pb-3 border-b border-gray-200 font-medium flex items-center justify-between transition-colors duration-200"
                 >
                   <span>{group.name}</span>
                   <span className="flex items-center gap-1.5">
