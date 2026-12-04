@@ -95,7 +95,8 @@ export default function MainApp() {
 
       <div className="max-w-full mx-auto px-2 sm:px-4 lg:px-8 py-2 sm:py-4 lg:py-8 pb-16 md:pb-4">
         <div className="flex flex-col lg:flex-row gap-2 sm:gap-4 lg:gap-6 max-w-none">
-          <div className="hidden lg:block lg:flex-shrink-0 lg:w-72">
+          {/* 큰 화면: 왼쪽 사이드바 · 작은 화면: 위쪽 '학년 선택' 막대 (Sidebar 안에서 처리) */}
+          <div className="lg:flex-shrink-0 lg:w-72">
             <Sidebar
               selectedSubject={selectedSubject}
               selectedCategory={selectedCategory}
