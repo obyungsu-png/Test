@@ -1,10 +1,10 @@
 # HTML 자료 필기 도구 변경 안내
 
-펜 툴바와 오른쪽 학습 도구 탭의 크기, 펜 모드의 두 손가락 스크롤, 붙여넣기 글상자(툴바의 **T** 버튼), 문제별 필기, 한 페이지 자료의 펜 필기 저장, Part 탭(문제 번호 칸 정리), 마무리 패널(또는 자료 맨 끝)의 필기 저장 버튼, 변형 문제 보기 상자 고정, 모바일 화면(메뉴 한 줄 · 두 손가락 확대), CMS HTML 다운로드를 고치거나 더했습니다.
+펜 툴바와 오른쪽 학습 도구 탭의 크기, 펜 모드의 두 손가락 스크롤, 붙여넣기 글상자(툴바의 **T** 버튼), 문제별 필기, 한 페이지 자료의 펜 필기 저장, Part 탭(문제 번호 칸 정리), 자료 맨 끝(마지막 페이지의 마지막 글 뒤)의 필기 저장 칸, 변형 문제 보기 상자 고정, 모바일 화면(메뉴 한 줄 · 두 손가락 확대 · 제목 한 줄 · 세로 글씨 없애기), CMS HTML 다운로드를 고치거나 더했습니다.
 **사이트(START)와 CMS HTML 다운로드에는 자동으로 적용**됩니다. 저장소의 원본 파일은 그대로 두고, 열거나 다운로드할 때 최신 공통 도구를 넣습니다.
 아래 내용은 **파일 자체를 고칠 때** 쓰세요. 새 자료를 만들 때나, 사이트 밖에서 파일을 열 때도 똑같이 동작하게 하려면 필요합니다.
 
-> **예전 안내대로 이미 고친 파일이 있다면:** 1단계(크기)와 2단계(붙여넣기 글상자) 코드를 이 문서의 새 코드로 다시 바꾸고, 3~7단계 중 그 파일에 해당하는데 아직 없는 것을 추가해 주세요. 기존 PDF 코드(`pnpdf v1`~`pnpdf v3`)는 7단계의 `pnpdf v4`로 교체해야 마무리 패널 안(또는 자료 맨 끝)의 필기 저장 버튼이 적용됩니다. 3단계 스크립트(`id="pentool-scroll"`)도 새 코드로 바꾸면 펜 모드에서 두 손가락 확대와 스크롤이 구분됩니다.
+> **예전 안내대로 이미 고친 파일이 있다면:** 1단계(크기)와 2단계(붙여넣기 글상자) 코드를 이 문서의 새 코드로 다시 바꾸고, 3~7단계 중 그 파일에 해당하는데 아직 없는 것을 추가해 주세요. 기존 PDF 코드(`pnpdf v1`~`pnpdf v4`)는 7단계의 `pnpdf v5`로 교체해야 자료 맨 끝의 필기 저장 칸이 적용됩니다. 3단계 스크립트(`id="pentool-scroll"`)도 새 코드로 바꾸면 펜 모드에서 두 손가락 확대와 스크롤이 구분됩니다.
 
 ## 무엇이 바뀌었나
 
@@ -25,9 +25,11 @@
 | 필기 지우기 (문제 이동형 자료) | 지우개 설정 창의 **이 문제 필기 지우기**는 그 문제의 문제 쪽 필기만 지움. 세트 지문이면 **지문 필기 지우기 (149–151 공통)** 버튼이 따로 있음. 글상자의 **이 문제 글상자 지우기**도 그 문제 것만 |
 | 펜 필기 저장 (한 페이지 자료) | 화학·독해처럼 문제 이동이 없는 자료도 펜으로 쓴 것이 저장되어, 닫았다가 다시 열어도 남음. '필기 모두 지우기'를 누르면 저장된 것도 지워짐 |
 | 문제 번호 칸 (Part 가 여럿인 자료) | 위쪽에 번호가 60개 넘게 한꺼번에 보이던 것을 **Part 5 · 9/16 · Part 6 · 0/16 · Part 7 · 0/28** 탭 한 줄 + 고른 Part 의 번호만 보이게. 탭을 누르면 그 Part 의 안 푼 첫 문제로 이동, 이전/다음으로 Part 가 바뀌면 탭도 따라감. 다 푼 Part 탭은 초록색 |
-| 마무리 패널의 필기 저장 (필기 도구가 있는 모든 자료) | **마무리 패널 헤더 맨 위에 💾 필기 저장** 버튼을 배치. 별도 PDF 탭은 오른쪽 위젯에 추가하지 않음. **문제 이동형은 마지막 문제의 마무리 패널에서만 보이고**, 한 페이지 자료는 항상 보임. **마무리 패널이 없는 한 페이지 자료는 본문 마지막 글 뒤에 '💾 필기 저장' 칸**이 생김(PC·모바일 같음, 화면 오른쪽 아래에 떠 있는 버튼은 없음). 화학처럼 자료 맨 끝에 '필기 저장' 칸이 이미 있으면 그 칸을 그대로 씀. 누르면 펜 선·붙여 넣은 글을 포함해 PDF 로 저장. 파일 이름은 **올린 HTML 파일 이름**(예: `TOEIC_Test05_P5-7_101-185.html` → `TOEIC_Test05_P5-7_101-185.pdf`, 끝의 ` (1)` 같은 번호는 뺌). 문제 이동형은 **필기한 문제만** 문제마다 한 쪽씩(지문에만 쓴 세트는 그 세트 첫 문제 쪽), 한 페이지 자료는 본문 전체를 A4 비율로 나눠 저장. 화학처럼 자료 안에 '필기 포함 PDF로 저장' 버튼이 이미 있으면 그 기능을 그대로 쓰고 이름만 바꿈 |
+| 자료 맨 끝의 필기 저장 (모든 HTML 자료) | **맨 마지막 페이지의 마지막 글 바로 뒤에 점선 칸 + 둥근 💾 필기 저장 버튼** 하나와 "펜·붙여넣기로 쓴 필기를 포함해 PDF로 저장합니다" 안내문(PC·모바일 같음). 필기 도구가 없는 자료에도 넣음. 마무리 패널 안이나 화면 오른쪽 아래에는 두지 않음. **문제 이동형은 마지막 문제에서만** 보이고, 한 페이지 자료는 항상 보임. 화학처럼 자료에 '필기 저장' 칸(`#savepdf`)이 이미 있으면 새로 만들지 않고 그 칸을 쓰며, 그 칸이 중간에 있으면 마지막 글 뒤로 옮김. 누르면 펜 선·붙여 넣은 글을 포함해 PDF 로 저장. 파일 이름은 **올린 HTML 파일 이름**(예: `TOEIC_Test05_P5-7_101-185.html` → `TOEIC_Test05_P5-7_101-185.pdf`, 끝의 ` (1)` 같은 번호는 뺌). 문제 이동형은 **필기한 문제만** 문제마다 한 쪽씩(지문에만 쓴 세트는 그 세트 첫 문제 쪽), 한 페이지 자료는 본문 전체를 A4 비율로 나눠 저장. 자료 안의 '필기 포함 PDF로 저장' 버튼은 그 기능을 그대로 쓰고 이름만 바꿈 |
 | 모바일 – 위쪽 메뉴 한 줄 | 화학 틀의 위쪽 메뉴(PDF 저장·인쇄 · 모든 정답·해설 열기 · 단원 링크)가 좁은 화면에서 두 줄로 꺾이던 것을 **한 줄**로. 넘치면 옆으로 밀어서 보고, 더 있는 쪽 가장자리에 옅은 그림자. PC 화면은 그대로 |
 | 모바일 – 두 손가락 확대 | 휴대폰·태블릿에서는 START 를 눌러도 전체화면으로 바꾸지 않음(안드로이드 크롬 등은 전체화면 동안 확대를 막음) → 모든 HTML 자료를 두 손가락으로 벌려 확대할 수 있음. 펜(그리기) 모드에서도 벌리면 확대(안드로이드 크롬 등 · iPhone Safari 는 펜을 끄고 확대). PC 는 지금처럼 전체화면 |
+| 모바일 – 화면 최적화 (모든 HTML) | 폭 760px 이하에서만: **맨 처음 제목을 한 줄로**(글자 크기 자동으로 줄임, 원래의 55%·15px 아래로는 안 줄임) · **표·좁은 칸의 한글이 한 글자씩 세로로 쌓이지 않게** 단어 단위 줄바꿈(그래서 넓어진 표는 표 안에서 옆으로 밀기) · 위쪽 버튼 줄이 두 줄 이상이면 **한 줄 + 옆으로 밀기**(문제 번호 칸·보기 칸은 그대로) · 페이지가 옆으로 흔들리지 않게 · 그림은 화면 폭에 맞춤 · 입력칸 글자 16px 이상(iPhone 에서 입력칸 누를 때 확대 안 됨) · viewport 가 없는 자료는 넣어 줌 · **'※ 번호·보기 누르면 해설' 같은 사용 안내 줄 숨김**(※ 로 시작하고 '누르면' 이 든 안내만) · **오른쪽 학습 도구(위젯)는 본문이 잘 보이도록 반투명, 누르면 원래 색**(본문을 누르면 다시 반투명, 켜 둔 펜 등은 원래 색 유지). PC 화면은 그대로 |
+| 오른쪽 위젯의 PDF 탭 | 오른쪽 학습 도구(`.fab`)에 PDF·필기 저장 탭이 남아 있으면 지움 — 필기 저장은 자료 맨 끝 칸 하나뿐 |
 | 변형 문제 보기 상자 | 인쇄용 `.ws .bank`와 페이지 풀이용 `.wsp .wsbank`를 모두 `position: sticky`로 바꿔 보기가 있는 문제 세트를 푸는 동안 메뉴 아래에 계속 표시. 고1뿐 아니라 같은 변형 문제 형식의 모든 HTML에 적용되며, 인쇄할 때는 원래 위치로 출력 |
 | CMS HTML 다운로드 | 일반 자료 다운로드, HTML 자료 관리, 콘텐츠 관리에서 다운로드하는 HTML에도 START와 같은 최신 공통 도구를 모두 적용. 저장소 원본은 바꾸지 않고 다운로드용 Blob을 만들어 저장 |
 | 닫기 버튼 (문제 이동형 자료) | 사이트 플레이어의 **닫기**는 **마지막 문제에서만** 보임. 문제 이동이 없는 자료는 지금처럼 항상 보임 |
@@ -36,7 +38,7 @@
 
 ## CMS에서 최신 HTML 다운로드
 
-일반 자료 다운로드, **HTML 자료 관리**, **콘텐츠 관리**에서 HTML을 다운로드하면 저장소 원본이 아니라 `loadHtmlForPlayer`로 만든 최신 적용본을 저장합니다. 따라서 위의 크기 통일, 붙여넣기, 필기 저장, 마무리 패널 버튼 및 기타 현재 공통 개선 사항이 다운로드한 파일에도 모두 포함됩니다. PDF·Word·이미지 등 HTML이 아닌 파일은 기존처럼 원본 그대로 다운로드합니다.
+일반 자료 다운로드, **HTML 자료 관리**, **콘텐츠 관리**에서 HTML을 다운로드하면 저장소 원본이 아니라 `loadHtmlForPlayer`로 만든 최신 적용본을 저장합니다. 따라서 위의 크기 통일, 붙여넣기, 필기 저장 칸 및 기타 현재 공통 개선 사항이 다운로드한 파일에도 모두 포함됩니다. PDF·Word·이미지 등 HTML이 아닌 파일은 기존처럼 원본 그대로 다운로드합니다.
 
 ## 파일 고치는 방법
 
@@ -737,16 +739,24 @@ try{ renderChips(); }catch(e){}
 </script>
 ```
 
-### 7단계 — 마무리 패널 상단(없으면 자료 맨 끝)의 필기 저장 버튼 (필기 도구가 있는 모든 파일)
+### 7단계 — 자료 맨 끝의 필기 저장 칸 (모든 HTML 파일)
 
-펜 툴바(`id="pbar"`)나 붙여넣기 글상자가 있는 파일에 넣습니다. 마무리 패널(`#mmodal .mm-hd`)이 있으면 그 헤더 맨 위에 전체 폭의 **💾 필기 저장** 버튼이 생기고, 없으면 **본문 마지막 글 뒤에 '필기 저장' 칸**(`#pnpdf-end`)을 만들어 그 안에 버튼을 넣습니다(PC·모바일 같음). 화학처럼 자료 안에 '필기 포함 PDF로 저장'(`id="savepdf"`) 칸이 이미 있으면 버튼을 따로 만들지 않고 그 칸을 씁니다. 문제 이동형 자료는 **마지막 문제의 마무리 패널에서만** 버튼이 보이며, 다른 문제에서는 버튼을 DOM에서 제거합니다. 한 페이지 자료는 항상 보입니다. 버튼을 클릭하면 편집 중인 글상자까지 저장한 뒤, 마무리 패널을 잠시 닫고 그동안 작성한 펜 선과 붙여 넣은 글을 포함한 PDF를 만든 뒤, 완료되면 패널을 다시 엽니다.
+모든 HTML 파일에 넣습니다(필기 도구가 없어도). **맨 마지막 페이지의 마지막 글 바로 뒤**(body 안에서 화면에 보이고 떠 있지 않은 마지막 요소 뒤)에 **'필기 저장' 칸**(`#pnpdf-end`, 점선 칸 + 둥근 **💾 필기 저장** 버튼 + 안내문)을 만듭니다(PC·모바일 같음). 마무리 패널 안에는 넣지 않습니다. 화학처럼 자료 안에 '필기 포함 PDF로 저장'(`id="savepdf"`, 칸은 `#savebox`) 버튼이 이미 있으면 새로 만들지 않고 그 칸을 쓰며, 그 칸 뒤에 다른 글이 있으면 마지막 글 뒤로 옮깁니다. 스크립트가 나중에 글을 덧붙여도 칸이 늘 맨 끝에 오도록 계속 확인합니다. 문제 이동형 자료는 **마지막 문제에서만** 칸이 보이고, 다른 문제에서는 칸을 DOM에서 제거합니다. 한 페이지 자료는 항상 보입니다. 버튼을 누르면 편집 중인 글상자까지 저장한 뒤, 그동안 작성한 펜 선과 붙여 넣은 글을 포함한 PDF를 만듭니다(마무리 패널이 열려 있으면 잠시 닫았다가 다시 엶).
 
 `</body>` 바로 앞(다른 스크립트들 맨 뒤)에 아래 코드를 그대로 붙여 넣습니다.
 
 ```html
 <script id="pentool-pdf">
 (function(){
-/* pnpdf v4 — 마무리 패널 상단 또는 자료 맨 끝 '필기 저장' 칸의 버튼 (AllMyExam) */
+/* pnpdf v5 — 맨 마지막 페이지의 마지막 글 뒤 '필기 저장' 칸 (AllMyExam) */
+/* 오른쪽 학습 도구(위젯)에 PDF·필기 저장 탭이 있으면 지움 — 저장 버튼은 자료 맨 끝 칸 하나뿐 */
+function dropFabPdf(){
+  document.querySelectorAll(".fab>*").forEach(function(el){
+    if(el.id==="pbar" || el.getAttribute("data-t")==="pen") return;
+    if(/^pnpdf/.test(el.id||"") || /PDF|필기\s*저장/i.test(el.textContent||"") || /PDF|필기\s*저장/i.test(el.getAttribute("title")||"")) el.remove();
+  });
+}
+dropFabPdf();
 if(document.getElementById("pnpdf-tab")) return;
 var CFG=window.__pnPdf||{};
 var H2C_CDN="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
@@ -761,10 +771,9 @@ function pdfName(){
   return n+".pdf";
 }
 
-/* ---- 마무리 헤더 맨 위. 마무리 패널이 없으면 본문 마지막 글 뒤의 '필기 저장' 칸 ---- */
+/* ---- 모든 자료: 맨 마지막 페이지의 마지막 글 뒤에 '필기 저장' 칸 하나 ---- */
 var css=document.createElement("style"); css.id="pnpdf-css";
 css.textContent=[
-"#pnpdf-tab.pnpdf-save{box-sizing:border-box;flex:0 0 100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;font-size:.86rem;text-align:center}",
 "#pnpdf-end{box-sizing:border-box;width:calc(100% - 32px);max-width:760px;margin:36px auto 120px;padding:18px 16px 14px;border:2px dashed #9ccfd8;border-radius:16px;background:#f2fafb;text-align:center;font:14px/1.5 system-ui,-apple-system,'Malgun Gothic',sans-serif;color:#4b5a66}",
 "#pnpdf-end p{margin:10px 0 0}",
 "#pnpdf-tab.pnpdf-endbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:190px;padding:13px 24px;border:0;border-radius:999px;background:#0e7490;color:#fff;font:700 17px/1 system-ui,-apple-system,'Malgun Gothic',sans-serif;cursor:pointer;box-shadow:0 4px 12px rgb(14 116 144/.28)}",
@@ -775,37 +784,41 @@ css.textContent=[
 "@media print{#pnpdf-tab,#pnpdf-toast,#pnpdf-end{display:none!important}}"
 ].join("\n");
 document.head.append(css);
-var host=document.querySelector("#mmodal .mm-hd")||document.querySelector(".mm-hd"), tab=document.createElement("button");
-var ownSave=document.getElementById("savepdf"), endBox=null;
-tab.type="button"; tab.id="pnpdf-tab"; tab.title="지금까지 필기한 내용을 PDF로 저장 · "+pdfName(); tab.setAttribute("aria-label","지금까지 필기한 내용을 PDF로 저장");
-if(host){ tab.className="mm-btn pri pnpdf-save"; tab.innerHTML='<span class="ic">💾</span>필기 저장'; }
-else { tab.className="pnpdf-endbtn"; tab.textContent="💾 필기 저장"; }
-/* 본문 마지막 글(화면에 보이는, 떠 있지 않은 마지막 요소) */
+var tab=document.createElement("button"), endBox=null;
+/* 자료에 이미 있는 '필기 저장' 칸(화학 #savebox) — 있으면 그 버튼을 그대로 쓰고 새 버튼은 만들지 않음 */
+var ownSave=document.getElementById("savepdf"), ownBox=ownSave ? (ownSave.closest("#savebox,.savebox")||ownSave) : null;
+tab.type="button"; tab.id="pnpdf-tab"; tab.className="pnpdf-endbtn"; tab.textContent="💾 필기 저장";
+tab.title="지금까지 필기한 내용을 PDF로 저장 · "+pdfName(); tab.setAttribute("aria-label","지금까지 필기한 내용을 PDF로 저장");
+/* 본문 글인지: 화면에 보이고 떠 있지 않은 요소 (저장 칸 자신·스크립트 등은 뺌) */
+function isText(k){
+  if(k===endBox || k===ownBox || /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META)$/.test(k.tagName) || k.hidden) return false;
+  var cs=getComputedStyle(k);
+  return cs.display!=="none" && cs.position!=="fixed" && cs.position!=="absolute" && cs.visibility!=="hidden" && k.getBoundingClientRect().height>0;
+}
+/* 본문 마지막 글(body 바로 아래에서 마지막으로 보이는 요소) */
 function lastFlow(){
-  var k=document.body.lastElementChild;
-  while(k){
-    if(k!==endBox && !/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META)$/.test(k.tagName) && !k.hidden){
-      var cs=getComputedStyle(k);
-      if(cs.display!=="none" && cs.position!=="fixed" && cs.position!=="absolute" && cs.visibility!=="hidden" && k.getBoundingClientRect().height>0) return k;
-    }
-    k=k.previousElementSibling;
-  }
+  for(var k=document.body.lastElementChild;k;k=k.previousElementSibling) if(isText(k)) return k;
   return null;
 }
-function place(){
-  if(host){ host.prepend(tab); return; }
-  if(ownSave) return; /* 화학: 자료 맨 끝 '필기 저장' 칸이 이미 있음 → 그 칸을 씀 */
-  if(!endBox){ endBox=document.createElement("div"); endBox.id="pnpdf-end"; var cap=document.createElement("p"); cap.textContent="펜·붙여넣기로 쓴 필기를 포함해 PDF로 저장합니다"; endBox.append(cap); }
-  if(!endBox.contains(tab)) endBox.prepend(tab);
-  if(!endBox.isConnected){ var last=lastFlow(); if(last) last.after(endBox); else document.body.append(endBox); }
+/* el 뒤에 보이는 글이 더 없는지 (부모를 따라 body 까지 확인) */
+function atEnd(el){
+  for(var n=el;n && n!==document.body;n=n.parentElement){
+    if(!n.parentElement) return false;
+    for(var s=n.nextElementSibling;s;s=s.nextElementSibling) if(isText(s)) return false;
+  }
+  return !!el.isConnected;
 }
+/* 저장 칸을 맨 마지막 페이지의 마지막 글 바로 뒤로 */
+function putLast(box){ var last=lastFlow(); if(last) last.after(box); else document.body.append(box); }
 function syncPdfVisibility(){
+  dropFabPdf();
+  if(ownBox){ if(!atEnd(ownBox)) putLast(ownBox); return; } /* 이미 있는 칸이 중간에 있으면 맨 끝으로 옮김 */
   var visible=true;
   try{ if(typeof QS!=="undefined" && Array.isArray(QS) && QS.length && typeof Q==="number") visible=Q===QS.length-1; }catch(e){}
   tab.hidden=!visible; tab.setAttribute("aria-hidden",visible?"false":"true");
-  if(!visible){ tab.remove(); if(endBox) endBox.remove(); return; }
-  if(host ? tab.isConnected : (ownSave || (endBox && endBox.isConnected && endBox.contains(tab)))) return;
-  place();
+  if(!visible){ if(endBox) endBox.remove(); return; }
+  if(!endBox){ endBox=document.createElement("div"); endBox.id="pnpdf-end"; var cap=document.createElement("p"); cap.textContent="펜·붙여넣기로 쓴 필기를 포함해 PDF로 저장합니다"; endBox.append(tab,cap); }
+  if(!atEnd(endBox)) putLast(endBox);
 }
 syncPdfVisibility();
 document.addEventListener("pn:page",syncPdfVisibility);
@@ -1064,6 +1077,125 @@ body.pendraw #ink{touch-action:pinch-zoom}
 - 펜이 꺼져 있을 때는 브라우저의 두 손가락 확대가 원래대로 됩니다. 사이트에서는 휴대폰·태블릿이면 START 때 전체화면으로 바꾸지 않아서(전체화면 동안에는 브라우저가 확대를 막음) 확대가 됩니다.
 - `touch-action:pinch-zoom` 을 모르는 브라우저(iPhone Safari 등)는 이 줄을 무시하고 예전처럼 펜 모드에서 확대가 안 됩니다. 펜을 끄면 확대됩니다.
 
+### 10단계 — 모바일 최적화: 제목 한 줄 · 세로 글씨 없애기 · 버튼 줄 한 줄 (모든 HTML 파일)
+
+`</head>` 바로 앞에 스타일을, `</body>` 바로 앞에 스크립트를 붙여 넣습니다. `<meta name="viewport" content="width=device-width,initial-scale=1">` 가 없는 파일은 그것도 `<head>` 안에 넣습니다. 폭 760px 이하에서만 동작하고 PC 화면은 바뀌지 않습니다.
+
+```html
+<style id="mobile-fit">
+@media (max-width:760px){
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+td,th{word-break:keep-all!important;overflow-wrap:break-word!important}
+img,video{max-width:100%;height:auto}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,select{font-size:max(16px,1em)}
+table.mfit-tbl{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mfit-row{min-width:0;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mfit-row::-webkit-scrollbar{display:none}
+.mfit-row>*{flex:0 0 auto!important;white-space:nowrap}
+.mfit-row>.hint,.bar>.hint{display:none}
+h1.mfit-h1{white-space:normal}
+/* '※ … 누르면 …' 사용 안내 줄은 휴대폰에서 숨김 */
+.mfit-hide{display:none!important}
+/* 오른쪽 학습 도구: 본문을 가리지 않게 반투명, 누르면(또는 켜진 도구는) 원래 색 */
+.fab>.tab{opacity:.45;transition:opacity .2s}
+.fab.mfit-on>.tab,.fab>.tab[aria-pressed=true],.fab>.tab.on,.fab>.tab:focus-visible{opacity:1}
+}
+</style>
+```
+
+```html
+<script id="mobile-fit-js">
+(function(){
+/* mfit v1 — 모바일 최적화: 제목 한 줄 · 표 넘침 · 버튼 한 줄 (AllMyExam) */
+if(window.__mfit) return; window.__mfit=1;
+var MQ=window.matchMedia("(max-width:760px)");
+function shown(el){ if(el.closest("[hidden],.fab,#mmodal,.modal,dialog")) return false; var r=el.getBoundingClientRect(); return r.width>0 && r.height>0; }
+/* 맨 처음 제목을 한 줄로 */
+var h1=null;
+function fitTitle(){
+  if(!h1 || !h1.isConnected){ h1=null; var hs=document.querySelectorAll("h1"); for(var i=0;i<hs.length;i++) if(shown(hs[i])){ h1=hs[i]; break; } }
+  if(!h1) return;
+  h1.style.fontSize="";
+  if(!MQ.matches) return;
+  h1.classList.add("mfit-h1");
+  var cs=getComputedStyle(h1), fs=parseFloat(cs.fontSize);
+  var avail=h1.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  var ws=h1.style.whiteSpace; h1.style.whiteSpace="nowrap";
+  var rg=document.createRange(); rg.selectNodeContents(h1); var need=rg.getBoundingClientRect().width;
+  h1.style.whiteSpace=ws;
+  if(avail>0 && need>avail+1){ var min=Math.max(15,fs*0.55); h1.style.fontSize=Math.max(min,Math.floor(fs*avail/need*0.97*10)/10)+"px"; }
+}
+/* 위쪽 버튼 줄: 두 줄 이상으로 꺾이면 한 줄(옆으로 밀기). 숫자 버튼(문제 번호 칸)·아래쪽 보기 칸은 그대로 */
+function isRow(p){
+  if(p.classList.contains("mfit-row")) return true;
+  var cs=getComputedStyle(p); if(cs.display.indexOf("flex")<0 || cs.flexWrap!=="wrap" || cs.flexDirection.indexOf("column")===0) return false;
+  var kids=[].filter.call(p.children,function(c){ return getComputedStyle(c).display!=="none"; }), btn=0, num=0, tops={};
+  /* 짧은 글자 버튼(101 · Q1 · B1 · 8·1X 같은 문제 번호)이 많으면 문제 번호 칸 → 그대로 */
+  kids.forEach(function(c){ var b=/^(BUTTON|A)$/.test(c.tagName)||c.querySelector&&c.querySelector(":scope>button"); if(b) btn++; if((c.textContent||"").replace(/\s+/g,"").length<=4 || c.hasAttribute("data-q")) num++; tops[Math.round(c.getBoundingClientRect().top)]=1; });
+  if(btn<3 || num*2>=kids.length || p.querySelector(".cgrp,[data-q]") || Object.keys(tops).length<2) return false;
+  var top=p.getBoundingClientRect().top+window.scrollY, pos=cs.position;
+  return top<700 || pos==="sticky" || pos==="fixed";
+}
+function fitRows(reset){
+  if(reset || !MQ.matches) document.querySelectorAll(".mfit-row").forEach(function(p){ p.classList.remove("mfit-row"); p.style.maxWidth=""; });
+  if(!MQ.matches) return;
+  var seen=[];
+  document.querySelectorAll("button,a.navbtn").forEach(function(b){ var p=b.parentElement; if(p && seen.indexOf(p)<0 && p!==document.body) seen.push(p); });
+  seen.forEach(function(p){
+    if(p.classList.contains("mfit-row") || p.closest(".fab,#mmodal,.modal,#pbar,.ppop,.npop,.wsbank,.bank") || !isRow(p)) return;
+    /* 한 줄로 바꿔도 지금 폭을 넘지 않게 (넘으면 바깥 틀까지 넓어져 화면이 옆으로 밀림) */
+    p.style.maxWidth=p.getBoundingClientRect().width+"px"; p.classList.add("mfit-row");
+  });
+}
+/* 화면보다 넓어진 표: 표 안에서 옆으로 밀기 (이미 옆으로 밀리는 칸 안의 표는 그대로) */
+function fitTables(){
+  /* 칸이 너무 좁아 짧은 이름표(예: '글 완성')가 옆 칸으로 넘치면 그 칸을 글자만큼 넓힘 */
+  document.querySelectorAll("td,th").forEach(function(c){
+    var row=c.parentElement;
+    if(!MQ.matches){ if(c.hasAttribute("data-mfitw")){ c.style.minWidth=""; c.removeAttribute("data-mfitw"); if(row) row.style.gridTemplateColumns=""; } return; }
+    if(!(c.scrollWidth>c.clientWidth+1 && c.clientWidth>0 && (c.textContent||"").trim().length<=12)) return;
+    var need=c.scrollWidth; c.setAttribute("data-mfitw","");
+    /* 자료가 휴대폰에서 줄을 격자(grid)로 바꾼 경우: 그 칸의 열 폭을 넓힘 */
+    var rs=row && getComputedStyle(row), idx=row ? [].indexOf.call(row.children,c) : -1;
+    if(rs && rs.display.indexOf("grid")>=0){ var tr=rs.gridTemplateColumns.split(" "); if(idx>=0 && idx<tr.length){ tr[idx]=need+"px"; row.style.gridTemplateColumns=tr.map(function(x,i){ return i===idx||i===tr.length-1&&tr.length>1 ? (i===idx?x:"minmax(0,1fr)") : x; }).join(" "); } }
+    else c.style.minWidth=need+"px";
+  });
+  document.querySelectorAll("table").forEach(function(t){
+    if(!MQ.matches){ t.classList.remove("mfit-tbl"); return; }
+    if(t.classList.contains("mfit-tbl") || !shown(t)) return;
+    for(var p=t.parentElement;p && p!==document.body;p=p.parentElement){ var o=getComputedStyle(p).overflowX; if(o==="auto"||o==="scroll") return; }
+    var box=(t.parentElement||document.body).getBoundingClientRect(), r=t.getBoundingClientRect();
+    if(r.right>Math.min(box.right,document.documentElement.clientWidth)+2) t.classList.add("mfit-tbl");
+  });
+}
+/* '※ 번호·보기 누르면 해설' 같은 사용 안내 줄 숨기기 (※ 로 시작하고 '누르면' 이 든 안내만) */
+function hideHints(){
+  document.querySelectorAll(".hint,#hint").forEach(function(h){
+    var t=(h.textContent||"").trim();
+    if(MQ.matches && /^※/.test(t) && /누르면/.test(t)) h.classList.add("mfit-hide"); else h.classList.remove("mfit-hide");
+  });
+}
+/* 오른쪽 학습 도구: 누르면 원래 색, 본문을 누르면 다시 반투명 */
+document.addEventListener("pointerdown",function(e){
+  var t=e.target, on=!!(t && t.closest && t.closest(".fab"));
+  document.querySelectorAll(".fab").forEach(function(f){ f.classList.toggle("mfit-on",on && f.contains(t)); });
+},true);
+var busy=0, resized=false;
+function run(){ busy=0; var r=resized; resized=false; try{ hideHints(); fitRows(r); fitTitle(); fitTables(); }catch(e){} }
+function soon(){ if(!busy) busy=setTimeout(run,120); }
+run();
+window.addEventListener("load",run);
+window.addEventListener("resize",function(){ resized=true; soon(); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+document.addEventListener("click",function(){ setTimeout(soon,0); },true);
+document.addEventListener("toggle",soon,true);
+document.addEventListener("pn:page",soon);
+setTimeout(run,600); setTimeout(run,1500);
+})();
+</script>
+```
+
 ### (선택) 붙여넣기 버튼이 없는 파일에 새로 넣기
 
 펜 툴바(`id="pbar"`)와 본문 `<main>` 이 있는 파일이면 됩니다. `</body>` 바로 앞에 아래 두 가지를 순서대로 넣습니다.
@@ -1105,10 +1237,13 @@ body.pendraw .pnote{pointer-events:none}
 - [ ] (문제 이동형) 사이트에서 열면 마지막 문제에서만 **닫기**가 보인다
 - [ ] (한 페이지 자료) 펜으로 쓰고 닫았다가 다시 열어도 그대로 있다
 - [ ] (Part 가 여럿인 자료) 위쪽에 Part 탭이 있고, 고른 Part 의 번호만 보인다. 탭을 누르면 그 Part 로 이동한다
-- [ ] (문제 이동형) 처음·중간 문제의 마무리 패널에는 **💾 필기 저장** 버튼이 없고, 마지막 문제의 마무리 패널 헤더 맨 위에 나타난다
+- [ ] (문제 이동형) 처음·중간 문제에는 **💾 필기 저장** 칸이 없고, 마지막 문제에서 본문 마지막 글 뒤에 나타난다 (마무리 패널 안에는 없음)
 - [ ] 오른쪽 위젯에는 별도 PDF 탭이 없어서 탭 위치가 바뀌지 않는다
-- [ ] (한 페이지 자료) 마무리 패널 헤더 맨 위에 **💾 필기 저장** 버튼이 보인다. 마무리 패널이 없으면 본문 마지막 글 뒤에 **💾 필기 저장** 칸이 있고, 화면 오른쪽 아래에 떠 있는 버튼은 없다
+- [ ] (한 페이지 자료) 본문 마지막 글 뒤에 **💾 필기 저장** 칸이 하나만 있다. 화학처럼 원래 '필기 저장' 칸이 있는 자료는 그 칸 하나만 있고 맨 끝에 있다. 화면 오른쪽 아래에 떠 있는 버튼은 없다
 - [ ] (휴대폰) 화학 틀의 위쪽 메뉴가 한 줄이고, 옆으로 밀면 나머지 링크가 보인다
+- [ ] (휴대폰) 맨 처음 제목이 한 줄이고, 표의 한글이 한 글자씩 세로로 쌓이지 않으며, 페이지가 옆으로 흔들리지 않는다
+- [ ] (휴대폰) '※ … 누르면 …' 안내 줄이 보이지 않고, 오른쪽 학습 도구가 반투명했다가 누르면 원래 색이 된다
+- [ ] 오른쪽 위젯에 PDF·필기 저장 탭이 없다
 - [ ] (휴대폰) 사이트에서 START 를 눌러도 전체화면이 되지 않고, 두 손가락으로 벌리면 확대된다. 펜 모드에서도 벌리면 확대되고(안드로이드), 나란히 움직이면 스크롤된다
 - [ ] **필기 저장**을 누르면 '파일 이름.pdf' 로 저장되며 펜 선·붙여 넣은 글이 함께 나온다
 
@@ -1123,7 +1258,7 @@ body.pendraw .pnote{pointer-events:none}
   - 4단계: 파일에 `pnpage v2` 가 있으면 건너뜀 (`pnpage v1` 이 있으면 새 버전으로 바꿔 실행)
   - 5단계: 파일에 `pnsave v1` 이 있거나 문제 이동형 자료면 건너뜀
   - 6단계: 파일에 `pnparts v1` 이 있거나 Part 가 하나뿐이면 건너뜀
-  - 7단계: 파일에 기존 PDF 스크립트(`pnpdf v1`~`pnpdf v3`)가 있으면 `pnpdf v4`로 교체하고, 저장 이름은 올린 파일 이름으로 알려 줌. 필기 도구가 없는 파일에는 넣지 않음
+  - 7단계: 파일에 기존 PDF 스크립트(`pnpdf v1`~`pnpdf v4`)가 있으면 `pnpdf v5`로 교체하고, 저장 이름은 올린 파일 이름으로 알려 줌. 필기 도구가 없는 파일에도 넣음
   - 8단계: `class="ws"`인 변형 문제에만 적용하며, 기존 `id="variant-bank-sticky"` 스타일은 최신 고정 규칙으로 교체함
   - 9단계: 메뉴 줄(`bar-in`)이나 펜(`#ink`)이 있는 파일에만 넣으며, 기존 `id="mobile-view"` 스타일은 최신 코드로 교체함
 - 이 안내의 코드는 사이트 코드 `src/components/utils/htmlPenTools.ts` 와 같습니다.

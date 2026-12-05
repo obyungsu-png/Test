@@ -619,7 +619,7 @@ export default function LMSHtmlResourceUpload({ materials, onChanged }: LMSHtmlR
                             <Button variant="ghost" size="sm" className="px-1.5" onClick={() => play(m)} title="실행" aria-label={`${m.title} 실행`}>
                               <Play className="w-4 h-4 text-cyan-600" />
                             </Button>
-                            <Button variant="ghost" size="sm" className="px-1.5" onClick={() => handleDownload(m)} title="원본 내려받기" aria-label={`${m.title} 원본 내려받기`}>
+                            <Button variant="ghost" size="sm" className="px-1.5" onClick={() => handleDownload(m)} title="HTML 내려받기 (필기 저장·모바일 화면 등 최신 기능 포함)" aria-label={`${m.title} HTML 내려받기 (최신 기능 포함)`}>
                               <Download className="w-4 h-4" />
                             </Button>
                             <Button variant="ghost" size="sm" className="px-1.5" disabled={listSaving} onClick={() => { setEditingId(m.id); setEditedTitle(m.title || ""); }} title="이름 변경" aria-label={`${m.title} 이름 변경`}>

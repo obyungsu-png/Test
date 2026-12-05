@@ -3,6 +3,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { useState, useEffect, useRef } from "react";
 import TestFormBuilder from "./TestFormBuilder";
 import LMSHtmlResourceUpload from "./LMSHtmlResourceUpload";
+import LMSFileMaterialUpload from "./LMSFileMaterialUpload";
+import { HTML_BUCKET, removeHtmlFile } from "../../utils/htmlMaterialStorage";
+import { TEACHER_BUCKET, removeTeacherFiles } from "../../utils/teacherFileStorage";
 import { getUploadedMaterials, addUploadedMaterial, deleteUploadedMaterial, updateUploadedMaterial, getSubjectStructure } from "../utils/dataManager";
 import { KOREAN_SCHOOL_TABS, INTERNATIONAL_SCHOOL_TABS, CERTIFICATION_TABS } from "../constants/defaultContent";
 import { isHtmlFile, loadHtmlForPlayer } from "../utils/interactiveHtml";
@@ -226,10 +229,17 @@ export default function LMSContentManagement({ selectedSubject, onSubjectSelect 
     loadMaterials();
   };
 
-  const handleDelete = (materialId: string) => {
+  const handleDelete = async (materialId: string) => {
     if (!confirm("정말로 이 자료를 삭제하시겠습니까?")) return;
-    deleteUploadedMaterial(materialId);
-    loadMaterials();
+    // 파일 저장소에 따로 올린 파일(HTML·PDF)도 함께 정리
+    const stored = uploadedMaterials.find(m => m.id === materialId)?.uploadData;
+    if (stored?.storagePath) {
+      if (stored.storageBucket === HTML_BUCKET) removeHtmlFile(stored.storagePath);
+      else if (stored.storageBucket === TEACHER_BUCKET) removeTeacherFiles([stored.storagePath]);
+    }
+    // 저장이 끝난 뒤 목록을 다시 불러와야 개수·목록이 바로 맞는다
+    await deleteUploadedMaterial(materialId);
+    await loadMaterials();
     toast.success("자료가 삭제되었습니다.");
   };
 
@@ -452,6 +462,11 @@ D. collaboration is key
 
         {/* Tab 1: 시험지 작성 (기존 TestFormBuilder) */}
         <TabsContent value="builder" className="space-y-4">
+          <LMSFileMaterialUpload
+            heading="시험지 파일 올리기 (HTML · PDF)"
+            hint="직접 작성하지 않고, 완성된 HTML 또는 PDF 시험지 파일을 바로 올릴 수 있습니다. HTML 은 사이트에서 START 로 실행되고, PDF 는 시험보기·다운로드로 열립니다."
+            onUploaded={loadMaterials}
+          />
           <TestFormBuilder onSave={handleSaveTest} />
         </TabsContent>
 
@@ -571,6 +586,12 @@ D. collaboration is key
               </Button>
             </CardContent>
           </Card>
+
+          <LMSFileMaterialUpload
+            heading="파일로 대용량 업로드 (HTML · PDF)"
+            hint="HTML · PDF 파일 여러 개를 한번에 끌어다 놓으면 파일마다 자료 하나씩 만들어집니다."
+            onUploaded={loadMaterials}
+          />
         </TabsContent>
 
         {/* Tab 4: HTML 보조자료 (사이트 보조자료 탭에서 START 로 전체화면 실행) */}
