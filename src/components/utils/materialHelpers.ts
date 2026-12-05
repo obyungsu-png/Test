@@ -128,6 +128,7 @@ export const getFilteredMaterials = async (
       isNew: true,
       isUploaded: true,
       id: upload.id,
+      contentType: upload.contentType, // 모의고사면 START 때 시험지 위젯(펜·PDF)
       password: upload.password,
       downloadCount: upload.downloadCount,
       uploadData: upload.uploadData,

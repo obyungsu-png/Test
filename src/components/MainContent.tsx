@@ -25,7 +25,7 @@ import { getFilteredMaterials } from "./utils/materialHelpers";
 import { getCategoryCustomName, updateUploadedMaterial } from "./utils/dataManager";
 import { DEFAULT_TABS, KOREAN_SCHOOL_TABS, INTERNATIONAL_SCHOOL_TABS, CERTIFICATION_TABS, CERTIFICATION_CONTENT_BY_TAB, CERTIFICATION_CONTENT_BY_SUBJECT_AND_CATEGORY } from "./constants/defaultContent";
 import { downloadFile, downloadDefaultFile, downloadAsWord } from "./utils/fileDownloader";
-import { INTERACTIVE_TAB, START_ONLY_SUBJECTS, START_ONLY_TAB, enterFullscreen, isHtmlFile, isInteractiveMaterial, loadHtmlForPlayer } from "./utils/interactiveHtml";
+import { INTERACTIVE_TAB, MOCK_EXAM_TYPE, START_ONLY_SUBJECTS, START_ONLY_TAB, enterFullscreen, isHtmlFile, isInteractiveMaterial, loadHtmlForPlayer } from "./utils/interactiveHtml";
 import { PasswordModal } from "./PasswordModal";
 import {
   Dialog,
@@ -582,7 +582,8 @@ ${(q.options||[]).map((o: string, j: number) => `<p>${String.fromCharCode(65+j)}
       return;
     }
     enterFullscreen();
-    setPlayerMaterial(material);
+    // 모의고사 탭(탭 이름을 바꿨어도)에서 연 시험지는 오른쪽 위젯(✏️ 펜 · 🖨️ PDF)을 넣어 실행
+    setPlayerMaterial(originalActiveTab === MOCK_EXAM_TYPE ? { ...material, examTools: true } : material);
   };
   
   const handleGlimpseClick = (material: any) => {

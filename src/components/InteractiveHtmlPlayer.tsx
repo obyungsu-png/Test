@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Maximize2, Minimize2, X } from "lucide-react";
-import { canFullscreen, enterFullscreen, exitFullscreen, getFullscreenElement, loadHtmlForPlayer } from "./utils/interactiveHtml";
+import { canFullscreen, enterFullscreen, exitFullscreen, getFullscreenElement, isMockExamMaterial, loadHtmlForPlayer } from "./utils/interactiveHtml";
 
 interface InteractiveHtmlPlayerProps {
   material: any;
@@ -27,6 +27,8 @@ export function InteractiveHtmlPlayer({ material, onClose }: InteractiveHtmlPlay
   const fileData: string | undefined = material?.uploadData?.fileData;
   const fileName: string | undefined = material?.uploadData?.fileName;
   const title: string = material?.title || "보조자료";
+  // 모의고사 시험지: 오른쪽 위젯(✏️ 펜 · 🖨️ PDF)을 넣어 실행
+  const examTools = isMockExamMaterial(material);
 
   const [src, setSrc] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -51,7 +53,7 @@ export function InteractiveHtmlPlayer({ material, onClose }: InteractiveHtmlPlay
     setLoaded(false);
     setFailed(false);
     setCloseVisible(true);
-    loadHtmlForPlayer(fileData, fileName)
+    loadHtmlForPlayer(fileData, fileName, { examTools })
       .then((blob) => {
         if (!alive) return;
         url = URL.createObjectURL(blob);
@@ -65,7 +67,7 @@ export function InteractiveHtmlPlayer({ material, onClose }: InteractiveHtmlPlay
       alive = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [fileData, fileName]);
+  }, [fileData, fileName, examTools]);
 
   // 자료가 보내는 '닫기 보이기' 알림 — 이 플레이어의 iframe 에서 온 것만 받는다
   useEffect(() => {
@@ -123,7 +125,7 @@ export function InteractiveHtmlPlayer({ material, onClose }: InteractiveHtmlPlay
     <div className="fixed inset-0 z-[10000] flex flex-col bg-white" role="dialog" aria-modal="true" aria-label={title}>
       {/* 헤더 */}
       <div className="h-12 shrink-0 bg-white border-b border-gray-200 flex items-center gap-2 sm:gap-3 px-3 sm:px-4">
-        <span className="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-cyan-600 text-white">보조자료</span>
+        <span className="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-cyan-600 text-white">{examTools ? "모의고사" : "보조자료"}</span>
         <h2 className="flex-1 min-w-0 truncate text-sm font-semibold text-gray-800" title={title}>
           {title}
         </h2>

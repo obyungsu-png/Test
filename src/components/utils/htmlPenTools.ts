@@ -21,19 +21,27 @@
 //    위쪽 버튼 줄은 한 줄(옆으로 밀기), 화면보다 넓은 것 잘라 가로 흔들림 없애기, 입력칸 누를 때 확대되지 않게
 //    예전 버전은 글상자 크기·줄 길이를 바꿀 수 없고, 설정 창이 글상자를 덮고,
 //    사이트에서는 저장 키가 열 때마다 바뀌어 다시 열면 붙여 넣은 글이 사라졌다.
+// 11) 모의고사 시험지(START 할 때 examTools): 펜 도구가 없는 시험지에 오른쪽 위젯(✏️ 펜 · 🖨️ PDF) — examTools.ts
+//     PDF 는 순수 시험지(정답·해설 빼고) / 시험지 + 정답·해설 을 인쇄(인쇄 창에서 PDF로 저장)
 //
 // 파일 자체를 고칠 때 쓰는 안내: docs/HTML-필기도구-변경.md (이 파일의 코드와 같은 내용)
+
+import { addExamTools } from "./examTools";
 
 export type HtmlToolOptions = {
   /** 올린 HTML 파일 이름 — PDF 저장 이름으로 씀 (확장자만 .pdf) */
   fileName?: string;
   /** PDF 캡처 도구(html2canvas) 주소 — 사이트에 같이 올려 둔 파일 */
   html2canvasUrl?: string;
+  /** 모의고사 시험지: 오른쪽 위젯(✏️ 펜 · 🖨️ PDF)을 넣음 (자료에 펜 도구가 없을 때만) */
+  examTools?: boolean;
 };
 
 /** START 플레이어용: 필기 도구 개선을 적용한 HTML (해당 도구가 없으면 그대로) */
 export function upgradeHtmlTools(html: string, opts: HtmlToolOptions = {}): string {
-  const withVariantBank = addMobileFit(addMobileViewStyle(addVariantBankStyle(upgradePasteNoteTool(html))));
+  // 모의고사 위젯을 먼저 넣어야 아래 공통 개선(툴바 크기·필기 저장·두 손가락 스크롤 등)이 그 펜에도 적용됨
+  const base = opts.examTools ? addExamTools(html) : html;
+  const withVariantBank = addMobileFit(addMobileViewStyle(addVariantBankStyle(upgradePasteNoteTool(base))));
   return addPdfTool(addPartTabs(addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(withVariantBank))))), opts);
 }
 
@@ -609,7 +617,7 @@ export const PDF_SCRIPT = String.raw`(function(){
 /* 오른쪽 학습 도구(위젯)에 PDF·필기 저장 탭이 있으면 지움 — 저장 버튼은 자료 맨 끝 칸 하나뿐 */
 function dropFabPdf(){
   document.querySelectorAll(".fab>*").forEach(function(el){
-    if(el.id==="pbar" || el.getAttribute("data-t")==="pen") return;
+    if(el.id==="pbar" || el.getAttribute("data-t")==="pen" || el.hasAttribute("data-keep")) return;
     if(/^pnpdf/.test(el.id||"") || /PDF|필기\s*저장/i.test(el.textContent||"") || /PDF|필기\s*저장/i.test(el.getAttribute("title")||"")) el.remove();
   });
 }
