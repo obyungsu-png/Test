@@ -110,6 +110,11 @@ export const MOBILE_FIT_CSS = [
   ".mfit-row>*{flex:0 0 auto!important;white-space:nowrap}",
   ".mfit-row>.hint,.bar>.hint{display:none}",
   "h1.mfit-h1{white-space:normal}",
+  "/* '※ … 누르면 …' 사용 안내 줄은 휴대폰에서 숨김 */",
+  ".mfit-hide{display:none!important}",
+  "/* 오른쪽 학습 도구: 본문을 가리지 않게 반투명, 누르면(또는 켜진 도구는) 원래 색 */",
+  ".fab>.tab{opacity:.45;transition:opacity .2s}",
+  ".fab.mfit-on>.tab,.fab>.tab[aria-pressed=true],.fab>.tab.on,.fab>.tab:focus-visible{opacity:1}",
   "}",
 ].join("\n");
 export const MOBILE_FIT_SCRIPT = String.raw`(function(){
@@ -175,8 +180,20 @@ function fitTables(){
     if(r.right>Math.min(box.right,document.documentElement.clientWidth)+2) t.classList.add("mfit-tbl");
   });
 }
+/* '※ 번호·보기 누르면 해설' 같은 사용 안내 줄 숨기기 (※ 로 시작하고 '누르면' 이 든 안내만) */
+function hideHints(){
+  document.querySelectorAll(".hint,#hint").forEach(function(h){
+    var t=(h.textContent||"").trim();
+    if(MQ.matches && /^※/.test(t) && /누르면/.test(t)) h.classList.add("mfit-hide"); else h.classList.remove("mfit-hide");
+  });
+}
+/* 오른쪽 학습 도구: 누르면 원래 색, 본문을 누르면 다시 반투명 */
+document.addEventListener("pointerdown",function(e){
+  var t=e.target, on=!!(t && t.closest && t.closest(".fab"));
+  document.querySelectorAll(".fab").forEach(function(f){ f.classList.toggle("mfit-on",on && f.contains(t)); });
+},true);
 var busy=0, resized=false;
-function run(){ busy=0; var r=resized; resized=false; try{ fitRows(r); fitTitle(); fitTables(); }catch(e){} }
+function run(){ busy=0; var r=resized; resized=false; try{ hideHints(); fitRows(r); fitTitle(); fitTables(); }catch(e){} }
 function soon(){ if(!busy) busy=setTimeout(run,120); }
 run();
 window.addEventListener("load",run);

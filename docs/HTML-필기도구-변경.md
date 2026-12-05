@@ -28,7 +28,7 @@
 | 자료 맨 끝의 필기 저장 (모든 HTML 자료) | **맨 마지막 페이지의 마지막 글 바로 뒤에 점선 칸 + 둥근 💾 필기 저장 버튼** 하나와 "펜·붙여넣기로 쓴 필기를 포함해 PDF로 저장합니다" 안내문(PC·모바일 같음). 필기 도구가 없는 자료에도 넣음. 마무리 패널 안이나 화면 오른쪽 아래에는 두지 않음. **문제 이동형은 마지막 문제에서만** 보이고, 한 페이지 자료는 항상 보임. 화학처럼 자료에 '필기 저장' 칸(`#savepdf`)이 이미 있으면 새로 만들지 않고 그 칸을 쓰며, 그 칸이 중간에 있으면 마지막 글 뒤로 옮김. 누르면 펜 선·붙여 넣은 글을 포함해 PDF 로 저장. 파일 이름은 **올린 HTML 파일 이름**(예: `TOEIC_Test05_P5-7_101-185.html` → `TOEIC_Test05_P5-7_101-185.pdf`, 끝의 ` (1)` 같은 번호는 뺌). 문제 이동형은 **필기한 문제만** 문제마다 한 쪽씩(지문에만 쓴 세트는 그 세트 첫 문제 쪽), 한 페이지 자료는 본문 전체를 A4 비율로 나눠 저장. 자료 안의 '필기 포함 PDF로 저장' 버튼은 그 기능을 그대로 쓰고 이름만 바꿈 |
 | 모바일 – 위쪽 메뉴 한 줄 | 화학 틀의 위쪽 메뉴(PDF 저장·인쇄 · 모든 정답·해설 열기 · 단원 링크)가 좁은 화면에서 두 줄로 꺾이던 것을 **한 줄**로. 넘치면 옆으로 밀어서 보고, 더 있는 쪽 가장자리에 옅은 그림자. PC 화면은 그대로 |
 | 모바일 – 두 손가락 확대 | 휴대폰·태블릿에서는 START 를 눌러도 전체화면으로 바꾸지 않음(안드로이드 크롬 등은 전체화면 동안 확대를 막음) → 모든 HTML 자료를 두 손가락으로 벌려 확대할 수 있음. 펜(그리기) 모드에서도 벌리면 확대(안드로이드 크롬 등 · iPhone Safari 는 펜을 끄고 확대). PC 는 지금처럼 전체화면 |
-| 모바일 – 화면 최적화 (모든 HTML) | 폭 760px 이하에서만: **맨 처음 제목을 한 줄로**(글자 크기 자동으로 줄임, 원래의 55%·15px 아래로는 안 줄임) · **표·좁은 칸의 한글이 한 글자씩 세로로 쌓이지 않게** 단어 단위 줄바꿈(그래서 넓어진 표는 표 안에서 옆으로 밀기) · 위쪽 버튼 줄이 두 줄 이상이면 **한 줄 + 옆으로 밀기**(문제 번호 칸·보기 칸은 그대로) · 페이지가 옆으로 흔들리지 않게 · 그림은 화면 폭에 맞춤 · 입력칸 글자 16px 이상(iPhone 에서 입력칸 누를 때 확대 안 됨) · viewport 가 없는 자료는 넣어 줌. PC 화면은 그대로 |
+| 모바일 – 화면 최적화 (모든 HTML) | 폭 760px 이하에서만: **맨 처음 제목을 한 줄로**(글자 크기 자동으로 줄임, 원래의 55%·15px 아래로는 안 줄임) · **표·좁은 칸의 한글이 한 글자씩 세로로 쌓이지 않게** 단어 단위 줄바꿈(그래서 넓어진 표는 표 안에서 옆으로 밀기) · 위쪽 버튼 줄이 두 줄 이상이면 **한 줄 + 옆으로 밀기**(문제 번호 칸·보기 칸은 그대로) · 페이지가 옆으로 흔들리지 않게 · 그림은 화면 폭에 맞춤 · 입력칸 글자 16px 이상(iPhone 에서 입력칸 누를 때 확대 안 됨) · viewport 가 없는 자료는 넣어 줌 · **'※ 번호·보기 누르면 해설' 같은 사용 안내 줄 숨김**(※ 로 시작하고 '누르면' 이 든 안내만) · **오른쪽 학습 도구(위젯)는 본문이 잘 보이도록 반투명, 누르면 원래 색**(본문을 누르면 다시 반투명, 켜 둔 펜 등은 원래 색 유지). PC 화면은 그대로 |
 | 오른쪽 위젯의 PDF 탭 | 오른쪽 학습 도구(`.fab`)에 PDF·필기 저장 탭이 남아 있으면 지움 — 필기 저장은 자료 맨 끝 칸 하나뿐 |
 | 변형 문제 보기 상자 | 인쇄용 `.ws .bank`와 페이지 풀이용 `.wsp .wsbank`를 모두 `position: sticky`로 바꿔 보기가 있는 문제 세트를 푸는 동안 메뉴 아래에 계속 표시. 고1뿐 아니라 같은 변형 문제 형식의 모든 HTML에 적용되며, 인쇄할 때는 원래 위치로 출력 |
 | CMS HTML 다운로드 | 일반 자료 다운로드, HTML 자료 관리, 콘텐츠 관리에서 다운로드하는 HTML에도 START와 같은 최신 공통 도구를 모두 적용. 저장소 원본은 바꾸지 않고 다운로드용 Blob을 만들어 저장 |
@@ -1095,6 +1095,11 @@ table.mfit-tbl{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scr
 .mfit-row>*{flex:0 0 auto!important;white-space:nowrap}
 .mfit-row>.hint,.bar>.hint{display:none}
 h1.mfit-h1{white-space:normal}
+/* '※ … 누르면 …' 사용 안내 줄은 휴대폰에서 숨김 */
+.mfit-hide{display:none!important}
+/* 오른쪽 학습 도구: 본문을 가리지 않게 반투명, 누르면(또는 켜진 도구는) 원래 색 */
+.fab>.tab{opacity:.45;transition:opacity .2s}
+.fab.mfit-on>.tab,.fab>.tab[aria-pressed=true],.fab>.tab.on,.fab>.tab:focus-visible{opacity:1}
 }
 </style>
 ```
@@ -1164,8 +1169,20 @@ function fitTables(){
     if(r.right>Math.min(box.right,document.documentElement.clientWidth)+2) t.classList.add("mfit-tbl");
   });
 }
+/* '※ 번호·보기 누르면 해설' 같은 사용 안내 줄 숨기기 (※ 로 시작하고 '누르면' 이 든 안내만) */
+function hideHints(){
+  document.querySelectorAll(".hint,#hint").forEach(function(h){
+    var t=(h.textContent||"").trim();
+    if(MQ.matches && /^※/.test(t) && /누르면/.test(t)) h.classList.add("mfit-hide"); else h.classList.remove("mfit-hide");
+  });
+}
+/* 오른쪽 학습 도구: 누르면 원래 색, 본문을 누르면 다시 반투명 */
+document.addEventListener("pointerdown",function(e){
+  var t=e.target, on=!!(t && t.closest && t.closest(".fab"));
+  document.querySelectorAll(".fab").forEach(function(f){ f.classList.toggle("mfit-on",on && f.contains(t)); });
+},true);
 var busy=0, resized=false;
-function run(){ busy=0; var r=resized; resized=false; try{ fitRows(r); fitTitle(); fitTables(); }catch(e){} }
+function run(){ busy=0; var r=resized; resized=false; try{ hideHints(); fitRows(r); fitTitle(); fitTables(); }catch(e){} }
 function soon(){ if(!busy) busy=setTimeout(run,120); }
 run();
 window.addEventListener("load",run);
@@ -1225,6 +1242,7 @@ body.pendraw .pnote{pointer-events:none}
 - [ ] (한 페이지 자료) 본문 마지막 글 뒤에 **💾 필기 저장** 칸이 하나만 있다. 화학처럼 원래 '필기 저장' 칸이 있는 자료는 그 칸 하나만 있고 맨 끝에 있다. 화면 오른쪽 아래에 떠 있는 버튼은 없다
 - [ ] (휴대폰) 화학 틀의 위쪽 메뉴가 한 줄이고, 옆으로 밀면 나머지 링크가 보인다
 - [ ] (휴대폰) 맨 처음 제목이 한 줄이고, 표의 한글이 한 글자씩 세로로 쌓이지 않으며, 페이지가 옆으로 흔들리지 않는다
+- [ ] (휴대폰) '※ … 누르면 …' 안내 줄이 보이지 않고, 오른쪽 학습 도구가 반투명했다가 누르면 원래 색이 된다
 - [ ] 오른쪽 위젯에 PDF·필기 저장 탭이 없다
 - [ ] (휴대폰) 사이트에서 START 를 눌러도 전체화면이 되지 않고, 두 손가락으로 벌리면 확대된다. 펜 모드에서도 벌리면 확대되고(안드로이드), 나란히 움직이면 스크롤된다
 - [ ] **필기 저장**을 누르면 '파일 이름.pdf' 로 저장되며 펜 선·붙여 넣은 글이 함께 나온다
