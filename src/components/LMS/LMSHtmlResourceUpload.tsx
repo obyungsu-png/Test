@@ -16,7 +16,6 @@ import {
   isInteractiveMaterial,
   loadHtmlBlob,
   loadHtmlForPlayer,
-  readFileAsDataUrl,
 } from "../utils/interactiveHtml";
 import {
   HTML_BUCKET,
@@ -29,6 +28,7 @@ import {
   type HtmlStorageStatus,
 } from "../../utils/htmlMaterialStorage";
 import { InteractiveHtmlPlayer } from "../InteractiveHtmlPlayer";
+import { PendingFileList, type PendingFile } from "./PendingFileList";
 
 type SchoolType = "korean" | "international" | "certification";
 
@@ -58,10 +58,9 @@ export default function LMSHtmlResourceUpload({ materials, onChanged }: LMSHtmlR
   const [level, setLevel] = useState("");
   const [contentType, setContentType] = useState(INTERACTIVE_TAB);
   const [category, setCategory] = useState("");
-  const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [file, setFile] = useState<File | null>(null);
-  const [fileDataUrl, setFileDataUrl] = useState<string | null>(null);
+  const [files, setFiles] = useState<PendingFile[]>([]);
+  const [progress, setProgress] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const [saving, setSaving] = useState(false);
   const [playing, setPlaying] = useState<any>(null);
@@ -106,31 +105,25 @@ export default function LMSHtmlResourceUpload({ materials, onChanged }: LMSHtmlR
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [materials]);
 
-  const pickFile = async (f?: File | null) => {
-    if (!f) return;
-    if (!isHtmlFile({ fileName: f.name, fileType: f.type })) {
-      toast.error(".html 파일만 올릴 수 있습니다.");
-      return;
+  // 여러 개 한번에 — 파일 하나가 자료 하나
+  const addFiles = async (list: FileList | File[] | null) => {
+    if (!list) return;
+    const next: PendingFile[] = [];
+    for (const f of Array.from(list)) {
+      if (!isHtmlFile({ fileName: f.name, fileType: f.type })) {
+        toast.error(`${f.name}: .html 파일만 올릴 수 있습니다.`);
+        continue;
+      }
+      if (f.size > MAX_HTML_BYTES) {
+        toast.error(`${f.name}: 파일이 너무 큽니다 (${formatSize(f.size)}). ${formatSize(MAX_HTML_BYTES)} 이하로 올려 주세요.`);
+        continue;
+      }
+      if ([...files, ...next].some((p) => p.file.name === f.name && p.file.size === f.size && p.file.lastModified === f.lastModified)) continue;
+      let t = "";
+      try { t = extractHtmlTitle(await f.text()); } catch { /* 제목 추출 실패는 무시 */ }
+      next.push({ file: f, kind: "html", title: t || f.name.replace(/\.html?$/i, "") });
     }
-    if (f.size > MAX_HTML_BYTES) {
-      toast.error(`파일이 너무 큽니다 (${formatSize(f.size)}). ${formatSize(MAX_HTML_BYTES)} 이하로 올려 주세요.`);
-      return;
-    }
-    try {
-      const [dataUrl, text] = await Promise.all([readFileAsDataUrl(f), f.text()]);
-      setFile(f);
-      setFileDataUrl(dataUrl);
-      setTitle((prev) => prev.trim() || extractHtmlTitle(text) || f.name.replace(/\.html?$/i, ""));
-    } catch (err) {
-      console.error(err);
-      toast.error("파일을 읽지 못했습니다.");
-    }
-  };
-
-  const clearFile = () => {
-    setFile(null);
-    setFileDataUrl(null);
-    setTitle("");
+    if (next.length) setFiles((prev) => [...prev, ...next]);
     if (inputRef.current) inputRef.current.value = "";
   };
 
@@ -144,25 +137,25 @@ export default function LMSHtmlResourceUpload({ materials, onChanged }: LMSHtmlR
       toast.error("과목 · 학습 단계 · 학년(세부 과목)을 모두 선택해 주세요.");
       return;
     }
-    if (!file || !fileDataUrl) {
+    if (files.length === 0) {
       toast.error("HTML 파일을 선택해 주세요.");
       return;
     }
-    const finalTitle = title.trim() || file.name;
-    const id = newHtmlMaterialId();
-    const now = new Date().toISOString();
     setSaving(true);
-    let uploadedPath: string | null = null;
+    const uploadedPaths: string[] = [];
     try {
-      // ① 파일은 파일 저장소에 따로
-      const { url, path } = await uploadHtmlFile(id, file);
-      uploadedPath = path;
-      // ② 자료 목록에는 정보와 주소만 (자료당 1KB 미만)
-      await saveMaterialsStrict((list) => [
-        ...list,
-        {
+      const records: any[] = [];
+      for (let i = 0; i < files.length; i++) {
+        const { file, title } = files[i];
+        setProgress(`${i + 1}/${files.length} 올리는 중…`);
+        const id = newHtmlMaterialId();
+        const now = new Date().toISOString();
+        // ① 파일은 파일 저장소에 따로
+        const { url, path } = await uploadHtmlFile(id, file);
+        uploadedPaths.push(path);
+        records.push({
           id,
-          title: finalTitle,
+          title: title.trim() || file.name.replace(/\.html?$/i, ""),
           description: description.trim() || "HTML 보조자료 (사이트에서 START 로 실행)",
           subject,
           level,
@@ -184,21 +177,25 @@ export default function LMSHtmlResourceUpload({ materials, onChanged }: LMSHtmlR
             storagePath: path,
             uploadDate: now,
           },
-        },
-      ]);
-      toast.success(`"${finalTitle}" 업로드 완료`, {
+        });
+      }
+      // ② 자료 목록에는 정보와 주소만 (자료당 1KB 미만) — 한 번에 저장
+      setProgress("자료 목록 저장 중…");
+      await saveMaterialsStrict((list) => [...list, ...records]);
+      toast.success(records.length === 1 ? `"${records[0].title}" 업로드 완료` : `${records.length}개 자료 업로드 완료`, {
         description: `${subject} › ${category} › ${contentType} 탭에서 START 로 실행됩니다.`,
       });
-      clearFile();
+      setFiles([]);
       setDescription("");
       onChanged();
     } catch (err: any) {
       console.error(err);
-      if (uploadedPath) removeHtmlFile(uploadedPath); // 목록 저장 실패 시 올린 파일 정리
+      uploadedPaths.forEach((p) => removeHtmlFile(p)); // 목록 저장 실패 시 올린 파일 정리
       toast.error("업로드하지 못했습니다", { description: err?.message || String(err), duration: 10000 });
       if (/저장소가 아직 없습니다/.test(err?.message || "")) setStorage("missing");
     } finally {
       setSaving(false);
+      setProgress("");
     }
   };
 
@@ -482,76 +479,43 @@ export default function LMSHtmlResourceUpload({ materials, onChanged }: LMSHtmlR
             </div>
           </div>
 
-          {/* 파일 */}
+          {/* 파일 (여러 개 가능) */}
           <div
             onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
             onDragLeave={() => setDragOver(false)}
-            onDrop={(e) => { e.preventDefault(); setDragOver(false); pickFile(e.dataTransfer.files?.[0]); }}
-            className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors ${dragOver ? "border-cyan-400 bg-cyan-50" : "border-gray-300"}`}
+            onDrop={(e) => { e.preventDefault(); setDragOver(false); addFiles(e.dataTransfer.files); }}
+            onClick={() => !saving && inputRef.current?.click()}
+            className={`cursor-pointer border-2 border-dashed rounded-lg p-6 text-center transition-colors ${dragOver ? "border-cyan-400 bg-cyan-50" : "border-gray-300 hover:border-cyan-400"}`}
           >
             <input
               ref={inputRef}
               type="file"
+              multiple
               accept=".html,.htm,text/html"
               className="hidden"
-              onChange={(e) => pickFile(e.target.files?.[0])}
+              onChange={(e) => addFiles(e.target.files)}
             />
-            {file ? (
-              <div className="flex items-center justify-center gap-3 flex-wrap">
-                <FileCode2 className="w-8 h-8 text-cyan-600" />
-                <div className="text-left">
-                  <p className="text-sm font-semibold text-gray-800 break-all">{file.name}</p>
-                  <p className="text-xs text-gray-500">{formatSize(file.size)}</p>
-                </div>
-                <Button variant="outline" size="sm" onClick={clearFile} title="파일 빼기">
-                  <X className="w-4 h-4" />
-                </Button>
-              </div>
-            ) : (
-              <>
-                <Upload className="w-10 h-10 mx-auto mb-3 text-gray-400" />
-                <p className="text-sm text-gray-600 mb-3">HTML 파일을 여기로 끌어 놓거나 선택하세요</p>
-                <Button variant="outline" size="sm" onClick={() => inputRef.current?.click()}>
-                  파일 선택
-                </Button>
-              </>
-            )}
+            <Upload className="w-10 h-10 mx-auto mb-3 text-gray-400" />
+            <p className="text-sm text-gray-600">HTML 파일을 여기로 끌어 놓거나 클릭해서 선택하세요</p>
+            <p className="text-xs text-gray-500 mt-1">여러 개 한번에 가능 · 파일 하나가 자료 하나 · 최대 {formatSize(MAX_HTML_BYTES)}</p>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div>
-              <label className="block text-sm text-gray-600 mb-1">제목 (사이트 목록에 표시)</label>
-              <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="파일을 고르면 HTML 제목으로 자동 입력" />
-            </div>
-            <div>
-              <label className="block text-sm text-gray-600 mb-1">설명 (선택)</label>
-              <Input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="예: Part 5 홀수 · Part 6 전체" />
-            </div>
+          <PendingFileList files={files} onChange={setFiles} disabled={saving} onPreview={play} />
+
+          <div>
+            <label className="block text-sm text-gray-600 mb-1">설명 (선택, 이번에 올리는 자료 모두에 적용)</label>
+            <Input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="예: Part 5 홀수 · Part 6 전체" />
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-2">
-            <Button
-              variant="outline"
-              className="sm:flex-1"
-              disabled={!fileDataUrl}
-              onClick={() =>
-                fileDataUrl &&
-                play({ title: title || file?.name, uploadData: { fileName: file?.name, fileType: "text/html", fileData: fileDataUrl } })
-              }
-            >
-              <Play className="w-4 h-4 mr-2" />
-              미리 실행 (업로드 전 확인)
-            </Button>
-            <Button
-              className="sm:flex-1"
-              disabled={saving || storageMissing || storage === "checking"}
-              onClick={handleUpload}
-              style={{ backgroundColor: "#00bcd4", color: "white" }}
-            >
-              <Upload className="w-4 h-4 mr-2" />
-              {saving ? "업로드 중…" : storageMissing ? "파일 저장소 설정 후 업로드 가능" : "보조자료로 업로드"}
-            </Button>
-          </div>
+          <Button
+            className="w-full"
+            disabled={saving || files.length === 0 || storageMissing || storage === "checking"}
+            onClick={handleUpload}
+            style={{ backgroundColor: "#00bcd4", color: "white" }}
+          >
+            <Upload className="w-4 h-4 mr-2" />
+            {saving ? progress || "업로드 중…" : storageMissing ? "파일 저장소 설정 후 업로드 가능" : files.length ? `보조자료 ${files.length}개 업로드` : "보조자료로 업로드"}
+          </Button>
         </CardContent>
       </Card>
 

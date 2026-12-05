@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { AlertTriangle, FileCode2, FileText, HardDriveUpload, Upload, X } from "lucide-react";
+import { AlertTriangle, HardDriveUpload, Upload } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -17,15 +17,13 @@ import {
   removeTeacherFiles,
   uploadTeacherFile,
 } from "../../utils/teacherFileStorage";
+import { PendingFileList, type PendingFile } from "./PendingFileList";
+import { InteractiveHtmlPlayer } from "../InteractiveHtmlPlayer";
 
 type SchoolType = "korean" | "international" | "certification";
 type StorageStatus = "ready" | "missing" | "unknown" | "checking";
 
-interface PickedFile {
-  file: File;
-  kind: "html" | "pdf";
-  title: string;
-}
+type PickedFile = PendingFile;
 
 interface LMSFileMaterialUploadProps {
   /** 카드 제목 */
@@ -61,6 +59,7 @@ export default function LMSFileMaterialUpload({ heading, hint, defaultContentTyp
   const [dragOver, setDragOver] = useState(false);
   const [saving, setSaving] = useState(false);
   const [progress, setProgress] = useState("");
+  const [playing, setPlaying] = useState<any>(null);
   const [htmlStorage, setHtmlStorage] = useState<StorageStatus>("checking");
   const [pdfStorage, setPdfStorage] = useState<StorageStatus>("checking");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -81,6 +80,7 @@ export default function LMSFileMaterialUpload({ heading, hint, defaultContentTyp
     if (!list) return;
     const next: PickedFile[] = [];
     for (const f of Array.from(list)) {
+      if (files.some((p) => p.file.name === f.name && p.file.size === f.size && p.file.lastModified === f.lastModified)) continue; // 같은 파일 두 번
       if (isHtmlFile({ fileName: f.name, fileType: f.type })) {
         if (f.size > MAX_HTML_BYTES) {
           toast.error(`${f.name}: HTML 은 ${formatSize(MAX_HTML_BYTES)} 이하만 올릴 수 있습니다 (${formatSize(f.size)}).`);
@@ -269,28 +269,13 @@ export default function LMSFileMaterialUpload({ heading, hint, defaultContentTyp
           />
         </div>
 
-        {files.length > 0 && (
-          <div className="space-y-2">
-            {files.map((f, i) => (
-              <div key={`${f.file.name}-${i}`} className="flex items-center gap-2 rounded border p-2">
-                {f.kind === "html"
-                  ? <FileCode2 className="w-4 h-4 shrink-0 text-purple-600" />
-                  : <FileText className="w-4 h-4 shrink-0 text-red-600" />}
-                <Input
-                  value={f.title}
-                  onChange={(e) => setFiles((prev) => prev.map((p, j) => (j === i ? { ...p, title: e.target.value } : p)))}
-                  className="h-8 text-sm"
-                  placeholder="자료 제목"
-                />
-                <span className="shrink-0 text-xs text-gray-500">{f.kind.toUpperCase()} · {formatSize(f.file.size)}</span>
-                {missingFor(f.kind) && <span className="shrink-0 text-xs text-amber-700">저장소 없음</span>}
-                <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}>
-                  <X className="w-4 h-4" />
-                </Button>
-              </div>
-            ))}
-          </div>
-        )}
+        <PendingFileList
+          files={files}
+          onChange={setFiles}
+          disabled={saving}
+          onPreview={setPlaying}
+          warnFor={(f) => (missingFor(f.kind) ? "저장소 없음" : null)}
+        />
 
         <Button
           onClick={handleUpload}
@@ -302,6 +287,7 @@ export default function LMSFileMaterialUpload({ heading, hint, defaultContentTyp
           {saving ? progress || "올리는 중…" : `파일 ${files.length}개 업로드`}
         </Button>
       </CardContent>
+      {playing && <InteractiveHtmlPlayer material={playing} onClose={() => setPlaying(null)} />}
     </Card>
   );
 }
