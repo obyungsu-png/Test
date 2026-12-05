@@ -76,13 +76,27 @@ export function getFullscreenElement(): Element | null {
   return document.fullscreenElement ?? d.webkitFullscreenElement ?? null;
 }
 
+/**
+ * 휴대폰·태블릿(터치가 주 입력)인지.
+ * 이런 기기의 브라우저(안드로이드 크롬 등)는 전체화면 동안 두 손가락 확대를 막는다 →
+ * 자료를 두 손가락으로 확대할 수 있도록 전체화면을 쓰지 않고 화면 전체를 덮는 창으로만 연다.
+ */
+export function isTouchPrimary(): boolean {
+  try {
+    return window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  } catch {
+    return false;
+  }
+}
+
 export function canFullscreen(): boolean {
+  if (isTouchPrimary()) return false;
   const el = document.documentElement as any;
   return !!(el.requestFullscreen || el.webkitRequestFullscreen);
 }
 
 export function enterFullscreen(): void {
-  if (getFullscreenElement()) return;
+  if (getFullscreenElement() || !canFullscreen()) return;
   const el = document.documentElement as any;
   const request = el.requestFullscreen ?? el.webkitRequestFullscreen;
   try {

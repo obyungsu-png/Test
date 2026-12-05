@@ -575,7 +575,7 @@ ${(q.options||[]).map((o: string, j: number) => `<p>${String.fromCharCode(65+j)}
   };
 
   // 보조자료 START: HTML 자료를 사이트 안 전체화면에서 바로 실행
-  // (전체화면은 클릭 직후에만 허용되므로 여기서 바로 요청)
+  // (전체화면은 클릭 직후에만 허용되므로 여기서 바로 요청 · 휴대폰·태블릿은 두 손가락 확대를 위해 전체화면 없이 연다)
   const handleStartClick = (material: any) => {
     if (!isInteractiveMaterial(material)) {
       toast.info("이 보조자료는 아직 실행할 HTML 파일이 등록되지 않았습니다.");
