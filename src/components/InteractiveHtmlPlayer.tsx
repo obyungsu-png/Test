@@ -127,7 +127,7 @@ export function InteractiveHtmlPlayer({ material, onClose }: InteractiveHtmlPlay
         <h2 className="flex-1 min-w-0 truncate text-sm font-semibold text-gray-800" title={title}>
           {title}
         </h2>
-        {canFullscreen() && (
+        {(canFullscreen() || isFullscreen) && (
           <button
             onClick={toggleFullscreen}
             className={iconBtn}
