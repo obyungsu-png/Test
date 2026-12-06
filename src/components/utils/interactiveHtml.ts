@@ -32,6 +32,15 @@ export function isMockExamMaterial(material: any): boolean {
   return !!material && (material.contentType === MOCK_EXAM_TYPE || material.examTools === true);
 }
 
+/**
+ * PDF 저장 이름(확장자 없이) = 올린 HTML 파일 이름 — 예) "Unit10A_모의고사_Set1_중"
+ * 💾 필기 저장과 인쇄 창의 'PDF로 저장'이 같은 이름을 쓴다. 파일 이름이 없으면 자료 제목.
+ */
+export function materialPdfName(material: any): string {
+  const clean = (s: any) => String(s || "").replace(/\.(html?|pdf)$/i, "").replace(/\s*\(\d+\)$/, "").replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim();
+  return clean(material?.uploadData?.fileName) || clean(material?.title) || "AllMyExam";
+}
+
 /** 저장된 fileData(data URL 또는 일반 URL) → 실행용 HTML Blob */
 export async function loadHtmlBlob(fileData: string): Promise<Blob> {
   const res = await fetch(fileData);
