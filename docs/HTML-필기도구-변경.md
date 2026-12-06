@@ -1,6 +1,6 @@
 # HTML 자료 필기 도구 변경 안내
 
-펜 툴바와 오른쪽 학습 도구 탭의 크기, 펜 모드의 두 손가락 스크롤, 붙여넣기 글상자(툴바의 **T** 버튼), 문제별 필기, 한 페이지 자료의 펜 필기 저장, Part 탭(문제 번호 칸 정리), 자료 맨 끝(마지막 페이지의 마지막 글 뒤)의 필기 저장 칸, 변형 문제 보기 상자 고정, 모바일 화면(메뉴 한 줄 · 두 손가락 확대 · 제목 한 줄 · 세로 글씨 없애기), CMS HTML 다운로드를 고치거나 더했습니다.
+펜 툴바와 오른쪽 학습 도구 탭의 크기, 펜 모드의 두 손가락 스크롤, 붙여넣기 글상자(툴바의 **T** 버튼), 문제별 필기, 한 페이지 자료의 펜 필기 저장, Part 탭(문제 번호 칸 정리), 자료 맨 끝(마지막 페이지의 마지막 글 뒤)의 필기 저장 칸, 변형 문제 보기 상자 고정, 모바일 화면(메뉴 한 줄 · 두 손가락 확대 · 제목 한 줄 · 세로 글씨 없애기), 펜 툴바 버튼(맨 위 화살표 = 숨기기 · X = 끝내기), CMS HTML 다운로드를 고치거나 더했습니다.
 **사이트(START)와 CMS HTML 다운로드에는 자동으로 적용**됩니다. 저장소의 원본 파일은 그대로 두고, 열거나 다운로드할 때 최신 공통 도구를 넣습니다.
 아래 내용은 **파일 자체를 고칠 때** 쓰세요. 새 자료를 만들 때나, 사이트 밖에서 파일을 열 때도 똑같이 동작하게 하려면 필요합니다.
 
@@ -32,6 +32,7 @@
 | 오른쪽 위젯의 PDF 탭 | 오른쪽 학습 도구(`.fab`)에 PDF·필기 저장 탭이 남아 있으면 지움 — 필기 저장은 자료 맨 끝 칸 하나뿐 |
 | 변형 문제 보기 상자 | 인쇄용 `.ws .bank`와 페이지 풀이용 `.wsp .wsbank`를 모두 `position: sticky`로 바꿔 보기가 있는 문제 세트를 푸는 동안 메뉴 아래에 계속 표시. 고1뿐 아니라 같은 변형 문제 형식의 모든 HTML에 적용되며, 인쇄할 때는 원래 위치로 출력 |
 | 모의고사 시험지 (사이트에서 START) | 한국학교 '모의고사' 탭의 HTML 시험지(펜 도구가 없는 인쇄용 시험지)를 열면 오른쪽 아래에 보조자료와 같은 위젯 2개 — **✏️ 펜**(보조자료 펜과 같은 툴바·필기 저장·두 손가락 스크롤/확대) · **🖨️ PDF**(📄 순수 시험지 = 정답·해설 빼고 / 📝 시험지 + 정답·해설 → 인쇄, 인쇄 창에서 'PDF로 저장'). PC 는 그 자리에서 인쇄, 휴대폰·태블릿은 시험지만 담은 새 창에서 인쇄. 저장된 파일은 바꾸지 않음(사이트 코드 `src/components/utils/examTools.ts`). 위젯 탭·메뉴에 `data-keep` 이 있으면 7단계 코드가 지우지 않음 |
+| 펜 툴바 버튼 (PC·휴대폰 같음) | 맨 위 화살표를 **숨기기**(접기 모양 »)로: 도구상자만 숨기고 쓰던 펜·형광펜은 그대로(✏️ 펜 탭에 빨간 테두리, 휴대폰에서도 진하게). 맨 아래 **X는 필기 끝내기**: 펜·형광펜·지우개를 모두 끄고 닫아 기본 화면으로(써 둔 필기는 남음). 예전에는 X 로 닫아도 펜이 켜져 있어 스크롤하다 선이 그어졌음 |
 | CMS HTML 다운로드 | 일반 자료 다운로드, HTML 자료 관리, 콘텐츠 관리에서 다운로드하는 HTML에도 START와 같은 최신 공통 도구를 모두 적용. 저장소 원본은 바꾸지 않고 다운로드용 Blob을 만들어 저장 |
 | 닫기 버튼 (문제 이동형 자료) | 사이트 플레이어의 **닫기**는 **마지막 문제에서만** 보임. 문제 이동이 없는 자료는 지금처럼 항상 보임 |
 
@@ -1100,7 +1101,9 @@ h1.mfit-h1{white-space:normal}
 .mfit-hide{display:none!important}
 /* 오른쪽 학습 도구: 본문을 가리지 않게 반투명, 누르면(또는 켜진 도구는) 원래 색 */
 .fab>.tab{opacity:.45;transition:opacity .2s}
-.fab.mfit-on>.tab,.fab>.tab[aria-pressed=true],.fab>.tab.on,.fab>.tab:focus-visible{opacity:1}
+.fab.mfit-on>.tab,.fab>.tab[aria-pressed=true],.fab>.tab.on,.fab>.tab.live,.fab>.tab:focus-visible{opacity:1}
+/* 도구상자를 숨기고 펜·형광펜이 켜져 있으면(빨간 테두리) 흐리지 않게 */
+.fab>.tab.live{background:rgb(255 255 255/.94)}
 }
 </style>
 ```
@@ -1197,6 +1200,45 @@ setTimeout(run,600); setTimeout(run,1500);
 </script>
 ```
 
+### 11단계 — 펜 툴바 버튼: 맨 위 화살표 = 숨기기 · 맨 아래 X = 끝내기 (펜 툴바가 있는 모든 파일)
+
+펜 툴바(`id="pbar"`)에 '선택' 버튼(`data-tool="none"`)과 닫기 버튼(`id="pclose"`)이 있는 파일에 넣습니다. 펜 코드가 들어 있는 `<script>` 보다 **뒤**, `</body>` 바로 앞에 붙여 넣습니다. PC·휴대폰 모두 같게 동작합니다.
+
+- 맨 위 화살표(접기 모양 »): 도구상자만 숨깁니다. 펜·형광펜이 켜져 있었으면 계속 쓸 수 있고, 오른쪽 ✏️ 펜 탭에 빨간 테두리가 생깁니다. 아무 기능도 켜져 있지 않으면 그냥 닫힙니다.
+- 맨 아래 X: 필기 끝내기. 펜·형광펜·지우개를 모두 끄고 도구상자를 닫아 기본 화면으로 돌아갑니다. 써 둔 필기는 그대로 남습니다.
+- 원래 '선택' 버튼은 화면에서 숨기고 코드에서만 씁니다(붙여넣기 글상자가 그리기를 끌 때 누름).
+
+```html
+<script id="pentool-bar">
+(function(){
+/* pnbar v1 — 펜 툴바: 맨 위 화살표 = 도구상자 숨기기(쓰던 기능은 그대로) · 맨 아래 X = 필기 끝내기(기능 끄고 닫기) (AllMyExam) */
+function setup(){
+  var bar=document.getElementById("pbar"), sel=bar && bar.querySelector('[data-tool="none"]'), x=document.getElementById("pclose");
+  if(!bar || !sel || !x || document.getElementById("phide")) return true; /* 모양이 다른 툴바·이미 바꾼 것은 그대로 */
+  var hideFn=x.onclick, offFn=sel.onclick;
+  if(typeof hideFn!=="function" || typeof offFn!=="function") return false; /* 펜 코드가 아직 준비 전 → 조금 뒤 다시 */
+  var css=document.createElement("style"); css.id="pnbar-css";
+  css.textContent="#pbar>.pnbar-off{display:none!important}";
+  document.head.append(css);
+  var hide=document.createElement("button");
+  hide.type="button"; hide.className="pt"; hide.id="phide";
+  hide.title="도구상자 숨기기 (쓰던 펜·형광펜은 그대로)"; hide.setAttribute("aria-label","도구상자 숨기기");
+  hide.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 7l5 5-5 5"/><path d="M12 7l5 5-5 5"/></svg>';
+  bar.prepend(hide);
+  sel.classList.add("pnbar-off"); sel.setAttribute("aria-hidden","true"); sel.tabIndex=-1;
+  hide.onclick=function(e){ hideFn.call(x,e); };
+  x.title="필기 끝내기 (펜·형광펜 끄고 닫기)"; x.setAttribute("aria-label","필기 끝내기");
+  x.onclick=function(e){ if(e) e.stopPropagation(); offFn.call(sel,e); hideFn.call(x,e); };
+  return true;
+}
+if(!setup()){
+  var tries=0, t=setInterval(function(){ if(setup() || ++tries>40) clearInterval(t); },50);
+  window.addEventListener("load",function(){ setup(); });
+}
+})();
+</script>
+```
+
 ### (선택) 붙여넣기 버튼이 없는 파일에 새로 넣기
 
 펜 툴바(`id="pbar"`)와 본문 `<main>` 이 있는 파일이면 됩니다. `</body>` 바로 앞에 아래 두 가지를 순서대로 넣습니다.
@@ -1246,6 +1288,8 @@ body.pendraw .pnote{pointer-events:none}
 - [ ] (휴대폰) '※ … 누르면 …' 안내 줄이 보이지 않고, 오른쪽 학습 도구가 반투명했다가 누르면 원래 색이 된다
 - [ ] 오른쪽 위젯에 PDF·필기 저장 탭이 없다
 - [ ] (휴대폰) 사이트에서 START 를 눌러도 전체화면이 되지 않고, 두 손가락으로 벌리면 확대된다. 펜 모드에서도 벌리면 확대되고(안드로이드), 나란히 움직이면 스크롤된다
+- [ ] 펜 툴바 맨 위가 접기 모양(»)이고, 누르면 도구상자만 사라지고 펜으로 계속 쓸 수 있다. ✏️ 펜 탭에 빨간 테두리가 보인다(휴대폰에서도 진하게)
+- [ ] 맨 아래 **X** 를 누르면 도구상자가 사라지고 펜·형광펜이 꺼져서, 한 손가락으로 스크롤해도 선이 그어지지 않는다. 써 둔 필기는 남아 있다
 - [ ] **필기 저장**을 누르면 '파일 이름.pdf' 로 저장되며 펜 선·붙여 넣은 글이 함께 나온다
 
 - [ ] (변형 문제) 보기가 있는 세트에서 문제와 선택지를 스크롤할 때도 보기 상자가 메뉴 아래에 남아 있다
@@ -1262,4 +1306,6 @@ body.pendraw .pnote{pointer-events:none}
   - 7단계: 파일에 기존 PDF 스크립트(`pnpdf v1`~`pnpdf v4`)가 있으면 `pnpdf v5`로 교체하고, 저장 이름은 올린 파일 이름으로 알려 줌. 필기 도구가 없는 파일에도 넣음
   - 8단계: `class="ws"`인 변형 문제에만 적용하며, 기존 `id="variant-bank-sticky"` 스타일은 최신 고정 규칙으로 교체함
   - 9단계: 메뉴 줄(`bar-in`)이나 펜(`#ink`)이 있는 파일에만 넣으며, 기존 `id="mobile-view"` 스타일은 최신 코드로 교체함
+  - 10단계: 기존 `id="mobile-fit"` 스타일·스크립트는 최신 코드로 교체함
+  - 11단계: 펜 툴바에 '선택' 버튼과 X 버튼이 있는 파일에만 넣으며, 기존 `id="pentool-bar"` 스크립트는 최신 코드로 교체함
 - 이 안내의 코드는 사이트 코드 `src/components/utils/htmlPenTools.ts` 와 같습니다.
