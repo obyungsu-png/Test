@@ -8,13 +8,15 @@
 //   · PDF: 📄 순수 시험지(정답·해설 빼고) / 📝 시험지 + 정답·해설 — 인쇄 창에서 'PDF로 저장' 하면 파일로 받음.
 //         PC 는 그 자리에서 인쇄, 휴대폰·태블릿은 시험지만 담은 새 창을 열어 인쇄(자료 창 안에서 인쇄하면
 //         사이트 화면 전체가 인쇄되는 브라우저가 있음).
+//   · SGR: 맨 위 탭 → 👩‍🏫 Teachers → 비밀번호를 넣은 사람만 보기 번호를 눌러 정답·오답을 확인(해설도 보임).
+//         정답은 시험지 뒤 정답표(.key 의 표)에서 읽음. 비밀번호는 글자 그대로 넣지 않고 해시값만 넣는다.
 // 자료에 펜 도구(#pbar · #ink · 오른쪽 위젯)가 이미 있으면 넣지 않는다.
 
 export const EXAM_TOOLS_STYLE_ID = "pnexam-css";
 export const EXAM_TOOLS_SCRIPT_ID = "pnexam-js";
 
 export const EXAM_TOOLS_CSS = [
-  "/* pnexam v1 — 모의고사 시험지: 오른쪽 위젯(✏️ 펜 · 🖨️ PDF) (AllMyExam) */",
+  "/* pnexam v2 — 모의고사 시험지: 오른쪽 위젯(🔑 SGR · ✏️ 펜 · 🖨️ PDF) (AllMyExam) */",
   "#ink{position:fixed;left:0;top:0;z-index:5;pointer-events:none;touch-action:none}",
   "body.pendraw #ink{pointer-events:auto;cursor:crosshair}",
   ".fab{position:fixed;right:14px;bottom:14px;z-index:30;display:grid;gap:8px;transform-origin:100% 100%}",
@@ -57,9 +59,30 @@ export const EXAM_TOOLS_CSS = [
   ".pnx-pdf .pnx-pi b{font-size:.9rem;font-weight:700;color:#fff}",
   ".pnx-pdf .pnx-pi small{font-size:.72rem;color:#aeb3bd}",
   ".pnx-pdf .pnx-pi[disabled]{opacity:.45;cursor:default}",
+  "/* SGR · Teachers: 정답 확인 */",
+  ".fab .tab.sgr-on{opacity:1;box-shadow:inset 0 0 0 2px #16a34a;color:#15803d}",
+  ".pnx-sgr input{all:unset;box-sizing:border-box;width:100%;padding:8px 10px;border-radius:9px;background:#fff;color:#111;font:500 .9rem/1.3 system-ui,sans-serif}",
+  ".pnx-sgr .pnx-err{margin:0;color:#fca5a5;font-size:.76rem}",
+  ".pnx-sgr .ppbtn.pri{background:#16a34a;color:#fff}",
+  ".pnx-sgr .ppbtn.pri:hover{background:#15803d}",
+  ".pnx-sgr [hidden]{display:none!important}",
+  ".pnx-sgr .pnx-pi{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;padding:9px 11px;border-radius:10px;background:rgb(255 255 255/.1);text-align:left}",
+  ".pnx-sgr .pnx-pi:hover{background:rgb(255 255 255/.2)}",
+  ".pnx-sgr .pnx-pi b{font-size:.9rem;font-weight:700;color:#fff}",
+  ".pnx-sgr .pnx-pi small{font-size:.72rem;color:#aeb3bd}",
+  "body.pnx-t .op li{cursor:pointer;border-radius:5px}",
+  "body.pnx-t .op li:hover{background:rgb(22 163 74/.08)}",
+  "body.pnx-t .op.nums li{padding:0 4px}",
+  ".op li.pnx-ok{background:#dcfce7!important;box-shadow:inset 0 0 0 2px #16a34a;font-weight:700}",
+  ".op li.pnx-no{background:#fee2e2!important;color:#b91c1c;text-decoration:line-through}",
+  ".pnx-exp{margin:4px 0 2px;padding:6px 8px;border-left:3px solid #16a34a;background:#f0fdf4;font:400 9.5pt/1.5 'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#14532d}",
+  ".pnx-exp b{color:#15803d}",
+  ".pnx-show{all:unset;cursor:pointer;display:inline-block;margin:2px 0;padding:2px 8px;border-radius:6px;background:#16a34a;color:#fff;font:700 9pt/1.4 system-ui,sans-serif}",
+  "body:not(.pnx-t) .pnx-show,body:not(.pnx-t) .pnx-exp{display:none}",
   "/* 인쇄: 위젯·펜 선은 빼고, '순수 시험지'면 정답·해설도 뺌 */",
   "@media print{",
-  "#tabs,.fab,#ink{display:none!important}",
+  "#tabs,.fab,#ink,.pnx-exp,.pnx-show{display:none!important}",
+  ".op li.pnx-ok,.op li.pnx-no{background:none!important;box-shadow:none!important;color:inherit!important;text-decoration:none!important;font-weight:inherit!important}",
   "body.pnx-plain .pnx-ans{display:none!important}",
   "body.pnx-plain .pnx-cut{break-after:auto!important;page-break-after:auto!important}",
   "}",
@@ -75,6 +98,7 @@ const ICON = {
 };
 
 export const EXAM_TOOLS_HTML = `<nav class="fab" id="tabs" aria-label="시험지 도구">
+  <button class="tab" data-t="sgr" data-keep="1" aria-pressed="false" aria-haspopup="menu" aria-controls="pnxsgr" type="button" title="SGR · Teachers 정답 확인"><span class="ic">🔑</span>SGR</button>
   <button class="tab" data-t="pen" aria-pressed="false" type="button" title="펜으로 필기"><span class="ic">✏️</span>펜</button>
   <button class="tab" data-t="pdf" data-keep="1" aria-pressed="false" aria-haspopup="menu" aria-controls="pnxpdf" type="button" title="시험지 PDF · 인쇄"><span class="ic">🖨️</span>PDF</button>
   <div class="pbar2" id="pbar" hidden role="toolbar" aria-label="필기 도구">
@@ -95,14 +119,39 @@ export const EXAM_TOOLS_HTML = `<nav class="fab" id="tabs" aria-label="시험지
     <button class="pnx-pi" type="button" role="menuitem" data-print="all"><b>📝 시험지 + 정답·해설</b><small>문제 뒤에 정답·해설까지</small></button>
     <p class="pphint">인쇄 창에서 ‘PDF로 저장’을 고르면 PDF 파일로 받을 수 있어요. 펜 필기는 들어가지 않아요.</p>
   </div>
+  <div class="ppop pnx-sgr" id="pnxsgr" data-keep="1" hidden aria-label="SGR">
+    <div class="pph">SGR</div>
+    <div data-v="lock" style="display:grid;gap:8px">
+      <button class="pnx-pi" type="button" data-act="teach"><b>👩‍🏫 Teachers</b><small>비밀번호를 넣으면 보기를 눌러 정답 확인</small></button>
+      <form data-v="pw" hidden style="display:grid;gap:8px">
+        <input type="password" autocomplete="off" placeholder="비밀번호" aria-label="비밀번호">
+        <p class="pnx-err" hidden>비밀번호가 맞지 않아요.</p>
+        <button class="ppbtn pri" type="submit">확인</button>
+      </form>
+    </div>
+    <div data-v="on" hidden style="display:grid;gap:8px">
+      <p class="pphint">✅ Teachers 켜짐 — 문제의 보기(①~⑤)를 누르면 정답·오답과 해설이 보여요. 서술형은 ‘정답 보기’를 누르세요.</p>
+      <button class="ppbtn" type="button" data-act="clear">표시 모두 지우기</button>
+      <button class="ppbtn" type="button" data-act="off">Teachers 끄기</button>
+    </div>
+  </div>
 </nav>`;
 
 // 펜 부분은 보조자료 HTML 의 펜 코드와 같은 모양으로 둔다 (htmlPenTools 의 3)·5) 가 이 줄들을 찾아 고침):
 //   let strokes=[], curS=null, dpr=1, undoS=[], redoS=[], erasing=false, erased=false;
 //   if(lastY!==null) window.scrollBy(0,lastY-a); lastY=a;
 //   if(Object.keys(touches).length<2) lastY=null;
+/** Teachers 비밀번호 — 스크립트에는 이 해시값만 넣는다 (시험지 스크립트의 sgrHash 와 같은 계산) */
+const SGR_PASSWORD = "sw21qa00";
+export function sgrHash(t: string): number {
+  let h = 5381;
+  for (let i = 0; i < t.length; i++) h = (Math.imul(h, 33) ^ t.charCodeAt(i)) >>> 0;
+  return h;
+}
+const SGR_HASH = sgrHash(SGR_PASSWORD);
+
 export const EXAM_TOOLS_SCRIPT = String.raw`(function(){
-/* pnexam v1 — 모의고사 시험지 도구: 펜(보조자료 HTML 펜과 같은 동작) · 시험지 PDF/인쇄 (AllMyExam) */
+/* pnexam v2 — 모의고사 시험지 도구: SGR(Teachers 정답 확인) · 펜(보조자료 HTML 펜과 같은 동작) · 시험지 PDF/인쇄 (AllMyExam) */
 if(window.__pnExam || !document.getElementById("tabs")) return; window.__pnExam=1;
 const $=id=>document.getElementById(id);
 
@@ -225,7 +274,7 @@ size();
 const ICO={pen:'<svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>',
   marker:'<svg viewBox="0 0 24 24"><path d="M9 15l-1-1 8-8 3 3-8 8z"/><path d="M8 14l-3 3 2 2 3-3"/><path d="M4 21h9" stroke-width="3" opacity=".6"/></svg>'};
 function setTool(t){ tool=t; setPen(t==="draw"||t==="eraser"); pbUI(); }
-function openBar(){ closePdf(); barOpen=true; $("pbar").hidden=false; setTool(tool==="none" ? "draw" : tool); }
+function openBar(){ closePdf(); closeSgr(); barOpen=true; $("pbar").hidden=false; setTool(tool==="none" ? "draw" : tool); }
 function closeBar(){ barOpen=false; closePop(); $("pbar").hidden=true; pbUI(); }
 function closePop(){ popKind=null; const p=$("ppop"); if(p){ p.hidden=true; p.innerHTML=""; } }
 function openPop(kind){
@@ -280,7 +329,7 @@ penReady=true; pbUI();
 
 /* ===== 시험지 PDF · 인쇄: 순수 시험지 / 시험지 + 정답·해설 ===== */
 const pdfTab=document.querySelector('#tabs .tab[data-t="pdf"]'), menu=$("pnxpdf");
-function openPdf(){ if(barOpen) closeBar(); menu.hidden=false; pdfTab.setAttribute("aria-pressed","true"); syncMenu(); }
+function openPdf(){ if(barOpen) closeBar(); closeSgr(); menu.hidden=false; pdfTab.setAttribute("aria-pressed","true"); syncMenu(); }
 function closePdf(){ if(!menu) return; menu.hidden=true; if(pdfTab) pdfTab.setAttribute("aria-pressed","false"); }
 pdfTab.addEventListener("click",e=>{ e.stopPropagation(); menu.hidden ? openPdf() : closePdf(); });
 menu.addEventListener("click",e=>e.stopPropagation());
@@ -359,6 +408,101 @@ menu.querySelectorAll("[data-print]").forEach(b=>b.addEventListener("click",e=>{
   const title=baseName()+(kind==="all" ? " (정답·해설 포함)" : "");
   if(!(touchFirst() && printNew(kind,title))) printHere(kind,title);
 }));
+
+/* ===== SGR · Teachers: 비밀번호를 넣은 사람만 보기를 눌러 정답 확인 ===== */
+const SGR_KEY="pnx-sgr-teacher", SGR_H=${SGR_HASH};
+function sgrHash(t){ let h=5381; for(let i=0;i<t.length;i++) h=(Math.imul(h,33)^t.charCodeAt(i))>>>0; return h; }
+const sgrTab=document.querySelector('#tabs .tab[data-t="sgr"]'), sgrMenu=$("pnxsgr");
+const sgrForm=sgrMenu.querySelector('[data-v="pw"]'), sgrIn=sgrForm.querySelector("input"), sgrErr=sgrForm.querySelector(".pnx-err");
+let teacher=false;
+try{ teacher=localStorage.getItem(SGR_KEY)===String(SGR_H); }catch(e){}
+function closeSgr(){ if(!sgrMenu) return; sgrMenu.hidden=true; if(sgrTab) sgrTab.setAttribute("aria-pressed","false"); }
+function sgrUI(){
+  sgrMenu.querySelector('[data-v="lock"]').hidden=teacher;
+  sgrMenu.querySelector('[data-v="on"]').hidden=!teacher;
+  document.body.classList.toggle("pnx-t",teacher);
+  sgrTab.classList.toggle("sgr-on",teacher);
+  sgrTab.title = teacher ? "SGR · Teachers 켜짐 (보기를 누르면 정답 확인)" : "SGR · Teachers 정답 확인";
+}
+function openSgr(){ if(barOpen) closeBar(); closePdf(); sgrForm.hidden=true; sgrErr.hidden=true; sgrMenu.hidden=false; sgrTab.setAttribute("aria-pressed","true"); sgrUI(); }
+sgrTab.addEventListener("click",e=>{ e.stopPropagation(); sgrMenu.hidden ? openSgr() : closeSgr(); });
+sgrMenu.addEventListener("click",e=>e.stopPropagation());
+document.addEventListener("click",e=>{ if(!sgrMenu.hidden && !e.target.closest("#tabs")) closeSgr(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !sgrMenu.hidden) closeSgr(); });
+sgrMenu.querySelector('[data-act="teach"]').addEventListener("click",()=>{ sgrForm.hidden=false; sgrErr.hidden=true; sgrIn.value=""; sgrIn.focus(); });
+sgrForm.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(sgrHash(sgrIn.value.trim())!==SGR_H){ sgrErr.hidden=false; sgrIn.select(); return; }
+  teacher=true; sgrIn.value=""; try{ localStorage.setItem(SGR_KEY,String(SGR_H)); }catch(e){}
+  sgrUI(); closeSgr();
+});
+function sgrClear(){
+  document.querySelectorAll(".pnx-ok,.pnx-no").forEach(el=>el.classList.remove("pnx-ok","pnx-no"));
+  document.querySelectorAll(".pnx-exp").forEach(el=>el.remove());
+}
+sgrMenu.querySelector('[data-act="clear"]').addEventListener("click",()=>{ sgrClear(); closeSgr(); });
+sgrMenu.querySelector('[data-act="off"]').addEventListener("click",()=>{
+  teacher=false; try{ localStorage.removeItem(SGR_KEY); }catch(e){}
+  sgrClear(); sgrUI(); closeSgr();
+});
+
+/* 정답표 읽기: 시험지 뒤에 오는 .key 의 표(번호 줄 · 정답 줄)와 해설(<p><b>번호. ③</b> …) */
+const CIRC="①②③④⑤⑥⑦⑧⑨⑩";
+function ansNum(t){ t=(t||"").trim(); const c=CIRC.indexOf(t.charAt(0)); if(c>=0) return c+1; const m=t.match(/^\(?([1-9])\)?$/); return m ? +m[1] : 0; }
+function numOf(el){ const b=el && el.querySelector("b"); const m=b && (b.textContent||"").match(/^\s*(\d+)\s*\./); return m ? +m[1] : 0; }
+function readKey(key){
+  const ans={}, exp={};
+  key.querySelectorAll("table").forEach(tb=>{
+    const rows=[].slice.call(tb.rows);
+    for(let r=0;r+1<rows.length;r+=2){
+      const ns=[].slice.call(rows[r].cells), as=[].slice.call(rows[r+1].cells);
+      ns.forEach((c,i)=>{ const n=parseInt(c.textContent,10); if(n && as[i]) ans[n]=as[i].textContent.trim(); });
+    }
+  });
+  key.querySelectorAll("p").forEach(p=>{ const n=numOf(p); if(n) exp[n]=p; });
+  return {ans,exp};
+}
+/* 문제가 든 시험지 묶음(body 바로 아래) 다음에 나오는 첫 정답표 — 없으면 문서의 첫 정답표 */
+const KEYSEL=".key,.answer-key,.answerkey,.anskey,.ans-key,[data-answer-key]", keyOf=new Map();
+function keyFor(q){
+  let sec=q; while(sec.parentElement && sec.parentElement!==document.body) sec=sec.parentElement;
+  let k=null;
+  for(let s=sec.nextElementSibling;s && !k;s=s.nextElementSibling) k=s.matches(KEYSEL) ? s : s.querySelector(KEYSEL);
+  if(!k) k=document.querySelector(KEYSEL);
+  if(!k) return null;
+  if(!keyOf.has(k)) keyOf.set(k,readKey(k));
+  return keyOf.get(k);
+}
+function showExp(q,data,n,after){
+  const old=q.querySelector(".pnx-exp"); if(old) old.remove();
+  const box=document.createElement("div"); box.className="pnx-exp";
+  const p=data.exp[n];
+  if(p) box.innerHTML=p.innerHTML; else { const b=document.createElement("b"); b.textContent=n+". "+(data.ans[n]||""); box.append(b); }
+  after.after(box);
+}
+document.addEventListener("click",e=>{
+  if(!teacher || document.body.classList.contains("pendraw")) return;
+  const li=e.target.closest(".op li"); if(!li || li.closest("#tabs")) return;
+  const ol=li.parentElement, q=li.closest(".q") || ol.parentElement, n=numOf(q.querySelector(".st")||q), data=keyFor(q);
+  if(!n || !data || !data.ans[n]) return;
+  const right=ansNum(data.ans[n]); if(!right) return;
+  const lis=[].slice.call(ol.children), pick=lis.indexOf(li)+1;
+  if(pick===right){ lis.forEach(x=>x.classList.remove("pnx-no")); li.classList.add("pnx-ok"); showExp(q,data,n,ol); }
+  else li.classList.toggle("pnx-no");
+});
+/* 서술형(보기 없는 문제): Teachers 일 때만 보이는 '정답 보기' 버튼 */
+document.querySelectorAll(".q").forEach(q=>{
+  if(q.querySelector(".op") || q.closest("#tabs")) return;
+  const st=q.querySelector(".st"), n=numOf(st||q); if(!n) return;
+  const btn=document.createElement("button"); btn.type="button"; btn.className="pnx-show"; btn.textContent="정답 보기";
+  btn.addEventListener("click",e=>{
+    e.stopPropagation();
+    const old=q.querySelector(".pnx-exp"); if(old){ old.remove(); return; }
+    const data=keyFor(q); if(data) showExp(q,data,n,btn);
+  });
+  if(st) st.after(btn); else q.append(btn);
+});
+sgrUI();
 })();`;
 
 /** 자료에 이미 펜 도구(펜 툴바 · 펜 캔버스 · 오른쪽 위젯)가 있는지 */
