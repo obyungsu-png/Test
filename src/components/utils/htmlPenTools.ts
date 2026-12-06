@@ -24,6 +24,8 @@
 // 11) 모의고사 시험지(START 할 때 examTools): 펜 도구가 없는 시험지에 오른쪽 위젯(✏️ 펜 · 🖨️ PDF) — examTools.ts
 //     PDF 는 순수 시험지(정답·해설 빼고) / 시험지 + 정답·해설 을 인쇄(인쇄 창에서 PDF로 저장)
 // 12) 펜을 처음 켜면 선 두께가 가장 가는 것(보통 2)으로 바로 그려짐 — 예전 기본값은 '보통'(4)
+// 13) 휴대폰용 '@media (max-width:…)' 규칙은 화면에서만 — 인쇄·PDF 는 항상 PC 모양
+//     (A4 인쇄 폭이 약 700px 이라 머리글이 세로로 쌓이고 2단 문제가 1단이 되던 문제)
 //
 // 파일 자체를 고칠 때 쓰는 안내: docs/HTML-필기도구-변경.md (이 파일의 코드와 같은 내용)
 
@@ -43,7 +45,17 @@ export function upgradeHtmlTools(html: string, opts: HtmlToolOptions = {}): stri
   // 모의고사 위젯을 먼저 넣어야 아래 공통 개선(툴바 크기·필기 저장·두 손가락 스크롤 등)이 그 펜에도 적용됨
   const base = opts.examTools ? addExamTools(html) : html;
   const withVariantBank = addMobileFit(addMobileViewStyle(addVariantBankStyle(upgradePasteNoteTool(base))));
-  return addPdfTool(addPartTabs(addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(setThinPenDefault(withVariantBank)))))), opts);
+  return screenOnlyNarrowMedia(addPdfTool(addPartTabs(addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(setThinPenDefault(withVariantBank)))))), opts));
+}
+
+// ── 13) 좁은 화면(휴대폰) 모양은 화면에서만 — 인쇄·PDF 는 항상 PC 모양 ─────────────────
+// A4 인쇄 칸은 폭이 약 700px 이라 '@media (max-width:760px)' 같은 휴대폰용 규칙이 인쇄 때도 켜져
+// 머리글이 세로로 쌓이고 2단 문제가 1단이 되었다. <style> 안의 '@media (max-width:…)' 를
+// '@media screen and (max-width:…)' 로 바꿔 휴대폰 화면은 그대로, 인쇄·PDF 는 PC 모양으로.
+const NARROW_MEDIA = /@media\s*(\(\s*max-width\s*:[^{,]*)\{/gi;
+export function screenOnlyNarrowMedia(html: string): string {
+  return html.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (_all, open: string, css: string, close: string) =>
+    open + css.replace(NARROW_MEDIA, (_m, q: string) => `@media screen and ${q}{`) + close);
 }
 
 // ── 12) 펜 기본 선 두께 = 가장 가는 것 ──────────────────────────────────────
