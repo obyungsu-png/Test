@@ -23,8 +23,7 @@
 //    사이트에서는 저장 키가 열 때마다 바뀌어 다시 열면 붙여 넣은 글이 사라졌다.
 // 11) 모의고사 시험지(START 할 때 examTools): 펜 도구가 없는 시험지에 오른쪽 위젯(✏️ 펜 · 🖨️ PDF) — examTools.ts
 //     PDF 는 순수 시험지(정답·해설 빼고) / 시험지 + 정답·해설 을 인쇄(인쇄 창에서 PDF로 저장)
-// 12) 펜 툴바 버튼(PC·휴대폰 같음): 맨 위 화살표 = 도구상자 숨기기(쓰던 펜·형광펜은 그대로),
-//     맨 아래 X = 필기 끝내기(펜·형광펜·지우개 끄고 닫기 → 기본 화면). 휴대폰에서 '펜 켜짐' 표시(빨간 테두리)도 진하게
+// 12) 펜을 처음 켜면 선 두께가 가장 가는 것(보통 2)으로 바로 그려짐 — 예전 기본값은 '보통'(4)
 //
 // 파일 자체를 고칠 때 쓰는 안내: docs/HTML-필기도구-변경.md (이 파일의 코드와 같은 내용)
 
@@ -44,7 +43,22 @@ export function upgradeHtmlTools(html: string, opts: HtmlToolOptions = {}): stri
   // 모의고사 위젯을 먼저 넣어야 아래 공통 개선(툴바 크기·필기 저장·두 손가락 스크롤 등)이 그 펜에도 적용됨
   const base = opts.examTools ? addExamTools(html) : html;
   const withVariantBank = addMobileFit(addMobileViewStyle(addVariantBankStyle(upgradePasteNoteTool(base))));
-  return addPdfTool(addPenBarButtons(addPartTabs(addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(withVariantBank)))))), opts);
+  return addPdfTool(addPartTabs(addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(setThinPenDefault(withVariantBank)))))), opts);
+}
+
+// ── 12) 펜 기본 선 두께 = 가장 가는 것 ──────────────────────────────────────
+// 자료의 펜 코드: let penOn=false, pc="#D32F2F", pw=4, … / PWID=[[2,"가늘게"],[4,"보통"],[8,"굵게"]]
+// 처음 값 pw 를 PWID 의 가장 작은 두께로 바꿔, 펜을 누르면 바로 가는 선으로 그려지게 한다.
+// (잠깐 쓰였던 펜 툴바 버튼 스크립트 id="pentool-bar" 가 든 파일이면 빼서 원래 화살표·X 동작으로 되돌림)
+const PEN_BAR_SCRIPT_PATTERN = /<script\s+id=["']pentool-bar["'][^>]*>[\s\S]*?<\/script>\s*/gi;
+export function setThinPenDefault(html: string): string {
+  const out = html.replace(PEN_BAR_SCRIPT_PATTERN, "");
+  const list = out.match(/\bPWID\s*=\s*\[((?:\s*\[\s*[\d.]+\s*,[^\]]*\]\s*,?)+)\]/);
+  if (!list) return out;
+  const widths = [...list[1].matchAll(/\[\s*([\d.]+)\s*,/g)].map((m) => Number(m[1])).filter((n) => n > 0);
+  if (!widths.length) return out;
+  const thin = String(Math.min(...widths));
+  return out.replace(/(\bpc\s*=\s*["'][^"']*["']\s*,\s*pw\s*=\s*)[\d.]+/, (_, head: string) => head + thin);
 }
 
 // ── 1) 펜 툴바·펜 설정 창·오른쪽 학습 도구 탭 작게 ─────────────────────────
@@ -124,9 +138,7 @@ export const MOBILE_FIT_CSS = [
   ".mfit-hide{display:none!important}",
   "/* 오른쪽 학습 도구: 본문을 가리지 않게 반투명, 누르면(또는 켜진 도구는) 원래 색 */",
   ".fab>.tab{opacity:.45;transition:opacity .2s}",
-  ".fab.mfit-on>.tab,.fab>.tab[aria-pressed=true],.fab>.tab.on,.fab>.tab.live,.fab>.tab:focus-visible{opacity:1}",
-  "/* 도구상자를 숨기고 펜·형광펜이 켜져 있으면(빨간 테두리) 흐리지 않게 */",
-  ".fab>.tab.live{background:rgb(255 255 255/.94)}",
+  ".fab.mfit-on>.tab,.fab>.tab[aria-pressed=true],.fab>.tab.on,.fab>.tab:focus-visible{opacity:1}",
   "}",
 ].join("\n");
 export const MOBILE_FIT_SCRIPT = String.raw`(function(){
@@ -596,52 +608,6 @@ export function addPartTabs(html: string): string {
   const gls = new Set([...html.matchAll(/["']?\bgl["']?\s*:\s*["'](P\d+)["']/g)].map((m) => m[1]));
   if (gls.size < 2) return html;
   const tag = `<script id="${PART_TABS_SCRIPT_ID}">\n${PART_TABS_SCRIPT}\n</script>\n`;
-  const end = html.toLowerCase().lastIndexOf("</body>");
-  return end >= 0 ? html.slice(0, end) + tag + html.slice(end) : html + tag;
-}
-
-// ── 12) 펜 툴바 버튼: 화살표 = 숨기기, X = 끝내기 ─────────────────────────────
-// 예전: 맨 위 화살표('선택')는 펜만 끄고 도구상자는 남김, 맨 아래 X 는 도구상자만 닫고 펜은 켜 둠
-//  → X 로 닫은 뒤 펜이 꺼진 줄 알고 스크롤하면 선이 그어졌다.
-// 이제(PC·휴대폰 같음):
-//  · 맨 위 화살표(접기 모양) = 도구상자만 숨김. 펜·형광펜이 켜져 있었으면 계속 쓸 수 있음(✏️ 펜 탭에 빨간 테두리)
-//  · 맨 아래 X = 필기 끝내기. 펜·형광펜·지우개를 모두 끄고 닫음 → 기본 화면 (써 둔 필기는 그대로)
-// 자료의 펜 코드는 그대로 두고 버튼이 하는 일만 바꾼다. 원래 '선택' 버튼은 숨겨 두고
-// 코드에서만 씀(붙여넣기 글상자가 그리기를 끌 때 이 버튼을 누름).
-export const PEN_BAR_SCRIPT_ID = "pentool-bar";
-export const PEN_BAR_SCRIPT = String.raw`(function(){
-/* pnbar v1 — 펜 툴바: 맨 위 화살표 = 도구상자 숨기기(쓰던 기능은 그대로) · 맨 아래 X = 필기 끝내기(기능 끄고 닫기) (AllMyExam) */
-function setup(){
-  var bar=document.getElementById("pbar"), sel=bar && bar.querySelector('[data-tool="none"]'), x=document.getElementById("pclose");
-  if(!bar || !sel || !x || document.getElementById("phide")) return true; /* 모양이 다른 툴바·이미 바꾼 것은 그대로 */
-  var hideFn=x.onclick, offFn=sel.onclick;
-  if(typeof hideFn!=="function" || typeof offFn!=="function") return false; /* 펜 코드가 아직 준비 전 → 조금 뒤 다시 */
-  var css=document.createElement("style"); css.id="pnbar-css";
-  css.textContent="#pbar>.pnbar-off{display:none!important}";
-  document.head.append(css);
-  var hide=document.createElement("button");
-  hide.type="button"; hide.className="pt"; hide.id="phide";
-  hide.title="도구상자 숨기기 (쓰던 펜·형광펜은 그대로)"; hide.setAttribute("aria-label","도구상자 숨기기");
-  hide.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 7l5 5-5 5"/><path d="M12 7l5 5-5 5"/></svg>';
-  bar.prepend(hide);
-  sel.classList.add("pnbar-off"); sel.setAttribute("aria-hidden","true"); sel.tabIndex=-1;
-  hide.onclick=function(e){ hideFn.call(x,e); };
-  x.title="필기 끝내기 (펜·형광펜 끄고 닫기)"; x.setAttribute("aria-label","필기 끝내기");
-  x.onclick=function(e){ if(e) e.stopPropagation(); offFn.call(sel,e); hideFn.call(x,e); };
-  return true;
-}
-if(!setup()){
-  var tries=0, t=setInterval(function(){ if(setup() || ++tries>40) clearInterval(t); },50);
-  window.addEventListener("load",function(){ setup(); });
-}
-})();`;
-
-/** 펜 툴바(선택 · X 버튼이 있는 것)의 버튼 동작을 바꾸는 스크립트를 넣거나 최신으로 교체한다 */
-const PEN_BAR_SCRIPT_PATTERN = /<script\s+id=["']pentool-bar["'][^>]*>[\s\S]*?<\/script>\s*/i;
-export function addPenBarButtons(html: string): string {
-  const tag = `<script id="${PEN_BAR_SCRIPT_ID}">\n${PEN_BAR_SCRIPT}\n</script>\n`;
-  if (PEN_BAR_SCRIPT_PATTERN.test(html)) return html.replace(PEN_BAR_SCRIPT_PATTERN, () => tag);
-  if (!/id=["']pclose["']/.test(html) || !/data-tool=["']none["']/.test(html)) return html;
   const end = html.toLowerCase().lastIndexOf("</body>");
   return end >= 0 ? html.slice(0, end) + tag + html.slice(end) : html + tag;
 }

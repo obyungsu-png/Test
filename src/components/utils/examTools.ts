@@ -125,7 +125,7 @@ const $=id=>document.getElementById(id);
 
 /* ===== 펜 (위젯 옆 툴바) ===== */
 var penReady=false;
-let penOn=false, pc="#D32F2F", pw=4, pmode="pen", tool="none", barOpen=false, popKind=null;
+let penOn=false, pc="#D32F2F", pw=2, pmode="pen", tool="none", barOpen=false, popKind=null;
 let strokes=[], curS=null, dpr=1, undoS=[], redoS=[], erasing=false, erased=false;
 const PCOL=[["#111111","검정"],["#1565C0","파랑"],["#D32F2F","빨강"],["#2E7D32","초록"],["#F9A825","노랑"]], PWID=[[2,"가늘게"],[4,"보통"],[8,"굵게"]];
 const cv=document.createElement("canvas"); cv.id="ink"; document.body.append(cv);
