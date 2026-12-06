@@ -56,6 +56,31 @@ function serverErrorText(error: any, prefix: string) {
   return `${prefix} (${timedOut ? '서버 응답 시간 초과' : String(error?.message || error)})`;
 }
 
+// 키 순서와 무관하게 같은 내용인지 비교하기 위한 직렬화
+function canonical(value: any): string {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  if (value && typeof value === 'object') {
+    return `{${Object.keys(value).filter((k) => value[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canonical(value[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
+/** 서버 목록이 지금 저장하려던 목록과 같은지 (저장 응답이 늦거나 끊겼을 때 확인용) */
+async function serverHasList(expected: UploadedMaterial[]): Promise<boolean> {
+  const want = canonical(expected);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      lmsApi.invalidateCache('materials');
+      const now = await lmsApi.fetchMaterials();
+      if (canonical(now) === want) return true;
+    } catch {
+      /* 다시 확인 */
+    }
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+  }
+  return false;
+}
+
 /**
  * 서버에 확실히 저장한다 — 실패하면 오류를 그대로 던진다 (조용히 이 브라우저에만 저장하지 않음).
  * 저장 직전에 서버의 최신 목록을 다시 받아 변경을 적용하므로, 그사이 다른 곳에서 바뀐 내용을 덮어쓰지 않는다.
@@ -74,7 +99,11 @@ export const saveMaterialsStrict = async (
   try {
     await lmsApi.saveMaterials(next);
   } catch (error) {
-    throw new Error(serverErrorText(error, '서버 저장에 실패했습니다'));
+    // 응답만 늦고 서버에는 저장됐을 수 있다 — 그때 '실패'로 처리하면 부르는 쪽이 방금 올린 파일을 지워 버린다.
+    if (!(await serverHasList(next))) {
+      throw new Error(serverErrorText(error, '서버 저장에 실패했습니다'));
+    }
+    console.warn('[DataManager] save response failed, but the server already has the new list');
   }
   backupUploadsLocally(next);
   window.dispatchEvent(new Event('storage'));
