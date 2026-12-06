@@ -6,6 +6,9 @@ const API_BASE = `https://${projectId}.supabase.co/functions/v1/make-server-7db3
 // ===== Fetch Helper with Timeout & Retry =====
 
 const FETCH_TIMEOUT = 8000; // 8 seconds
+// 자료 목록은 수백 개(수백 KB)라 서버가 받고 저장하는 데 30초 넘게 걸리기도 한다.
+const MATERIALS_FETCH_TIMEOUT = 20_000;
+const MATERIALS_SAVE_TIMEOUT = 120_000;
 const MAX_RETRIES = 2;
 const RETRY_DELAY = 1000; // 1 second base delay
 
@@ -20,11 +23,11 @@ async function fetchWithTimeout(url: string, options: RequestInit = {}, timeout 
   }
 }
 
-async function fetchWithRetry(url: string, options: RequestInit = {}, retries = MAX_RETRIES): Promise<Response> {
+async function fetchWithRetry(url: string, options: RequestInit = {}, retries = MAX_RETRIES, timeout = FETCH_TIMEOUT): Promise<Response> {
   let lastError: Error | null = null;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      const response = await fetchWithTimeout(url, options);
+      const response = await fetchWithTimeout(url, options, timeout);
       return response;
     } catch (error: any) {
       lastError = error;
@@ -122,7 +125,7 @@ export async function fetchMaterials(): Promise<UploadedMaterial[]> {
   try {
     const response = await fetchWithRetry(`${API_BASE}/lms/materials`, {
       headers: authHeaders(),
-    });
+    }, MAX_RETRIES, MATERIALS_FETCH_TIMEOUT);
 
     if (!response.ok) {
       let errorMsg = response.statusText;
@@ -154,7 +157,7 @@ export async function saveMaterials(materials: UploadedMaterial[]): Promise<void
       method: 'POST',
       headers: authHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ materials }),
-    });
+    }, 0, MATERIALS_SAVE_TIMEOUT); // 전체 목록 저장 — 한 번만, 넉넉히 기다린다 (재시도하면 같은 저장이 겹친다)
 
     if (!response.ok) {
       let errorMsg = response.statusText;
