@@ -235,19 +235,25 @@ export function MainContent({ selectedSubject, selectedCategory, selectedSubCate
           setMaterials(visibleMaterials);
           setMaterialsReady(true);
           
-          // Calculate tab counts from loaded materials without additional API calls
-          const counts: {[key: string]: number} = {};
-          counts[activeTab] = visibleMaterials.length;
-          
-          // For other tabs, just set to 0 to avoid memory issues
-          // They will be updated when user clicks on them
-          tabs.forEach(tab => {
-            if (tab !== activeTab && !counts[tab]) {
+          // 지금 탭은 바로 표시하고, 다른 탭 숫자도 같은 자료 목록으로 계산
+          // (예전에는 다른 탭을 모두 0 으로 두어 '모의고사 0' 처럼 틀린 숫자가 보였다.
+          //  자료 목록은 lmsApi 캐시·getUploadedMaterials 에서 한 번만 받아 오므로 서버 요청은 늘지 않음)
+          setTabCounts(prev => ({ ...prev, [activeTab]: visibleMaterials.length }));
+          const counts: {[key: string]: number} = { [activeTab]: visibleMaterials.length };
+          await Promise.all(tabs.filter(tab => tab !== activeTab).map(async tab => {
+            try {
+              const list = await getFilteredMaterials(tab, tabs, uploadedMaterials, selectedSubject, selectedCategory, schoolType, isCertificationMode, selectedSubCategory);
+              const original = tab === INTERACTIVE_TAB ? tab : (baseTabsForType[tabs.indexOf(tab)] || tab);
+              const startOnly = !isCertificationMode && (
+                original === INTERACTIVE_TAB ||
+                (schoolType === 'korean' && original === START_ONLY_TAB && START_ONLY_SUBJECTS.includes(selectedSubject))
+              );
+              counts[tab] = startOnly ? list.filter((m: any) => !m.isDefault).length : list.length;
+            } catch {
               counts[tab] = 0;
             }
-          });
-          
-          setTabCounts(counts);
+          }));
+          if (isMounted) setTabCounts(counts);
         }
       } catch (error) {
         console.error('Error loading data:', error);
