@@ -26,6 +26,12 @@ export function isInteractiveMaterial(material: any): boolean {
   return !!material?.uploadData?.fileData && isHtmlFile(material.uploadData);
 }
 
+/** 모의고사 탭 자료 — START 할 때 시험지 위젯(✏️ 펜 · 🖨️ PDF)을 넣음 */
+export const MOCK_EXAM_TYPE = "모의고사";
+export function isMockExamMaterial(material: any): boolean {
+  return !!material && (material.contentType === MOCK_EXAM_TYPE || material.examTools === true);
+}
+
 /** 저장된 fileData(data URL 또는 일반 URL) → 실행용 HTML Blob */
 export async function loadHtmlBlob(fileData: string): Promise<Blob> {
   const res = await fetch(fileData);
@@ -40,12 +46,13 @@ export async function loadHtmlBlob(fileData: string): Promise<Blob> {
  * 저장된 파일은 그대로 두고, 해당 도구가 없으면 원본 그대로 실행한다.
  * fileName: 올린 HTML 파일 이름 — 마무리 패널의 '필기 저장' 버튼이 이 이름(.pdf)으로 저장한다.
  */
-export async function loadHtmlForPlayer(fileData: string, fileName?: string): Promise<Blob> {
+export async function loadHtmlForPlayer(fileData: string, fileName?: string, opts: { examTools?: boolean } = {}): Promise<Blob> {
   const blob = await loadHtmlBlob(fileData);
   const html = await blob.text();
   const upgraded = upgradeHtmlTools(html, {
     fileName: fileName || undefined,
     html2canvasUrl: new URL(HTML2CANVAS_PATH, window.location.origin).href,
+    examTools: !!opts.examTools,
   });
   return upgraded === html ? blob : new Blob([upgraded], { type: "text/html;charset=utf-8" });
 }
