@@ -102,7 +102,7 @@ export const EXAM_TOOLS_HTML = `<nav class="fab" id="tabs" aria-label="시험지
   <button class="tab" data-t="pen" aria-pressed="false" type="button" title="펜으로 필기"><span class="ic">✏️</span>펜</button>
   <button class="tab" data-t="pdf" data-keep="1" aria-pressed="false" aria-haspopup="menu" aria-controls="pnxpdf" type="button" title="시험지 PDF · 인쇄"><span class="ic">🖨️</span>PDF</button>
   <div class="pbar2" id="pbar" hidden role="toolbar" aria-label="필기 도구">
-    <button class="pt" type="button" data-tool="none" title="선택 (필기 끄기)" aria-label="선택">${ICON.select}</button>
+    <button class="pt" type="button" data-tool="none" title="클릭: 필기 끄기 · 더블클릭: 툴 바 닫기" aria-label="클릭: 필기 끄기 · 더블클릭: 툴 바 닫기">${ICON.select}</button>
     <button class="pt opt" type="button" data-tool="draw" title="그리기 (한 번 더 누르면 옵션)" aria-label="그리기">${ICON.draw}</button>
     <button class="pt opt" type="button" data-tool="eraser" title="지우개 (한 번 더 누르면 옵션)" aria-label="지우개">${ICON.eraser}</button>
     <span class="psep"></span>

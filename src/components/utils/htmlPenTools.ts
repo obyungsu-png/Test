@@ -24,6 +24,7 @@
 // 11) 모의고사 시험지(START 할 때 examTools): 펜 도구가 없는 시험지에 오른쪽 위젯(✏️ 펜 · 🖨️ PDF) — examTools.ts
 //     PDF 는 순수 시험지(정답·해설 빼고) / 시험지 + 정답·해설 을 인쇄(인쇄 창에서 PDF로 저장)
 // 12) 펜을 처음 켜면 선 두께가 가장 가는 것(보통 2)으로 바로 그려짐 — 예전 기본값은 '보통'(4)
+// 13) 펜 툴바의 화살표: 한 번 클릭하면 필기 끄기, 두 번 연속 클릭하면 X와 같은 툴바 닫기
 //
 // 파일 자체를 고칠 때 쓰는 안내: docs/HTML-필기도구-변경.md (이 파일의 코드와 같은 내용)
 
@@ -43,7 +44,8 @@ export function upgradeHtmlTools(html: string, opts: HtmlToolOptions = {}): stri
   // 모의고사 위젯을 먼저 넣어야 아래 공통 개선(툴바 크기·필기 저장·두 손가락 스크롤 등)이 그 펜에도 적용됨
   const base = opts.examTools ? addExamTools(html) : html;
   const withVariantBank = addMobileFit(addMobileViewStyle(addVariantBankStyle(upgradePasteNoteTool(base))));
-  return addPdfTool(addPartTabs(addPenSave(addPageScript(addPenScrollFix(addPenToolbarStyle(setThinPenDefault(withVariantBank)))))), opts);
+  const withPenTools = addPenSelectClose(addPenScrollFix(addPenToolbarStyle(setThinPenDefault(withVariantBank))));
+  return addPdfTool(addPartTabs(addPenSave(addPageScript(withPenTools))), opts);
 }
 
 // ── 12) 펜 기본 선 두께 = 가장 가는 것 ──────────────────────────────────────
@@ -248,6 +250,29 @@ export function addMobileFit(html: string): string {
     out = end >= 0 ? out.slice(0, end) + script + out.slice(end) : out + script;
   }
   return out;
+}
+
+export const PEN_SELECT_CLOSE_SCRIPT_ID = "pentool-select-close";
+export const PEN_SELECT_CLOSE_SCRIPT = String.raw`(function(){
+if(window.__pnSelectClose) return; window.__pnSelectClose=1;
+document.querySelectorAll('#pbar [data-tool="none"]').forEach(function(b){
+  b.title="클릭: 필기 끄기 · 더블클릭: 툴 바 닫기";
+  b.setAttribute("aria-label","클릭: 필기 끄기 · 더블클릭: 툴 바 닫기");
+  b.addEventListener("dblclick",function(e){
+    e.preventDefault(); e.stopPropagation();
+    var bar=b.closest("#pbar"), close=bar && bar.querySelector("#pclose");
+    if(close) close.click(); else if(bar) bar.hidden=true;
+  });
+});
+})();`;
+
+export function addPenSelectClose(html: string): string {
+  if (!/data-tool=["']none["']/.test(html)) return html;
+  const tag = `<script id="${PEN_SELECT_CLOSE_SCRIPT_ID}">\n${PEN_SELECT_CLOSE_SCRIPT}\n</script>\n`;
+  const existing = new RegExp(`<script\\s+id=["']${PEN_SELECT_CLOSE_SCRIPT_ID}["'][^>]*>[\\s\\S]*?<\\/script>\\s*`, "i");
+  if (existing.test(html)) return html.replace(existing, () => tag);
+  const end = html.toLowerCase().lastIndexOf("</body>");
+  return end >= 0 ? html.slice(0, end) + tag + html.slice(end) : html + tag;
 }
 
 export const PEN_TOOLBAR_STYLE_ID = "pentool-compact";
