@@ -26,6 +26,7 @@
 // 12) 펜을 처음 켜면 선 두께가 가장 가는 것(보통 2)으로 바로 그려짐 — 예전 기본값은 '보통'(4)
 // 13) 펜 툴바의 화살표: 한 번 클릭하면 필기 끄기, 두 번 연속 클릭하면 X와 같은 툴바 닫기
 //
+// 14) 모바일 필기는 문서 좌표(pageX/Y)로 저장하고 본문 영역을 함께 기억해, 다시 열거나 화면 폭이 바뀌어도 위치 보정
 // 파일 자체를 고칠 때 쓰는 안내: docs/HTML-필기도구-변경.md (이 파일의 코드와 같은 내용)
 
 import { addExamTools } from "./examTools";
@@ -45,7 +46,8 @@ export function upgradeHtmlTools(html: string, opts: HtmlToolOptions = {}): stri
   const base = opts.examTools ? addExamTools(html) : html;
   const withVariantBank = addMobileFit(addMobileViewStyle(addVariantBankStyle(upgradePasteNoteTool(base))));
   const withPenTools = addPenSelectClose(addPenScrollFix(addPenToolbarStyle(setThinPenDefault(withVariantBank))));
-  return addPdfTool(addPartTabs(addPenSave(addPageScript(withPenTools))), opts);
+  const withCoordinates = addPenCoordinateFix(withPenTools);
+  return addPdfTool(addPartTabs(addPenSave(addPageScript(withCoordinates))), opts);
 }
 
 // ── 12) 펜 기본 선 두께 = 가장 가는 것 ──────────────────────────────────────
@@ -248,6 +250,24 @@ export function addMobileFit(html: string): string {
   else {
     const end = out.toLowerCase().lastIndexOf("</body>");
     out = end >= 0 ? out.slice(0, end) + script + out.slice(end) : out + script;
+  }
+  return out;
+}
+
+export function addPenCoordinateFix(html: string): string {
+  let out = html.replace(
+    /function penPt\(e\)\{ return \[e\.clientX\+sx\(\), e\.clientY\+sy\(\),/g,
+    'function penPt(e){ return [typeof e.pageX==="number"?e.pageX:e.clientX+sx(), typeof e.pageY==="number"?e.pageY:e.clientY+sy(),'
+  );
+  out = out.replace(
+    /function viewT\(\)\{ cx\.setTransform\(dpr,0,0,dpr,-sx\(\)\*dpr,-sy\(\)\*dpr\); \}/g,
+    'function viewT(){ const r=cv.getBoundingClientRect(); cx.setTransform(dpr,0,0,dpr,-(r.left+sx())*dpr,-(r.top+sy())*dpr); }'
+  );
+  if (!out.includes('visualViewport.addEventListener("scroll",drawSoon')) {
+    out = out.replace(
+      /if\(window\.visualViewport\) window\.visualViewport\.addEventListener\("resize",size\);/g,
+      'if(window.visualViewport){ window.visualViewport.addEventListener("resize",size); window.visualViewport.addEventListener("scroll",drawSoon,{passive:true}); }'
+    );
   }
   return out;
 }
@@ -545,14 +565,59 @@ export function addPageScript(html: string): string {
 // → 펜 선 선언 바로 다음 줄에 저장·복원 코드를 넣는다 (같은 범위라서 strokes 를 그대로 쓸 수 있음).
 //   문제 이동형 자료는 4) 가 문제·지문별로 저장하므로 넣지 않는다.
 export const PEN_SAVE_ANCHOR = "let strokes=[], curS=null, dpr=1, undoS=[], redoS=[], erasing=false, erased=false;";
-export const PEN_SAVE_CODE = String.raw`/* pnsave v1 — 펜 필기 저장: 닫았다가 다시 열어도 남음 (AllMyExam) */
+export const PEN_SAVE_CODE = String.raw`/* pnsave v2 — 문서 좌표 + 본문 기준 위치 보정: 모바일에서 다시 열어도 같은 자리 */
 const PNSAVE_KEY="pnpen:"+(/^(blob|about|data):$/.test(location.protocol)?"":location.pathname.split("/").pop())+":"+document.title;
 try{ const d=JSON.parse(localStorage.getItem(PNSAVE_KEY)||"null"); if(Array.isArray(d)) strokes=d.filter(s=>s&&Array.isArray(s.pts)&&s.pts.length); }catch(e){}
+const PN_BLOCKS="main p,main li,main h1,main h2,main h3,main h4,main td,main th,main .question,main .q";
+function pnRect(el){ const r=el.getBoundingClientRect(); return {x:r.left+window.scrollX,y:r.top+window.scrollY,w:r.width,h:r.height}; }
+function pnRef(){ return pnRect(document.querySelector("main")||document.body); }
+function pnAnchorAt(cx,cy){
+  const els=document.elementsFromPoint?document.elementsFromPoint(cx,cy):[document.elementFromPoint(cx,cy)], list=[...document.querySelectorAll(PN_BLOCKS)];
+  for(const el of els){
+    if(!el||el.id==="ink"||el.closest("#pbar,.fab,.ppop")) continue;
+    const b=el.closest(PN_BLOCKS), i=b?list.indexOf(b):-1;
+    if(i>=0) return {i,...pnRect(b)};
+  }
+  return null;
+}
+document.addEventListener("pointerdown",e=>{ if(curS&&!curS.a) curS.a=pnAnchorAt(e.clientX,e.clientY); });
+function pnSync(){
+  const r=pnRef(); if(!r.w||!r.h) return false;
+  const blocks=[...document.querySelectorAll(PN_BLOCKS)];
+  let changed=false;
+  strokes.forEach(s=>{
+    const a=s.a, b=a&&blocks[a.i];
+    if(b&&a.w&&a.h){
+      const q=pnRect(b);
+      if(q.x!==a.x||q.y!==a.y||q.w!==a.w||q.h!==a.h){
+        const kx=q.w/a.w, ky=q.h/a.h;
+        s.pts=s.pts.map(p=>[q.x+(p[0]-a.x)*kx,q.y+(p[1]-a.y)*ky,p[2]]);
+        s.a=q; changed=true;
+      }
+      s.r=r; s.box=null; return;
+    }
+    const o=s.r;
+    if(!o||!o.w||!o.h){ s.r=r; return; }
+    if(o.x===r.x&&o.y===r.y&&o.w===r.w&&o.h===r.h) return;
+    const kx=r.w/o.w, ky=r.h/o.h;
+    s.pts=s.pts.map(p=>[r.x+(p[0]-o.x)*kx,r.y+(p[1]-o.y)*ky,p[2]]);
+    s.r=r; s.box=null; changed=true;
+  });
+  return changed;
+}
+function pnReposition(){ try{ pnSync(); draw(); }catch(e){} }
+let pnposT=0;
+function pnRepositionSoon(){ clearTimeout(pnposT); pnposT=setTimeout(pnReposition,80); }
+window.addEventListener("load",pnReposition);
+window.addEventListener("resize",pnRepositionSoon);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pnReposition);
+setTimeout(pnReposition,0);
 let pnsaveT=0;
 function pnsaveNow(){
   clearTimeout(pnsaveT);
   try{
-    if(strokes.length) localStorage.setItem(PNSAVE_KEY,JSON.stringify(strokes.map(s=>({c:s.c,w:s.w,m:s.m,pts:s.pts.map(p=>[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10,Math.round((p[2]==null?0.5:p[2])*100)/100])}))));
+    pnSync();
+    if(strokes.length) localStorage.setItem(PNSAVE_KEY,JSON.stringify(strokes.map(s=>({c:s.c,w:s.w,m:s.m,r:s.r,a:s.a,pts:s.pts.map(p=>[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10,Math.round((p[2]==null?0.5:p[2])*100)/100])}))));
     else localStorage.removeItem(PNSAVE_KEY);
   }catch(e){}
 }
@@ -563,9 +628,11 @@ document.addEventListener("keydown",()=>setTimeout(pnsaveSoon,0),true);
 window.addEventListener("pagehide",pnsaveNow);
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") pnsaveNow(); });`;
 
-/** 한 페이지 자료에 펜 필기 저장 코드를 넣는다 (문제 이동형·이미 넣은 자료·펜 코드 모양이 다르면 그대로) */
+/** 한 페이지 자료에 펜 필기 저장 코드를 넣는다. 예전 v1은 문서 좌표·본문 위치 보정 v2로 교체한다. */
+const OLD_PEN_SAVE_CODE = /\/\* pnsave v1[\s\S]*?document\.addEventListener\("visibilitychange",\(\)=>\{ if\(document\.visibilityState==="hidden"\) pnsaveNow\(\); \}\);/;
 export function addPenSave(html: string): string {
-  if (html.includes("pnsave v1") || isQuizTemplate(html)) return html;
+  if (isQuizTemplate(html) || html.includes("pnsave v2")) return html;
+  if (OLD_PEN_SAVE_CODE.test(html)) return html.replace(OLD_PEN_SAVE_CODE, () => PEN_SAVE_CODE);
   if (html.split(PEN_SAVE_ANCHOR).length !== 2) return html;
   return html.replace(PEN_SAVE_ANCHOR, () => PEN_SAVE_ANCHOR + "\n" + PEN_SAVE_CODE);
 }

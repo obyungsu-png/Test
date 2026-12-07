@@ -190,7 +190,7 @@ function size(){
   draw();
 }
 const sx=()=>window.scrollX||window.pageXOffset||0, sy=()=>window.scrollY||window.pageYOffset||0;
-function viewT(){ cx.setTransform(dpr,0,0,dpr,-sx()*dpr,-sy()*dpr); }
+function viewT(){ const r=cv.getBoundingClientRect(); cx.setTransform(dpr,0,0,dpr,-(r.left+sx())*dpr,-(r.top+sy())*dpr); }
 const segW=(s,a,b)=> s.m ? s.w : s.w*(0.55+0.9*(((a[2]||0.5)+(b[2]||0.5))/2));
 function strokeBox(s){ if(!s.box||s.box.n!==s.pts.length){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; s.pts.forEach(q=>{x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1]);}); s.box={x0,y0,x1,y1,n:s.pts.length}; } return s.box; }
 function visible(s){ const b=strokeBox(s), m=s.w*2+4, X=sx(), Y=sy(); return b.x1>=X-m && b.x0<=X+INKW+m && b.y1>=Y-m && b.y0<=Y+INKH+m; }
@@ -215,7 +215,7 @@ function strokeLine(s){
 }
 function draw(){ cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height); viewT(); strokes.forEach(s=>{ if(visible(s)) strokeLine(s); }); }
 let rafId=0; function drawSoon(){ if(!rafId) rafId=requestAnimationFrame(()=>{ rafId=0; draw(); }); }
-function penPt(e){ return [e.clientX+sx(), e.clientY+sy(), e.pointerType==="pen" && e.pressure>0 ? e.pressure : 0.5]; }
+function penPt(e){ return [typeof e.pageX==="number"?e.pageX:e.clientX+sx(), typeof e.pageY==="number"?e.pageY:e.clientY+sy(), e.pointerType==="pen" && e.pressure>0 ? e.pressure : 0.5]; }
 function snap(){ undoS.push(strokes.slice()); if(undoS.length>100) undoS.shift(); redoS=[]; }
 function undo(){ if(!undoS.length) return; redoS.push(strokes.slice()); strokes=undoS.pop(); curS=null; draw(); pbUI(); }
 function redo(){ if(!redoS.length) return; undoS.push(strokes.slice()); strokes=redoS.pop(); curS=null; draw(); pbUI(); }
@@ -267,7 +267,7 @@ function penUp(e){ delete touches[e.pointerId]; if(Object.keys(touches).length<2
 cv.addEventListener("pointerup",penUp); cv.addEventListener("pointercancel",penUp);
 window.addEventListener("scroll",drawSoon,{passive:true});
 window.addEventListener("resize",size);
-if(window.visualViewport) window.visualViewport.addEventListener("resize",size);
+if(window.visualViewport){ window.visualViewport.addEventListener("resize",size); window.visualViewport.addEventListener("scroll",drawSoon,{passive:true}); }
 size();
 
 /* 툴바 동작 */

@@ -24,7 +24,7 @@
 | 저장 | 사이트에서 다시 열어도 붙여 넣은 글(접힘 상태 포함)이 남아 있음 |
 | 필기 저장 (문제 이동형 자료) | **쓴 위치로 나눠 저장**: 지문 영역에 쓴 것(밑줄·동그라미·지문 위 글상자)은 **세트 공유**(예: 149–151 세 문제 모두에서 보임), 문제·선택지 쪽에 쓴 것은 **문제별**. Part 5처럼 문제마다 문장이 다른 곳은 전부 문제별. 다른 문제에 갔다 와도, 다시 열어도 그대로 |
 | 필기 지우기 (문제 이동형 자료) | 지우개 설정 창의 **이 문제 필기 지우기**는 그 문제의 문제 쪽 필기만 지움. 세트 지문이면 **지문 필기 지우기 (149–151 공통)** 버튼이 따로 있음. 글상자의 **이 문제 글상자 지우기**도 그 문제 것만 |
-| 펜 필기 저장 (한 페이지 자료) | 화학·독해처럼 문제 이동이 없는 자료도 펜으로 쓴 것이 저장되어, 닫았다가 다시 열어도 남음. '필기 모두 지우기'를 누르면 저장된 것도 지워짐 |
+| 펜 필기 저장 (한 페이지 자료) | 펜으로 쓴 것이 저장되어 닫았다가 다시 열어도 남음. **모바일 위치 보정**: 문서 좌표(pageX/Y)로 저장하고, 각 선이 시작된 문단·제목·표 칸의 위치를 함께 기억해 다시 열거나 문단이 움직여도 같은 자리에 맞춤. 기존 필기는 현재 위치에서 새 방식으로 이어서 저장 |
 | 문제 번호 칸 (Part 가 여럿인 자료) | 위쪽에 번호가 60개 넘게 한꺼번에 보이던 것을 **Part 5 · 9/16 · Part 6 · 0/16 · Part 7 · 0/28** 탭 한 줄 + 고른 Part 의 번호만 보이게. 탭을 누르면 그 Part 의 안 푼 첫 문제로 이동, 이전/다음으로 Part 가 바뀌면 탭도 따라감. 다 푼 Part 탭은 초록색 |
 | 자료 맨 끝의 필기 저장 (모든 HTML 자료) | **맨 마지막 페이지의 마지막 글 바로 뒤에 점선 칸 + 둥근 💾 필기 저장 버튼** 하나와 "펜·붙여넣기로 쓴 필기를 포함해 PDF로 저장합니다" 안내문(PC·모바일 같음). 필기 도구가 없는 자료에도 넣음. 마무리 패널 안이나 화면 오른쪽 아래에는 두지 않음. **문제 이동형은 마지막 문제에서만** 보이고, 한 페이지 자료는 항상 보임. 화학처럼 자료에 '필기 저장' 칸(`#savepdf`)이 이미 있으면 새로 만들지 않고 그 칸을 쓰며, 그 칸이 중간에 있으면 마지막 글 뒤로 옮김. 누르면 펜 선·붙여 넣은 글을 포함해 PDF 로 저장. 파일 이름은 **올린 HTML 파일 이름**(예: `TOEIC_Test05_P5-7_101-185.html` → `TOEIC_Test05_P5-7_101-185.pdf`, 끝의 ` (1)` 같은 번호는 뺌). 문제 이동형은 **필기한 문제만** 문제마다 한 쪽씩(지문에만 쓴 세트는 그 세트 첫 문제 쪽), 한 페이지 자료는 본문 전체를 A4 비율로 나눠 저장. 자료 안의 '필기 포함 PDF로 저장' 버튼은 그 기능을 그대로 쓰고 이름만 바꿈 |
 | 모바일 – 위쪽 메뉴 한 줄 | 화학 틀의 위쪽 메뉴(PDF 저장·인쇄 · 모든 정답·해설 열기 · 단원 링크)가 좁은 화면에서 두 줄로 꺾이던 것을 **한 줄**로. 넘치면 옆으로 밀어서 보고, 더 있는 쪽 가장자리에 옅은 그림자. PC 화면은 그대로 |
@@ -663,14 +663,59 @@ let strokes=[], curS=null, dpr=1, undoS=[], redoS=[], erasing=false, erased=fals
 2. 그 줄 **바로 다음 줄**에 아래 코드를 그대로 붙여 넣습니다. (새 `<script>`를 만들지 말고, 같은 스크립트 안에 넣어야 합니다)
 
 ```js
-/* pnsave v1 — 펜 필기 저장: 닫았다가 다시 열어도 남음 (AllMyExam) */
+/* pnsave v2 — 문서 좌표 + 본문 기준 위치 보정: 모바일에서 다시 열어도 같은 자리 */
 const PNSAVE_KEY="pnpen:"+(/^(blob|about|data):$/.test(location.protocol)?"":location.pathname.split("/").pop())+":"+document.title;
 try{ const d=JSON.parse(localStorage.getItem(PNSAVE_KEY)||"null"); if(Array.isArray(d)) strokes=d.filter(s=>s&&Array.isArray(s.pts)&&s.pts.length); }catch(e){}
+const PN_BLOCKS="main p,main li,main h1,main h2,main h3,main h4,main td,main th,main .question,main .q";
+function pnRect(el){ const r=el.getBoundingClientRect(); return {x:r.left+window.scrollX,y:r.top+window.scrollY,w:r.width,h:r.height}; }
+function pnRef(){ return pnRect(document.querySelector("main")||document.body); }
+function pnAnchorAt(cx,cy){
+  const els=document.elementsFromPoint?document.elementsFromPoint(cx,cy):[document.elementFromPoint(cx,cy)], list=[...document.querySelectorAll(PN_BLOCKS)];
+  for(const el of els){
+    if(!el||el.id==="ink"||el.closest("#pbar,.fab,.ppop")) continue;
+    const b=el.closest(PN_BLOCKS), i=b?list.indexOf(b):-1;
+    if(i>=0) return {i,...pnRect(b)};
+  }
+  return null;
+}
+document.addEventListener("pointerdown",e=>{ if(curS&&!curS.a) curS.a=pnAnchorAt(e.clientX,e.clientY); });
+function pnSync(){
+  const r=pnRef(); if(!r.w||!r.h) return false;
+  const blocks=[...document.querySelectorAll(PN_BLOCKS)];
+  let changed=false;
+  strokes.forEach(s=>{
+    const a=s.a, b=a&&blocks[a.i];
+    if(b&&a.w&&a.h){
+      const q=pnRect(b);
+      if(q.x!==a.x||q.y!==a.y||q.w!==a.w||q.h!==a.h){
+        const kx=q.w/a.w, ky=q.h/a.h;
+        s.pts=s.pts.map(p=>[q.x+(p[0]-a.x)*kx,q.y+(p[1]-a.y)*ky,p[2]]);
+        s.a=q; changed=true;
+      }
+      s.r=r; s.box=null; return;
+    }
+    const o=s.r;
+    if(!o||!o.w||!o.h){ s.r=r; return; }
+    if(o.x===r.x&&o.y===r.y&&o.w===r.w&&o.h===r.h) return;
+    const kx=r.w/o.w, ky=r.h/o.h;
+    s.pts=s.pts.map(p=>[r.x+(p[0]-o.x)*kx,r.y+(p[1]-o.y)*ky,p[2]]);
+    s.r=r; s.box=null; changed=true;
+  });
+  return changed;
+}
+function pnReposition(){ try{ pnSync(); draw(); }catch(e){} }
+let pnposT=0;
+function pnRepositionSoon(){ clearTimeout(pnposT); pnposT=setTimeout(pnReposition,80); }
+window.addEventListener("load",pnReposition);
+window.addEventListener("resize",pnRepositionSoon);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pnReposition);
+setTimeout(pnReposition,0);
 let pnsaveT=0;
 function pnsaveNow(){
   clearTimeout(pnsaveT);
   try{
-    if(strokes.length) localStorage.setItem(PNSAVE_KEY,JSON.stringify(strokes.map(s=>({c:s.c,w:s.w,m:s.m,pts:s.pts.map(p=>[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10,Math.round((p[2]==null?0.5:p[2])*100)/100])}))));
+    pnSync();
+    if(strokes.length) localStorage.setItem(PNSAVE_KEY,JSON.stringify(strokes.map(s=>({c:s.c,w:s.w,m:s.m,r:s.r,a:s.a,pts:s.pts.map(p=>[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10,Math.round((p[2]==null?0.5:p[2])*100)/100])}))));
     else localStorage.removeItem(PNSAVE_KEY);
   }catch(e){}
 }
@@ -1260,6 +1305,7 @@ body.pendraw .pnote{pointer-events:none}
 - [ ] (휴대폰) '※ … 누르면 …' 안내 줄이 보이지 않고, 오른쪽 학습 도구가 반투명했다가 누르면 원래 색이 된다
 - [ ] 오른쪽 위젯에 PDF·필기 저장 탭이 없다
 - [ ] (휴대폰) 사이트에서 START 를 눌러도 전체화면이 되지 않고, 두 손가락으로 벌리면 확대된다. 펜 모드에서도 벌리면 확대되고(안드로이드), 나란히 움직이면 스크롤된다
+- [ ] (모바일) 필기 후 닫았다가 다시 열어도 같은 문단에 그대로 있고, 위 문단 높이가 바뀌어도 필기가 자기 문단을 따라간다
 - [ ] 펜 툴 바 화살표를 한 번 클릭하면 필기가 꺼지고, 두 번 연속 클릭하면 툴 바가 닫힌다. X도 즉시 닫기로 동작한다
 - [ ] 펜을 누르고 바로 그리면 가장 가는 선으로 그려진다 (그리기 설정 창에서 '가늘게'가 선택되어 있다)
 - [ ] **필기 저장**을 누르면 '파일 이름.pdf' 로 저장되며 펜 선·붙여 넣은 글이 함께 나온다
@@ -1273,7 +1319,7 @@ body.pendraw .pnote{pointer-events:none}
   - 2단계: 붙여넣기 코드가 이 문서의 새 버전(코드 안에 `pnote v6`)이면 건너뜀
   - 3단계: 파일에 `id="pentool-scroll"` 스크립트가 이미 있으면 그 스크립트만 새 코드로 교체함
   - 4단계: 파일에 `pnpage v2` 가 있으면 건너뜀 (`pnpage v1` 이 있으면 새 버전으로 바꿔 실행)
-  - 5단계: 파일에 `pnsave v1` 이 있거나 문제 이동형 자료면 건너뜀
+  - 5단계: 파일에 `pnsave v2` 가 있으면 건터뜀 (`pnsave v1` 은 문서 좌표·문단 위치 보정 v2로 교체)
   - 6단계: 파일에 `pnparts v1` 이 있거나 Part 가 하나뿐이면 건너뜀
   - 7단계: 파일에 기존 PDF 스크립트(`pnpdf v1`~`pnpdf v4`)가 있으면 `pnpdf v5`로 교체하고, 저장 이름은 올린 파일 이름으로 알려 줌. 필기 도구가 없는 파일에도 넣음
   - 8단계: `class="ws"`인 변형 문제에만 적용하며, 기존 `id="variant-bank-sticky"` 스타일은 최신 고정 규칙으로 교체함
