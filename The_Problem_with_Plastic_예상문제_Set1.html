@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Problem with Plastic — 예상문제 Set 1</title>
+<style>
+:root{--ink:#182235;--muted:#657084;--navy:#173d63;--blue:#eaf2fa;--paper:#fffdf8;--line:#dfe4eb;--red:#c92e38;--green:#16734b;--gold:#a36513;--shadow:0 12px 32px rgba(25,43,66,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5f8;color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.72}button,textarea,input{font:inherit}button{cursor:pointer}.top{background:linear-gradient(125deg,#102e4d,#245a82);color:#fff;padding:34px 24px 30px}.top-inner,.toolbar-inner,.layout,.footer{max-width:1500px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#bcd8ec;font-weight:800}.top h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4vw,48px);line-height:1.16;margin:7px 0 8px}.top p{margin:0;color:#dce9f3}.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.badge{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);border-radius:999px;padding:4px 11px;font-size:12px}.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 4px 15px rgba(25,43,66,.06)}.toolbar-inner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 20px}.toolbar button{border:1px solid #ccd5df;background:#fff;color:var(--navy);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700}.toolbar button:hover{background:var(--blue)}.toolbar button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.toolbar .spacer{flex:1}.score{font-size:13px;font-weight:800;color:var(--navy);min-width:180px;text-align:right}.layout{display:grid;grid-template-columns:minmax(360px,.9fr) minmax(520px,1.15fr);gap:24px;padding:24px 20px 50px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.passage{position:sticky;top:74px;max-height:calc(100vh - 94px);overflow:auto}.passage>summary{list-style:none;cursor:pointer;padding:16px 20px;background:#f8fafc;border-bottom:1px solid var(--line);font-weight:900;color:var(--navy);position:sticky;top:0;z-index:2}.passage>summary::-webkit-details-marker{display:none}.passage>summary:after{content:" 접기";float:right;color:var(--muted);font-size:11px;font-weight:500}.passage:not([open])>summary:after{content:" 펼치기"}.passage-body{padding:18px 22px 24px;background:var(--paper);font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.88}.passage-body h2{font-size:24px;margin:0 0 4px;color:#102e4d}.source-note{font-family:"Malgun Gothic",sans-serif;font-size:11px;color:var(--muted);margin-bottom:17px}.para{display:grid;grid-template-columns:25px 1fr;gap:6px;margin:0 0 15px}.para-label{font-family:"Malgun Gothic",sans-serif;font-size:11px;font-weight:900;color:#8a96a6;padding-top:5px}.para p{margin:0}.redline{color:var(--red);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:4px;font-weight:700}.footnotes{border-top:1px solid #e4ded2;padding-top:12px;font-family:"Malgun Gothic",sans-serif;font-size:11px;color:#5e6672;line-height:1.65}.footnotes b{color:#354255}.questions{padding:20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:18px}.section-head h2{font-size:21px;margin:0;color:var(--navy)}.section-head span{font-size:12px;color:var(--muted)}.question{padding:0 0 23px;margin:0 0 23px;border-bottom:1px solid var(--line);scroll-margin-top:80px}.q-title{display:flex;gap:10px;align-items:flex-start;margin-bottom:13px}.q-number{flex:0 0 31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:13px;font-weight:900;margin-top:1px}.q-text{font-size:15px;font-weight:700;line-height:1.65;padding-top:2px}.q-text .light{font-weight:400}.q-text em{font-weight:400}.tag{display:inline-block;font-size:10px;color:#536a82;background:#edf3f8;border-radius:4px;padding:1px 6px;margin-left:5px;vertical-align:1px;font-weight:800}.options{display:grid;gap:7px}.option{position:relative;display:flex;align-items:flex-start;gap:8px;border:1px solid #e1e6ec;border-radius:8px;padding:9px 11px;font-size:14px;line-height:1.55;cursor:pointer;transition:background .15s,border-color .15s}.option:hover{background:#f7fafe;border-color:#b9cbdc}.option input{position:absolute;opacity:0;pointer-events:none}.option:has(input:focus-visible){outline:3px solid #77a9d2;outline-offset:2px}.option .choice{font-family:"Malgun Gothic",sans-serif;color:#405671;min-width:20px;font-weight:700}.option.selected{border-color:#5284ae;background:#eef6fc}.option.answer-correct{border-color:#60a586;background:#edf9f3}.option.answer-wrong{border-color:#d66d74;background:#fff0f1}.option.answer-reveal{border-color:#60a586;background:#f2faf6}.mini-passage{background:#f7f8fa;border-left:3px solid #8ca4ba;padding:11px 14px;margin:4px 0 12px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.75;font-weight:400}.mini-passage p{margin:0 0 7px}.mini-passage p:last-child{margin-bottom:0}.blank{display:inline-block;min-width:90px;border-bottom:1px solid #354255;text-align:center}.feedback{display:none;margin-top:10px;padding:8px 11px;border-radius:7px;font-size:13px;font-weight:900}.feedback.ok{display:block;background:#e7f6ee;color:var(--green)}.feedback.no{display:block;background:#fff0f1;color:#a52b34}.feedback.wait{display:block;background:#fff7e8;color:#88540e}.explanation{display:none;margin-top:12px;padding:14px 15px;background:#f5f8fb;border:1px solid #d9e4ed;border-radius:9px;font-size:13px;line-height:1.7}.show-answers .explanation,.graded .explanation{display:block}.explanation h4{margin:0 0 7px;color:var(--navy);font-size:14px}.answer-key{font-weight:900;color:var(--green);margin-bottom:7px}.evidence{margin:7px 0;padding:8px 10px;background:#fff;border-left:3px solid #6b8daa;font-family:Georgia,"Times New Roman",serif}.why{margin:8px 0 0;padding-left:20px}.why li{margin:3px 0}.why .right{color:var(--green);font-weight:800}.written-wrap{margin-top:30px}.written-card{padding:18px;background:#fffdf9;border:1px solid #e7ddcb;border-radius:11px;margin-bottom:18px}.written-card h3{font-size:15px;margin:0 0 8px;color:#5e441b}.written-card textarea{width:100%;min-height:145px;resize:vertical;border:1px solid #d7d1c6;border-radius:8px;padding:12px;line-height:1.7;background:#fff;color:var(--ink);margin-top:12px}.model{display:none;margin-top:13px;padding:14px;background:#f7f4ed;border-radius:8px;font-size:13px}.show-answers .model,.graded .model{display:block}.model h4{margin:0 0 6px;color:var(--navy)}.model p{margin:6px 0}.rubric{padding-left:20px;margin:8px 0 0}.notice{font-size:12px;color:var(--muted);background:#f7f8fa;padding:10px 12px;border-radius:7px;margin-top:14px}.footer{padding:0 20px 35px;color:var(--muted);font-size:12px;text-align:center}.print-only{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.passage{position:static;max-height:none}.passage-body{font-size:15px}.questions{padding:18px}.toolbar .spacer{display:none}.score{width:100%;text-align:left;padding:3px}}
+@media(max-width:560px){.top{padding:25px 18px}.layout{padding:14px 10px 35px}.toolbar-inner{padding:8px 10px}.toolbar button{font-size:12px;padding:6px 9px}.passage-body{padding:15px 14px}.questions{padding:15px 12px}.q-text{font-size:14px}.option{font-size:13px;padding:9px}.section-head{align-items:start;flex-direction:column}.top h1{font-size:30px}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;font-size:10pt;color:#000}.top{padding:0 0 12px;background:#fff;color:#000;border-bottom:2px solid #000}.top h1{font-size:25px}.top p,.eyebrow{color:#333}.badge{color:#000;border-color:#999;background:#fff}.toolbar,.footer{display:none!important}.layout{display:block;padding:0;max-width:none}.panel{box-shadow:none;border:0;border-radius:0}.passage{position:static;max-height:none;overflow:visible;margin-bottom:14px}.passage>summary{display:none}.passage:not([open]) .passage-body{display:block!important}.passage-body{padding:0;background:#fff;font-size:10.5pt;line-height:1.55;column-count:2;column-gap:9mm}.passage-body h2{font-size:18px}.para{break-inside:avoid;margin-bottom:8px}.footnotes{font-size:8pt}.questions{padding:0}.section-head{margin-top:8px}.question{break-inside:avoid;margin-bottom:13px;padding-bottom:10px}.q-number{background:#fff;color:#000;border:1px solid #000;width:24px;height:24px;flex-basis:24px}.q-text{font-size:10pt}.option{break-inside:avoid;border:0;padding:2px 0;font-size:9.5pt}.option:hover{background:#fff}.mini-passage{font-size:9.5pt}.written-card{break-inside:avoid}.written-card textarea{border:0;border-bottom:1px solid #bbb;min-height:100px}.notice{display:none}.explanation,.model{display:none!important;font-size:8.5pt;background:#fff;border:0;padding:8px 0}.print-answers .explanation,.print-answers .model{display:block!important}.print-answers .why{columns:2}.print-answers .option.answer-reveal{border:0;background:#eef7f1}.print-answers .written-card textarea{display:none}.print-only{display:block}.score{display:none}.redline{color:#b02028}.page-break{break-before:page}}
+.keyword{color:var(--red);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="eyebrow">Middle School 3 · Lesson 12 · Reading & Language Use · Set 1</div>
+    <h1>The Problem with Plastic</h1>
+    <p>본문과 빨간색 핵심 어휘를 반영한 예상문제</p>
+    <div class="badges"><span class="badge">객관식 18문항 · 90점</span><span class="badge">서술형 2문항 · 10점</span><span class="badge">총 100점</span><span class="badge">권장 시간 45분</span></div>
+  </div>
+</header>
+<nav class="toolbar" aria-label="문제 도구">
+  <div class="toolbar-inner">
+    <button type="button" id="print-questions">문제만 인쇄/PDF</button>
+    <button type="button" id="print-solutions">정답·해설 포함 인쇄/PDF</button>
+    <button type="button" id="toggle-answers" aria-pressed="false">전체 정답 보기</button>
+    <button type="button" class="primary" id="grade">객관식 채점하기</button>
+    <button type="button" id="reset">다시 풀기</button>
+    <span class="spacer"></span><span class="score" id="score" aria-live="polite">객관식은 90점 만점으로 자동 채점됩니다.</span>
+  </div>
+</nav>
+<main class="layout">
+  <details class="passage panel" open><summary>Original Passage · 빨간색 핵심 어휘</summary><article class="passage-body"><h2>The Problem with Plastic</h2><div class="source-note">원문 문단 A–E · 빨간 굵은 글씨는 핵심 어휘이며 밑줄은 없습니다.</div><div class="para"><span class="para-label">A</span><p>On a boat near Costa Rica, a team of marine biologists<sup>1</sup> is helping a turtle. The animal is having trouble breathing, and the team discovers why—there is something inside its nose. A scientist tries to <span class="keyword">extract</span> the object, but the turtle cries in pain. Finally, after eight long minutes, a long object is pulled out: It is a 10-centimeter plastic straw.</p></div><div class="para"><span class="para-label">B</span><p>The video of the turtle’s <span class="keyword">rescue</span> has been viewed millions of times on YouTube. It has helped raise awareness of a growing problem: The world’s seas are full of plastic. Since 2000, there has been a <span class="keyword">huge</span> increase in worldwide plastic production, but we <span class="keyword">recycle</span> less than one-fifth of it. A lot of this plastic waste ends up in the ocean. Today, scientists think about 8.1 billion kilograms goes into the sea every year from coastal regions. Most of this plastic will never biodegrade.<sup>2</sup></p></div><div class="para"><span class="para-label">C</span><p>This ocean plastic hurts millions of sea animals every year. Some fish eat plastic because it is covered with sea plants, and it looks and smells like food. <span class="keyword">Typically</span>, eating plastic leads to <span class="keyword">constant</span> hunger. “Imagine you ate lunch and then just felt <span class="keyword">weak</span> … and hungry all day,” says marine biologist Matthew Savoca. “That would be very <span class="keyword">confusing</span>.” In some cases, eating sharp pieces of plastic can seriously hurt sea animals and even result in death.</p></div><div class="para"><span class="para-label">D</span><p>Plastic is useful to people because it is strong and lasts a long time—but this is bad news for sea creatures who eat or get stuck in it. According to Savoca, “Single-use plastics are the worst.” These are items that are used only once before we throw them away. Some <span class="keyword">common</span> examples include straws, water bottles, and plastic bags. About 700 sea species (including the turtle from the video) have been caught in or have eaten this kind of plastic. Luckily, the turtle survived and was released back into the ocean.</p></div><div class="para"><span class="para-label">E</span><p>How will plastic affect sea animals in the <span class="keyword">long term</span>? “I think we’ll know the answers in 5 to 10 years’ time,” says Debra Lee Magadini from Columbia University. But by then, another 25 million tons of plastic will already be in the ocean.</p></div><div class="footnotes"><b>1.</b> A <b>marine biologist</b> is a scientist who studies sea life. &nbsp; <b>2.</b> If something <b>biodegrades</b>, it breaks into little pieces and goes away completely.</div></article></details>
+  <section class="questions panel" aria-label="예상문제">
+    <div class="section-head"><h2>객관식</h2><span>각 5점 · 정답은 하나만 선택하세요.</span></div>
+    <div id="mcq-list"></div>
+    <div class="written-wrap" id="written">
+      <div class="section-head"><h2>서술형</h2><span>각 5점 · 모범답안과 채점 기준으로 확인하세요.</span></div>
+      <div id="written-list"></div>
+      <div class="notice">서술형은 자동 채점하지 않습니다. ‘객관식 채점하기’를 누르면 모범답안과 채점 포인트도 함께 확인할 수 있습니다.</div>
+    </div>
+  </section>
+</main>
+<footer class="footer">The Problem with Plastic · 예상문제 Set 1 | 원본 학습 파일은 변경하지 않았습니다.</footer>
+<script>
+const circled = ["①","②","③","④","⑤"];
+const questions = [
+  {
+    "q": "What is the closest meaning of <u>extract</u> in paragraph A?<span class=\"tag\">Vocabulary</span>",
+    "options": [
+      "To examine an animal from a distance",
+      "To remove an object from somewhere",
+      "To replace a broken boat part",
+      "To record a video of a rescue",
+      "To make an object longer"
+    ],
+    "answer": 1,
+    "evidence": "A. “A scientist tries to extract the object … a long object is pulled out.”",
+    "explain": "extract는 ‘끄집어내다, 제거하다’다. 코 안의 물체를 pulled out한 상황에서 의미가 명확해진다.",
+    "notes": [
+      "원거리 관찰은 물체 제거가 아니다.",
+      "정답. 코에서 물체를 제거하는 의미다.",
+      "배 부품 교체는 상황과 무관하다.",
+      "영상 촬영은 extract의 뜻이 아니다.",
+      "물체를 길게 만드는 것도 아니다."
+    ]
+  },
+  {
+    "q": "What does <u>recycle</u> mean in paragraph B?<span class=\"tag\">Contextual Vocabulary</span>",
+    "options": [
+      "To throw used plastic into the sea",
+      "To collect plastic without processing it",
+      "To reduce the strength of new plastic",
+      "To sell all plastic products overseas",
+      "To process waste material so that it can be used again"
+    ],
+    "answer": 4,
+    "evidence": "B. “worldwide plastic production, but we recycle less than one-fifth of it.”",
+    "explain": "recycle은 폐기물을 재처리해 다시 사용하는 것이다. 생산량과 재활용 비율을 대조하는 문맥이다.",
+    "notes": [
+      "해양 투기는 재활용이 아니라 환경 문제다.",
+      "처리 없이 수집만 하는 것은 재사용을 보장하지 않는다.",
+      "새 플라스틱 강도 저하와 무관하다.",
+      "해외 판매는 재활용과 다르다.",
+      "정답. 재처리하여 재사용하는 의미다."
+    ]
+  },
+  {
+    "q": "Which phrase best completes the sentence based on paragraph B?<div class=\"mini-passage\">The video of the turtle’s rescue has helped <span class=\"blank\"></span> the growing problem of plastic in the world’s seas.</div><span class=\"tag\">Blank · Purpose</span>",
+    "options": [
+      "reduce all research into",
+      "hide the evidence for",
+      "raise awareness of",
+      "prevent discussion of",
+      "measure the exact cost of"
+    ],
+    "answer": 2,
+    "evidence": "B. “It has helped raise awareness of a growing problem: The world’s seas are full of plastic.”",
+    "explain": "영상이 수백만 번 시청되어 해양 플라스틱 문제에 대한 관심과 인식을 높였다는 내용이다.",
+    "notes": [
+      "모든 연구 축소는 언급되지 않았다.",
+      "증거를 숨기는 것은 반대다.",
+      "정답. raise awareness of가 원문과 일치한다.",
+      "논의 방지도 역효과를 낸 영상의 역할과 반대다.",
+      "정확한 비용 측정은 영상의 기능이 아니다."
+    ]
+  },
+  {
+    "q": "Which underlined part is <b>grammatically incorrect</b>?<span class=\"tag\">Grammar</span>",
+    "options": [
+      "Most of this plastic will never <u>biodegrades</u>.",
+      "Since 2000, there <u>has been</u> a huge increase in plastic production.",
+      "Most of this plastic will never <u>biodegrade</u>.",
+      "Eating plastic <u>leads</u> to constant hunger.",
+      "The video of the turtle’s rescue <u>has been viewed</u> millions of times."
+    ],
+    "answer": 0,
+    "evidence": "B. “Most of this plastic will never biodegrade.”",
+    "explain": "조동사 will 뒤에는 동사원형이 와야 하므로 biodegrades가 아니라 biodegrade가 맞다.",
+    "notes": [
+      "정답(어색한 부분). will never biodegrade여야 한다.",
+      "단수 주어 increase와 현재완료 has been이 맞다.",
+      "will + 동사원형으로 올바르다.",
+      "동명사 주어 Eating plastic과 단수동사 leads가 맞다.",
+      "현재완료 수동 has been viewed가 올바르다."
+    ]
+  },
+  {
+    "q": "What happened during the rescue in paragraph A?<span class=\"tag\">Detail</span>",
+    "options": [
+      "Scientists removed a fishing net from the turtle’s shell in less than a minute.",
+      "A turtle swallowed a water bottle and immediately died.",
+      "Scientists treated a turtle’s injured flipper with medicine.",
+      "After eight minutes, scientists pulled a 10-centimeter plastic straw from a turtle’s nose.",
+      "A turtle escaped from a plastic bag without human help."
+    ],
+    "answer": 3,
+    "evidence": "A. “after eight long minutes … It is a 10-centimeter plastic straw.”",
+    "explain": "시간, 물체의 종류와 길이, 제거 위치가 모두 일치해야 한다.",
+    "notes": [
+      "그물과 1분 미만은 사실이 아니다.",
+      "물병을 삼켜 죽은 사건이 아니다.",
+      "지느러미 치료가 아니다.",
+      "정답. 모든 세부가 원문과 일치한다.",
+      "스스로 탈출한 것이 아니라 과학자가 제거했다."
+    ]
+  },
+  {
+    "q": "Why is plastic’s durability <u>bad news</u> for sea creatures according to paragraph D?<span class=\"tag\">Implied Meaning · Cause</span>",
+    "options": [
+      "It makes plastic products too expensive for researchers to study.",
+      "Because plastic is strong and lasts a long time, animals can remain trapped or be harmed after eating it.",
+      "It prevents people from using plastic in any useful way.",
+      "It causes sea animals to prefer reusable products.",
+      "It makes all plastic float away from coastal regions."
+    ],
+    "answer": 1,
+    "evidence": "D. “strong and lasts a long time—but this is bad news for sea creatures who eat or get stuck in it.”",
+    "explain": "사람에게 유용한 내구성이 해양 동물에게는 지속적인 위험이 된다는 대비다.",
+    "notes": [
+      "연구 비용은 내구성 위험의 의미가 아니다.",
+      "정답. 지속성과 섭취·갇힘 위험을 연결한다.",
+      "사람에게 유용하다는 사실을 부정하지 않는다.",
+      "동물이 재사용 제품을 선호한다는 내용은 없다.",
+      "모든 플라스틱 이동 방향도 문제의 핵심이 아니다."
+    ]
+  },
+  {
+    "q": "Why do some fish eat plastic according to paragraph C?<span class=\"tag\">Cause · Detail</span>",
+    "options": [
+      "They need plastic to build their nests.",
+      "Plastic provides all necessary vitamins.",
+      "They are trained by marine biologists to collect it.",
+      "They confuse plastic straws with other fish species.",
+      "Sea plants cover the plastic, making it look and smell like food."
+    ],
+    "answer": 4,
+    "evidence": "C. “because it is covered with sea plants, and it looks and smells like food.”",
+    "explain": "플라스틱 자체가 영양가 있어서가 아니라 해조류로 덮여 음식처럼 보이고 냄새나기 때문이다.",
+    "notes": [
+      "둥지 재료는 언급되지 않았다.",
+      "오히려 영양 없이 지속적 허기를 유발한다.",
+      "과학자가 수집하도록 훈련시키지 않는다.",
+      "다른 어류 종으로 오인한다는 구체 내용은 없다.",
+      "정답. 외형과 냄새라는 두 근거가 일치한다."
+    ]
+  },
+  {
+    "q": "Which contrast is central to paragraph D?<span class=\"tag\">Comparison · Organization</span>",
+    "options": [
+      "Plastic is cheap for companies but expensive for governments.",
+      "Sea turtles are common, while other sea species are rare.",
+      "Plastic’s strength and long life benefit people but create lasting danger for animals that eat or become caught in it.",
+      "Costa Rica has more plastic than every other country.",
+      "Plastic bottles are strong, while plastic straws are always weak."
+    ],
+    "answer": 2,
+    "evidence": "D. “Plastic is useful to people … but … bad news for sea creatures …”",
+    "explain": "같은 특성이 사람에게는 장점, 해양 생물에게는 위험이라는 대비가 문단의 중심이다.",
+    "notes": [
+      "비용 비교가 중심이 아니다.",
+      "종의 희귀성 대비가 아니다.",
+      "정답. 인간의 이익과 동물 위험을 정확히 대비했다.",
+      "국가별 플라스틱 양 비교는 없다.",
+      "빨대가 항상 약하다는 내용이 아니다."
+    ]
+  },
+  {
+    "q": "Which sequence best describes how the turtle incident relates to the wider issue?<span class=\"tag\">Sequence · Organization</span>",
+    "options": [
+      "A straw is removed → the rescue video is widely viewed → public awareness of ocean plastic grows",
+      "Ocean plastic disappears → a turtle is rescued → a video is made",
+      "A video causes plastic production → scientists discover the ocean problem → the turtle is released",
+      "The turtle is released → all recycling ends → scientists begin studying sea animals",
+      "Public awareness grows first → a straw enters the turtle’s nose → scientists stop the rescue"
+    ],
+    "answer": 0,
+    "evidence": "A(rescue) → B(video viewed millions of times → raise awareness)",
+    "explain": "구체적 구조 사건이 영상으로 확산되고 전 지구적 해양 플라스틱 문제에 대한 인식으로 연결된다.",
+    "notes": [
+      "정답. 사건→영상 확산→인식 향상 순이다.",
+      "해양 플라스틱 소멸은 일어나지 않았다.",
+      "영상이 생산 증가를 일으켰다는 인과는 없다.",
+      "재활용 종료는 사실이 아니다.",
+      "구조 중단과 사건 역전은 잘못됐다."
+    ]
+  },
+  {
+    "q": "What does <u>it</u> refer to in <u>“we recycle less than one-fifth of it”</u> in paragraph B?<span class=\"tag\">Reference</span>",
+    "options": [
+      "The rescue video",
+      "The turtle’s straw",
+      "The ocean",
+      "Worldwide plastic production",
+      "The coastal region"
+    ],
+    "answer": 3,
+    "evidence": "B. “a huge increase in worldwide plastic production, but we recycle less than one-fifth of it.”",
+    "explain": "직전에 나온 worldwide plastic production을 가리킨다. 생산된 플라스틱의 5분의 1 미만만 재활용된다는 뜻이다.",
+    "notes": [
+      "영상의 일부를 재활용한다는 뜻이 아니다.",
+      "한 개의 빨대만 가리키지 않는다.",
+      "바다의 5분의 1 재활용은 문맥에 맞지 않는다.",
+      "정답. 전 세계 플라스틱 생산량이다.",
+      "연안 지역도 재활용 대상이 아니다."
+    ]
+  },
+  {
+    "q": "Why does Matthew Savoca describe eating plastic as <u>confusing</u>?<span class=\"tag\">Cause · Interpretation</span>",
+    "options": [
+      "Animals can choose between too many different kinds of food.",
+      "Eating can leave animals feeling weak and constantly hungry instead of nourished.",
+      "Plastic changes the color of the ocean and confuses researchers.",
+      "Sea animals cannot distinguish between boats and turtles.",
+      "The plastic tastes too sweet for most species."
+    ],
+    "answer": 1,
+    "evidence": "C. “eating plastic leads to constant hunger … felt weak … and hungry all day … very confusing.”",
+    "explain": "식사를 했는데도 영양 공급이 되지 않고 약함과 허기가 지속되는 비정상적 상태를 설명한다.",
+    "notes": [
+      "선택지가 너무 많아서가 아니다.",
+      "정답. 섭취 후에도 허기와 허약함이 지속되는 상태다.",
+      "바다 색 변화와 연구자 혼란이 아니다.",
+      "배와 거북 구별은 없다.",
+      "단맛은 제시되지 않았다."
+    ]
+  },
+  {
+    "q": "Which statement about single-use plastics is <b>correct</b>?<span class=\"tag\">Detail</span>",
+    "options": [
+      "They are designed for repeated use over many years.",
+      "They are safer for sea animals than sharp natural objects.",
+      "They have affected only one turtle and no other species.",
+      "They always biodegrade within one year.",
+      "They include straws, water bottles, and plastic bags discarded after one use."
+    ],
+    "answer": 4,
+    "evidence": "D. “used only once before we throw them away … straws, water bottles, and plastic bags … About 700 sea species …”",
+    "explain": "한 번 사용 후 버려지는 제품과 대표 예시를 정확히 연결해야 한다. 약 700종에 영향을 준다.",
+    "notes": [
+      "반복 사용이 아니라 single-use다.",
+      "날카로운 조각은 심각한 상해나 죽음을 일으킬 수 있다.",
+      "약 700종으로 범위를 축소하면 틀린다.",
+      "대부분 생분해되지 않는다.",
+      "정답. 정의와 예시가 모두 일치한다."
+    ]
+  },
+  {
+    "q": "What is implied by <u>“Most of this plastic will never biodegrade”</u>?<span class=\"tag\">Implied Meaning</span>",
+    "options": [
+      "Only a small amount of plastic remains in the ocean permanently.",
+      "Most plastic immediately breaks into harmless nutrients.",
+      "Plastic pollution can persist and accumulate rather than disappearing naturally in a short time.",
+      "Recycling becomes unnecessary because plastic vanishes.",
+      "Sea animals can safely digest most plastic."
+    ],
+    "answer": 2,
+    "evidence": "B. “Most of this plastic will never biodegrade.” + E. “another 25 million tons … already be in the ocean.”",
+    "explain": "생분해되지 않으므로 플라스틱이 자연적으로 사라지지 않고 해양에 남아 축적될 수 있다는 함축이다.",
+    "notes": [
+      "소량만 영구 남는다는 뜻이 아니다.",
+      "즉시 무해한 영양분이 되는 것은 반대다.",
+      "정답. 지속성과 축적 가능성을 정확히 추론했다.",
+      "재활용 불필요는 반대 결론이다.",
+      "안전한 소화는 허기와 상해 설명과 반대다."
+    ]
+  },
+  {
+    "q": "Which statement accurately combines the passage’s numerical information?<span class=\"tag\">Numerical Inference</span>",
+    "options": [
+      "Less than one-fifth means under 20 percent; scientists estimate about 8.1 billion kilograms enters the sea from coastal regions each year.",
+      "More than 20 percent of all plastic is recycled, and no plastic enters the sea from coastal regions.",
+      "Exactly one-fifth of all plastic is recycled, and 8.1 million kilograms enters the sea each decade.",
+      "About 25 million tons of plastic enters the ocean every day.",
+      "About 700 million sea species have eaten plastic."
+    ],
+    "answer": 0,
+    "evidence": "B. “less than one-fifth … about 8.1 billion kilograms … every year from coastal regions.”",
+    "explain": "one-fifth는 20%이므로 less than one-fifth는 20% 미만이다. 연간 해양 유입 추정치도 8.1 billion kilograms다.",
+    "notes": [
+      "정답. 비율 환산과 수치·기간·지역이 모두 일치한다.",
+      "20% 초과와 해양 유입 없음은 반대다.",
+      "exactly가 아니며 million·decade도 틀렸다.",
+      "25 million tons는 향후 5–10년 동안 추가될 양이지 하루 양이 아니다.",
+      "700종이지 700 million종이 아니다."
+    ]
+  },
+  {
+    "q": "Which sequence best represents the organization of paragraphs B–E?<span class=\"tag\">Sequence · Organization</span>",
+    "options": [
+      "Long-term solutions → a recipe for biodegradable plastic → turtle anatomy → recycling instructions",
+      "A history of Costa Rica → a comparison of boats → marine food chains → turtle migration",
+      "The benefits of plastic only → a list of reusable products → the end of ocean pollution → a celebration",
+      "The scale of production and ocean pollution → effects on sea animals → the danger of single-use plastics → concern about long-term effects",
+      "Medical treatment for humans → plastic manufacturing methods → a weather forecast → a tourist guide"
+    ],
+    "answer": 3,
+    "evidence": "B(규모) → C(동물 피해) → D(single-use) → E(장기 영향)",
+    "explain": "문제의 규모에서 동물 피해, 특히 위험한 제품 유형, 미래 영향으로 범위를 확장하는 구조다.",
+    "notes": [
+      "장기 해결책과 조리법 중심이 아니다.",
+      "국가 역사와 이동이 구조가 아니다.",
+      "장점만 말하거나 오염 종식으로 끝나지 않는다.",
+      "정답. B–E의 핵심 주제를 정확히 배열했다.",
+      "인간 의료와 관광 안내는 지문과 무관하다."
+    ]
+  },
+  {
+    "q": "What is the best title for the passage?<span class=\"tag\">Title</span>",
+    "options": [
+      "How to Train Turtles to Collect Plastic",
+      "The Problem with Plastic: Pollution and Its Effects on Sea Life",
+      "Why All Sea Animals Should Eat More Plastic",
+      "The Benefits of Single-Use Water Bottles",
+      "A Tourist’s Guide to Costa Rican Boats"
+    ],
+    "answer": 1,
+    "evidence": "B–E. ocean plastic, animal harm, single-use items, long-term effects",
+    "explain": "거북 구조를 도입 사례로 하여 해양 플라스틱 오염과 해양 생물 피해를 설명하므로 두 요소를 포함한 제목이 적절하다.",
+    "notes": [
+      "거북 훈련은 내용이 아니다.",
+      "정답. 오염 문제와 해양 생물 영향을 포괄한다.",
+      "플라스틱 섭취는 위험하며 권장하지 않는다.",
+      "일회용 병의 장점 옹호가 아니다.",
+      "관광 안내서가 아니다."
+    ]
+  },
+  {
+    "q": "Which sentence best paraphrases <u>“Single-use plastics are the worst”</u>?<span class=\"tag\">Paraphrase</span>",
+    "options": [
+      "Single-use products are the best solution to ocean pollution.",
+      "Reusable containers are more dangerous than disposable ones.",
+      "The worst plastic products are those that last for decades in homes.",
+      "Only sharp plastic objects cause harm to sea animals.",
+      "Products used once and discarded are especially harmful among plastic pollutants."
+    ],
+    "answer": 4,
+    "evidence": "D. “Single-use plastics are the worst … used only once before we throw them away.”",
+    "explain": "일회용 플라스틱이 특히 심각한 오염원이라는 Savoca의 평가를 유지한 표현이다.",
+    "notes": [
+      "해결책이 아니라 심각한 문제로 평가한다.",
+      "재사용 제품이 더 위험하다는 반대 주장이다.",
+      "가정에서 오래 쓰는 제품만을 뜻하지 않는다.",
+      "날카로운 물체만 위험한 것은 아니다.",
+      "정답. single-use의 의미와 특별한 위험성을 모두 유지한다."
+    ]
+  },
+  {
+    "q": "What concern does Debra Lee Magadini’s statement emphasize?<span class=\"tag\">Synthesis · Inference</span>",
+    "options": [
+      "Research will completely solve plastic pollution within one year.",
+      "Scientists already know every long-term effect on sea animals.",
+      "Although more evidence may emerge in 5–10 years, a large amount of additional plastic will have entered the ocean by then.",
+      "Future answers will matter only to Columbia University.",
+      "There will be no additional ocean plastic while researchers study the issue."
+    ],
+    "answer": 2,
+    "evidence": "E. “know the answers in 5 to 10 years’ time … But by then, another 25 million tons … already be in the ocean.”",
+    "explain": "연구로 답을 얻더라도 그동안 오염은 계속 증가한다는 시간상의 긴급성을 But이 강조한다.",
+    "notes": [
+      "1년 내 완전 해결은 없다.",
+      "모든 장기 영향을 이미 안다는 말과 반대다.",
+      "정답. 연구 기간과 추가 오염을 함께 이해했다.",
+      "특정 대학만의 문제가 아니다.",
+      "추가 플라스틱이 없다는 말과 반대다."
+    ]
+  }
+];
+const written = [
+  {
+    "q": "Explain how the turtle rescue functions as an introduction to the broader issue of ocean plastic. Include the object removed, the public response to the video, and at least two facts about the scale or persistence of the problem. Respond <b>in English</b>.",
+    "model": "<p>The turtle rescue provides a concrete and emotional example of ocean plastic pollution. Scientists spent eight minutes extracting a 10-centimeter plastic straw from the animal’s nose. The rescue video was viewed millions of times on YouTube and helped raise awareness of the wider problem. Worldwide plastic production has increased greatly since 2000, yet less than one-fifth of it is recycled. Scientists estimate that about 8.1 billion kilograms of plastic enters the sea from coastal regions every year. Because most of this plastic will never biodegrade, the turtle’s experience represents a persistent problem affecting many other marine animals.</p>",
+    "rubric": [
+      "코에서 제거된 10cm 플라스틱 빨대와 구조 장면 — 1점",
+      "수백만 조회와 인식 향상 — 1점",
+      "재활용 20% 미만 또는 생산 증가 — 1점",
+      "연간 8.1 billion kg 유입 또는 생분해 불가 — 1점",
+      "구체적 사례가 전역적 문제로 확장되는 구조를 영어로 설명 — 1점"
+    ]
+  },
+  {
+    "q": "Explain how ocean plastic can harm sea animals both <b>immediately</b> and <b>over the long term</b>. Use details about hunger, physical injury, single-use products, and future accumulation. Respond <b>in English</b>.",
+    "model": "<p>Ocean plastic has immediate physical and nutritional effects. Fish may eat it because sea plants make it look and smell like food, but eating plastic can leave them constantly hungry and weak. Sharp pieces can also seriously injure animals or cause death, while other creatures become caught in plastic waste. Single-use straws, bottles, and bags are especially problematic because they are discarded after one use and have already affected about 700 sea species. The long-term danger is persistence: most plastic never biodegrades. Although researchers expect to understand more in five to ten years, another 25 million tons may already have accumulated in the ocean by then.</p>",
+    "rubric": [
+      "음식처럼 보이고 냄새나는 플라스틱 섭취 — 1점",
+      "지속적 허기·허약함 — 1점",
+      "날카로운 조각의 상해·죽음 또는 갇힘 — 1점",
+      "single-use 제품과 700종·생분해 불가·25 million tons 중 장기 근거 — 1점",
+      "즉시 피해와 장기 축적을 영어로 구분해 설명 — 1점"
+    ]
+  }
+];
+const list = document.getElementById("mcq-list");
+list.innerHTML = questions.map((q,i)=>`<article class="question" id="question-${i+1}"><div class="q-title"><span class="q-number">${i+1}</span><div class="q-text">${q.q}</div></div><div class="options">${q.options.map((opt,j)=>`<label class="option" data-option="${j}"><input type="radio" name="question-${i}" value="${j}"><span class="choice">${circled[j]}</span><span>${opt}</span></label>`).join("")}</div><div class="feedback" id="feedback-${i}"></div><div class="explanation"><h4>정답과 해설</h4><div class="answer-key">정답 ${circled[q.answer]} · 5점</div><div>${q.explain}</div><div class="evidence"><b>본문 근거</b><br>${q.evidence}</div><b>선택지 분석</b><ol class="why">${q.notes.map((note,j)=>`<li class="${j===q.answer?'right':''}"><b>${circled[j]}</b> ${note}</li>`).join("")}</ol></div></article>`).join("");
+document.getElementById("written-list").innerHTML = written.map((w,i)=>`<article class="written-card"><h3>${i+19}. ${w.q}</h3><textarea aria-label="${i+19}번 서술형 답안" placeholder="여기에 답안을 작성하세요."></textarea><div class="model"><h4>모범답안</h4>${w.model}<b>채점 포인트 · 5점</b><ul class="rubric">${w.rubric.map(r=>`<li>${r}</li>`).join("")}</ul></div></article>`).join("");
+function clearMarking(){
+  document.body.classList.remove("graded");
+  questions.forEach((q,i)=>{
+    document.querySelectorAll(`input[name="question-${i}"]`).forEach(input=>{
+      input.closest(".option").classList.remove("answer-correct","answer-wrong");
+    });
+    const feedback=document.getElementById(`feedback-${i}`);feedback.className="feedback";feedback.textContent="";
+  });
+  document.getElementById("score").textContent="객관식은 90점 만점으로 자동 채점됩니다.";
+}
+document.getElementById("mcq-list").addEventListener("change",event=>{
+  const input=event.target;
+  if(!input.matches('input[type="radio"]'))return;
+  const index=Number(input.name.split("-")[1]);
+  document.querySelectorAll(`input[name="question-${index}"]`).forEach(el=>el.closest(".option").classList.remove("selected"));
+  input.closest(".option").classList.add("selected");
+  clearMarking();
+  document.querySelectorAll(`input[name="question-${index}"]`).forEach(el=>{if(el.checked)el.closest(".option").classList.add("selected")});
+});
+document.getElementById("grade").addEventListener("click",()=>{
+  clearMarking();
+  document.body.classList.add("graded");
+  let correct=0,answered=0;
+  questions.forEach((q,i)=>{
+    const selected=document.querySelector(`input[name="question-${i}"]:checked`);
+    const feedback=document.getElementById(`feedback-${i}`);
+    if(!selected){feedback.className="feedback wait";feedback.textContent="미응답 · 정답과 해설을 확인하세요.";return}
+    answered++;
+    const value=Number(selected.value);
+    if(value===q.answer){correct++;selected.closest(".option").classList.add("answer-correct");feedback.className="feedback ok";feedback.textContent=`정답입니다. +5점`;}
+    else{selected.closest(".option").classList.add("answer-wrong");feedback.className="feedback no";feedback.textContent=`오답입니다. 정답은 ${circled[q.answer]}입니다.`;}
+  });
+  const unanswered=questions.length-answered;
+  document.getElementById("score").textContent=`객관식 ${correct} / 18 · ${correct*5} / 90점${unanswered?` · 미응답 ${unanswered}문항`:""}`;
+  document.getElementById("score").scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("toggle-answers").addEventListener("click",event=>{
+  const show=document.body.classList.toggle("show-answers");
+  event.currentTarget.setAttribute("aria-pressed",String(show));
+  event.currentTarget.textContent=show?"전체 정답 숨기기":"전체 정답 보기";
+  questions.forEach((q,i)=>document.querySelectorAll(`input[name="question-${i}"]`).forEach(input=>input.closest(".option").classList.toggle("answer-reveal",show&&Number(input.value)===q.answer)));
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  const hasAnswers=document.querySelectorAll('input[type="radio"]:checked').length||[...document.querySelectorAll("textarea")].some(t=>t.value.trim());
+  if(hasAnswers&&!window.confirm("작성한 답안을 모두 지우고 다시 푸시겠습니까?"))return;
+  document.querySelectorAll('input[type="radio"]').forEach(input=>{input.checked=false;input.closest(".option").classList.remove("selected","answer-correct","answer-wrong","answer-reveal")});
+  document.querySelectorAll("textarea").forEach(t=>t.value="");
+  document.body.classList.remove("show-answers","graded");
+  const toggle=document.getElementById("toggle-answers");toggle.textContent="전체 정답 보기";toggle.setAttribute("aria-pressed","false");
+  clearMarking();window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("print-questions").addEventListener("click",()=>{document.body.classList.remove("print-answers");window.print()});
+document.getElementById("print-solutions").addEventListener("click",()=>{document.body.classList.add("print-answers");window.print()});
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-answers"));
+</script>
+</body>
+</html>

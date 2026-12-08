@@ -2,7 +2,7 @@
 //
 // 한국학교 내신 '모의고사' 탭의 HTML 시험지(시험지 .set + 정답·해설 .key)는 스크립트가 없는 인쇄용 문서라
 // 화면에서 펜으로 쓰거나 시험지만 따로 인쇄할 방법이 없었다.
-// → START 로 열 때만(저장된 파일은 그대로) 보조자료 HTML 과 같은 모양의 위젯 2개를 넣는다.
+// → START 로 열 때만(저장된 파일은 그대로) 보조자료 HTML 과 같은 모양의 위젯 3개를 넣는다.
 //   · 펜: 보조자료 HTML 의 펜과 같은 코드 모양(#tabs.fab · #pbar.pbar2 · #ink · strokes)이라
 //         htmlPenTools 의 공통 개선(작은 툴바·필기 저장·두 손가락 스크롤·확대·필기 포함 PDF)이 그대로 적용된다.
 //   · PDF: 📄 순수 시험지(정답·해설 빼고) / 📝 시험지 + 정답·해설 — 인쇄 창에서 'PDF로 저장' 하면 파일로 받음.
@@ -72,11 +72,12 @@ export const EXAM_TOOLS_CSS = [
   ".pnx-sgr .pnx-pi:hover{background:rgb(255 255 255/.2)}",
   ".pnx-sgr .pnx-pi b{font-size:.9rem;font-weight:700;color:#fff}",
   ".pnx-sgr .pnx-pi small{font-size:.72rem;color:#aeb3bd}",
-  "body.pnx-t .op li{cursor:pointer;border-radius:5px}",
-  "body.pnx-t .op li:hover{background:rgb(22 163 74/.08)}",
+  "body.pnx-t .op li,body.pnx-t .opts li{cursor:pointer;border-radius:5px}",
+  "body.pnx-t .op li:hover,body.pnx-t .opts li:hover{background:rgb(22 163 74/.08)}",
   "body.pnx-t .op.nums li{padding:0 4px}",
-  ".op li.pnx-ok{background:#dcfce7!important;box-shadow:inset 0 0 0 2px #16a34a;font-weight:700}",
-  ".op li.pnx-no{background:#fee2e2!important;color:#b91c1c;text-decoration:line-through}",
+  ".op li.pnx-ok,.opts li.pnx-ok{background:#dcfce7!important;box-shadow:inset 0 0 0 2px #16a34a;font-weight:700}",
+  ".op li.pnx-no,.opts li.pnx-no{background:#fee2e2!important;color:#b91c1c;text-decoration:line-through}",
+  ".op li.pnx-sel,.opts li.pnx-sel{outline:1px dashed #64748b;outline-offset:-3px}",
   ".pnx-exp{margin:4px 0 2px;padding:6px 8px;border-left:3px solid #16a34a;background:#f0fdf4;font:400 9.5pt/1.5 'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#14532d}",
   ".pnx-exp b{color:#15803d}",
   "mark.pnx-hl{color:inherit;border-radius:2px;padding:0 1px}mark.pnx-hl.y{background:#FFE866}mark.pnx-hl.b{background:#A9D4FF}mark.pnx-hl.r{background:#FFB3C1}",
@@ -87,7 +88,7 @@ export const EXAM_TOOLS_CSS = [
   "/* 인쇄: 위젯·펜 선은 빼고, '순수 시험지'면 정답·해설도 뺌 */",
   "@media print{",
   "#tabs,.fab,#ink,.pnx-exp,.pnx-show,.pnx-hlpop{display:none!important}",
-  ".op li.pnx-ok,.op li.pnx-no{background:none!important;box-shadow:none!important;color:inherit!important;text-decoration:none!important;font-weight:inherit!important}",
+  ".op li.pnx-ok,.op li.pnx-no,.op li.pnx-sel,.opts li.pnx-ok,.opts li.pnx-no,.opts li.pnx-sel{background:none!important;box-shadow:none!important;outline:none!important;color:inherit!important;text-decoration:none!important;font-weight:inherit!important}",
   "body.pnx-plain .pnx-ans{display:none!important}",
   "body.pnx-plain .pnx-cut{break-after:auto!important;page-break-after:auto!important}",
   "}",
@@ -506,7 +507,7 @@ sgrForm.addEventListener("submit",e=>{
   sgrUI(); closeSgr();
 });
 function sgrClear(){
-  document.querySelectorAll(".pnx-ok,.pnx-no").forEach(el=>el.classList.remove("pnx-ok","pnx-no"));
+  document.querySelectorAll(".pnx-ok,.pnx-no,.pnx-sel").forEach(el=>el.classList.remove("pnx-ok","pnx-no","pnx-sel"));
   document.querySelectorAll(".pnx-exp").forEach(el=>el.remove());
 }
 sgrMenu.querySelector('[data-act="clear"]').addEventListener("click",()=>{ sgrClear(); closeSgr(); });
@@ -515,14 +516,33 @@ sgrMenu.querySelector('[data-act="off"]').addEventListener("click",()=>{
   sgrClear(); sgrUI(); closeSgr();
 });
 
-/* 정답표 읽기: 시험지 뒤에 오는 .key 의 표(번호 줄 · 정답 줄)와 해설(<p><b>번호. ③</b> …) */
+/* 정답표 읽기: .key 표(번호·정답·해설 3열 또는 번호 줄·정답 줄)와 문항별 해설 */
 const CIRC="①②③④⑤⑥⑦⑧⑨⑩";
-function ansNum(t){ t=(t||"").trim(); const c=CIRC.indexOf(t.charAt(0)); if(c>=0) return c+1; const m=t.match(/^\(?([1-9])\)?$/); return m ? +m[1] : 0; }
-function numOf(el){ const b=el && el.querySelector("b"); const m=b && (b.textContent||"").match(/^\s*(\d+)\s*\./); return m ? +m[1] : 0; }
+function ansNums(t){
+  const s=String(t||"").replace(/\s/g,""), out=[...s.matchAll(/[①②③④⑤⑥⑦⑧⑨⑩]/g)].map(m=>CIRC.indexOf(m[0])+1);
+  if(out.length) return out;
+  const m=s.match(/^\(?([1-9])\)?$/); return m ? [+m[1]] : [];
+}
+function numOf(el){
+  const b=el && el.querySelector("b,.num"), m=b && (b.textContent||"").match(/^\s*(\d+)\s*\./);
+  if(m) return +m[1];
+  const full=el && (el.textContent||"").match(/^\s*(\d+)\s*\./);
+  return full ? +full[1] : 0;
+}
 function readKey(key){
   const ans={}, exp={};
-  key.querySelectorAll("table").forEach(tb=>{
+  const tables=key.tagName==="TABLE"?[key]:[...key.querySelectorAll("table")];
+  tables.forEach(tb=>{
     const rows=[].slice.call(tb.rows);
+    if(tb.querySelector("th")){
+      rows.forEach(row=>{
+        const cells=[].slice.call(row.cells), n=parseInt(cells[0]?.textContent,10);
+        if(!n) return;
+        if(cells[1]) ans[n]=cells[1].textContent.trim();
+        if(cells[2]) exp[n]=cells[2];
+      });
+      return;
+    }
     for(let r=0;r+1<rows.length;r+=2){
       const ns=[].slice.call(rows[r].cells), as=[].slice.call(rows[r+1].cells);
       ns.forEach((c,i)=>{ const n=parseInt(c.textContent,10); if(n && as[i]) ans[n]=as[i].textContent.trim(); });
@@ -551,17 +571,27 @@ function showExp(q,data,n,after){
 }
 document.addEventListener("click",e=>{
   if(!teacher || document.body.classList.contains("pendraw") || hlOn) return;
-  const li=e.target.closest(".op li"); if(!li || li.closest("#tabs")) return;
+  const li=e.target.closest(".op li,.opts li"); if(!li || li.closest("#tabs")) return;
   const ol=li.parentElement, q=li.closest(".q") || ol.parentElement, n=numOf(q.querySelector(".st")||q), data=keyFor(q);
   if(!n || !data || !data.ans[n]) return;
-  const right=ansNum(data.ans[n]); if(!right) return;
+  const right=ansNums(data.ans[n]); if(!right.length) return;
   const lis=[].slice.call(ol.children), pick=lis.indexOf(li)+1;
-  if(pick===right){ lis.forEach(x=>x.classList.remove("pnx-no")); li.classList.add("pnx-ok"); showExp(q,data,n,ol); }
-  else li.classList.toggle("pnx-no");
+  if(right.length>1){
+    li.classList.toggle("pnx-sel");
+    lis.forEach((x,i)=>{
+      const selected=x.classList.contains("pnx-sel");
+      x.classList.toggle("pnx-ok",selected&&right.includes(i+1));
+      x.classList.toggle("pnx-no",selected&&!right.includes(i+1));
+    });
+  } else {
+    if(pick===right[0]){ lis.forEach(x=>x.classList.remove("pnx-no")); li.classList.add("pnx-ok"); }
+    else li.classList.toggle("pnx-no");
+  }
+  showExp(q,data,n,ol);
 });
 /* 서술형(보기 없는 문제): Teachers 일 때만 보이는 '정답 보기' 버튼 */
 document.querySelectorAll(".q").forEach(q=>{
-  if(q.querySelector(".op") || q.closest("#tabs")) return;
+  if(q.querySelector(".op,.opts") || q.closest("#tabs")) return;
   const st=q.querySelector(".st"), n=numOf(st||q); if(!n) return;
   const btn=document.createElement("button"); btn.type="button"; btn.className="pnx-show"; btn.textContent="정답 보기";
   btn.addEventListener("click",e=>{
@@ -580,7 +610,7 @@ function hasOwnPen(html: string): boolean {
 }
 
 /**
- * 모의고사 시험지 HTML 에 오른쪽 위젯(✏️ 펜 · 🖨️ PDF)을 넣는다.
+ * 모의고사 시험지 HTML 에 오른쪽 위젯(🔑 SGR · ✏️ 펜 · 🖨️ PDF)을 넣는다.
  * 이미 넣었거나 자료에 펜 도구가 있으면 그대로 돌려준다.
  */
 export function addExamTools(html: string): string {
