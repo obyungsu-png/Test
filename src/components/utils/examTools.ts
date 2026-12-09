@@ -10,7 +10,7 @@
 //         사이트 화면 전체가 인쇄되는 브라우저가 있음).
 //   · SGR: 맨 위 탭 → 👩‍🏫 Teachers → 비밀번호를 넣은 사람만 보기 번호를 눌러 정답·오답을 확인(해설도 보임).
 //         정답은 시험지 뒤 정답표(.key 의 표)에서 읽음. 비밀번호는 글자 그대로 넣지 않고 해시값만 넣는다.
-//   · Teachers 를 켜면 펜 툴 바에 텍스트 형광펜도 생기며, 선택한 글과 색상은 다시 열어도 유지된다.
+//   · 펜 툴 바의 그리기 아래에 텍스트 형광펜이 항상 있으며(학생·Teachers 모두), 선택한 글과 색상은 다시 열어도 유지된다.
 // 자료에 펜 도구(#pbar · #ink · 오른쪽 위젯)가 이미 있으면 넣지 않는다.
 
 export const EXAM_TOOLS_STYLE_ID = "pnexam-css";
@@ -111,7 +111,7 @@ export const EXAM_TOOLS_HTML = `<nav class="fab" id="tabs" aria-label="시험지
   <div class="pbar2" id="pbar" hidden role="toolbar" aria-label="필기 도구">
     <button class="pt" type="button" data-tool="none" title="클릭: 필기 끄기 · 더블클릭: 툴 바 닫기" aria-label="클릭: 필기 끄기 · 더블클릭: 툴 바 닫기">${ICON.select}</button>
     <button class="pt opt" type="button" data-tool="draw" title="그리기 (한 번 더 누르면 옵션)" aria-label="그리기">${ICON.draw}</button>
-    <button class="pt opt" type="button" data-tool="hl" id="phl" title="텍스트 형광펜 (Teachers 전용 · 한 번 더 클릭하면 색)" aria-label="텍스트 형광펜" hidden>${ICON.hl}</button>
+    <button class="pt opt" type="button" data-tool="hl" id="phl" title="텍스트 형광펜 (한 번 더 클릭하면 색)" aria-label="텍스트 형광펜">${ICON.hl}</button>
     <button class="pt opt" type="button" data-tool="eraser" title="지우개 (한 번 더 누르면 옵션)" aria-label="지우개">${ICON.eraser}</button>
     <span class="psep"></span>
     <button class="pt" type="button" id="pcolor" title="색상·두께" aria-label="색상"><i class="pdot" id="pdot"></i></button>
@@ -340,7 +340,7 @@ document.addEventListener("keydown",e=>{
 });
 penReady=true; pbUI();
 
-/* Teachers 텍스트 형광펜: 선택 글자의 문서 내 문자 위치를 저장해 다시 열 때 복원 */
+/* 텍스트 형광펜(누구나): 선택 글자의 문서 내 문자 위치를 저장해 다시 열 때 복원 */
 const main=document.querySelector("main")||document.body;
 const HLKEY="pnxhl:"+(/^(blob|about|data):$/.test(location.protocol)?"":location.pathname.split("/").pop())+":"+document.title;
 const HLBG={y:"#FFE866",b:"#A9D4FF",r:"#FFB3C1"};
@@ -486,8 +486,6 @@ let teacher=false;
 try{ teacher=localStorage.getItem(SGR_KEY)===String(SGR_H); }catch(e){}
 function closeSgr(){ if(!sgrMenu) return; sgrMenu.hidden=true; if(sgrTab) sgrTab.setAttribute("aria-pressed","false"); }
 function sgrUI(){
-  const hb=$("phl"); if(hb) hb.hidden=!teacher;
-  if(!teacher&&hlOn) setTool("none");
   sgrMenu.querySelector('[data-v="lock"]').hidden=teacher;
   sgrMenu.querySelector('[data-v="on"]').hidden=!teacher;
   document.body.classList.toggle("pnx-t",teacher);
