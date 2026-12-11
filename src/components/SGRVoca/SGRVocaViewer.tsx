@@ -15,6 +15,7 @@ import { ReadingReviewPassage } from "../SGRClass/ReadingReviewPassage";
 import { DrawingCanvas } from "../SGRClass/DrawingCanvas";
 import { ReadingReviewActions } from "../SGRClass/ReadingReviewToolbar";
 import type { SGRSchool } from "../../utils/sgrSchool";
+import { SGRVocaHtmlPanel } from "./SGRVocaHtmlPanel";
 
 type PageKey = "wordlist" | "exerciseAB" | "exerciseC" | "reading";
 
@@ -431,6 +432,8 @@ export default function SGRVocaViewer({ school = "korean" }: { school?: SGRSchoo
     y: number;
   } | null>(null);
   const [drawOpen, setDrawOpen] = useState(false);
+  // HTML 자료 수 (null = 아직 불러오는 중)
+  const [htmlCount, setHtmlCount] = useState<number | null>(null);
 
   const handleAiTutor = (action: "explain" | "translate" | "question" | "rewrite", text: string) => {
     const selection = window.getSelection();
@@ -485,8 +488,13 @@ export default function SGRVocaViewer({ school = "korean" }: { school?: SGRSchoo
 
   if (!selected) {
     return (
-      <div className="min-h-[400px] flex items-center justify-center text-gray-500">
-        아직 등록된 SGR Voca 자료가 없습니다. CMS에서 추가해주세요.
+      <div className="max-w-[1100px] mx-auto p-4 sm:p-6 space-y-4">
+        <SGRVocaHtmlPanel school={school} onCount={setHtmlCount} />
+        {htmlCount === 0 && (
+          <div className="min-h-[300px] flex items-center justify-center text-gray-500">
+            아직 등록된 SGR Voca 자료가 없습니다. CMS에서 추가해주세요.
+          </div>
+        )}
       </div>
     );
   }
@@ -498,6 +506,10 @@ export default function SGRVocaViewer({ school = "korean" }: { school?: SGRSchoo
   return (
     <div className={dark ? "dark" : ""}>
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-rose-50/40 dark:from-gray-950 dark:to-gray-900 transition-colors">
+        {/* HTML 단어 학습 자료 (있을 때만) */}
+        <div className="max-w-[1600px] mx-auto px-4 lg:px-6 pt-4 empty:hidden">
+          <SGRVocaHtmlPanel school={school} />
+        </div>
         {/* Toolbar */}
         <div className="sticky top-0 z-30 backdrop-blur bg-white/90 dark:bg-gray-900/90 border-b border-gray-200 dark:border-gray-700 px-4 lg:px-6 py-3">
           <div className="max-w-[1600px] mx-auto flex flex-wrap items-center gap-3">
