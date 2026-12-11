@@ -219,6 +219,9 @@ body.pendraw #ink{pointer-events:auto;cursor:crosshair}
 .mm-pts .q{font-weight:700}
 .mm-pts .a{display:inline-block;margin:3px 0;padding:1px 8px;border-radius:6px;background:var(--ok-soft);color:var(--ok);font-weight:800}
 .mm-pts .w{display:block;color:var(--muted);font-size:.84rem}
+.mm-part.bz>h3{background:#5b4a9e}.mm-part.bz .mm-sec h4{color:#5b4a9e}.mm-ops{display:flex;flex-wrap:wrap;gap:2px 12px;margin:3px 0 0;font-size:.86rem;color:var(--muted)}.mm-ops .ok{color:var(--ok);font-weight:800;text-decoration:underline}.mm-bzp{margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;line-height:1.7}.mm-bzp table{width:100%}.mm-bzp td{background:none!important}.mm-bzp .mm-fill,.mm-pts .mm-fill{background:rgb(255 214 102 / .45);font-weight:700;padding:0 3px;border-radius:3px}.mm-tip{font-size:.86rem;color:var(--muted);margin:0 0 6px}.mm-tip p{margin:0 0 4px}
+.mm-ans{display:none}.mm-it.on .mm-ans,.mm-bzp.on .mm-ans{display:block}.mm-it,.mm-part.bz .mm-bzp{cursor:pointer}.mm-it:hover{background:rgb(0 0 0 / .02)}.mm-gap{cursor:pointer;font-weight:700;white-space:nowrap}.mm-gap .mm-gw{display:none;background:rgb(255 214 102 / .45);padding:0 3px;border-radius:3px}.mm-gap.on .mm-gw,.mm-it.on .mm-gap .mm-gw,.mm-bzp.on .mm-gap .mm-gw{display:inline}.mm-gap.on .mm-gu,.mm-it.on .mm-gap .mm-gu,.mm-bzp.on .mm-gap .mm-gu{display:none}.mm-ops .ok{color:inherit;font-weight:inherit;text-decoration:none}.mm-it.on .mm-ops .ok{color:var(--ok);font-weight:800;text-decoration:underline}.mm-wbox{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 0 8px}.mm-wbox span{border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-weight:700}.mm-dir{margin:0 0 6px;font-size:.9rem}.mm-hint{margin:0 0 10px;font-size:.84rem;color:var(--muted)}.mm-more{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.mm-more summary{cursor:pointer;font-weight:800;color:var(--accent)}.mm-more[open] summary{margin-bottom:8px}
+@media print{.mm-ans,.mm-hint,.mm-more{display:none!important}.mm-gap .mm-gw{display:none!important}.mm-gap .mm-gu{display:inline!important}}
 .mm-src{font-family:var(--serif);font-size:.9rem;line-height:1.8}
 .mm-src .mm-fill{background:rgb(255 214 102 / .45);font-weight:700;padding:0 3px;border-radius:3px}
 .mm-src details summary{cursor:pointer;font-weight:700;color:var(--accent);font-family:inherit}
@@ -1837,6 +1840,7 @@ const MAM = [
   const kwEn = kw => `<ul class="mm-kw en">${kw.map(x=>{ const d=defOf(x[0]); return `<li><b>${x[0]}</b><span>— ${d||x[1]}</span></li>`; }).join("")}</ul>`;
   const sec = (h,b) => `<div class="mm-sec"><h4>${h}</h4>${b}</div>`;
   function unitHTML(u, print){
+    if (u.bz || (u.m && u.m.key==="VOC")) return practiceHTML(u, print);
     const m=u.m, en=m.en;
     const ko = `<section class="mm-part ko"><h3>🇰🇷 한글로 먼저 정리</h3>
       ${sec("① 한글 번역", `<div class="mm-tr">${u.tr}</div>`)}
@@ -1847,12 +1851,115 @@ const MAM = [
     const eng = `<section class="mm-part en"><h3>🇺🇸 Then in English</h3>
       ${sec("① Summary", `<p class="mm-sum" style="margin:0">${en.sum}</p>`)}
       ${sec("② Organization", `<ol class="mm-flow">${en.flow.map(x=>`<li>${x}</li>`).join("")}</ol>`)}
-      ${sec("③ Key Words (English definitions)", kwEn(u.kw))}
-      ${sec("④ Key Expressions", `<ul class="mm-kw">${en.expr.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>`)}
-      ${sec("⑤ Original Text", srcBody)}</section>`;
+      ${sec("③ Key Expressions", `<ul class="mm-kw">${en.expr.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>`)}
+      ${sec("④ Original Text", srcBody)}</section>`;
     const ex = `<section class="mm-part ex"><h3>✅ 시험 포인트 — 문제 · 정답 · 근거</h3><div class="mm-sec"><ul class="mm-pts">${u.pts.map(p=>`<li><span class="q">${p.n}. ${p.q}</span><br><span class="a">${p.a}</span>${p.ko?` <span>${p.ko}</span>`:""}${p.w?`<span class="w">근거 · 포인트: ${p.w}</span>`:""}</li>`).join("")||"<li>이 묶음에 연결된 문제가 없습니다.</li>"}</ul></div></section>`;
     return `<article class="mm-unit"><div class="mm-top"><span class="no">${m.title}</span><span class="lb">${m.type}</span></div><div class="mm-one"><b class="k">📌 한 줄 요약</b>${m.one}</div>${ko}${eng}</article>`;
   }
+  /* ===== 보조자료 문제 · 어휘 탭 (화면: 눌러서 정답/해설 · PDF: 원래 문제 형태) ===== */
+  const BZ_SKILL = false;
+  const BZ_IN = /Reading Comprehension|내용 일치|빈칸 완성|어휘 완성|Completion|정의|Definitions|문맥 속 (단어|어휘)|연어|Collocations|구동사/;
+  const BZ_SK = /독해 기술|Reading Skill|연구 요약|문맥으로 의미 찾기|Identifying Supporting|Writer’s Use of Quotes|Outline Summary|Visual Summary/;
+  const BZ_VOC = /어휘|빈칸|정의|연어|구동사|단어|접두사|Vocabulary|Collocation|Word|Completion|Definition/;
+  const bzSkill = t => BZ_SK.test(t);
+  const bzPick = t => !/Scanning/.test(t) && (bzSkill(t) ? BZ_SKILL : BZ_IN.test(t));
+  const gap = (a, lab) => `<b class="mm-gap"><span class="mm-gu">${lab?lab+" ":""}________</span><span class="mm-gw">${lab?lab+" ":""}${a}</span></b>`;
+  const bzFill = (q,a) => /_{2,}/.test(q) ? q.replace(/_{2,}/, gap(a)) : "";
+  const bzItem = x => {
+    const fq = x.a!=="" ? bzFill(x.q, x.a) : "";
+    const ops = x.ops && x.ops.length ? `<span class="mm-ops">${x.ops.map((o,k)=>`<span${k===x.ai?' class="ok"':""}>${"abcdefg"[k]}. ${o}</span>`).join("")}</span>` : "";
+    const ans = (x.a!==""?`<span class="a">${x.a}</span>`:"") + (x.tr?` <span>${x.tr}</span>`:"") + (x.exp?`<span class="w">해설: ${x.exp}</span>`:"");
+    return `<li class="mm-it"><span class="q">${x.n?x.n+". ":""}${fq||x.q}</span>${ops}${ans?`<div class="mm-ans">${ans}</div>`:""}</li>`;
+  };
+  const secHTML = s => sec(s.t, `${s.pre||""}${s.list.length?`<ul class="mm-pts">${s.list.map(bzItem).join("")}</ul>`:""}`);
+  const HINT = `<p class="mm-hint">✋ 문제나 빈칸을 누르면 정답 · 해석 · 해설이 보입니다. (PDF에는 정답 없이 원래 문제만 나옵니다)</p>`;
+  function bzSections(){
+    const out = [];
+    if (typeof SECS!=="undefined" && Array.isArray(SECS) && SECS.length){
+      SECS.forEach(s=>{
+        if (!s.items || !s.items.length) return;
+        const fill = !!s.fill;
+        const list = s.items.map(it=>{
+          const own = it.o || null, opts = own || s.o || [];
+          const a = fill ? (it.ans||"") : (it.form || (typeof it.a==="number" && opts[it.a]!=null ? opts[it.a] : ""));
+          return {n: it.no||"", q: it.q, a, ops: own && !s.kiri ? own : null, ai: it.a, tr: it.tr||"", exp: it.exp||""};
+        });
+        let pre = "";
+        if (s.tip) pre += `<div class="mm-tip">${s.tip}</div>`;
+        if (s.d) pre += `<p class="mm-dir">${s.d.replace(/ \((빈칸에 )?직접 쓰고 Enter[^)]*\)/,"")}</p>`;
+        if (s.o && s.o.length && s.items.every(it=>!it.o)) pre += `<p class="mm-wbox">${s.o.map((o,k)=>`<span>${s.kiri||s.nolet?"":"abcdefg"[k]+". "}${o}</span>`).join("")}</p>`;
+        let kiri = false;
+        if (s.kiri && typeof KIRI!=="undefined" && KIRI.text){
+          const ans = {}; s.items.forEach((it,i)=>ans[i+1]=it.form||(s.o||[])[it.a]||"");
+          pre += `<div class="mm-bzp">${KIRI.text.replace(/\{(\d+)\}/g,(_,n)=>gap(ans[n]||"", `(${n})`))}</div>`; kiri = true;
+        }
+        out.push({t:s.t, pre, list: kiri ? [] : list, kiri});
+      });
+    } else {
+      const seen = new Set();
+      const ansOf = box => { const s = plain((box||{}).innerHTML||""); const m = s.match(/정답\s*(.*?)(?:\s*해설\s*(.*))?$/); return m ? [m[1].trim(), (m[2]||"").trim()] : ["",""]; };
+      document.querySelectorAll("main h2, #lesson h2, body > h2").forEach(h=>{
+        if (seen.has(h) || h.closest("#mmodal")) return; seen.add(h);
+        const t = h.textContent.trim();
+        let pre = "", list = [], el = h.nextElementSibling, keys = [];
+        while (el && el.tagName!=="H2"){
+          if (el.classList.contains("mc") && el.querySelector("p.q")){
+            const q = el.querySelector("p.q").cloneNode(true); const n=((q.querySelector(".n,.tg")||{}).textContent||"").trim();
+            q.querySelectorAll(".n,.cat,.tg").forEach(x=>x.remove());
+            const ops = [...el.querySelectorAll("ol > li")].map(li=>li.textContent.trim().replace(/^[a-f]\.\s*/,""));
+            const [a, e0] = ansOf(el.querySelector(".ans")||el.querySelector(".expbox"));
+            const exp = plain((el.querySelector(".expl")||{}).innerHTML||"").replace(/^해설\s*/,"") || e0;
+            const bare = a.replace(/^[a-f]\.\s*/,"");
+            const ai = el.dataset.a!=null ? +el.dataset.a : ops.findIndex(o=>o===bare);
+            const blank = (q.innerHTML.match(/blank <b>\((\d+)\)<\/b>/)||[])[1];
+            keys.push(a);
+            list.push({n, q:q.innerHTML.trim(), a, ops: ops.length<2 ? null : ops, ai, tr:"", exp, blank, bare});
+          } else if (!el.matches("script,style,button,.actions,.note")){
+            const c = el.cloneNode(true);
+            c.querySelectorAll("script,style,button,.actions,.status,.note").forEach(x=>x.remove());
+            c.querySelectorAll(".expbox,.ans").forEach(x=>{ keys.push(x.textContent); x.removeAttribute("hidden"); x.classList.add("mm-ans"); });
+            c.querySelectorAll("[hidden]").forEach(x=>x.removeAttribute("hidden"));
+            c.querySelectorAll("input[data-answer]").forEach(x=>{ const w=document.createElement("span"); w.innerHTML=gap(x.dataset.answer); x.replaceWith(w.firstChild); });
+            pre += c.outerHTML;
+          }
+          el = el.nextElementSibling;
+        }
+        keys.forEach(s=>{ (String(s).match(/[①-⑳]\s*[^·①-⑳/]+/g)||[]).forEach(p=>{ const k=p[0], w=p.slice(1).trim(); pre = pre.replace(new RegExp(`<b>${k}\\s*_{3,}</b>`), gap(w, k)); }); });
+        list.filter(x=>x.blank).forEach(x=>{ pre = pre.replace(new RegExp(`<b>\\(${x.blank}\\) _+</b>`), gap(x.bare, `(${x.blank})`)); });
+        out.push({t, pre: pre ? `<div class="mm-bzp">${pre}</div>` : "", list, kiri: list.some(x=>x.blank)});
+      });
+    }
+    return out;
+  }
+  let BZS = [];
+  try{ BZS = bzSections(); }catch(e){ console.warn("보조자료 문제 정리 실패", e); }
+  const BZ_TAB = BZS.filter(s=>bzPick(s.t));
+  if (BZ_TAB.length) UNITS.push({bz:true, m:{title:"보조자료 문제", type:"독해 · 내용 일치 · 빈칸 완성 · 단어 정의 · 연어"}});
+  /* 어휘 탭: 어휘 연습 섹션(원문 빈칸 지문 + 문제) */
+  const VOC_U = UNITS.find(u=>u.m && u.m.key==="VOC");
+  const VOC_SECS = BZS.filter(s=>BZ_VOC.test(s.t) && !/Reading Comprehension|^독해 \(|내용 일치|Scanning/.test(s.t) && (!bzSkill(s.t) || (VOC_U && /독해 기술|활동/.test(VOC_U.m.title))));
+  if (VOC_U && !VOC_SECS.some(s=>s.kiri) && typeof KIRI!=="undefined" && KIRI.text){
+    const ans = {}; VOC_SECS.forEach(s=>s.list.forEach(x=>{ const k=(plain(x.q).match(/\((\d+)\)/)||[])[1]; if(k && !ans[k]) ans[k]=x.a; }));
+    VOC_SECS.unshift({t:"원문 (Vocabulary Passage)", pre:`<div class="mm-bzp">${KIRI.text.replace(/\{(\d+)\}/g,(_,n)=>gap(ans[n]||"", `(${n})`))}</div>`, list:[], kiri:true});
+  }
+  function practiceHTML(u, print){
+    const m = u.m, isVoc = !u.bz;
+    const secs = isVoc ? VOC_SECS : BZ_TAB;
+    let more = "";
+    if (isVoc && !print){
+      const ex = (m.en && m.en.expr) || [];
+      const tr = plain(u.tr) ? `<div class="mm-tr">${u.tr}</div>` : "";
+      if (ex.length || tr) more = `<details class="mm-more"><summary>Key Expressions · 해석 보기</summary>${ex.length?sec("Key Expressions", `<ul class="mm-kw">${ex.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>`):""}${tr?sec("해석", tr):""}</details>`;
+    }
+    const h3 = isVoc ? "✏️ 원문과 문제" : "📝 보조자료 문제";
+    return `<article class="mm-unit"><div class="mm-top"><span class="no">${m.title}</span><span class="lb">${m.type}</span></div>${print?"":HINT}<section class="mm-part bz"><h3>${h3}</h3>${secs.map(secHTML).join("")||`<div class="mm-sec"><p>${isVoc && u.src ? u.src : "문제가 없습니다."}</p></div>`}</section>${more}</article>`;
+  }
+  body.addEventListener("click", e=>{
+    if (e.target.closest("summary")) return;
+    const g = e.target.closest(".mm-gap"); if (g){ g.classList.toggle("on"); return; }
+    const it = e.target.closest(".mm-it, .mm-part.bz .mm-bzp"); if (it) it.classList.toggle("on");
+  });
+
   let cu=0;
   nav.innerHTML = UNITS.map((u,i)=>`<button class="mm-u" type="button" data-i="${i}">${u.m.title}</button>`).join("");
   nav.onclick = e=>{ const b=e.target.closest(".mm-u"); if(b) show(+b.dataset.i); };

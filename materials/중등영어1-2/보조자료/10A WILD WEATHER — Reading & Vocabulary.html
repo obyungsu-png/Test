@@ -1,0 +1,637 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WILD WEATHER — Reading &amp; Vocabulary</title>
+<style>
+:root{--navy:#1F3A68;--teal:#2E7D7A;--light:#EEF3F8;--line:#B7C3D0;--ink:#1a1a1a;--bg:#ffffff;--muted:#555}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#9DB8E3;--teal:#3A9C98;--light:#1E2A38;--line:#3B4B5E;--ink:#E8EAED;--bg:#14181D;--muted:#A9B0B8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+.bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;margin:0 -16px 16px;background:var(--bg);border-bottom:1px solid var(--line);font-size:14px}
+.bar button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--light);color:var(--ink);border-radius:16px;padding:4px 12px}
+.bar .pdf{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.bar .sw{width:26px;height:26px;padding:0;border-radius:50%}.bar .sw.sel{outline:3px solid var(--navy);outline-offset:1px}
+.bar .mode.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.bar .tools{display:none!important;gap:6px;align-items:center}.bar.m-hl .hlc,.bar.m-pen .penc{display:inline-flex!important}
+.bar .wd{width:34px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}.bar .wd i{display:block;width:18px;background:var(--ink);border-radius:4px}.bar .wd.sel{outline:3px solid var(--navy);outline-offset:1px}
+.bar .sep{width:1px;height:22px;background:var(--line);margin:0 2px}
+.bar .hint{margin:0 0 0 auto;font-size:13px}
+body{position:relative}#ink{position:absolute;left:0;top:0;z-index:5;pointer-events:none;touch-action:none}body.drawing #ink{pointer-events:auto;cursor:crosshair}
+mark.hl{color:inherit;border-radius:2px;padding:0 1px}mark.hl.y{background:#FFE866}mark.hl.g{background:#A8F0A0}mark.hl.p{background:#FFB3D1}
+body.erase mark.hl{cursor:pointer;outline:1px dashed #C62828}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) mark.hl{color:#111}}
+.unit{margin:0 0 14px;border-bottom:3px solid var(--navy);padding-bottom:4px}
+.ul{color:var(--teal);font-weight:700;font-size:14px}h1{margin:0;color:var(--navy);font-size:30px}
+h2{background:var(--teal);color:#fff;font-size:17px;padding:5px 12px;margin:30px 0 12px;border-radius:3px}
+h3{color:var(--navy);font-size:16px;margin:20px 0 8px}
+p{margin:0 0 10px}
+p.q{margin:14px 0 4px;font-weight:600}
+.n{display:inline-block;min-width:24px;color:var(--navy);font-weight:700}
+.cat{color:var(--teal);font-weight:700;font-size:13px;margin-right:6px}
+b.kw{color:#C62828}
+.zh{display:inline-block;margin-top:2px;color:var(--teal);font-size:13px}
+.tw{overflow-x:auto;margin:6px 0 14px}table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top;text-align:left}th,td.fc{background:var(--light);color:var(--navy)}
+.bank{display:flex;flex-wrap:wrap;gap:6px 8px;margin:4px 0 10px;padding:8px 10px;border:1px dashed var(--line);border-radius:4px}
+.bank span{background:var(--light);color:var(--navy);font-weight:700;padding:2px 9px;border-radius:12px;font-size:14px}
+/* passage */
+.passage p{margin:0 0 12px;font-size:19px;line-height:1.85}
+.orgbtn{font:inherit;cursor:pointer;border:0;background:none;color:var(--teal);font-weight:700;padding:4px 0;font-size:15px;margin:0 0 14px}
+.orgbtn:hover{text-decoration:underline}
+.orgbtn.on{text-decoration:underline;color:var(--navy)}
+.orgbox{border:1px solid var(--line);border-left:4px solid var(--teal);background:var(--light);border-radius:4px;padding:10px 14px;margin:0 0 16px}
+.orgbox p{margin:0 0 6px}.orgbox p:last-child{margin-bottom:0}
+.ol{display:inline-block;min-width:88px;font-weight:700;color:var(--teal);font-size:13px}
+/* mc */
+.tg{cursor:pointer;border-bottom:2px dotted var(--teal);user-select:none}.tg:hover,.tg:focus{background:var(--light);outline:none}.tg.on{background:var(--teal);color:#fff;border-radius:3px;padding:0 4px}
+.n.tg{display:inline-block;min-width:auto;margin-right:10px;padding:0 4px}
+.mc ol{list-style:lower-alpha;margin:0 0 4px 26px;padding-left:20px}
+.mc li{margin:2px 0;padding:1px 6px;border-radius:4px}
+.mc li.ok{background:#E2F2EA;color:#1B7A3D;font-weight:700}
+.expbox{margin:8px 0 16px}
+.expbox .ans{padding:7px 12px;border-left:4px solid #C62828;background:var(--light);border-radius:3px;margin:0 0 6px}.expbox .ans b{color:#C62828;margin-right:6px}
+.expbox .expl{padding:7px 12px;border-left:4px solid var(--navy);background:var(--light);border-radius:3px;font-size:14.5px}.expbox .expl b{color:var(--navy);margin-right:6px}
+@media print{
+  .bar,.orgbtn,.orgbox,.expbox,#ink{display:none!important}
+  .tg{border:0}body{font-size:12pt}main{max-width:none;padding:0}h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ===== 마무리 ===== */
+.tab.mm-tab{background:rgb(255 244 214 / .7)}
+.mm-ov{position:fixed;inset:0;z-index:1000;background:rgb(10 14 24 / .45);display:grid;place-items:center;padding:2vh 2vw}
+.mm-ov[hidden]{display:none}
+.mm-box{background:var(--surface);color:var(--ink);width:min(1180px,96vw);height:94vh;height:94dvh;border-radius:16px;box-shadow:0 20px 60px rgb(0 0 0 / .35);display:flex;flex-direction:column;overflow:hidden}
+.mm-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
+.mm-hd h2{margin:0;font-size:1.05rem;font-weight:800;white-space:nowrap}
+.mm-units{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.mm-u{all:unset;cursor:pointer;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-family:var(--mono);font-size:.72rem;white-space:nowrap}
+.mm-u[aria-current="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mm-btn{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:.78rem;font-weight:700;white-space:nowrap}
+.mm-btn:hover,.mm-u:hover{border-color:var(--accent)}
+.mm-btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mm-body{flex:1;overflow:auto;padding:20px 26px 40px}
+.mm-unit{max-width:1040px;margin:0 auto;font-size:.92rem;line-height:1.75}
+.mm-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.mm-top .no{font-family:var(--mono);font-weight:800;font-size:1.25rem}
+.mm-top .lb{font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:99px}
+.mm-one{border-left:5px solid #e0a400;background:rgb(255 214 102 / .16);padding:10px 14px;border-radius:8px;font-weight:700;margin:6px 0 18px}
+.mm-one b.k{color:#9a6b00;margin-right:6px}
+.mm-part{border:1px solid var(--line);border-radius:14px;margin:0 0 18px;overflow:hidden}
+.mm-part>h3{margin:0;padding:10px 16px;font-size:1rem;font-weight:800;color:#fff}
+.mm-part.ko>h3{background:#2f6b4f}
+.mm-part.en>h3{background:#2f4a8a}
+.mm-part.ex>h3{background:#a3392f}
+.mm-sec{padding:12px 18px;border-top:1px solid var(--line)}
+.mm-part>h3+.mm-sec{border-top:0}
+.mm-sec h4{margin:0 0 6px;font-size:.88rem;font-weight:800;color:var(--accent)}
+.mm-part.ko .mm-sec h4{color:#2f6b4f}
+.mm-part.ex .mm-sec h4{color:#a3392f}
+.mm-tr{font-size:.9rem;line-height:1.85}
+.mm-kw{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px;margin:0;padding:0;list-style:none}
+.mm-kw li{display:flex;gap:8px;border-bottom:1px dashed var(--line);padding:2px 0;font-size:.86rem}
+.mm-kw li b{font-family:var(--serif);white-space:nowrap}
+.mm-kw.en{grid-template-columns:1fr}
+.mm-kw.en li span{color:var(--muted)}
+.mm-meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 8px}
+.mm-meta dt{font-weight:800;white-space:nowrap}
+.mm-meta dd{margin:0}
+.mm-flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.mm-flow li{counter-increment:f;position:relative;padding:5px 10px 5px 40px;margin:0 0 4px;background:var(--bg);border-radius:8px}
+.mm-flow li::before{content:counter(f);position:absolute;left:9px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;font-family:var(--mono)}
+.mm-part.ko .mm-flow li::before{background:#2f6b4f}
+.mm-facts{margin:0;padding-left:20px}
+.mm-facts li{margin:2px 0}
+.mm-sum{font-family:var(--serif);font-size:.98rem;line-height:1.8}
+.mm-pts{list-style:none;margin:0;padding:0}
+.mm-pts li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.mm-pts li:last-child{border-bottom:0}
+.mm-pts .q{font-weight:700}
+.mm-pts .a{display:inline-block;margin:3px 0;padding:1px 8px;border-radius:6px;background:var(--ok-soft);color:var(--ok);font-weight:800}
+.mm-pts .w{display:block;color:var(--muted);font-size:.84rem}
+.mm-part.bz>h3{background:#5b4a9e}.mm-part.bz .mm-sec h4{color:#5b4a9e}.mm-ops{display:flex;flex-wrap:wrap;gap:2px 12px;margin:3px 0 0;font-size:.86rem;color:var(--muted)}.mm-ops .ok{color:var(--ok);font-weight:800;text-decoration:underline}.mm-bzp{margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;line-height:1.7}.mm-bzp table{width:100%}.mm-bzp td{background:none!important}.mm-bzp .mm-fill,.mm-pts .mm-fill{background:rgb(255 214 102 / .45);font-weight:700;padding:0 3px;border-radius:3px}.mm-tip{font-size:.86rem;color:var(--muted);margin:0 0 6px}.mm-tip p{margin:0 0 4px}
+.mm-ans{display:none}.mm-it.on .mm-ans,.mm-bzp.on .mm-ans{display:block}.mm-it,.mm-part.bz .mm-bzp{cursor:pointer}.mm-it:hover{background:rgb(0 0 0 / .02)}.mm-gap{cursor:pointer;font-weight:700;white-space:nowrap}.mm-gap .mm-gw{display:none;background:rgb(255 214 102 / .45);padding:0 3px;border-radius:3px}.mm-gap.on .mm-gw,.mm-it.on .mm-gap .mm-gw,.mm-bzp.on .mm-gap .mm-gw{display:inline}.mm-gap.on .mm-gu,.mm-it.on .mm-gap .mm-gu,.mm-bzp.on .mm-gap .mm-gu{display:none}.mm-ops .ok{color:inherit;font-weight:inherit;text-decoration:none}.mm-it.on .mm-ops .ok{color:var(--ok);font-weight:800;text-decoration:underline}.mm-wbox{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 0 8px}.mm-wbox span{border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-weight:700}.mm-dir{margin:0 0 6px;font-size:.9rem}.mm-hint{margin:0 0 10px;font-size:.84rem;color:var(--muted)}.mm-more{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.mm-more summary{cursor:pointer;font-weight:800;color:var(--accent)}.mm-more[open] summary{margin-bottom:8px}
+@media print{.mm-ans,.mm-hint,.mm-more{display:none!important}.mm-gap .mm-gw{display:none!important}.mm-gap .mm-gu{display:inline!important}}
+.mm-src{font-family:var(--serif);font-size:.9rem;line-height:1.8}
+.mm-src .mm-fill{background:rgb(255 214 102 / .45);font-weight:700;padding:0 3px;border-radius:3px}
+.mm-src details summary{cursor:pointer;font-weight:700;color:var(--accent);font-family:var(--sans)}
+.mm-src img{max-width:100%}
+.mm-tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.mm-tbl th,.mm-tbl td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+.mm-tbl th{background:var(--bg);white-space:nowrap}
+.mm-tbl td.n{font-family:var(--mono);font-weight:800;white-space:nowrap}
+.mm-tbl td.ans{font-weight:800;color:var(--ok);white-space:nowrap}
+.mm-sl{margin:0;padding:0;list-style:none}
+.mm-sl li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.mm-sl li .n{font-family:var(--mono);font-weight:800;margin-right:6px}
+.mm-sl.en li{font-family:var(--serif)}
+.mm-sl b.mm-fill{background:rgb(255 214 102 / .45);padding:0 3px;border-radius:3px}
+.mm-grp{display:flex;flex-wrap:wrap;gap:6px}
+.mm-grp span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:.84rem}
+.mm-grp span b{margin-right:6px}
+@media (max-width:700px){.mm-hd{gap:6px;padding:10px}.mm-units{order:9;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto}.mm-btn{padding:5px 9px;font-size:.72rem}.mm-body{padding:14px}.mm-hd h2{font-size:.95rem}.mm-meta{grid-template-columns:1fr}}
+@media print{
+  .mm-ov{display:none!important}
+  #printall .mm-unit{max-width:none;font-size:11.5px;line-height:1.6;break-after:page}
+  #printall .mm-unit:last-child{break-after:auto}
+  #printall .mm-part{break-inside:auto;border-color:#bbb;overflow:visible}
+  #printall .mm-part>h3{border-radius:13px 13px 0 0}
+  #printall .mm-part>h3{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printall .mm-flow li::before,#printall .mm-one,#printall .mm-pts .a,#printall .mm-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printall .mm-part>h3,#printall .mm-sec h4{break-after:avoid}
+  #printall .mm-kw li,#printall .mm-tbl tr,#printall .mm-pts li,#printall .mm-flow li{break-inside:avoid}
+  #printall .mm-kw{grid-template-columns:repeat(3,1fr)}
+  #printall .mm-kw.en{grid-template-columns:1fr}
+  #printall h1.mm-cover{font-size:20px;margin:0 0 6px}
+}
+.mm-ov,.mm-ov *{box-sizing:border-box}
+.mm-ov{z-index:1002}
+.mm-box{background:var(--surface,#fff);color:var(--ink,#202638)}
+.mm-ov .mm-body{overflow:auto;flex:1;min-height:0;padding:22px}
+.mm-ov .mm-part>h3{margin:0;padding:10px 16px;color:#fff}
+.mm-ov .mm-sec{padding:14px 18px}
+.mm-ov .mm-source{white-space:normal;line-height:1.85}
+.mm-ov .mm-source b{color:#aa3930}
+.mm-ov .mm-answers{line-height:1.8;padding-left:1.5rem}
+.mm-ov .mm-answers li{margin:0 0 5px}
+.mm-ov button:focus-visible{outline:3px solid #20639b;outline-offset:2px}
+@media (max-width:700px){.mm-ov{padding:0}.mm-box{width:100vw;height:100dvh;border-radius:0}.mm-ov .mm-body{padding:12px}.mm-hd{gap:5px}.mm-units{order:9;flex-basis:100%;overflow:auto;flex-wrap:nowrap}}
+@media print{body.mm-print > *{display:none!important}body.mm-print > #mm-print{display:block!important;position:static!important}#mm-print .mm-unit{break-after:page;max-width:none}#mm-print .mm-unit:last-child{break-after:auto}#mm-print .mm-part{break-inside:avoid}}
+.mm-ov,#mm-print,.mm-fab{--accent:#1F3A68;--accent-soft:#EEF3F8;--ok:#1B7A3D;--ok-soft:#E2F2EA;--surface:#ffffff;--bg:#ffffff;--mono:ui-monospace,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;--serif:Georgia,"Times New Roman",serif}
+.mm-fab{position:fixed;right:14px;bottom:16px;z-index:900;border:1px solid var(--line);background:#fff4d6;color:var(--ink);border-radius:999px;padding:9px 15px;font:inherit;font-weight:800;font-size:.9rem;box-shadow:0 4px 14px rgb(0 0 0 / .18);cursor:pointer}.mm-fab .ic{margin-right:4px}@media print{.mm-fab{display:none!important}}
+</style></head><body><main>
+<div class="bar" id="hlbar"><button class="pdf" onclick="window.print()" title="인쇄 대화상자에서 'PDF로 저장'을 선택하세요">📄 PDF 저장</button><button class="mode" data-m="hl">🖍 하이라이트</button><button class="mode" data-m="pen">✏️ 펜</button><button class="mode" data-m="erase">지우개</button><span class="tools hlc"><button class="sw sel" data-c="y" style="background:#FFE866" aria-label="노랑"></button><button class="sw" data-c="g" style="background:#A8F0A0" aria-label="연두"></button><button class="sw" data-c="p" style="background:#FFB3D1" aria-label="분홍"></button></span><span class="tools penc"><button class="sw" data-p="#111111" style="background:#111" aria-label="검정"></button><button class="sw" data-p="#1565C0" style="background:#1565C0" aria-label="파랑"></button><button class="sw sel" data-p="#D32F2F" style="background:#D32F2F" aria-label="빨강"></button><span class="sep"></span><button class="wd" data-w="2" aria-label="가늘게"><i style="height:2px"></i></button><button class="wd sel" data-w="4" aria-label="보통"><i style="height:4px"></i></button><button class="wd" data-w="8" aria-label="굵게"><i style="height:8px"></i></button></span><button id="hlClear">모두 지우기</button><p class="hint" id="hint">※ 문제 번호(점선)를 누르면 정답·해설이 보입니다.</p></div><canvas id="ink"></canvas>
+<div class="unit"><div class="ul">Unit 28 · Reading ①</div><h1>WILD WEATHER</h1></div>
+<h3>Key Words</h3>
+<div class="tw"><table><tr><th>Key Words</th><th>뜻 · 中文</th><th>Key Words</th><th>뜻 · 中文</th></tr><tr><td><b>forecast</b></td><td>예보<br><span class="zh">预报 yùbào</span></td><td><b>flood</b></td><td>홍수, 물에 잠기다<br><span class="zh">洪水 hóngshuǐ</span></td></tr><tr><td><b>float</b></td><td>(물에) 뜨다<br><span class="zh">漂浮 piāofú</span></td><td><b>drought</b></td><td>가뭄<br><span class="zh">干旱 gānhàn</span></td></tr><tr><td><b>heat wave</b></td><td>폭염<br><span class="zh">热浪 rèlàng</span></td><td><b>hurricane</b></td><td>허리케인<br><span class="zh">飓风 jùfēng</span></td></tr><tr><td><b>tornado</b></td><td>토네이도<br><span class="zh">龙卷风 lóngjuǎnfēng</span></td><td><b>power</b></td><td>힘, 위력<br><span class="zh">力量 lìliàng</span></td></tr><tr><td><b>financial</b></td><td>재정의, 금전상의<br><span class="zh">财政的 cáizhèng de</span></td><td><b>blame</b></td><td>탓하다<br><span class="zh">责怪 zéguài</span></td></tr><tr><td><b>temperature</b></td><td>기온<br><span class="zh">温度 wēndù</span></td><td><b>global warming</b></td><td>지구 온난화<br><span class="zh">全球变暖 quánqiú biànnuǎn</span></td></tr><tr><td><b>at least</b></td><td>적어도<br><span class="zh">至少 zhìshǎo</span></td><td><b></b></td><td></td></tr></table></div>
+<h2>Reading Passage</h2>
+<div class="passage">
+<p><span class="n">A</span>In late June 2018, the weather <b class="kw">forecast</b> for western Japan predicted heavy rain, but no one was prepared for what was to come. By mid-July, <b class="kw">large</b> areas were flooded. Some areas received over 100 centimeters of rain. Cars and trucks <b class="kw">floated</b> down the streets. Whole buildings were washed away. <b class="kw">At least</b> 225 people died, and millions had to leave their homes.</p>
+<button class="orgbtn" type="button">📖 Organization ▾</button>
+<div class="orgbox" hidden>
+<p><span class="ol">Organization</span> 2018년 일본 서부 기록적 폭우 → 예보는 있었지만 대비 부족 → 100cm 이상 강수 → 225명 사망. 구체 사례로 시작하는 도입부.</p>
+<p><span class="ol">단어</span> forecast(예보) · flood(홍수, 물에 잠기다) · float((물에) 뜨다) · at least(적어도)</p>
+<p><span class="ol">숙어</span> be prepared for(~에 대비하다) · be washed away(쓸려가다)</p>
+<p><span class="ol">문법</span> 수동태(was flooded / were washed away) · "what was to come" 관계대명사 what · "no one was prepared" 부정대명사</p>
+</div>
+<h3>Changing Weather</h3>
+<p><span class="n">B</span>The weather is changing. Over the last few years, heavy rains have caused floods in many parts of the world. There have been droughts in Brazil and Australia. Heat waves in Europe have killed thousands. There have been more hurricanes and tornadoes, and they have struck with more <b class="kw">power</b> than ever before. In 2017 alone, the <b class="kw">financial</b> cost from weather events around the world was 340 billion dollars.</p>
+<button class="orgbtn" type="button">📖 Organization ▾</button>
+<div class="orgbox" hidden>
+<p><span class="ol">Organization</span> 기후가 변하고 있음 → 세계 곳곳의 이상 기후 사례(가뭄·폭염·허리케인·토네이도) → 2017년 3,400억 달러 비용. 예시 나열 구조.</p>
+<p><span class="ol">단어</span> drought(가뭄) · heat wave(폭염) · hurricane(허리케인) · tornado(토네이도) · power(위력) · financial(재정의)</p>
+<p><span class="ol">숙어</span> over the last few years(지난 몇 년간) · more … than ever before(그 어느 때보다 더)</p>
+<p><span class="ol">문법</span> 현재완료(have caused / have struck) · "Heat waves … have killed thousands" 현재완료(결과)</p>
+</div>
+<h3>Warmer and Wetter</h3>
+<p><span class="n">C</span>As more wild weather events happen, people are asking questions: What is happening with the weather? And why? Is this natural, or are we to <b class="kw">blame</b>?</p>
+<p><span class="n">D</span>The answer seems to be: <i>a little of both</i>. Wild weather is natural. But most scientists agree human activity has made the Earth warmer. This <b class="kw">global warming</b> makes heat waves more likely. The higher <b class="kw">temperatures</b> also cause more water to enter the air. This causes heavier and more frequent rain. Many scientists also believe global warming makes hurricanes and other storms stronger.</p>
+<button class="orgbtn" type="button">📖 Organization ▾</button>
+<div class="orgbox" hidden>
+<p><span class="ol">Organization</span> 이상 기후의 원인에 대한 질문 → 답: 자연적 요인 + 인간 활동 → 지구 온난화가 폭염·폭우·강한 폭풍을 유발. 원인 분석 구조.</p>
+<p><span class="ol">단어</span> blame(탓하다) · temperature(기온) · global warming(지구 온난화)</p>
+<p><span class="ol">숙어</span> be to blame(책임이 있다) · a little of both(둘 다 약간씩) · make … more likely(~을 더 가능성 높게 만들다)</p>
+<p><span class="ol">문법</span> "Is this natural, or are we to blame?" 선택의문문 · "most scientists agree human activity has made the Earth warmer" 목적절 · make + 목적어 + 형용사(사역)</p>
+</div>
+<p><span class="n">E</span>This means we're likely to see more wild weather. "But we don't have to just stand there and take it," says scientist Michael Oppenheimer. He and other experts say we need to stop the Earth from getting warmer. We also need to be prepared, to do things that will help save lives.</p>
+<button class="orgbtn" type="button">📖 Organization ▾</button>
+<div class="orgbox" hidden>
+<p><span class="ol">Organization</span> 더 많은 이상 기후 예상 → 오펜하이머 인용 → 온난화 저지 + 대비로 생명 구하기. 대응·해결책 구조.</p>
+<p><span class="ol">단어</span> expert(전문가) · prepared(대비된) · save lives(생명을 구하다)</p>
+<p><span class="ol">숙어</span> be likely to(~할 가능성이 높다) · stop … from -ing(~이 …하는 것을 막다)</p>
+<p><span class="ol">문법</span> "we're likely to see" 가능성 표현 · "stop the Earth from getting warmer" stop+목적어+from+동명사 · "things that will help save lives" 관계절</p>
+</div>
+</div>
+<h2>Main Idea and Details</h2>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">1</span><span class="cat">Main Idea</span>What is the main idea of the reading passage?</p>
+<ol><li data-i="0">There was a deadly flood in Japan.</li><li data-i="1">Global warming is causing wilder weather events.</li><li data-i="2">In 2011, there were many wild weather events.</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. Global warming is causing wilder weather events.</div>
+<div class="expl"><b>해설</b> 첫 문단(일본 홍수)은 구체 사례일 뿐이고, 뒤 문단들이 지구 온난화가 더 거친 날씨를 만든다는 원인을 설명하므로 b가 전체 주제입니다.</div>
+</div>
+</div>
+<div class="mc" data-a="0">
+<p class="q"><span class="n tg" role="button" tabindex="0">2</span><span class="cat">Purpose</span>What is the purpose of the passage about changing weather?</p>
+<ol><li data-i="0">to give examples of recent wild weather events</li><li data-i="1">to describe a serious flood that happened in 2017</li><li data-i="2">to predict how the weather will change in a few years</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> a. to give examples of recent wild weather events</div>
+<div class="expl"><b>해설</b> Changing Weather 문단은 가뭄·폭염·허리케인 등 최근 이상 기후의 사례를 열거하는 것이 목적입니다.</div>
+</div>
+</div>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">3</span><span class="cat">Reference</span>In the question "Is this natural, or are we to blame?", what does <i>this</i> refer to?</p>
+<ol><li data-i="0">a worried world</li><li data-i="1">the increase in wild weather</li><li data-i="2">deaths caused by wild weather</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. the increase in wild weather</div>
+<div class="expl"><b>해설</b> 앞 문단에서 늘어나는 이상 기후(더 많은 홍수·가뭄·폭염 등)에 대해 묻고 있으므로 this는 이상 기후의 증가를 가리킵니다.</div>
+</div>
+</div>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">4</span><span class="cat">Main Idea</span>What is the main idea of the "Warmer and Wetter" part?</p>
+<ol><li data-i="0">Scientists are trying to understand what causes hurricanes.</li><li data-i="1">Wild weather is partly a result of human activity.</li><li data-i="2">Higher temperatures lead to more rainfall.</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. Wild weather is partly a result of human activity.</div>
+<div class="expl"><b>해설</b> 이 부분의 핵심은 이상 기후가 자연적이기도 하지만 인간 활동(온난화) 때문에 생긴다는 것입니다.</div>
+</div>
+</div>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">5</span><span class="cat">Inference</span>Which of the following statements would Oppenheimer probably agree with?</p>
+<ol><li data-i="0">It is too late to stop global warming.</li><li data-i="1">Stop global warming, and the weather will get better.</li><li data-i="2">Extreme weather is not caused by global warming.</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. Stop global warming, and the weather will get better.</div>
+<div class="expl"><b>해설</b> 오펜하이머는 온난화를 멈추고 미리 대비하면 생명을 구할 수 있다고 말하므로 b와 일치합니다.</div>
+</div>
+</div>
+<h2>Short Answer</h2>
+<div class="mc">
+<p class="q"><span class="n tg" role="button" tabindex="0">6</span><span class="cat">Short Answer</span>How much rain fell in some areas of Japan in July 2018?</p>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> over 100 centimeters</div>
+<div class="expl"><b>해설</b> 첫 문단 "Some areas received over 100 centimeters of rain."</div>
+</div>
+</div>
+<div class="mc">
+<p class="q"><span class="n tg" role="button" tabindex="0">7</span><span class="cat">Short Answer</span>Which two countries are given as examples of places that experienced droughts?</p>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> Brazil and Australia</div>
+<div class="expl"><b>해설</b> "There have been droughts in Brazil and Australia."</div>
+</div>
+</div>
+<div class="mc">
+<p class="q"><span class="n tg" role="button" tabindex="0">8</span><span class="cat">Short Answer</span>What causes more water to enter the air?</p>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> higher temperatures</div>
+<div class="expl"><b>해설</b> "The higher temperatures also cause more water to enter the air."</div>
+</div>
+</div>
+<div class="mc">
+<p class="q"><span class="n tg" role="button" tabindex="0">9</span><span class="cat">Short Answer</span>Which scientist is quoted in the last paragraph?</p>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> Michael Oppenheimer</div>
+<div class="expl"><b>해설</b> 마지막 문단 "says scientist Michael Oppenheimer."</div>
+</div>
+</div>
+<h2>Word Box Completion</h2>
+<p>Complete each sentence with the correct word from the box.</p>
+<div class="bank"><span>at least</span><span>financial</span><span>float</span><span>forecasts</span><span>large</span><span>temperatures</span></div>
+<div class="mc">
+<p class="q"><span class="n tg" role="button" tabindex="0">10</span><span class="cat">Completion</span>In 2018, heat waves affected much of Australia, with ________ in some places nearing 50 degrees Celsius.</p>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> temperatures</div>
+<div class="expl"><b>해설</b> "50 degrees Celsius"는 기온이므로 temperatures(기온)입니다.</div>
+</div>
+</div>
+<div class="mc">
+<p class="q"><span class="n tg" role="button" tabindex="0">11</span><span class="cat">Completion</span>In the same year, forest fires destroyed ________ areas of land.</p>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> large</div>
+<div class="expl"><b>해설</b> "areas of land"을 수식하는 형용사 → large(넓은).</div>
+</div>
+</div>
+<div class="mc">
+<p class="q"><span class="n tg" role="button" tabindex="0">12</span><span class="cat">Completion</span>The ________ cost of these weather events is huge.</p>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> financial</div>
+<div class="expl"><b>해설</b> "cost(비용)"를 꾸미는 형용사 → financial(재정의).</div>
+</div>
+</div>
+<div class="mc">
+<p class="q"><span class="n tg" role="button" tabindex="0">13</span><span class="cat">Completion</span>Over the last 10 years, damage from wild weather has cost Australia ________ 25 billion dollars.</p>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> at least</div>
+<div class="expl"><b>해설</b> 금액 앞에 오는 "적어도" → at least.</div>
+</div>
+</div>
+<div class="mc">
+<p class="q"><span class="n tg" role="button" tabindex="0">14</span><span class="cat">Completion</span>Scientists are studying the country's weather patterns to help make better weather ________.</p>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> forecasts</div>
+<div class="expl"><b>해설</b> "weather forecasts"(날씨 예보) → forecasts(복수형).</div>
+</div>
+</div>
+<h2>Words in Context</h2>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">15</span><span class="cat">Words in Context</span>An example of something that <b class="kw">floats</b> is ______.</p>
+<ol><li data-i="0">a rock</li><li data-i="1">a piece of wood</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. a piece of wood</div>
+<div class="expl"><b>해설</b> 나무는 물에 뜨지만(floats), 돌은 가라앉습니다.</div>
+</div>
+</div>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">16</span><span class="cat">Words in Context</span>A ______ has a lot of <b class="kw">power</b>.</p>
+<ol><li data-i="0">flower</li><li data-i="1">tornado</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. tornado</div>
+<div class="expl"><b>해설</b> 토네이도는 위력(power)이 매우 큽니다.</div>
+</div>
+</div>
+<div class="mc" data-a="0">
+<p class="q"><span class="n tg" role="button" tabindex="0">17</span><span class="cat">Words in Context</span>If you <b class="kw">blame</b> someone, you say they ______.</p>
+<ol><li data-i="0">caused something bad to happen</li><li data-i="1">stopped something bad from happening</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> a. caused something bad to happen</div>
+<div class="expl"><b>해설</b> blame = 나쁜 일을 일으켰다고 말하다.</div>
+</div>
+</div>
+<h2>Vocabulary Builder</h2>
+<div class="mc">
+<p class="q"><span class="n tg" role="button" tabindex="0">18</span><span class="cat">Vocabulary</span>The weather ________ for western Japan predicted heavy rain. <span style="color:var(--muted);font-weight:400">(뜻: a statement about what the weather will be like)</span></p>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> forecast</div>
+<div class="expl"><b>해설</b> 날씨가 어떨지 알려주는 것 = forecast(예보).</div>
+</div>
+</div>
+<div class="mc">
+<p class="q"><span class="n tg" role="button" tabindex="0">19</span><span class="cat">Vocabulary</span>Cars and trucks ________ down the streets. <span style="color:var(--muted);font-weight:400">(뜻: to stay on the surface of water)</span></p>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> float</div>
+<div class="expl"><b>해설</b> 물 표면에 떠서 떠내려가다 = float(뜨다).</div>
+</div>
+</div>
+<div class="mc">
+<p class="q"><span class="n tg" role="button" tabindex="0">20</span><span class="cat">Vocabulary</span>Heat waves in Europe have killed thousands. <span style="color:var(--muted);font-weight:400">(뜻: a long period of unusually hot weather)</span></p>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> heat wave</div>
+<div class="expl"><b>해설</b> 오랫동안 이어지는 무더위 = heat wave(폭염).</div>
+</div>
+</div>
+<div class="mc">
+<p class="q"><span class="n tg" role="button" tabindex="0">21</span><span class="cat">Vocabulary</span>Is this natural, or are we to ________? <span style="color:var(--muted);font-weight:400">(뜻: to say someone is responsible for something bad)</span></p>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> blame</div>
+<div class="expl"><b>해설</b> "are we to blame?" = 우리에게 책임이 있나? → blame(탓하다).</div>
+</div>
+</div>
+</main><script>
+function toggleMC(el){
+  var mc=el.closest('.mc'); if(!mc) return;
+  var box=mc.querySelector('.expbox'); if(!box) return;
+  var shown=!box.hidden; box.hidden=shown;
+  el.classList.toggle('on',!box.hidden);
+  el.setAttribute('aria-expanded',String(!box.hidden));
+  var a=mc.getAttribute('data-a');
+  mc.querySelectorAll('li').forEach(function(li){ li.classList.toggle('ok', !box.hidden && li.getAttribute('data-i')===a); });
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.tg'); if(t){ toggleMC(t); return; }
+  var b=e.target.closest('.orgbtn');
+  if(b){ var box=b.nextElementSibling; if(box && box.classList.contains('orgbox')){ box.hidden=!box.hidden; b.classList.toggle('on',!box.hidden); } }
+});
+document.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('tg')){ e.preventDefault(); toggleMC(e.target); }
+});
+</script><script>(function(){
+var mode='off',hc='y',pc='#D32F2F',pw=4,gid=0,bar=document.getElementById('hlbar'),hint=document.getElementById('hint'),cv=document.getElementById('ink'),cx=cv.getContext('2d'),strokes=[],cur=null,dpr=1;
+var HINT={off:'※ 문제 번호(점선)를 누르면 정답·해설이 보입니다.',hl:'글자를 드래그하면 칠해집니다.',pen:'화면에 쓰세요. 터치 화면은 두 손가락으로 스크롤합니다.',erase:'지울 펜 선이나 하이라이트를 누르거나 문지르세요.'};
+function setMode(m){mode=(mode===m)?'off':m;bar.querySelectorAll('.mode').forEach(function(b){b.classList.toggle('on',b.dataset.m===mode);});bar.classList.toggle('m-hl',mode==='hl');bar.classList.toggle('m-pen',mode==='pen');document.body.classList.toggle('drawing',mode==='pen'||mode==='erase');hint.textContent=HINT[mode];var s=window.getSelection();if(s)s.removeAllRanges();}
+bar.querySelectorAll('.mode').forEach(function(b){b.onclick=function(){setMode(b.dataset.m);};});
+function pick(sel,attr,fn){bar.querySelectorAll(sel).forEach(function(b){b.onclick=function(){bar.querySelectorAll(sel).forEach(function(x){x.classList.toggle('sel',x===b);});fn(b.dataset[attr]);};});}
+pick('.hlc .sw','c',function(v){hc=v;});pick('.penc .sw','p',function(v){pc=v;});pick('.wd','w',function(v){pw=+v;});
+document.getElementById('hlClear').onclick=function(){if(!confirm('펜 글씨와 하이라이트를 모두 지울까요?'))return;document.querySelectorAll('mark.hl').forEach(unwrap);strokes=[];draw();};
+function unwrap(m){var p=m.parentNode;if(!p)return;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();}
+function apply(){if(mode!=='hl')return;var sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return;var r=sel.getRangeAt(0),main=document.querySelector('main');if(!main.contains(r.commonAncestorContainer)||bar.contains(r.commonAncestorContainer))return;
+var root=r.commonAncestorContainer.nodeType===3?r.commonAncestorContainer.parentNode:r.commonAncestorContainer,w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return r.intersectsNode(n)&&n.nodeValue.trim()&&!bar.contains(n)&&!n.parentNode.closest('mark.hl')?1:2;}}),nodes=[];
+while(w.nextNode())nodes.push(w.currentNode);gid++;
+nodes.forEach(function(n){var s=n===r.startContainer?r.startOffset:0,e=n===r.endContainer?r.endOffset:n.nodeValue.length;if(s>=e)return;var t=n;if(s>0)t=t.splitText(s);if(e-s<t.nodeValue.length)t.splitText(e-s);var m=document.createElement('mark');m.className='hl '+hc;m.dataset.g=gid;t.parentNode.insertBefore(m,t);m.appendChild(t);});
+sel.removeAllRanges();}
+var tm;function sched(d){clearTimeout(tm);tm=setTimeout(apply,d);}
+document.addEventListener('mouseup',function(e){if(!bar.contains(e.target))sched(10);});document.addEventListener('touchend',function(e){if(!bar.contains(e.target))sched(300);});
+function size(){var W=document.documentElement.scrollWidth,H=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);dpr=Math.min(window.devicePixelRatio||1,(H*W>4e6)?1.5:2);if(H*dpr>32000)dpr=32000/H;cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);draw();}
+function line(s){if(s.pts.length<1)return;cx.strokeStyle=s.c;cx.lineWidth=s.w;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();cx.moveTo(s.pts[0][0],s.pts[0][1]);if(s.pts.length===1)cx.lineTo(s.pts[0][0]+0.1,s.pts[0][1]);for(var i=1;i<s.pts.length;i++)cx.lineTo(s.pts[i][0],s.pts[i][1]);cx.stroke();}
+function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cv.width,cv.height);strokes.forEach(line);}
+function pt(e){var r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];}
+function dseg(p,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L)):0,x=a[0]+t*dx-p[0],y=a[1]+t*dy-p[1];return Math.sqrt(x*x+y*y);}
+function eraseAt(p,e){var before=strokes.length;strokes=strokes.filter(function(s){var tol=Math.max(10,s.w);for(var i=0;i<s.pts.length;i++){var a=s.pts[i],b=s.pts[i+1]||a;if(dseg(p,a,b)<tol)return false;}return true;});if(strokes.length!==before)draw();
+ cv.style.pointerEvents='none';var el=document.elementFromPoint(e.clientX,e.clientY);cv.style.pointerEvents='';var m=el&&el.closest&&el.closest('mark.hl');if(m)document.querySelectorAll('mark.hl[data-g="'+m.dataset.g+'"]').forEach(unwrap);}
+var touches={},lastY=null;
+cv.addEventListener('pointerdown',function(e){if(mode!=='pen'&&mode!=='erase')return;e.preventDefault();cv.setPointerCapture(e.pointerId);
+ if(e.pointerType==='touch'){touches[e.pointerId]=e.clientY;if(Object.keys(touches).length>=2){if(cur){strokes.pop();cur=null;draw();}lastY=avg();return;}}
+ var p=pt(e);if(mode==='erase'){eraseAt(p,e);cur={erase:1};return;}cur={c:pc,w:pw,pts:[p]};strokes.push(cur);line(cur);});
+function avg(){var k=Object.keys(touches);return k.reduce(function(a,i){return a+touches[i];},0)/k.length;}
+cv.addEventListener('pointermove',function(e){if(e.pointerType==='touch'&&touches[e.pointerId]!==undefined){touches[e.pointerId]=e.clientY;if(Object.keys(touches).length>=2){var a=avg();if(lastY!==null)window.scrollBy(0,lastY-a);lastY=a;return;}}
+ if(!cur)return;var p=pt(e);if(cur.erase){eraseAt(p,e);return;}var l=cur.pts[cur.pts.length-1];cur.pts.push(p);cx.setTransform(dpr,0,0,dpr,0,0);cx.strokeStyle=cur.c;cx.lineWidth=cur.w;cx.lineCap='round';cx.beginPath();cx.moveTo(l[0],l[1]);cx.lineTo(p[0],p[1]);cx.stroke();});
+function up(e){delete touches[e.pointerId];if(Object.keys(touches).length<2)lastY=null;cur=null;}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+if(window.ResizeObserver)new ResizeObserver(function(){size();}).observe(document.body);window.addEventListener('resize',size);size();
+})();</script>
+<button class="mm-fab" id="mm-tab" type="button" title="마무리 정리 노트"><span class="ic">📒</span>마무리</button>
+<div class="mm-ov" id="mmodal" hidden role="dialog" aria-modal="true" aria-label="마무리 정리">
+  <div class="mm-box"><div class="mm-hd"><h2>📒 마무리</h2>
+    <nav class="mm-units" id="mm-units" aria-label="문단 묶음 선택"></nav>
+    <button class="mm-btn" id="mm-prev" type="button">← 이전</button>
+    <button class="mm-btn" id="mm-next" type="button">다음 →</button>
+    <button class="mm-btn" id="mm-pdf1" type="button">이 묶음 PDF</button>
+    <button class="mm-btn pri" id="mm-pdfall" type="button">전체 마무리 PDF</button>
+    <button class="mm-btn" id="mm-close" type="button" aria-label="닫기">✕</button>
+  </div><div class="mm-body" id="mm-body"></div></div>
+</div><div id="mm-print" hidden></div>
+<script>
+const MAM = [{"key":"AB","title":"A–B","paras":["A","B"],"type":"설명문 · 도입 (구체 사례 → 전 세계 이상 기후)","one":"2018년 일본 서부에 기록적인 폭우로 큰 홍수가 나 225명 이상이 숨졌고, 이처럼 최근 몇 년 동안 전 세계에서 홍수·가뭄·폭염·허리케인 같은 이상 기후가 늘어나 큰 피해를 주고 있다.","purpose":"구체적인 홍수 사례로 시작해 전 세계 날씨가 변하고 있다는 문제를 소개하려고","flow":["사례: 2018년 6월 말, 일본 서부에 폭우 예보 — 그러나 아무도 대비하지 못함","피해: 7월 중순 넓은 지역 침수, 100cm 넘는 비, 차가 떠다니고 건물이 쓸려 감","결과: 최소 225명 사망, 수백만 명이 집을 떠남","확장: 날씨가 변하고 있다 — 세계 곳곳의 홍수","예시: 브라질·호주 가뭄, 유럽 폭염, 더 많고 강한 허리케인·토네이도","비용: 2017년 한 해에만 3,400억 달러"],"facts":["the weather forecast predicted heavy rain, but no one was prepared","Some areas received over 100 centimeters of rain.","At least 225 people died.","droughts in Brazil and Australia / heat waves in Europe","more power than ever before","In 2017 alone … 340 billion dollars"],"tr":[["A","2018년 6월 말, 일본 서부의 일기 예보는 폭우를 예상했지만, 앞으로 닥칠 일에 대비한 사람은 아무도 없었다. 7월 중순까지 넓은 지역이 물에 잠겼다. 어떤 지역에는 100센티미터가 넘는 비가 내렸다. 자동차와 트럭이 거리를 떠다녔다. 건물 전체가 쓸려 갔다. 적어도 225명이 숨졌고, 수백만 명이 집을 떠나야 했다."],["B","날씨가 변하고 있다. 지난 몇 년 동안 폭우는 세계 여러 곳에서 홍수를 일으켰다. 브라질과 호주에는 가뭄이 있었다. 유럽의 폭염으로 수천 명이 목숨을 잃었다. 허리케인과 토네이도가 더 많아졌고, 그 어느 때보다 강한 위력으로 덮쳤다. 2017년 한 해에만 전 세계 기상 현상으로 인한 금전적 비용이 3,400억 달러였다."]],"kw":[["forecast","예보"],["flood","홍수, 물에 잠기다"],["float","(물에) 뜨다"],["at least","적어도"],["drought","가뭄"],["heat wave","폭염"],["hurricane","허리케인"],["tornado","토네이도"],["power","힘, 위력"],["financial","재정의, 금전상의"]],"en":{"sum":"In 2018, heavy rain flooded large parts of western Japan, killing at least 225 people. Such wild weather is becoming more common around the world, with floods, droughts, heat waves, and stronger storms costing billions of dollars.","flow":["Example: deadly floods in Japan in 2018","The weather is changing around the world","More floods, droughts, heat waves, and storms","The financial cost: 340 billion dollars in 2017"],"expr":[["be prepared for","~에 대비하다"],["what was to come","앞으로 닥칠 일"],["be washed away","쓸려 가다"],["at least","적어도"],["over the last few years","지난 몇 년 동안"],["more … than ever before","그 어느 때보다 더 …"]]}},
+{"key":"CE","title":"C–E","paras":["C","D","E"],"type":"설명문 · 원인과 대응 (질문 → 답 → 해결책)","one":"이상 기후는 자연적인 현상이기도 하지만 인간 활동으로 지구가 더워지면서 폭염과 폭우, 강한 폭풍이 늘고 있으므로, 우리는 지구 온난화를 막고 생명을 구할 대비를 해야 한다.","purpose":"이상 기후의 원인(자연 + 인간)을 설명하고 우리가 해야 할 일을 제시하려고","flow":["질문: 날씨에 무슨 일이? 왜? 자연 때문인가, 우리 탓인가?","답: 둘 다 조금씩 — 이상 기후는 자연적이지만","원인: 인간 활동이 지구를 더 덥게 만듦(지구 온난화)","결과 ①: 폭염 가능성 증가","결과 ②: 높은 기온 → 공기 중 수분 증가 → 더 잦고 강한 비","결과 ③: 허리케인 등 폭풍이 더 강해짐","대응: 오펜하이머 — 그냥 당하고 있을 필요는 없다 → 온난화를 막고 대비해야"],"facts":["Is this natural, or are we to blame? → a little of both","human activity has made the Earth warmer","global warming makes heat waves more likely","higher temperatures cause more water to enter the air → heavier, more frequent rain","“we don’t have to just stand there and take it” — Michael Oppenheimer","stop the Earth from getting warmer / be prepared to save lives"],"tr":[["C","이상 기후 현상이 더 많이 일어나면서 사람들은 질문을 던지고 있다. 날씨에 무슨 일이 일어나고 있는가? 그리고 왜? 이것은 자연적인 것인가, 아니면 우리에게 책임이 있는가?"],["D","답은 ‘둘 다 조금씩’인 것 같다. 이상 기후는 자연적인 것이다. 하지만 대부분의 과학자들은 인간 활동이 지구를 더 따뜻하게 만들었다는 데 동의한다. 이 지구 온난화는 폭염이 일어날 가능성을 높인다. 더 높은 기온은 또한 더 많은 물이 공기 중으로 들어가게 한다. 이것은 더 많고 더 잦은 비를 일으킨다. 많은 과학자들은 또한 지구 온난화가 허리케인과 다른 폭풍을 더 강하게 만든다고 믿는다."],["E","이것은 우리가 앞으로 이상 기후를 더 많이 보게 될 가능성이 높다는 뜻이다. “하지만 우리가 그냥 가만히 서서 당하고만 있을 필요는 없습니다.”라고 과학자 마이클 오펜하이머는 말한다. 그와 다른 전문가들은 지구가 더 따뜻해지는 것을 막아야 한다고 말한다. 우리는 또한 대비를 해서 생명을 구하는 데 도움이 될 일들을 해야 한다."]],"kw":[["blame","탓하다"],["global warming","지구 온난화"],["temperature","기온"],["expert","전문가"],["prepared","대비된"],["save lives","생명을 구하다"]],"en":{"sum":"Wild weather is partly natural, but most scientists agree that human activity has made the Earth warmer. Global warming causes more heat waves, heavier rain, and stronger storms, so we need to stop the Earth from getting warmer and be prepared to save lives.","flow":["Question: natural, or are we to blame?","Answer: a little of both","Global warming causes heat waves, heavy rain, and stronger storms","Solution: stop warming and be prepared"],"expr":[["be to blame","책임이 있다"],["a little of both","둘 다 조금씩"],["make A more likely","A의 가능성을 높이다"],["cause A to-v","A가 ~하게 하다"],["be likely to-v","~할 가능성이 높다"],["stop A from -ing","A가 ~하는 것을 막다"]]}}];
+
+/* ===== 마무리: 한글 정리 → English 정리 → 시험 포인트 ===== */
+(()=>{
+  const ge = id => document.getElementById(id);
+  const ov = ge("mmodal"), body = ge("mm-body"), nav = ge("mm-units");
+  if (!ov || typeof MAM === "undefined") return;
+  const hasP = typeof PARAS !== "undefined" && typeof ITEMS !== "undefined";
+  const DOC = document.title.replace(/\s*—.*$/,"").trim();
+  const plain = h => String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+  /* 영영 정의: 단어장(V) → 영영 단어 테스트 순서로 찾기 */
+  const VQD = {};
+  document.querySelectorAll("details.vq .vqi").forEach(q=>{
+    const a = (q.querySelector(".ans")||{}).textContent||""; const p = q.querySelector("p.q"); if(!p) return;
+    const c = p.cloneNode(true); c.querySelectorAll(".n,.blank").forEach(x=>x.remove());
+    VQD[a.replace(/^\s*정답\s*/,"").trim().toLowerCase()] = c.textContent.trim();
+  });
+  const defOf = w => { const k=String(w).toLowerCase();
+    try{ const v=V.find(x=>x.w.toLowerCase()===k); if(v&&v.d) return v.d; }catch(e){}
+    return VQD[k] || ""; };
+  /* 본문 문단 (화면의 지문에서 가져오기) */
+  const PDOM = {};
+  document.querySelectorAll(".passage > p").forEach(p=>{ const n=p.querySelector(".n"); if(!n) return;
+    const c=p.cloneNode(true); c.querySelectorAll(".n").forEach(x=>x.remove()); PDOM[n.textContent.trim()] = c.innerHTML; });
+  const boldFill = (h, words) => { (words||[]).forEach(w=>{ h = h.replace(new RegExp(`\\b(${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")})\\b`), '<b class="mm-fill">$1</b>'); }); return h; };
+  const uniq = arr => { const s=new Set(), o=[]; arr.forEach(x=>{ const k=x[0].toLowerCase(); if(!s.has(k)){ s.add(k); o.push(x); } }); return o; };
+
+  const unitOfItem = it => { const ps=it.p||[]; for(const p of ps){ const u=MAM.findIndex(m=>m.paras.includes(p)); if(u>=0) return u; } return MAM.length-1; };
+  const UNITS = MAM.map((m,ui)=>{
+    const isVoc = m.key==="VOC";
+    let tr, kw, src, pts;
+    if (hasP){
+      const P = isVoc ? [] : PARAS.filter(p=>m.paras.includes(p.id));
+      tr = isVoc ? `<p>${KIRI.s.map(x=>x[1]).join(" ")}</p>` : P.map(p=>`<p><b>${p.id}</b> ${p.s.map(x=>x[1]).join(" ")}</p>`).join("");
+      kw = uniq(isVoc ? (KIRI.w||[]) : P.flatMap(p=>p.w||[]));
+      src = isVoc ? `<p>${boldFill(KIRI.s.map(x=>x[0].replace(/<b>/g,'<b class="mm-fill">')).join(" "), m.fill)}</p>`
+                  : P.map(p=>`${p.h?`<p style="margin:10px 0 2px"><b><i>${p.h}</i></b></p>`:""}<p><b>${p.id}</b> ${p.s.map(x=>x[0]).join(" ")}</p>`).join("");
+      pts = ITEMS.filter(it=>unitOfItem(it)===ui).map(it=>({n:it.no||it.n, q:`[${it.cat}] ${plain(it.q).replace(/_{3,}/g,"_____")}`, a:ansText(it), ko:it.tr||"", w:plain(it.ev||it.rule||"")}));
+    } else {
+      tr = (m.tr||[]).map(([k,t])=>`<p><b>${k}</b> ${t}</p>`).join("");
+      kw = m.kw||[];
+      src = m.src || m.paras.map(k=>PDOM[k]?`<p><b>${k}</b> ${PDOM[k]}</p>`:"").join("");
+      const MC = [...document.querySelectorAll(".mc")];
+      pts = (m.qs||[]).map(i=>MC[i]).filter(Boolean).map(mc=>{
+        const q=mc.querySelector("p.q").cloneNode(true); const n=(q.querySelector(".n")||{}).textContent||""; const cat=(q.querySelector(".cat")||{}).textContent||"";
+        q.querySelectorAll(".n,.cat").forEach(x=>x.remove());
+        return {n, q:`[${cat}] ${plain(q.innerHTML).replace(/_{3,}/g,"_____")}`, a:plain((mc.querySelector(".ans")||{}).innerHTML||"").replace(/^정답\s*/,""), ko:"", w:plain((mc.querySelector(".expl")||{}).innerHTML||"").replace(/^해설\s*/,"")};
+      });
+    }
+    return {m, tr, kw, src, pts};
+  });
+
+  const kwKo = kw => `<ul class="mm-kw">${kw.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>`;
+  const kwEn = kw => `<ul class="mm-kw en">${kw.map(x=>{ const d=defOf(x[0]); return `<li><b>${x[0]}</b><span>— ${d||x[1]}</span></li>`; }).join("")}</ul>`;
+  const sec = (h,b) => `<div class="mm-sec"><h4>${h}</h4>${b}</div>`;
+  function unitHTML(u, print){
+    if (u.bz || (u.m && u.m.key==="VOC")) return practiceHTML(u, print);
+    const m=u.m, en=m.en;
+    const ko = `<section class="mm-part ko"><h3>🇰🇷 한글로 먼저 정리</h3>
+      ${sec("① 한글 번역", `<div class="mm-tr">${u.tr}</div>`)}
+      ${sec("② 핵심 단어", kwKo(u.kw))}
+      ${sec("③ 핵심 내용 정리 (Organization)", `<dl class="mm-meta"><dt>글의 종류</dt><dd>${m.type}</dd><dt>글의 목적</dt><dd>${m.purpose}</dd></dl><ol class="mm-flow">${m.flow.map(x=>`<li>${x}</li>`).join("")}</ol>`)}
+      ${sec("④ 꼭 기억할 정보", `<ul class="mm-facts">${m.facts.map(x=>`<li>${x}</li>`).join("")}</ul>`)}</section>`;
+    const srcBody = print ? `<div class="mm-src">${u.src}</div>` : `<div class="mm-src"><details><summary>원문 펼쳐 보기</summary>${u.src}</details></div>`;
+    const eng = `<section class="mm-part en"><h3>🇺🇸 Then in English</h3>
+      ${sec("① Summary", `<p class="mm-sum" style="margin:0">${en.sum}</p>`)}
+      ${sec("② Organization", `<ol class="mm-flow">${en.flow.map(x=>`<li>${x}</li>`).join("")}</ol>`)}
+      ${sec("③ Key Expressions", `<ul class="mm-kw">${en.expr.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>`)}
+      ${sec("④ Original Text", srcBody)}</section>`;
+    const ex = `<section class="mm-part ex"><h3>✅ 시험 포인트 — 문제 · 정답 · 근거</h3><div class="mm-sec"><ul class="mm-pts">${u.pts.map(p=>`<li><span class="q">${p.n}. ${p.q}</span><br><span class="a">${p.a}</span>${p.ko?` <span>${p.ko}</span>`:""}${p.w?`<span class="w">근거 · 포인트: ${p.w}</span>`:""}</li>`).join("")||"<li>이 묶음에 연결된 문제가 없습니다.</li>"}</ul></div></section>`;
+    return `<article class="mm-unit"><div class="mm-top"><span class="no">${m.title}</span><span class="lb">${m.type}</span></div><div class="mm-one"><b class="k">📌 한 줄 요약</b>${m.one}</div>${ko}${eng}</article>`;
+  }
+  /* ===== 보조자료 문제 · 어휘 탭 (화면: 눌러서 정답/해설 · PDF: 원래 문제 형태) ===== */
+  const BZ_SKILL = false;
+  const BZ_IN = /Main Idea and Details|Word Box Completion|Words in Context|Vocabulary Builder/;
+  const BZ_SK = /Reading Skill/;
+  const BZ_VOC = /어휘|빈칸|정의|연어|구동사|단어|접두사|Vocabulary|Collocation|Word|Completion|Definition/;
+  const bzSkill = t => BZ_SK.test(t);
+  const bzPick = t => !/Scanning/.test(t) && (bzSkill(t) ? BZ_SKILL : BZ_IN.test(t));
+  const gap = (a, lab) => `<b class="mm-gap"><span class="mm-gu">${lab?lab+" ":""}________</span><span class="mm-gw">${lab?lab+" ":""}${a}</span></b>`;
+  const bzFill = (q,a) => /_{2,}/.test(q) ? q.replace(/_{2,}/, gap(a)) : "";
+  const bzItem = x => {
+    const fq = x.a!=="" ? bzFill(x.q, x.a) : "";
+    const ops = x.ops && x.ops.length ? `<span class="mm-ops">${x.ops.map((o,k)=>`<span${k===x.ai?' class="ok"':""}>${"abcdefg"[k]}. ${o}</span>`).join("")}</span>` : "";
+    const ans = (x.a!==""?`<span class="a">${x.a}</span>`:"") + (x.tr?` <span>${x.tr}</span>`:"") + (x.exp?`<span class="w">해설: ${x.exp}</span>`:"");
+    return `<li class="mm-it"><span class="q">${x.n?x.n+". ":""}${fq||x.q}</span>${ops}${ans?`<div class="mm-ans">${ans}</div>`:""}</li>`;
+  };
+  const secHTML = s => sec(s.t, `${s.pre||""}${s.list.length?`<ul class="mm-pts">${s.list.map(bzItem).join("")}</ul>`:""}`);
+  const HINT = `<p class="mm-hint">✋ 문제나 빈칸을 누르면 정답 · 해석 · 해설이 보입니다. (PDF에는 정답 없이 원래 문제만 나옵니다)</p>`;
+  function bzSections(){
+    const out = [];
+    if (typeof SECS!=="undefined" && Array.isArray(SECS) && SECS.length){
+      SECS.forEach(s=>{
+        if (!s.items || !s.items.length) return;
+        const fill = !!s.fill;
+        const list = s.items.map(it=>{
+          const own = it.o || null, opts = own || s.o || [];
+          const a = fill ? (it.ans||"") : (it.form || (typeof it.a==="number" && opts[it.a]!=null ? opts[it.a] : ""));
+          return {n: it.no||"", q: it.q, a, ops: own && !s.kiri ? own : null, ai: it.a, tr: it.tr||"", exp: it.exp||""};
+        });
+        let pre = "";
+        if (s.tip) pre += `<div class="mm-tip">${s.tip}</div>`;
+        if (s.d) pre += `<p class="mm-dir">${s.d.replace(/ \((빈칸에 )?직접 쓰고 Enter[^)]*\)/,"")}</p>`;
+        if (s.o && s.o.length && s.items.every(it=>!it.o)) pre += `<p class="mm-wbox">${s.o.map((o,k)=>`<span>${s.kiri||s.nolet?"":"abcdefg"[k]+". "}${o}</span>`).join("")}</p>`;
+        let kiri = false;
+        if (s.kiri && typeof KIRI!=="undefined" && KIRI.text){
+          const ans = {}; s.items.forEach((it,i)=>ans[i+1]=it.form||(s.o||[])[it.a]||"");
+          pre += `<div class="mm-bzp">${KIRI.text.replace(/\{(\d+)\}/g,(_,n)=>gap(ans[n]||"", `(${n})`))}</div>`; kiri = true;
+        }
+        out.push({t:s.t, pre, list: kiri ? [] : list, kiri});
+      });
+    } else {
+      const seen = new Set();
+      const ansOf = box => { const s = plain((box||{}).innerHTML||""); const m = s.match(/정답\s*(.*?)(?:\s*해설\s*(.*))?$/); return m ? [m[1].trim(), (m[2]||"").trim()] : ["",""]; };
+      document.querySelectorAll("main h2, #lesson h2, body > h2").forEach(h=>{
+        if (seen.has(h) || h.closest("#mmodal")) return; seen.add(h);
+        const t = h.textContent.trim();
+        let pre = "", list = [], el = h.nextElementSibling, keys = [];
+        while (el && el.tagName!=="H2"){
+          if (el.classList.contains("mc") && el.querySelector("p.q")){
+            const q = el.querySelector("p.q").cloneNode(true); const n=((q.querySelector(".n,.tg")||{}).textContent||"").trim();
+            q.querySelectorAll(".n,.cat,.tg").forEach(x=>x.remove());
+            const ops = [...el.querySelectorAll("ol > li")].map(li=>li.textContent.trim().replace(/^[a-f]\.\s*/,""));
+            const [a, e0] = ansOf(el.querySelector(".ans")||el.querySelector(".expbox"));
+            const exp = plain((el.querySelector(".expl")||{}).innerHTML||"").replace(/^해설\s*/,"") || e0;
+            const bare = a.replace(/^[a-f]\.\s*/,"");
+            const ai = el.dataset.a!=null ? +el.dataset.a : ops.findIndex(o=>o===bare);
+            const blank = (q.innerHTML.match(/blank <b>\((\d+)\)<\/b>/)||[])[1];
+            keys.push(a);
+            list.push({n, q:q.innerHTML.trim(), a, ops: ops.length<2 ? null : ops, ai, tr:"", exp, blank, bare});
+          } else if (!el.matches("script,style,button,.actions,.note")){
+            const c = el.cloneNode(true);
+            c.querySelectorAll("script,style,button,.actions,.status,.note").forEach(x=>x.remove());
+            c.querySelectorAll(".expbox,.ans").forEach(x=>{ keys.push(x.textContent); x.removeAttribute("hidden"); x.classList.add("mm-ans"); });
+            c.querySelectorAll("[hidden]").forEach(x=>x.removeAttribute("hidden"));
+            c.querySelectorAll("input[data-answer]").forEach(x=>{ const w=document.createElement("span"); w.innerHTML=gap(x.dataset.answer); x.replaceWith(w.firstChild); });
+            pre += c.outerHTML;
+          }
+          el = el.nextElementSibling;
+        }
+        keys.forEach(s=>{ (String(s).match(/[①-⑳]\s*[^·①-⑳/]+/g)||[]).forEach(p=>{ const k=p[0], w=p.slice(1).trim(); pre = pre.replace(new RegExp(`<b>${k}\\s*_{3,}</b>`), gap(w, k)); }); });
+        list.filter(x=>x.blank).forEach(x=>{ pre = pre.replace(new RegExp(`<b>\\(${x.blank}\\) _+</b>`), gap(x.bare, `(${x.blank})`)); });
+        out.push({t, pre: pre ? `<div class="mm-bzp">${pre}</div>` : "", list, kiri: list.some(x=>x.blank)});
+      });
+    }
+    return out;
+  }
+  let BZS = [];
+  try{ BZS = bzSections(); }catch(e){ console.warn("보조자료 문제 정리 실패", e); }
+  const BZ_TAB = BZS.filter(s=>bzPick(s.t));
+  if (BZ_TAB.length) UNITS.push({bz:true, m:{title:"보조자료 문제", type:"독해 · 내용 일치 · 빈칸 완성 · 단어 정의 · 연어"}});
+  /* 어휘 탭: 어휘 연습 섹션(원문 빈칸 지문 + 문제) */
+  const VOC_U = UNITS.find(u=>u.m && u.m.key==="VOC");
+  const VOC_SECS = BZS.filter(s=>BZ_VOC.test(s.t) && !/Reading Comprehension|^독해 \(|내용 일치|Scanning/.test(s.t) && (!bzSkill(s.t) || (VOC_U && /독해 기술|활동/.test(VOC_U.m.title))));
+  if (VOC_U && !VOC_SECS.some(s=>s.kiri) && typeof KIRI!=="undefined" && KIRI.text){
+    const ans = {}; VOC_SECS.forEach(s=>s.list.forEach(x=>{ const k=(plain(x.q).match(/\((\d+)\)/)||[])[1]; if(k && !ans[k]) ans[k]=x.a; }));
+    VOC_SECS.unshift({t:"원문 (Vocabulary Passage)", pre:`<div class="mm-bzp">${KIRI.text.replace(/\{(\d+)\}/g,(_,n)=>gap(ans[n]||"", `(${n})`))}</div>`, list:[], kiri:true});
+  }
+  function practiceHTML(u, print){
+    const m = u.m, isVoc = !u.bz;
+    const secs = isVoc ? VOC_SECS : BZ_TAB;
+    let more = "";
+    if (isVoc && !print){
+      const ex = (m.en && m.en.expr) || [];
+      const tr = plain(u.tr) ? `<div class="mm-tr">${u.tr}</div>` : "";
+      if (ex.length || tr) more = `<details class="mm-more"><summary>Key Expressions · 해석 보기</summary>${ex.length?sec("Key Expressions", `<ul class="mm-kw">${ex.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>`):""}${tr?sec("해석", tr):""}</details>`;
+    }
+    const h3 = isVoc ? "✏️ 원문과 문제" : "📝 보조자료 문제";
+    return `<article class="mm-unit"><div class="mm-top"><span class="no">${m.title}</span><span class="lb">${m.type}</span></div>${print?"":HINT}<section class="mm-part bz"><h3>${h3}</h3>${secs.map(secHTML).join("")||`<div class="mm-sec"><p>${isVoc && u.src ? u.src : "문제가 없습니다."}</p></div>`}</section>${more}</article>`;
+  }
+  body.addEventListener("click", e=>{
+    if (e.target.closest("summary")) return;
+    const g = e.target.closest(".mm-gap"); if (g){ g.classList.toggle("on"); return; }
+    const it = e.target.closest(".mm-it, .mm-part.bz .mm-bzp"); if (it) it.classList.toggle("on");
+  });
+
+  let cu=0;
+  nav.innerHTML = UNITS.map((u,i)=>`<button class="mm-u" type="button" data-i="${i}">${u.m.title}</button>`).join("");
+  nav.onclick = e=>{ const b=e.target.closest(".mm-u"); if(b) show(+b.dataset.i); };
+  function show(i){ cu=Math.max(0,Math.min(UNITS.length-1,i)); body.innerHTML=unitHTML(UNITS[cu],false); body.scrollTop=0; nav.querySelectorAll(".mm-u").forEach((b,k)=>b.setAttribute("aria-current",String(k===cu))); }
+  function curUnit(){
+    try{ const c = (typeof detectCur==="function") ? detectCur() : ""; const [k,id]=String(c).split(":");
+      if(k==="p") return Math.max(0,MAM.findIndex(m=>m.paras.includes(id)));
+      if(k==="q" && hasP) return unitOfItem(ITEMS[+id]);
+      if(k==="k") return MAM.length-1; }catch(e){}
+    return cu;
+  }
+  let oldFocus=null;
+  function open(){ oldFocus=document.activeElement; ov.hidden=false; show(curUnit()); ge("mm-close").focus(); }
+  function close(){ ov.hidden=true; if(oldFocus&&oldFocus.focus) oldFocus.focus(); }
+  const pdf = all => {
+    const list = all ? UNITS : [UNITS[cu]];
+    const html = `<h1 class="mm-cover">${DOC} — 마무리 정리 노트</h1>` + list.map(u=>unitHTML(u,true)).join("");
+    close();
+    if (typeof printNow === "function"){ printNow(html); return; }
+    const box = ge("mm-print"); box.innerHTML = html; box.hidden=false; document.body.classList.add("mm-print");
+    const done=()=>{ document.body.classList.remove("mm-print"); box.hidden=true; box.innerHTML=""; window.removeEventListener("afterprint",done); };
+    window.addEventListener("afterprint",done); window.print(); setTimeout(done,1500);
+  };
+  ge("mm-prev").onclick=()=>show(cu-1); ge("mm-next").onclick=()=>show(cu+1); ge("mm-close").onclick=close;
+  ge("mm-pdf1").onclick=()=>pdf(false); ge("mm-pdfall").onclick=()=>pdf(true);
+  ov.addEventListener("click", e=>{ if(e.target===ov) close(); });
+  window.addEventListener("keydown", e=>{ if(ov.hidden) return; if(e.key==="Escape") close(); else if(e.key==="ArrowLeft") show(cu-1); else if(e.key==="ArrowRight") show(cu+1); else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);
+  ge("mm-tab").onclick = e=>{ e.stopPropagation(); open(); };
+  window.MM_UNITS = UNITS;
+})();
+</script>
+</body></html>

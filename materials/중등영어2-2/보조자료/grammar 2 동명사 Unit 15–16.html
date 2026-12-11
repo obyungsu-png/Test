@@ -2246,9 +2246,8 @@ document.addEventListener("keydown",e=>{
       const en=`<section class="mm-part en"><h3>🇺🇸 Then in English</h3>
         ${sec("① Rule",`<p class="mm-sum">${esc(p.rule)}</p>`)}
         ${sec("② Examples",`<ul class="mm-sl en">${examples}</ul>`)}
-        ${sec("③ Key Words (English definitions)",words(gloss))}
-        ${sec("④ Key Expressions",words(p.x||[]))}
-        ${sec("⑤ Original Text",print?`<div class="mm-src">${p.s.map(x=>`<p>${x[0]}</p>`).join("")}</div>`:`<div class="mm-src"><details><summary>예문 펼쳐 보기</summary>${p.s.map(x=>`<p>${x[0]}</p>`).join("")}</details></div>`)}</section>`;
+        ${sec("③ Key Expressions",words(p.x||[]))}
+        ${sec("④ Original Text",print?`<div class="mm-src">${p.s.map(x=>`<p>${x[0]}</p>`).join("")}</div>`:`<div class="mm-src"><details><summary>예문 펼쳐 보기</summary>${p.s.map(x=>`<p>${x[0]}</p>`).join("")}</details></div>`)}</section>`;
       const ex=`<section class="mm-part ex"><h3>✅ 시험 포인트 — 문제 · 정답 · 근거</h3><div class="mm-sec"><ul class="mm-pts">${pts||"<li>이 영역에 연결된 문제가 없습니다.</li>"}</ul></div></section>`;
       return `<article class="mm-unit"><div class="mm-top"><span class="no">${esc(p.name)}</span><span class="lb">${esc(group.heading)}</span></div><div class="mm-one"><b class="k">📌 한 줄 요약</b>${esc(p.m||p.rule)}</div>${ko}${en}</article>`;
     });

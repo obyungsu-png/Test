@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monsters of the Deep — 독해 · 어휘</title><style>
+[hidden]{display:none!important}*{box-sizing:border-box}:root{color-scheme:light;--navy:#1f3a68;--teal:#2e7d7a;--light:#eef3f8;--line:#b7c3d0;--ink:#1a1a1a;--muted:#555;--ok:#1b7a3d;--bad:#c62828}body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--navy);outline-offset:2px}main{max-width:860px;margin:auto;padding:0 16px 85px}.bar{position:sticky;top:0;z-index:12;background:#fff;border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.navbtn{border:1px solid var(--line);border-radius:9px;background:#fff;padding:6px 13px;font-size:14px;font-weight:700;color:var(--ink)}.navbtn:hover{border-color:var(--navy)}.navbtn.primary{background:var(--navy);border-color:var(--navy);color:#fff}.navbtn.teal{background:var(--teal);border-color:var(--teal);color:#fff}.bar .hint{margin:0 0 0 auto;color:var(--muted);font-size:13px}.unit{border-bottom:3px solid var(--navy);padding-bottom:4px;margin-bottom:14px}.ul{color:var(--teal);font-size:14px;font-weight:700}h1{margin:0;color:var(--navy);font-size:30px}h2{background:var(--teal);color:#fff;font-size:17px;padding:5px 12px;border-radius:3px;margin:30px 0 12px}h3{color:var(--navy);font-size:17px;margin:20px 0 8px}p{margin:0 0 10px}.sdesc{font-size:14.5px;color:var(--muted)}.passage p{font-size:19px;line-height:1.85;margin-bottom:12px}.passage h3{font:700 23px Georgia,serif;margin:17px 0 5px}.passage .opening{font:italic 19px/1.8 Georgia,serif}.n{display:inline-block;min-width:25px;color:var(--navy);font-weight:700}.kw{color:var(--bad);font-weight:700}.fn{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}.fn p{margin:0 0 3px}.orgbtn{border:0;background:none;color:var(--teal);font-weight:700;padding:3px 0;font-size:15px}.orgbtn:hover{text-decoration:underline}.orgbox{border:1px solid var(--line);border-left:4px solid var(--teal);background:var(--light);border-radius:4px;padding:10px 14px;margin:4px 0 15px;font-size:14px}.orgbox p{margin:0 0 5px}.orgbox b{color:var(--teal)}.zh{color:#735a9d}.cat{color:var(--teal);font-weight:700;font-size:13px;margin-right:6px}.mc{margin:13px 0 18px}.mc .q{margin:0 0 3px;font-weight:600}.tg{border:0;border-bottom:2px dotted var(--teal);background:none;color:var(--navy);font-weight:700;padding:0 4px;margin-right:8px}.tg.active{background:var(--teal);color:#fff;border-radius:3px}.choices{list-style:lower-alpha;margin:0 0 4px 26px;padding-left:20px}.choices.row{list-style:none;margin:4px 0 4px 34px;padding:0;display:flex;gap:8px}.choices button{border:0;background:transparent;text-align:left;padding:1px 6px;border-radius:4px}.choices button:hover{background:var(--light)}.choices.row button{border:1px solid var(--line);border-radius:14px;padding:1px 10px}.choices button.ok{background:#e2f2ea;color:var(--ok);font-weight:700}.choices button.bad{background:#f8e5e3;color:var(--bad);text-decoration:line-through}.expbox{margin:6px 0 12px 30px;padding:7px 12px;border-left:4px solid var(--navy);background:var(--light);border-radius:3px;font-size:14px;line-height:1.5}.expbox strong:first-child{color:var(--bad)}.expbox strong:nth-child(2){color:var(--navy)}.tip{border:1px solid var(--line);border-left:4px solid var(--navy);background:var(--light);padding:10px 14px;border-radius:4px;font-size:14.5px}.tw{overflow-x:auto;margin:10px 0 16px}.tw table{border-collapse:collapse;width:100%;min-width:600px}.tw th,.tw td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.tw th{background:var(--light);color:var(--navy)}.tw.chart thead th{background:#e9e3f1}.tw.chart td{min-width:145px}.fi{border:0;border-bottom:2px solid var(--teal);background:transparent;padding:0 4px;margin:0 2px;width:8em;max-width:100%;color:var(--ink)}.fi.ok{color:var(--ok);border-color:var(--ok);font-weight:700}.fi.bad{color:var(--bad);border-color:var(--bad)}.boxw{display:flex;flex-wrap:wrap;gap:8px 15px;border:1px solid var(--line);border-radius:4px;padding:8px 12px;margin:8px 0}.boxw b{color:var(--bad)}.vpass{background:var(--light);border:1px solid var(--line);border-radius:4px;padding:12px 15px;line-height:2.15}.actions{margin:12px 0}.status{color:var(--muted);font-size:14px}.fab{position:fixed;right:14px;bottom:14px;z-index:15;display:grid;gap:8px}.tab{width:54px;height:56px;border:1px solid #ddd;border-radius:16px;background:#fff;color:#40465a;box-shadow:0 2px 10px #0002;font-size:12px;font-weight:700;display:grid;place-items:center;align-content:center;line-height:1.1;gap:3px}.tab .ic{font-size:21px}.tab:hover,.tab[aria-pressed=true]{background:var(--light);border-color:var(--teal)}.menu{position:fixed;z-index:22;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px;box-shadow:0 8px 20px #0003;display:grid;gap:5px;min-width:210px}.menu button{text-align:left}.modal{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#091b3088;padding:12px}.dialog{background:#fff;border-radius:13px;width:min(920px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 15px 50px #0004}.mhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:12px 18px;gap:8px;font-weight:700}.mhead button{border:0;background:none;font-size:21px;color:var(--navy)}.mbody{overflow:auto;padding:16px 20px}.dictcontrols{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.dictcontrols input{min-width:160px;flex:1;border:1px solid var(--line);border-radius:5px;padding:5px 9px}.dictgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vcard{border:1px solid var(--line);border-radius:8px;padding:10px 12px;line-height:1.5}.vcard strong{color:var(--navy);font:700 19px Georgia,serif}.vcard .meaning{font-weight:700}.vcard .definition{font-family:Georgia,serif}.vcard .syn{color:var(--muted);font-size:13px}.panelitem{border-left:4px solid var(--teal);background:var(--light);padding:8px 12px;margin:8px 0}.panelitem b{color:var(--navy)}.quiz-option{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:7px;padding:7px 10px;margin:5px 0;background:#fff}.quiz-option.ok{background:#e2f2ea;color:var(--ok)}.quiz-option.bad{background:#f8e5e3;color:var(--bad)}.penbar{position:fixed;right:78px;bottom:18px;z-index:25;background:white;border:1px solid var(--line);padding:7px;border-radius:10px;box-shadow:0 2px 14px #0003;display:flex;align-items:center;gap:6px}.penbar input[type=color]{width:32px;height:32px;border:0}.penbar input[type=range]{width:75px}#ink{position:absolute;top:0;left:0;z-index:11;pointer-events:none;touch-action:none}body.drawing #ink{pointer-events:auto;cursor:crosshair}.study{border:1px solid var(--line);background:var(--light);padding:12px;border-radius:6px;margin-top:12px}.sheetitem{border-bottom:1px solid var(--line);padding:7px 0}.progressbar{height:12px;background:#d8e1e8;border-radius:20px;overflow:hidden}.progressbar i{display:block;height:100%;background:var(--teal)}@media(max-width:650px){.bar .hint{width:100%;margin:0}.dictgrid{grid-template-columns:1fr}.fab{right:5px}.tab{width:44px;height:47px}.passage p{font-size:17px}.expbox{margin-left:0}.penbar{right:55px}.mhead{padding:9px}.mbody{padding:12px}}@media print{.bar,.fab,.menu,.modal,.penbar,#ink,.actions{display:none!important}main{max-width:none;padding:0 5mm}h2,.mc,tr{break-inside:avoid}h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ===== 마무리 ===== */
+.tab.mm-tab{background:rgb(255 244 214 / .7)}
+.mm-ov{position:fixed;inset:0;z-index:1000;background:rgb(10 14 24 / .45);display:grid;place-items:center;padding:2vh 2vw}
+.mm-ov[hidden]{display:none}
+.mm-box{background:var(--surface);color:var(--ink);width:min(1180px,96vw);height:94vh;height:94dvh;border-radius:16px;box-shadow:0 20px 60px rgb(0 0 0 / .35);display:flex;flex-direction:column;overflow:hidden}
+.mm-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
+.mm-hd h2{margin:0;font-size:1.05rem;font-weight:800;white-space:nowrap}
+.mm-units{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.mm-u{all:unset;cursor:pointer;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-family:var(--mono);font-size:.72rem;white-space:nowrap}
+.mm-u[aria-current="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mm-btn{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:.78rem;font-weight:700;white-space:nowrap}
+.mm-btn:hover,.mm-u:hover{border-color:var(--accent)}
+.mm-btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mm-body{flex:1;overflow:auto;padding:20px 26px 40px}
+.mm-unit{max-width:1040px;margin:0 auto;font-size:.92rem;line-height:1.75}
+.mm-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.mm-top .no{font-family:var(--mono);font-weight:800;font-size:1.25rem}
+.mm-top .lb{font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:99px}
+.mm-one{border-left:5px solid #e0a400;background:rgb(255 214 102 / .16);padding:10px 14px;border-radius:8px;font-weight:700;margin:6px 0 18px}
+.mm-one b.k{color:#9a6b00;margin-right:6px}
+.mm-part{border:1px solid var(--line);border-radius:14px;margin:0 0 18px;overflow:hidden}
+.mm-part>h3{margin:0;padding:10px 16px;font-size:1rem;font-weight:800;color:#fff}
+.mm-part.ko>h3{background:#2f6b4f}
+.mm-part.en>h3{background:#2f4a8a}
+.mm-part.ex>h3{background:#a3392f}
+.mm-sec{padding:12px 18px;border-top:1px solid var(--line)}
+.mm-part>h3+.mm-sec{border-top:0}
+.mm-sec h4{margin:0 0 6px;font-size:.88rem;font-weight:800;color:var(--accent)}
+.mm-part.ko .mm-sec h4{color:#2f6b4f}
+.mm-part.ex .mm-sec h4{color:#a3392f}
+.mm-tr{font-size:.9rem;line-height:1.85}
+.mm-kw{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px;margin:0;padding:0;list-style:none}
+.mm-kw li{display:flex;gap:8px;border-bottom:1px dashed var(--line);padding:2px 0;font-size:.86rem}
+.mm-kw li b{font-family:var(--serif);white-space:nowrap}
+.mm-kw.en{grid-template-columns:1fr}
+.mm-kw.en li span{color:var(--muted)}
+.mm-meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 8px}
+.mm-meta dt{font-weight:800;white-space:nowrap}
+.mm-meta dd{margin:0}
+.mm-flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.mm-flow li{counter-increment:f;position:relative;padding:5px 10px 5px 40px;margin:0 0 4px;background:var(--bg);border-radius:8px}
+.mm-flow li::before{content:counter(f);position:absolute;left:9px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;font-family:var(--mono)}
+.mm-part.ko .mm-flow li::before{background:#2f6b4f}
+.mm-facts{margin:0;padding-left:20px}
+.mm-facts li{margin:2px 0}
+.mm-sum{font-family:var(--serif);font-size:.98rem;line-height:1.8}
+.mm-pts{list-style:none;margin:0;padding:0}
+.mm-pts li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.mm-pts li:last-child{border-bottom:0}
+.mm-pts .q{font-weight:700}
+.mm-pts .a{display:inline-block;margin:3px 0;padding:1px 8px;border-radius:6px;background:var(--ok-soft);color:var(--ok);font-weight:800}
+.mm-pts .w{display:block;color:var(--muted);font-size:.84rem}
+.mm-part.bz>h3{background:#5b4a9e}.mm-part.bz .mm-sec h4{color:#5b4a9e}.mm-ops{display:flex;flex-wrap:wrap;gap:2px 12px;margin:3px 0 0;font-size:.86rem;color:var(--muted)}.mm-ops .ok{color:var(--ok);font-weight:800;text-decoration:underline}.mm-bzp{margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;line-height:1.7}.mm-bzp table{width:100%}.mm-bzp td{background:none!important}.mm-bzp .mm-fill,.mm-pts .mm-fill{background:rgb(255 214 102 / .45);font-weight:700;padding:0 3px;border-radius:3px}.mm-tip{font-size:.86rem;color:var(--muted);margin:0 0 6px}.mm-tip p{margin:0 0 4px}
+.mm-ans{display:none}.mm-it.on .mm-ans,.mm-bzp.on .mm-ans{display:block}.mm-it,.mm-part.bz .mm-bzp{cursor:pointer}.mm-it:hover{background:rgb(0 0 0 / .02)}.mm-gap{cursor:pointer;font-weight:700;white-space:nowrap}.mm-gap .mm-gw{display:none;background:rgb(255 214 102 / .45);padding:0 3px;border-radius:3px}.mm-gap.on .mm-gw,.mm-it.on .mm-gap .mm-gw,.mm-bzp.on .mm-gap .mm-gw{display:inline}.mm-gap.on .mm-gu,.mm-it.on .mm-gap .mm-gu,.mm-bzp.on .mm-gap .mm-gu{display:none}.mm-ops .ok{color:inherit;font-weight:inherit;text-decoration:none}.mm-it.on .mm-ops .ok{color:var(--ok);font-weight:800;text-decoration:underline}.mm-wbox{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 0 8px}.mm-wbox span{border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-weight:700}.mm-dir{margin:0 0 6px;font-size:.9rem}.mm-hint{margin:0 0 10px;font-size:.84rem;color:var(--muted)}.mm-more{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.mm-more summary{cursor:pointer;font-weight:800;color:var(--accent)}.mm-more[open] summary{margin-bottom:8px}
+@media print{.mm-ans,.mm-hint,.mm-more{display:none!important}.mm-gap .mm-gw{display:none!important}.mm-gap .mm-gu{display:inline!important}}
+.mm-src{font-family:var(--serif);font-size:.9rem;line-height:1.8}
+.mm-src .mm-fill{background:rgb(255 214 102 / .45);font-weight:700;padding:0 3px;border-radius:3px}
+.mm-src details summary{cursor:pointer;font-weight:700;color:var(--accent);font-family:var(--sans)}
+.mm-src img{max-width:100%}
+.mm-tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.mm-tbl th,.mm-tbl td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+.mm-tbl th{background:var(--bg);white-space:nowrap}
+.mm-tbl td.n{font-family:var(--mono);font-weight:800;white-space:nowrap}
+.mm-tbl td.ans{font-weight:800;color:var(--ok);white-space:nowrap}
+.mm-sl{margin:0;padding:0;list-style:none}
+.mm-sl li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.mm-sl li .n{font-family:var(--mono);font-weight:800;margin-right:6px}
+.mm-sl.en li{font-family:var(--serif)}
+.mm-sl b.mm-fill{background:rgb(255 214 102 / .45);padding:0 3px;border-radius:3px}
+.mm-grp{display:flex;flex-wrap:wrap;gap:6px}
+.mm-grp span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:.84rem}
+.mm-grp span b{margin-right:6px}
+@media (max-width:700px){.mm-hd{gap:6px;padding:10px}.mm-units{order:9;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto}.mm-btn{padding:5px 9px;font-size:.72rem}.mm-body{padding:14px}.mm-hd h2{font-size:.95rem}.mm-meta{grid-template-columns:1fr}}
+@media print{
+  .mm-ov{display:none!important}
+  #printall .mm-unit{max-width:none;font-size:11.5px;line-height:1.6;break-after:page}
+  #printall .mm-unit:last-child{break-after:auto}
+  #printall .mm-part{break-inside:auto;border-color:#bbb;overflow:visible}
+  #printall .mm-part>h3{border-radius:13px 13px 0 0}
+  #printall .mm-part>h3{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printall .mm-flow li::before,#printall .mm-one,#printall .mm-pts .a,#printall .mm-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printall .mm-part>h3,#printall .mm-sec h4{break-after:avoid}
+  #printall .mm-kw li,#printall .mm-tbl tr,#printall .mm-pts li,#printall .mm-flow li{break-inside:avoid}
+  #printall .mm-kw{grid-template-columns:repeat(3,1fr)}
+  #printall .mm-kw.en{grid-template-columns:1fr}
+  #printall h1.mm-cover{font-size:20px;margin:0 0 6px}
+}
+.mm-ov,.mm-ov *{box-sizing:border-box}
+.mm-ov{z-index:1002}
+.mm-box{background:var(--surface,#fff);color:var(--ink,#202638)}
+.mm-ov .mm-body{overflow:auto;flex:1;min-height:0;padding:22px}
+.mm-ov .mm-part>h3{margin:0;padding:10px 16px;color:#fff}
+.mm-ov .mm-sec{padding:14px 18px}
+.mm-ov .mm-source{white-space:normal;line-height:1.85}
+.mm-ov .mm-source b{color:#aa3930}
+.mm-ov .mm-answers{line-height:1.8;padding-left:1.5rem}
+.mm-ov .mm-answers li{margin:0 0 5px}
+.mm-ov button:focus-visible{outline:3px solid #20639b;outline-offset:2px}
+@media (max-width:700px){.mm-ov{padding:0}.mm-box{width:100vw;height:100dvh;border-radius:0}.mm-ov .mm-body{padding:12px}.mm-hd{gap:5px}.mm-units{order:9;flex-basis:100%;overflow:auto;flex-wrap:nowrap}}
+@media print{body.mm-print > *{display:none!important}body.mm-print > #mm-print{display:block!important;position:static!important}#mm-print .mm-unit{break-after:page;max-width:none}#mm-print .mm-unit:last-child{break-after:auto}#mm-print .mm-part{break-inside:avoid}}
+.mm-ov,#mm-print,.mm-fab{--accent:#1F3A68;--accent-soft:#EEF3F8;--ok:#1B7A3D;--ok-soft:#E2F2EA;--surface:#ffffff;--bg:#ffffff;--mono:ui-monospace,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;--serif:Georgia,"Times New Roman",serif}
+.mm-fab{position:fixed;right:14px;bottom:16px;z-index:900;border:1px solid var(--line);background:#fff4d6;color:var(--ink);border-radius:999px;padding:9px 15px;font:inherit;font-weight:800;font-size:.9rem;box-shadow:0 4px 14px rgb(0 0 0 / .18);cursor:pointer}.mm-fab .ic{margin-right:4px}@media print{.mm-fab{display:none!important}}
+</style></head><body><main id="main"><div class="bar" id="bar"><button class="navbtn primary" id="pdfbtn">📄 PDF 다운 ▾</button><button class="navbtn" id="vocbtn">📘 Vocabulary ▾</button><button class="navbtn teal" id="wsbtn">📝 내신 변형문제 ▾</button><button class="navbtn" id="progbtn">학습 현황 0%</button><p class="hint">※ 번호·보기 누르면 정답과 해설</p></div><div class="unit"><div class="ul">Reading · Sea Life · Prehistoric Creatures</div><h1>Monsters of the Deep</h1></div><div id="content"></div></main><nav class="fab" aria-label="학습 도구"><button class="tab" data-tool="pen" aria-pressed="false"><span class="ic">✏️</span>펜</button><button class="tab" data-tool="exp" aria-pressed="false"><span class="ic">💡</span>해설</button><button class="tab" data-tool="ana" aria-pressed="false"><span class="ic">🔍</span>분석</button><button class="tab" data-tool="voc" aria-pressed="false"><span class="ic">📘</span>단어</button></nav><div class="penbar" id="penbar" hidden><button class="navbtn" id="penToggle">그리기 끄기</button><input type="color" id="penColor" value="#d52b3a" aria-label="펜 색상"><input type="range" id="penSize" min="2" max="14" value="3" aria-label="펜 굵기"><button class="navbtn" id="penClear">필기 지우기</button></div><div class="menu" id="menu" hidden></div><div class="modal" id="modal" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mhead"><span id="mtitle"></span><button id="mclose" aria-label="닫기">✕</button></div><div class="mbody" id="mbody"></div></div></div><script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V=[
+['imaginary','상상의','想象的 (xiǎngxiàng de)','existing only in the imagination','unreal'],['definitely','분명히','肯定地 (kěndìng de)','without any doubt','certainly'],['unusual','특이한','不寻常的 (bù xúncháng de)','different from what is normal','remarkable'],['creature','생물','生物 (shēngwù)','a living animal or being','animal'],['tooth','이빨','牙齿 (yáchǐ)','one of the hard white parts in the mouth',''],['lizard','도마뱀','蜥蜴 (xīyì)','a reptile with a long body and tail',''],['nature','자연','自然 (zìrán)','the physical world and its living things',''],['across','가로로','横跨 (héngkuà)','from one side to the other',''],['cover','덮다','覆盖 (fùgài)','to be on top of something','hide'],['climb','올라가다','爬 (pá)','to move to a higher place','ascend'],['fin','지느러미','鳍 (qí)','a flat body part used by fish to swim',''],['lay','(알을) 낳다','产卵 (chǎnluǎn)','to produce eggs',''],['purpose','목적','目的 (mùdì)','the reason for doing something','aim'],['jaw','턱','下颌 (xiàhé)','the part of the face used for biting',''],['predator','포식자','捕食者 (bǔshízhě)','an animal that hunts other animals','hunter'],['dangerous','위험한','危险的 (wēixiǎn de)','likely to cause harm','unsafe'],['stalker','몰래 따라가는 자','跟踪者 (gēnzōngzhě)','one that follows slowly and quietly',''],['hunting','사냥','狩猎 (shòuliè)','looking for and catching animals for food',''],['stone','돌','石头 (shítou)','a small hard piece of rock','rock'],['stomach','배, 위','胃 (wèi)','the part of the body that holds food',''],['meanwhile','한편, 그동안','与此同时 (yǔcǐ tóngshí)','at the same time','at the same time'],['rise','올라오다','上升 (shàngshēng)','to move upward','go up'],['toward','~을 향해','朝向 (cháoxiàng)','in the direction of',''],['escape','탈출하다','逃脱 (táotuō)','to get away from danger','get away'],['giant','거대한','巨大的 (jùdà de)','very large','huge'],['squid','오징어','鱿鱼 (yóuyú)','a sea animal with a soft body and long arms',''],['ink','먹물','墨汁 (mòzhī)','dark liquid released by a squid',''],['attack','공격하다','攻击 (gōngjī)','to try to hurt or defeat','assault'],['neck','목','脖子 (bózi)','the body part joining head and body',''],['food','먹이','食物 (shíwù)','something that an animal eats','prey'],['bananas','바나나','香蕉 (xiāngjiāo)','long yellow fruit','']];
+const vocab=Object.fromEntries(V.map(v=>[v[0],v]));function gloss(keys){return keys.map(k=>{let v=vocab[k];return v?'<b>'+esc(v[0])+'</b> '+esc(v[1])+' <span class="zh">'+esc(v[2])+'</span>':'<b>'+esc(k)+'</b>'}).join(' · ')};
+const P=[{id:'A',title:'',s:['Sea monsters are not just imaginary.','Millions of years ago, real monsters actually lived on Earth.'],ko:['바다 괴물은 단지 상상 속의 존재만은 아닙니다.','수백만 년 전에는 진짜 괴물들이 실제로 지구에 살았습니다.'],org:'상상 속 바다 괴물이라는 통념을 뒤집고, 선사시대 바다 생물 세 종류를 소개하는 도입부.',words:['imaginary','creature'],phrases:'not just imaginary (단순한 상상이 아닌) · millions of years ago (수백만 년 전)',grammar:'not just A (단지 A만은 아니다) · actually lived (과거에 실제로 살았다)'},{id:'B',title:'Eyes in the Dark',s:['Temnodontosaurus was definitely an unusual animal.','Its name means “cutting-tooth lizard,” and with good reason—it had very big teeth.','It also had some of the largest eyes in nature.','They were over 25 centimeters across!','With such big eyes, Temnodontosaurus could easily find its food in the dark water.'],ko:['템노돈토사우루스는 분명 특이한 동물이었습니다.','그 이름은 ‘베는 이빨의 도마뱀’을 뜻하는데, 그럴 만하게도 이빨이 매우 컸습니다.','또 자연계에서 가장 큰 눈 중 일부를 가지고 있었습니다.','눈의 가로 길이는 25센티미터가 넘었습니다!','그처럼 큰 눈 덕분에 어두운 물속에서도 먹이를 쉽게 찾을 수 있었습니다.'],org:'이름의 뜻(큰 이빨) → 눈의 크기(가로 25cm 이상) → 어두운 물속에서 먹이를 찾는 능력.',words:['definitely','unusual','tooth','lizard','nature','across','food'],phrases:'with good reason (그럴 만한 이유가 있어) · over 25 centimeters across (가로 25cm 이상) · with such big eyes (그렇게 큰 눈으로)',grammar:'some of the largest eyes (최상급 + 복수명사) · could easily find (could + 동사원형)'},{id:'C',title:'Terror of the Deep',s:['Kronosaurus—the “Kronos lizard”—lived in the seas that once covered Australia.','But it probably used its fins to climb out of the water and lay its eggs on land.','Its head was two meters long, and its teeth were as big as bananas!','The main purpose of strong jaws and teeth like these was to catch smaller animals.','In fact, Kronosaurus was one of the most dangerous predators of all time.'],ko:['크로노사우루스, 즉 ‘크로노스 도마뱀’은 한때 호주를 덮었던 바다에 살았습니다.','하지만 아마 지느러미를 이용해 물 밖으로 올라와 땅에 알을 낳았을 것입니다.','머리는 2미터나 되었고 이빨은 바나나만큼 컸습니다!','그처럼 강한 턱과 이빨의 주된 목적은 더 작은 동물을 잡는 것이었습니다.','사실 크로노사우루스는 역사상 가장 위험한 포식자 중 하나였습니다.'],org:'서식지와 육상 산란 가능성 → 거대한 머리·바나나 크기의 이빨 → 강한 턱으로 작은 동물을 잡는 포식 능력.',words:['cover','climb','fin','lay','purpose','jaw','predator','dangerous','bananas'],phrases:'climb out of the water (물 밖으로 올라오다) · lay its eggs on land (육지에 알을 낳다) · as big as bananas (바나나만큼 큰)',grammar:'seas that once covered Australia (주격 관계대명사 that) · used its fins to climb (목적의 to부정사) · one of the most dangerous predators (최상급 표현)'},{id:'D',title:'The Stalker',s:['Known as the “lord of the seas,” Thalassomedon was a large sea monster with a very long neck.','It also had a special way of hunting fish: It carried stones in its stomach!','These helped keep the largest part of its body and tail down in the dark water.','Meanwhile, its long neck slowly rose up toward the fish.','The fish didn’t have a chance to get away from Thalassomedon.','They couldn’t see the sea monster until it was too late!'],ko:['‘바다의 군주’라고 알려진 탈라소메돈은 목이 매우 긴 거대한 바다 괴물이었습니다.','또 물고기를 사냥하는 특별한 방법이 있었습니다. 위 속에 돌을 담고 다녔습니다!','이 돌들은 몸통과 꼬리의 대부분이 어두운 물속에 잠겨 있게 도왔습니다.','한편 긴 목은 물고기 쪽으로 천천히 올라왔습니다.','물고기는 탈라소메돈에게서 도망칠 기회가 없었습니다.','너무 늦을 때까지 그 바다 괴물을 볼 수 없었습니다!'],org:'긴 목과 배 속의 돌 소개 → 돌로 몸과 꼬리를 숨김 → 목만 물고기 쪽으로 올림 → 들키지 않고 사냥.',words:['stalker','hunting','stone','stomach','meanwhile','rise','toward','escape','neck'],phrases:'known as (~로 알려진) · a way of hunting (사냥하는 방법) · get away from (~에게서 달아나다)',grammar:'Known as … (과거분사구문) · These = stones (대명사의 지시 대상) · helped keep its body down (help + 동사원형 / keep + 목적어 + 상태)'}];
+const MC=[{cat:'INFERENCE',q:'What can we infer about <i>Temnodontosaurus</i>?',o:['Its teeth were very sharp.','It only ate plants.','It was bigger than <i>Kronosaurus</i>.'],a:0,exp:'“cutting-tooth lizard”라는 이름과 큰 이빨에서 날카로운 이빨을 추론할 수 있습니다.',ev:'Its name means “cutting-tooth lizard,” … it had very big teeth.',p:'B',why:['이름이 이빨과 관련되고 이빨이 컸다는 단서를 결합합니다.','본문에는 식물만 먹었다는 말이 없습니다.','두 동물의 전체 크기는 비교하지 않았습니다.']},{cat:'INFERENCE',q:'Around how long were the teeth of <i>Kronosaurus</i>?',o:['two meters','20 centimeters','5 centimeters'],a:1,exp:'이빨이 바나나만큼 컸다는 말에서 대략 20cm로 추론합니다. 2m는 머리 길이입니다.',ev:'Its head was two meters long, and its teeth were as big as bananas!',p:'C',why:['2미터는 머리의 길이입니다.','바나나의 대략적인 길이에 해당합니다.','바나나 크기라는 묘사에 비해 너무 작습니다.']},{cat:'REFERENCE',q:'In paragraph D, the word <i>These</i> refers to ___.',o:['fish','stones','ways to catch fish'],a:1,exp:'These는 바로 앞 문장의 stones를 가리킵니다.',ev:'It carried stones in its stomach! These helped keep the largest part of its body and tail down …',p:'D',why:['물고기는 숨는 데 도움을 준 주체가 아닙니다.','바로 앞에 등장한 복수 명사 stones가 정답입니다.','방법은 지칭 대상이 아닙니다.']},{cat:'DETAIL',q:'What is unusual about <i>Thalassomedon</i>?',o:['It laid its eggs on land.','It had very large eyes.','It had a very long neck.'],a:2,exp:'D 문단은 탈라소메돈의 목이 매우 길었다고 직접 설명합니다.',ev:'Thalassomedon was a large sea monster with a very long neck.',p:'D',why:['육지에 알을 낳았을 것으로 추정되는 동물은 Kronosaurus입니다.','큰 눈을 가진 동물은 Temnodontosaurus입니다.','D 문단에 직접 제시된 특징입니다.']},{cat:'DETAIL',q:'Why did the fish not have a chance to get away from <i>Thalassomedon</i>?',o:['The fish were not as fast as <i>Thalassomedon</i>.','<i>Thalassomedon</i> attacked the fish from above.','The fish didn’t see <i>Thalassomedon</i> as it came near.'],a:2,exp:'몸통을 숨기고 목만 가까이 가져가 물고기가 너무 늦게 발견했습니다.',ev:'They couldn’t see the sea monster until it was too late!',p:'D',why:['속도 차이는 설명되지 않습니다.','위에서 공격했다는 설명은 없습니다.','너무 늦을 때까지 보지 못했다는 내용과 일치합니다.']}];
+const TF=[{q:'<i>Temnodontosaurus</i> got its name from its large eyes.',a:'F',exp:'이름은 큰 눈이 아니라 “cutting-tooth lizard”라는 이빨 관련 의미입니다.',ev:'Its name means “cutting-tooth lizard.”',p:'B'},{q:'<i>Temnodontosaurus</i> could see well in dark water.',a:'T',exp:'큰 눈으로 어두운 물속에서도 먹이를 쉽게 찾았습니다.',ev:'could easily find its food in the dark water.',p:'B'},{q:'<i>Kronosaurus</i> spent all of its life in the water.',a:'F',exp:'아마 육지로 나와 알을 낳았을 것이라고 나옵니다.',ev:'probably used its fins to climb out of the water and lay its eggs on land.',p:'C'},{q:'<i>Kronosaurus</i> became extinct before <i>Thalassomedon</i>.',a:'NG',exp:'두 동물의 멸종 순서는 지문에 제시되지 않습니다.',ev:'멸종 시기 비교 정보가 지문에 없습니다.',p:'C·D'},{q:'<i>Thalassomedon</i> used stones to help it hunt.',a:'T',exp:'배 속의 돌 덕분에 몸과 꼬리를 어두운 물속에 숨길 수 있었습니다.',ev:'It carried stones in its stomach! These helped keep … its body and tail down.',p:'D'},{q:'The three sea monsters sometimes attacked each other.',a:'NG',exp:'서로 공격했다는 정보는 지문에 없습니다.',ev:'세 동물의 상호 공격에 관한 언급이 없습니다.',p:'B·C·D'}];
+let answered=new Map(),selected=null, current=null, quizIndex=0, quizScore=0;function updateProgress(){let total=MC.length+TF.length, n=answered.size;$('progbtn').textContent='학습 현황 '+Math.round(n/total*100)+'%'}function renderQ(it,i,type){let id=type+'-'+i,opts=type==='mc'?it.o:['T','F','NG'],correct=type==='mc'?String(it.a):it.a;return '<div class="mc" id="'+id+'"><p class="q"><button type="button" class="tg" data-id="'+id+'" aria-expanded="false" aria-label="'+(i+1)+'번 정답 보기">'+(i+1)+'</button><span class="cat">'+(type==='mc'?it.cat:'EVALUATING STATEMENTS')+'</span>'+it.q+'</p><ol class="choices '+(type==='tf'?'row':'')+'">'+opts.map((x,j)=>'<li><button type="button" data-id="'+id+'" data-choice="'+(type==='mc'?j:opts[j])+'">'+(type==='mc'?'abcdef'[j]+'. ':'')+x+'</button></li>').join('')+'</ol><div class="expbox" hidden><strong>정답</strong> '+(type==='mc'?'abc'[it.a]+'. '+it.o[it.a]:it.a)+'　 <strong>해설</strong> '+it.exp+'</div></div>'}function showQ(id,choice){let [type,n]=id.split('-'),it=(type==='mc'?MC:TF)[+n],mc=$(id),correct=type==='mc'?String(it.a):it.a;mc.querySelector('.expbox').hidden=false;mc.querySelector('.tg').classList.add('active');mc.querySelector('.tg').setAttribute('aria-expanded','true');mc.querySelectorAll('[data-choice]').forEach(b=>{b.classList.toggle('ok',b.dataset.choice===correct);b.classList.toggle('bad',choice!==undefined&&b.dataset.choice===choice&&choice!==correct)});if(choice!==undefined){answered.set(id,choice===correct);updateProgress()}current={type:'q',id}}function hideQ(id){let mc=$(id);mc.querySelector('.expbox').hidden=true;mc.querySelector('.tg').classList.remove('active');mc.querySelector('.tg').setAttribute('aria-expanded','false');mc.querySelectorAll('[data-choice]').forEach(b=>b.classList.remove('ok','bad'))}
+let h='<h2 id="reading">Reading Passage</h2><div class="passage">';for(let p of P){if(p.title)h+='<h3>'+p.title+'</h3>';h+='<p class="'+(p.id==='A'?'opening':'')+'" id="para-'+p.id+'"><span class="n">'+p.id+'</span>'+p.s.map((x,i)=>x.replace(/\b(definitely|covered|climb|way|hunting|Meanwhile|rose|toward)\b/g,'<b class="kw">$1</b>')).join(' ')+'</p><button type="button" class="orgbtn" data-org="'+p.id+'" aria-expanded="false">📖 Organization ▾</button><div class="orgbox" id="org-'+p.id+'" hidden><p><b>Organization</b> '+p.org+'</p><p><b>단어 (한국어 · 中文)</b> '+gloss(p.words)+'</p><p><b>숙어</b> '+p.phrases+'</p><p><b>문법</b> '+p.grammar+'</p></div>'}h+='<div class="fn"><p><sup>1</sup> A <b>predator</b> is an animal that hunts and eats other animals.</p><p><sup>2</sup> To <b>stalk</b> someone or something is to follow slowly and quietly.</p></div></div>';h+='<h2 id="comprehension">Reading Comprehension</h2><p class="sdesc">A. Choose the best answer for each question. 번호·보기를 누르면 정답과 해설을 확인할 수 있습니다.</p>'+MC.map((q,i)=>renderQ(q,i,'mc')).join('')+'<p class="sdesc">B. True (T), false (F), or not given (NG)?</p>'+TF.map((q,i)=>renderQ(q,i,'tf')).join('');h+='<h2 id="chart">Reading Skill · Organizing Information (2)—A Chart</h2><div class="tip">Much like a concept map, a chart helps you organize information in a visual way. Take notes on the key details so you can compare or contrast them.</div><p><span class="cat">ANALYZING</span><b>A.</b> Look back at Reading B. Underline key details about each creature.</p><p><span class="cat">ORGANIZING INFORMATION</span><b>B.</b> Complete the chart using Reading B. Write one word in each space.</p><div class="tw chart"><table><thead><tr><th></th><th><i>Temnodontosaurus</i></th><th><i>Kronosaurus</i></th><th><i>Thalassomedon</i></th></tr></thead><tbody><tr><th>Meaning of name</th><td>“cutting-<input class="fi" data-answer="tooth" aria-label="1번"> lizard”</td><td>“Kronos <input class="fi" data-answer="lizard" aria-label="5번">”</td><td>“lord of the <input class="fi" data-answer="seas" aria-label="9번">”</td></tr><tr><th>Unusual characteristics</th><td>had very large <input class="fi" data-answer="teeth" aria-label="2번"> and <input class="fi" data-answer="eyes" aria-label="3번"></td><td>had teeth the size of <input class="fi" data-answer="bananas" aria-label="6번"></td><td>had a very long <input class="fi" data-answer="neck" aria-label="10번"> and <input class="fi" data-answer="stones" aria-label="11번"> in its stomach</td></tr><tr><th>Special abilities</th><td>could easily see its <input class="fi" data-answer="food" aria-label="4번"> in the dark water</td><td>could <input class="fi" data-answer="catch" aria-label="7번"> smaller animals with its strong <input class="fi" data-answer="jaws" aria-label="8번"></td><td>was able to get close to <input class="fi" data-answer="fish" aria-label="12번"> without being seen</td></tr></tbody></table></div><div class="actions"><button class="navbtn" data-check="chart">차트 채점</button> <button class="navbtn" data-reveal="chart">차트 정답</button> <span class="status" id="chart-status"></span></div>';h+='<h2 id="vocabulary">Vocabulary Practice</h2><p class="sdesc">A. Complete the information using the correct form of the words in the box. One word is extra.</p><div class="boxw">'+['cover','definitely','hunt','rise','toward','way'].map(w=>'<b>'+w+'</b>').join('')+'</div><div class="vpass">For hundreds of years, people have heard reports of monsters that <sup>1</sup><input class="fi" data-answer="rose" aria-label="어휘 1번"> out of the sea to attack ships. Many people now think these “monsters” were probably giant squid.<br><br>Giant squid are <sup>2</sup><input class="fi" data-answer="definitely" aria-label="어휘 2번"> one of the most unusual creatures found in the ocean. They can grow up to 13 meters in length. They also have the largest eyes of any animal in the world. This helps them <sup>3</sup><input class="fi" data-answer="hunt" aria-label="어휘 3번"> for deep-sea fish. When it is attacked, the giant squid has a very clever <sup>4</sup><input class="fi" data-answer="way" aria-label="어휘 4번"> of escaping. It shoots dark ink <sup>5</sup><input class="fi" data-answer="toward" aria-label="어휘 5번"> its attacker. This makes it difficult for the predator to see, and gives the squid the chance to get away.</div><p class="sdesc">B. Match each word with its definition. Write a, b, or c.</p><div class="tw"><table><tr><th>Word</th><th>Answer</th><th>Definitions</th></tr><tr><td>1. climb</td><td><input class="fi" data-answer="b" aria-label="정의 1번"></td><td rowspan="3">a. (adv) at the same time<br>b. (v) to move to a higher place<br>c. (v) to be on top of something</td></tr><tr><td>2. cover</td><td><input class="fi" data-answer="c" aria-label="정의 2번"></td></tr><tr><td>3. meanwhile</td><td><input class="fi" data-answer="a" aria-label="정의 3번"></td></tr></table></div><p class="sdesc">C. The suffix <b>-ward</b> indicates direction. Complete the sentences using the words in the box. One word is extra.</p><div class="boxw">'+['backward','downward','forward','upward'].map(w=>'<b>'+w+'</b>').join('')+'</div><p>1. I’m really looking <input class="fi" data-answer="forward" aria-label="-ward 1번"> to the weekend. I need a rest.</p><p>2. Though they can hop at great speed, kangaroos are unable to walk <input class="fi" data-answer="backward" aria-label="-ward 2번">.</p><p>3. Hot-air balloons move <input class="fi" data-answer="upward" aria-label="-ward 3번"> as the air inside the balloon gets hotter.</p><div class="actions"><button class="navbtn" data-check="vocabulary">어휘 채점</button> <button class="navbtn" data-reveal="vocabulary">어휘 정답</button> <span class="status" id="vocabulary-status"></span></div>';$('content').innerHTML=h;
+function sectionInputs(scope){let out=[],node=$(scope).nextElementSibling;while(node&&node.tagName!=='H2'){if(node.matches&&node.matches('.fi'))out.push(node);if(node.querySelectorAll)out.push(...node.querySelectorAll('.fi'));node=node.nextElementSibling}return out}
+document.addEventListener('click',e=>{let t=e.target.closest('.tg');if(t){let id=t.dataset.id;$(id).querySelector('.expbox').hidden?showQ(id):hideQ(id);return}let c=e.target.closest('[data-choice]');if(c){showQ(c.dataset.id,c.dataset.choice);return}let o=e.target.closest('[data-org]');if(o){let box=$('org-'+o.dataset.org);box.hidden=!box.hidden;o.setAttribute('aria-expanded',String(!box.hidden));current={type:'p',id:o.dataset.org};return}let b=e.target.closest('[data-check],[data-reveal]');if(b){let scope=b.dataset.check||b.dataset.reveal,inputs=sectionInputs(scope),reveal=b.hasAttribute('data-reveal'),score=0;inputs.forEach(x=>{if(reveal)x.value=x.dataset.answer;let v=x.value.trim().toLowerCase(),ok=v===x.dataset.answer;score+=Number(ok);x.classList.toggle('ok',v!==''&&ok);x.classList.toggle('bad',v!==''&&!ok)});$(scope+'-status').textContent=score+'/'+inputs.length+' 정답'+(reveal?' · 정답 표시됨':'');return}});
+const modal=$('modal');function openModal(title,html){$('mtitle').textContent=title;$('mbody').innerHTML=html;modal.hidden=false;$('mclose').focus()}function closeModal(){modal.hidden=true} $('mclose').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('menu').hidden=true}});
+function dictionary(mode='dict'){if(mode==='test'){quizIndex=0;quizScore=0;openModal('Vocabulary · 단어 시험','<div id="quiz"></div>');renderQuiz();return}openModal('Vocabulary · 단어장','<div class="dictcontrols"><input id="vsearch" type="search" placeholder="영어 · 한국어 · 中文 검색" aria-label="단어 검색"><button class="navbtn" id="startquiz">단어 시험</button></div><p class="sdesc">영어 단어 · 한국어 뜻 · 中文(병음) · 영영 풀이 · 유의어</p><div class="dictgrid" id="vlist"></div>');function paint(term=''){let matches=V.filter(v=>v.join(' ').toLowerCase().includes(term.toLowerCase()));$('vlist').innerHTML=matches.map(v=>'<div class="vcard"><strong>'+esc(v[0])+'</strong><div class="meaning">'+esc(v[1])+' <span class="zh">'+esc(v[2])+'</span></div><div class="definition">'+esc(v[3])+'</div>'+(v[4]?'<div class="syn">유의어: '+esc(v[4])+'</div>':'')+'</div>').join('')||'<p>검색 결과가 없습니다.</p>'}paint();$('vsearch').addEventListener('input',e=>paint(e.target.value));$('startquiz').onclick=()=>dictionary('test')}
+function renderQuiz(){if(quizIndex>=V.length){$('quiz').innerHTML='<h3>단어 시험 완료</h3><p>'+quizScore+' / '+V.length+' 정답</p><button class="navbtn" id="retry">다시 시작</button>'; $('retry').onclick=()=>dictionary('test');return}let v=V[quizIndex],others=V.filter(x=>x!==v).slice((quizIndex*7)%Math.max(1,V.length-4)).slice(0,3);if(others.length<3)others=V.filter(x=>x!==v).slice(0,3);let opts=[v,...others].sort((a,b)=>(a[0].charCodeAt(0)+quizIndex)%7-(b[0].charCodeAt(0)+quizIndex)%7);$('quiz').innerHTML='<p class="sdesc">'+(quizIndex+1)+' / '+V.length+' · 다음 영영 풀이에 맞는 단어를 고르세요.</p><h3>'+esc(v[3])+'</h3>'+opts.map(o=>'<button class="quiz-option" data-word="'+esc(o[0])+'">'+esc(o[0])+'</button>').join('')+'<p id="quizfeed" aria-live="polite"></p>';document.querySelectorAll('.quiz-option').forEach(b=>b.onclick=()=>{let ok=b.dataset.word===v[0];if(ok)quizScore++;document.querySelectorAll('.quiz-option').forEach(x=>{x.disabled=true;x.classList.toggle('ok',x.dataset.word===v[0]);x.classList.toggle('bad',x===b&&!ok)});$('quizfeed').innerHTML=(ok?'정답':'오답 · 정답: '+esc(v[0]))+' <button class="navbtn" id="nextq">다음</button>';$('nextq').onclick=()=>{quizIndex++;renderQuiz()}})}
+function analysis(){let p=current&&current.type==='p'?P.find(x=>x.id===current.id):P[1];openModal('문단 분석 · '+p.id,'<div class="panelitem"><b>핵심</b> '+p.org+'</div>'+p.s.map((s,i)=>'<div class="panelitem"><b>'+p.id+'-'+(i+1)+'</b> '+esc(s)+'<br><span class="zh">'+p.ko[i]+'</span></div>').join('')+'<div class="panelitem"><b>숙어</b> '+p.phrases+'</div><div class="panelitem"><b>문법</b> '+p.grammar+'</div><div class="panelitem"><b>단어 · 中文</b> '+gloss(p.words)+'</div>')}
+function explanation(){if(current&&current.type==='q'){let [type,n]=current.id.split('-'),it=(type==='mc'?MC:TF)[+n];openModal('해설 · '+(type==='mc'?'A':'B')+' '+(+n+1),'<div class="panelitem"><b>정답</b> '+(type==='mc'?'abc'[it.a]+'. '+it.o[it.a]:it.a)+'　 <b>해설</b> '+it.exp+'</div><div class="panelitem"><b>근거 ('+it.p+')</b> '+it.ev+'</div>'+(it.why?'<div class="panelitem"><b>보기 분석</b><p>'+it.why.map((x,i)=>'abc'[i]+'. '+x).join('<br>')+'</p></div>':''));return}openModal('독해 해설',MC.map((x,i)=>'<div class="panelitem"><b>A '+(i+1)+' · '+'abc'[x.a]+'</b> '+x.exp+'<br><small>근거 ('+x.p+'): '+x.ev+'</small></div>').join('')+TF.map((x,i)=>'<div class="panelitem"><b>B '+(i+1)+' · '+x.a+'</b> '+x.exp+'</div>').join(''))}
+function progress(){let n=answered.size,total=MC.length+TF.length,correct=[...answered.values()].filter(Boolean).length;openModal('학습 현황','<p>독해 문항 풀이: '+n+' / '+total+' · 정답: '+correct+'개</p><div class="progressbar"><i style="width:'+Math.round(n/total*100)+'%"></i></div><p class="sdesc">브라우저를 새로고침하면 학습 기록이 초기화됩니다.</p>')}
+function worksheet(){let items=[...MC.slice(0,3),...TF.slice(0,3)];openModal('내신 변형문제 · Monsters of the Deep','<p class="sdesc">본문에 근거한 복습 문제입니다. 정답은 하단 버튼으로 확인하세요.</p>'+items.map((it,i)=>'<div class="sheetitem"><b>'+(i+1)+'.</b> '+it.q+(it.o?'<br>'+it.o.map((o,j)=>'abc'[j]+'. '+o).join('　'): '　T / F / NG')+'</div>').join('')+'<div class="sheetitem"><b>7.</b> What does “These” in paragraph D refer to? ____________</div><div class="sheetitem"><b>8.</b> Write two unusual characteristics of Temnodontosaurus. ____________________</div><p style="margin-top:12px"><button class="navbtn" id="wsanswers">정답 보기</button></p><div id="wskey" hidden class="tip">1. a · 2. b · 3. b · 4. F · 5. T · 6. F · 7. stones · 8. very large teeth and eyes</div>');$('wsanswers').onclick=()=>{$('wskey').hidden=!$('wskey').hidden}}
+function popup(anchor,entries){let m=$('menu');m.innerHTML='';entries.forEach(([label,action])=>{let b=document.createElement('button');b.className='navbtn';b.textContent=label;b.onclick=()=>{m.hidden=true;action()};m.append(b)});let r=anchor.getBoundingClientRect();m.style.left=Math.min(r.left,innerWidth-230)+'px';m.style.top=Math.min(r.bottom+6,innerHeight-170)+'px';m.hidden=false}
+$('pdfbtn').onclick=e=>popup(e.currentTarget,[['PDF 다운 (원문 · 원문 문제)',()=>window.print()],['PDF 다운 (원문 + 해설)',()=>{document.querySelectorAll('.mc').forEach(el=>showQ(el.id));window.print()}],['인쇄 / PDF 저장 안내',()=>openModal('PDF 저장','인쇄 대화상자에서 대상 프린터를 “PDF로 저장”으로 선택하세요.')]]);$('vocbtn').onclick=e=>popup(e.currentTarget,[['📖 단어장 · 한국어 · 中文 · 영영',()=>dictionary()],['📝 영영 단어 시험',()=>dictionary('test')]]);$('wsbtn').onclick=e=>popup(e.currentTarget,[['📝 내신 변형문제 열기',worksheet],['📄 인쇄 / PDF 저장',()=>{worksheet();window.print()}]]);$('progbtn').onclick=progress;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{let tool=b.dataset.tool;if(tool==='voc')dictionary();if(tool==='exp')explanation();if(tool==='ana')analysis();if(tool==='pen'){let active=document.body.classList.toggle('drawing');$('penbar').hidden=!active;b.setAttribute('aria-pressed',String(active));resizeInk()}});$('penToggle').onclick=()=>{document.body.classList.remove('drawing');$('penbar').hidden=true;document.querySelector('[data-tool=pen]').setAttribute('aria-pressed','false')};let canvas=document.createElement('canvas');canvas.id='ink';document.body.append(canvas);let ctx=canvas.getContext('2d'),drawing=false;function resizeInk(){let h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight),w=document.documentElement.scrollWidth;if(canvas.width===w&&canvas.height===h)return;let copy=document.createElement('canvas');copy.width=canvas.width;copy.height=canvas.height;copy.getContext('2d').drawImage(canvas,0,0);canvas.width=w;canvas.height=h;ctx.drawImage(copy,0,0)}function point(e){return {x:e.clientX+scrollX,y:e.clientY+scrollY}}canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);let p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.strokeStyle=$('penColor').value;ctx.lineWidth=+$('penSize').value;ctx.lineCap='round';ctx.lineJoin='round'});canvas.addEventListener('pointermove',e=>{if(!drawing)return;let p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()});canvas.addEventListener('pointerup',()=>drawing=false);$('penClear').onclick=()=>ctx.clearRect(0,0,canvas.width,canvas.height);addEventListener('resize',resizeInk);resizeInk();
+</script>
+<button class="mm-fab" id="mm-tab" type="button" title="마무리 정리 노트"><span class="ic">📒</span>마무리</button>
+<div class="mm-ov" id="mmodal" hidden role="dialog" aria-modal="true" aria-label="마무리 정리">
+  <div class="mm-box"><div class="mm-hd"><h2>📒 마무리</h2>
+    <nav class="mm-units" id="mm-units" aria-label="문단 묶음 선택"></nav>
+    <button class="mm-btn" id="mm-prev" type="button">← 이전</button>
+    <button class="mm-btn" id="mm-next" type="button">다음 →</button>
+    <button class="mm-btn" id="mm-pdf1" type="button">이 묶음 PDF</button>
+    <button class="mm-btn pri" id="mm-pdfall" type="button">전체 마무리 PDF</button>
+    <button class="mm-btn" id="mm-close" type="button" aria-label="닫기">✕</button>
+  </div><div class="mm-body" id="mm-body"></div></div>
+</div><div id="mm-print" hidden></div>
+<script>
+const MAM = [{"key":"AB","title":"A–B","paras":["A","B"],"type":"설명문 · 도입 + 바다 괴물 ① (템노돈토사우루스)","one":"바다 괴물은 상상 속 존재만이 아니라 수백만 년 전 실제로 살았는데, 그중 템노돈토사우루스는 큰 이빨과 지름 25cm가 넘는 거대한 눈으로 어두운 물속에서도 먹이를 쉽게 찾았다.","purpose":"실제로 존재했던 선사 시대 바다 괴물을 소개하고 첫 번째 예를 설명하려고","flow":["도입: 바다 괴물은 단지 상상이 아니다 → 수백만 년 전 실제로 살았다","이름: Temnodontosaurus = ‘베는 이빨의 도마뱀’ — 이빨이 매우 컸다","특징: 자연계에서 가장 큰 눈 중 하나 — 가로 25cm 이상","능력: 큰 눈 덕분에 어두운 물속에서도 먹이를 쉽게 찾음"],"facts":["Sea monsters are not just imaginary.","Its name means “cutting-tooth lizard,” and with good reason","some of the largest eyes in nature","over 25 centimeters across","could easily find its food in the dark water"],"kw":[["imaginary","상상의"],["creature","생물"],["definitely","분명히"],["unusual","특이한"],["tooth","이빨"],["lizard","도마뱀"],["nature","자연"],["across","가로로"]],"en":{"sum":"Sea monsters really lived on Earth millions of years ago. Temnodontosaurus, the “cutting-tooth lizard,” had very big teeth and eyes over 25 centimeters across, so it could easily find food in dark water.","flow":["Sea monsters were real","Temnodontosaurus: “cutting-tooth lizard”","Huge eyes: over 25 cm across","Ability: finding food in dark water"],"expr":[["not just","단지 ~만은 아닌"],["millions of years ago","수백만 년 전"],["with good reason","그럴 만한 이유가 있어"],["some of the + 최상급 + 복수명사","가장 ~한 것들 중 일부"],["with such + 형용사 + 명사","그렇게 ~한 …으로"]]},"tr":[["A","바다 괴물은 단지 상상 속의 존재만은 아닙니다. 수백만 년 전에는 진짜 괴물들이 실제로 지구에 살았습니다."],["B","템노돈토사우루스는 분명 특이한 동물이었습니다. 그 이름은 ‘베는 이빨의 도마뱀’을 뜻하는데, 그럴 만하게도 이빨이 매우 컸습니다. 또 자연계에서 가장 큰 눈 중 일부를 가지고 있었습니다. 눈의 가로 길이는 25센티미터가 넘었습니다! 그처럼 큰 눈 덕분에 어두운 물속에서도 먹이를 쉽게 찾을 수 있었습니다."]]},
+{"key":"C","title":"C","paras":["C"],"type":"설명문 · 바다 괴물 ② (크로노사우루스)","one":"한때 호주를 덮었던 바다에 살았던 크로노사우루스는 2m나 되는 머리와 바나나만 한 이빨, 강한 턱으로 작은 동물을 잡아먹은, 역사상 가장 위험한 포식자 중 하나였다.","purpose":"크로노사우루스의 서식지·생김새·사냥 능력을 소개하려고","flow":["서식지: 한때 호주를 덮었던 바다","산란: 지느러미로 물 밖에 올라와 땅에 알을 낳았을 것","생김새: 머리 2m, 바나나만 한 이빨","목적: 강한 턱과 이빨로 작은 동물을 잡음","평가: 역사상 가장 위험한 포식자 중 하나"],"facts":["Kronosaurus — the “Kronos lizard”","the seas that once covered Australia","used its fins to climb out of the water and lay its eggs on land","Its head was two meters long, and its teeth were as big as bananas!","one of the most dangerous predators of all time"],"kw":[["cover","덮다"],["climb","올라가다"],["fin","지느러미"],["lay","(알을) 낳다"],["purpose","목적"],["jaw","턱"],["predator","포식자"],["dangerous","위험한"]],"en":{"sum":"Kronosaurus lived in the seas that once covered Australia, but it probably laid its eggs on land. With a two-meter head, banana-sized teeth, and strong jaws, it was one of the most dangerous predators of all time.","flow":["Home: seas that once covered Australia","Laid eggs on land","Two-meter head and banana-sized teeth","One of the most dangerous predators"],"expr":[["climb out of","~ 밖으로 올라오다"],["lay eggs","알을 낳다"],["as big as","~만큼 큰"],["the main purpose of","~의 주된 목적"],["one of the most + 형용사 + 복수명사","가장 ~한 … 중 하나"],["of all time","역사상"]]},"tr":[["C","크로노사우루스, 즉 ‘크로노스 도마뱀’은 한때 호주를 덮었던 바다에 살았습니다. 하지만 아마 지느러미를 이용해 물 밖으로 올라와 땅에 알을 낳았을 것입니다. 머리는 2미터나 되었고 이빨은 바나나만큼 컸습니다! 그처럼 강한 턱과 이빨의 주된 목적은 더 작은 동물을 잡는 것이었습니다. 사실 크로노사우루스는 역사상 가장 위험한 포식자 중 하나였습니다."]]},
+{"key":"D","title":"D","paras":["D"],"type":"설명문 · 바다 괴물 ③ (탈라소메돈)","one":"‘바다의 군주’ 탈라소메돈은 위 속의 돌로 몸과 꼬리를 어두운 물속에 숨긴 채 긴 목만 물고기 쪽으로 천천히 올려 사냥했기 때문에, 물고기는 너무 늦을 때까지 그것을 보지 못했다.","purpose":"탈라소메돈의 특별한 사냥 방법을 설명하려고","flow":["이름: ‘바다의 군주’ — 목이 매우 긴 거대한 바다 괴물","특별한 사냥법: 위 속에 돌을 지니고 다님","효과: 돌 덕분에 몸통과 꼬리를 어두운 물속 깊이 유지","동시에: 긴 목을 물고기 쪽으로 천천히 올림","결과: 물고기는 너무 늦을 때까지 보지 못해 도망칠 기회가 없음"],"facts":["Known as the “lord of the seas,” Thalassomedon","a very long neck","It carried stones in its stomach!","These helped keep … its body and tail down in the dark water.","Meanwhile, its long neck slowly rose up toward the fish.","They couldn’t see the sea monster until it was too late!"],"kw":[["stalker","몰래 따라가는 자"],["hunting","사냥"],["stone","돌"],["stomach","배, 위"],["meanwhile","한편, 그동안"],["rise","올라오다"],["toward","~을 향해"],["neck","목"]],"en":{"sum":"Thalassomedon, the “lord of the seas,” had a very long neck. Stones in its stomach kept its body and tail down in the dark water while its neck slowly rose toward fish, so the fish couldn’t see it until it was too late.","flow":["Thalassomedon: a very long neck","Stones in its stomach kept its body down","Its neck slowly rose toward fish","The fish couldn’t escape"],"expr":[["known as","~로 알려진"],["a way of -ing","~하는 방법"],["help (to) + 동사원형","~하는 데 도움이 되다"],["get away from","~에게서 달아나다"],["not … until ~","~하고 나서야 비로소 …하다"]]},"tr":[["D","‘바다의 군주’라고 알려진 탈라소메돈은 목이 매우 긴 거대한 바다 괴물이었습니다. 또 물고기를 사냥하는 특별한 방법이 있었습니다. 위 속에 돌을 담고 다녔습니다! 이 돌들은 몸통과 꼬리의 대부분이 어두운 물속에 잠겨 있게 도왔습니다. 한편 긴 목은 물고기 쪽으로 천천히 올라왔습니다. 물고기는 탈라소메돈에게서 도망칠 기회가 없었습니다. 너무 늦을 때까지 그 바다 괴물을 볼 수 없었습니다!"]]}];
+
+/* ===== 마무리: 한글 정리 → English 정리 → 시험 포인트 ===== */
+(()=>{
+  const ge = id => document.getElementById(id);
+  const ov = ge("mmodal"), body = ge("mm-body"), nav = ge("mm-units");
+  if (!ov || typeof MAM === "undefined") return;
+  const hasP = typeof PARAS !== "undefined" && typeof ITEMS !== "undefined";
+  const DOC = document.title.replace(/\s*—.*$/,"").trim();
+  const plain = h => String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+  /* 영영 정의: 단어장(V) → 영영 단어 테스트 순서로 찾기 */
+  const VQD = {};
+  document.querySelectorAll("details.vq .vqi").forEach(q=>{
+    const a = (q.querySelector(".ans")||{}).textContent||""; const p = q.querySelector("p.q"); if(!p) return;
+    const c = p.cloneNode(true); c.querySelectorAll(".n,.blank").forEach(x=>x.remove());
+    VQD[a.replace(/^\s*정답\s*/,"").trim().toLowerCase()] = c.textContent.trim();
+  });
+  const defOf = w => { const k=String(w).toLowerCase();
+    try{ const v=V.find(x=>x.w.toLowerCase()===k); if(v&&v.d) return v.d; }catch(e){}
+    return VQD[k] || ""; };
+  /* 본문 문단 (화면의 지문에서 가져오기) */
+  const PDOM = {};
+  document.querySelectorAll(".passage > p").forEach(p=>{ const n=p.querySelector(".n"); if(!n) return;
+    const c=p.cloneNode(true); c.querySelectorAll(".n").forEach(x=>x.remove()); PDOM[n.textContent.trim()] = c.innerHTML; });
+  const boldFill = (h, words) => { (words||[]).forEach(w=>{ h = h.replace(new RegExp(`\\b(${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")})\\b`), '<b class="mm-fill">$1</b>'); }); return h; };
+  const uniq = arr => { const s=new Set(), o=[]; arr.forEach(x=>{ const k=x[0].toLowerCase(); if(!s.has(k)){ s.add(k); o.push(x); } }); return o; };
+
+  const unitOfItem = it => { const ps=it.p||[]; for(const p of ps){ const u=MAM.findIndex(m=>m.paras.includes(p)); if(u>=0) return u; } return MAM.length-1; };
+  const UNITS = MAM.map((m,ui)=>{
+    const isVoc = m.key==="VOC";
+    let tr, kw, src, pts;
+    if (hasP){
+      const P = isVoc ? [] : PARAS.filter(p=>m.paras.includes(p.id));
+      tr = isVoc ? `<p>${KIRI.s.map(x=>x[1]).join(" ")}</p>` : P.map(p=>`<p><b>${p.id}</b> ${p.s.map(x=>x[1]).join(" ")}</p>`).join("");
+      kw = uniq(isVoc ? (KIRI.w||[]) : P.flatMap(p=>p.w||[]));
+      src = isVoc ? `<p>${boldFill(KIRI.s.map(x=>x[0].replace(/<b>/g,'<b class="mm-fill">')).join(" "), m.fill)}</p>`
+                  : P.map(p=>`${p.h?`<p style="margin:10px 0 2px"><b><i>${p.h}</i></b></p>`:""}<p><b>${p.id}</b> ${p.s.map(x=>x[0]).join(" ")}</p>`).join("");
+      pts = ITEMS.filter(it=>unitOfItem(it)===ui).map(it=>({n:it.no||it.n, q:`[${it.cat}] ${plain(it.q).replace(/_{3,}/g,"_____")}`, a:ansText(it), ko:it.tr||"", w:plain(it.ev||it.rule||"")}));
+    } else {
+      tr = (m.tr||[]).map(([k,t])=>`<p><b>${k}</b> ${t}</p>`).join("");
+      kw = m.kw||[];
+      src = m.src || m.paras.map(k=>PDOM[k]?`<p><b>${k}</b> ${PDOM[k]}</p>`:"").join("");
+      const MC = [...document.querySelectorAll(".mc")];
+      pts = (m.qs||[]).map(i=>MC[i]).filter(Boolean).map(mc=>{
+        const q=mc.querySelector("p.q").cloneNode(true); const n=(q.querySelector(".n")||{}).textContent||""; const cat=(q.querySelector(".cat")||{}).textContent||"";
+        q.querySelectorAll(".n,.cat").forEach(x=>x.remove());
+        return {n, q:`[${cat}] ${plain(q.innerHTML).replace(/_{3,}/g,"_____")}`, a:plain((mc.querySelector(".ans")||{}).innerHTML||"").replace(/^정답\s*/,""), ko:"", w:plain((mc.querySelector(".expl")||{}).innerHTML||"").replace(/^해설\s*/,"")};
+      });
+    }
+    return {m, tr, kw, src, pts};
+  });
+
+  const kwKo = kw => `<ul class="mm-kw">${kw.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>`;
+  const kwEn = kw => `<ul class="mm-kw en">${kw.map(x=>{ const d=defOf(x[0]); return `<li><b>${x[0]}</b><span>— ${d||x[1]}</span></li>`; }).join("")}</ul>`;
+  const sec = (h,b) => `<div class="mm-sec"><h4>${h}</h4>${b}</div>`;
+  function unitHTML(u, print){
+    if (u.bz || (u.m && u.m.key==="VOC")) return practiceHTML(u, print);
+    const m=u.m, en=m.en;
+    const ko = `<section class="mm-part ko"><h3>🇰🇷 한글로 먼저 정리</h3>
+      ${sec("① 한글 번역", `<div class="mm-tr">${u.tr}</div>`)}
+      ${sec("② 핵심 단어", kwKo(u.kw))}
+      ${sec("③ 핵심 내용 정리 (Organization)", `<dl class="mm-meta"><dt>글의 종류</dt><dd>${m.type}</dd><dt>글의 목적</dt><dd>${m.purpose}</dd></dl><ol class="mm-flow">${m.flow.map(x=>`<li>${x}</li>`).join("")}</ol>`)}
+      ${sec("④ 꼭 기억할 정보", `<ul class="mm-facts">${m.facts.map(x=>`<li>${x}</li>`).join("")}</ul>`)}</section>`;
+    const srcBody = print ? `<div class="mm-src">${u.src}</div>` : `<div class="mm-src"><details><summary>원문 펼쳐 보기</summary>${u.src}</details></div>`;
+    const eng = `<section class="mm-part en"><h3>🇺🇸 Then in English</h3>
+      ${sec("① Summary", `<p class="mm-sum" style="margin:0">${en.sum}</p>`)}
+      ${sec("② Organization", `<ol class="mm-flow">${en.flow.map(x=>`<li>${x}</li>`).join("")}</ol>`)}
+      ${sec("③ Key Expressions", `<ul class="mm-kw">${en.expr.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>`)}
+      ${sec("④ Original Text", srcBody)}</section>`;
+    const ex = `<section class="mm-part ex"><h3>✅ 시험 포인트 — 문제 · 정답 · 근거</h3><div class="mm-sec"><ul class="mm-pts">${u.pts.map(p=>`<li><span class="q">${p.n}. ${p.q}</span><br><span class="a">${p.a}</span>${p.ko?` <span>${p.ko}</span>`:""}${p.w?`<span class="w">근거 · 포인트: ${p.w}</span>`:""}</li>`).join("")||"<li>이 묶음에 연결된 문제가 없습니다.</li>"}</ul></div></section>`;
+    return `<article class="mm-unit"><div class="mm-top"><span class="no">${m.title}</span><span class="lb">${m.type}</span></div><div class="mm-one"><b class="k">📌 한 줄 요약</b>${m.one}</div>${ko}${eng}</article>`;
+  }
+  /* ===== 보조자료 문제 · 어휘 탭 (화면: 눌러서 정답/해설 · PDF: 원래 문제 형태) ===== */
+  const BZ_SKILL = true;
+  const BZ_IN = /Reading Comprehension|Vocabulary Practice/;
+  const BZ_SK = /Reading Skill/;
+  const BZ_VOC = /어휘|빈칸|정의|연어|구동사|단어|접두사|Vocabulary|Collocation|Word|Completion|Definition/;
+  const bzSkill = t => BZ_SK.test(t);
+  const bzPick = t => !/Scanning/.test(t) && (bzSkill(t) ? BZ_SKILL : BZ_IN.test(t));
+  const gap = (a, lab) => `<b class="mm-gap"><span class="mm-gu">${lab?lab+" ":""}________</span><span class="mm-gw">${lab?lab+" ":""}${a}</span></b>`;
+  const bzFill = (q,a) => /_{2,}/.test(q) ? q.replace(/_{2,}/, gap(a)) : "";
+  const bzItem = x => {
+    const fq = x.a!=="" ? bzFill(x.q, x.a) : "";
+    const ops = x.ops && x.ops.length ? `<span class="mm-ops">${x.ops.map((o,k)=>`<span${k===x.ai?' class="ok"':""}>${"abcdefg"[k]}. ${o}</span>`).join("")}</span>` : "";
+    const ans = (x.a!==""?`<span class="a">${x.a}</span>`:"") + (x.tr?` <span>${x.tr}</span>`:"") + (x.exp?`<span class="w">해설: ${x.exp}</span>`:"");
+    return `<li class="mm-it"><span class="q">${x.n?x.n+". ":""}${fq||x.q}</span>${ops}${ans?`<div class="mm-ans">${ans}</div>`:""}</li>`;
+  };
+  const secHTML = s => sec(s.t, `${s.pre||""}${s.list.length?`<ul class="mm-pts">${s.list.map(bzItem).join("")}</ul>`:""}`);
+  const HINT = `<p class="mm-hint">✋ 문제나 빈칸을 누르면 정답 · 해석 · 해설이 보입니다. (PDF에는 정답 없이 원래 문제만 나옵니다)</p>`;
+  function bzSections(){
+    const out = [];
+    if (typeof SECS!=="undefined" && Array.isArray(SECS) && SECS.length){
+      SECS.forEach(s=>{
+        if (!s.items || !s.items.length) return;
+        const fill = !!s.fill;
+        const list = s.items.map(it=>{
+          const own = it.o || null, opts = own || s.o || [];
+          const a = fill ? (it.ans||"") : (it.form || (typeof it.a==="number" && opts[it.a]!=null ? opts[it.a] : ""));
+          return {n: it.no||"", q: it.q, a, ops: own && !s.kiri ? own : null, ai: it.a, tr: it.tr||"", exp: it.exp||""};
+        });
+        let pre = "";
+        if (s.tip) pre += `<div class="mm-tip">${s.tip}</div>`;
+        if (s.d) pre += `<p class="mm-dir">${s.d.replace(/ \((빈칸에 )?직접 쓰고 Enter[^)]*\)/,"")}</p>`;
+        if (s.o && s.o.length && s.items.every(it=>!it.o)) pre += `<p class="mm-wbox">${s.o.map((o,k)=>`<span>${s.kiri||s.nolet?"":"abcdefg"[k]+". "}${o}</span>`).join("")}</p>`;
+        let kiri = false;
+        if (s.kiri && typeof KIRI!=="undefined" && KIRI.text){
+          const ans = {}; s.items.forEach((it,i)=>ans[i+1]=it.form||(s.o||[])[it.a]||"");
+          pre += `<div class="mm-bzp">${KIRI.text.replace(/\{(\d+)\}/g,(_,n)=>gap(ans[n]||"", `(${n})`))}</div>`; kiri = true;
+        }
+        out.push({t:s.t, pre, list: kiri ? [] : list, kiri});
+      });
+    } else {
+      const seen = new Set();
+      const ansOf = box => { const s = plain((box||{}).innerHTML||""); const m = s.match(/정답\s*(.*?)(?:\s*해설\s*(.*))?$/); return m ? [m[1].trim(), (m[2]||"").trim()] : ["",""]; };
+      document.querySelectorAll("main h2, #lesson h2, body > h2").forEach(h=>{
+        if (seen.has(h) || h.closest("#mmodal")) return; seen.add(h);
+        const t = h.textContent.trim();
+        let pre = "", list = [], el = h.nextElementSibling, keys = [];
+        while (el && el.tagName!=="H2"){
+          if (el.classList.contains("mc") && el.querySelector("p.q")){
+            const q = el.querySelector("p.q").cloneNode(true); const n=((q.querySelector(".n,.tg")||{}).textContent||"").trim();
+            q.querySelectorAll(".n,.cat,.tg").forEach(x=>x.remove());
+            const ops = [...el.querySelectorAll("ol > li")].map(li=>li.textContent.trim().replace(/^[a-f]\.\s*/,""));
+            const [a, e0] = ansOf(el.querySelector(".ans")||el.querySelector(".expbox"));
+            const exp = plain((el.querySelector(".expl")||{}).innerHTML||"").replace(/^해설\s*/,"") || e0;
+            const bare = a.replace(/^[a-f]\.\s*/,"");
+            const ai = el.dataset.a!=null ? +el.dataset.a : ops.findIndex(o=>o===bare);
+            const blank = (q.innerHTML.match(/blank <b>\((\d+)\)<\/b>/)||[])[1];
+            keys.push(a);
+            list.push({n, q:q.innerHTML.trim(), a, ops: ops.length<2 ? null : ops, ai, tr:"", exp, blank, bare});
+          } else if (!el.matches("script,style,button,.actions,.note")){
+            const c = el.cloneNode(true);
+            c.querySelectorAll("script,style,button,.actions,.status,.note").forEach(x=>x.remove());
+            c.querySelectorAll(".expbox,.ans").forEach(x=>{ keys.push(x.textContent); x.removeAttribute("hidden"); x.classList.add("mm-ans"); });
+            c.querySelectorAll("[hidden]").forEach(x=>x.removeAttribute("hidden"));
+            c.querySelectorAll("input[data-answer]").forEach(x=>{ const w=document.createElement("span"); w.innerHTML=gap(x.dataset.answer); x.replaceWith(w.firstChild); });
+            pre += c.outerHTML;
+          }
+          el = el.nextElementSibling;
+        }
+        keys.forEach(s=>{ (String(s).match(/[①-⑳]\s*[^·①-⑳/]+/g)||[]).forEach(p=>{ const k=p[0], w=p.slice(1).trim(); pre = pre.replace(new RegExp(`<b>${k}\\s*_{3,}</b>`), gap(w, k)); }); });
+        list.filter(x=>x.blank).forEach(x=>{ pre = pre.replace(new RegExp(`<b>\\(${x.blank}\\) _+</b>`), gap(x.bare, `(${x.blank})`)); });
+        out.push({t, pre: pre ? `<div class="mm-bzp">${pre}</div>` : "", list, kiri: list.some(x=>x.blank)});
+      });
+    }
+    return out;
+  }
+  let BZS = [];
+  try{ BZS = bzSections(); }catch(e){ console.warn("보조자료 문제 정리 실패", e); }
+  const BZ_TAB = BZS.filter(s=>bzPick(s.t));
+  if (BZ_TAB.length) UNITS.push({bz:true, m:{title:"보조자료 문제", type:"독해 · 내용 일치 · 빈칸 완성 · 단어 정의 · 연어"}});
+  /* 어휘 탭: 어휘 연습 섹션(원문 빈칸 지문 + 문제) */
+  const VOC_U = UNITS.find(u=>u.m && u.m.key==="VOC");
+  const VOC_SECS = BZS.filter(s=>BZ_VOC.test(s.t) && !/Reading Comprehension|^독해 \(|내용 일치|Scanning/.test(s.t) && (!bzSkill(s.t) || (VOC_U && /독해 기술|활동/.test(VOC_U.m.title))));
+  if (VOC_U && !VOC_SECS.some(s=>s.kiri) && typeof KIRI!=="undefined" && KIRI.text){
+    const ans = {}; VOC_SECS.forEach(s=>s.list.forEach(x=>{ const k=(plain(x.q).match(/\((\d+)\)/)||[])[1]; if(k && !ans[k]) ans[k]=x.a; }));
+    VOC_SECS.unshift({t:"원문 (Vocabulary Passage)", pre:`<div class="mm-bzp">${KIRI.text.replace(/\{(\d+)\}/g,(_,n)=>gap(ans[n]||"", `(${n})`))}</div>`, list:[], kiri:true});
+  }
+  function practiceHTML(u, print){
+    const m = u.m, isVoc = !u.bz;
+    const secs = isVoc ? VOC_SECS : BZ_TAB;
+    let more = "";
+    if (isVoc && !print){
+      const ex = (m.en && m.en.expr) || [];
+      const tr = plain(u.tr) ? `<div class="mm-tr">${u.tr}</div>` : "";
+      if (ex.length || tr) more = `<details class="mm-more"><summary>Key Expressions · 해석 보기</summary>${ex.length?sec("Key Expressions", `<ul class="mm-kw">${ex.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>`):""}${tr?sec("해석", tr):""}</details>`;
+    }
+    const h3 = isVoc ? "✏️ 원문과 문제" : "📝 보조자료 문제";
+    return `<article class="mm-unit"><div class="mm-top"><span class="no">${m.title}</span><span class="lb">${m.type}</span></div>${print?"":HINT}<section class="mm-part bz"><h3>${h3}</h3>${secs.map(secHTML).join("")||`<div class="mm-sec"><p>${isVoc && u.src ? u.src : "문제가 없습니다."}</p></div>`}</section>${more}</article>`;
+  }
+  body.addEventListener("click", e=>{
+    if (e.target.closest("summary")) return;
+    const g = e.target.closest(".mm-gap"); if (g){ g.classList.toggle("on"); return; }
+    const it = e.target.closest(".mm-it, .mm-part.bz .mm-bzp"); if (it) it.classList.toggle("on");
+  });
+
+  let cu=0;
+  nav.innerHTML = UNITS.map((u,i)=>`<button class="mm-u" type="button" data-i="${i}">${u.m.title}</button>`).join("");
+  nav.onclick = e=>{ const b=e.target.closest(".mm-u"); if(b) show(+b.dataset.i); };
+  function show(i){ cu=Math.max(0,Math.min(UNITS.length-1,i)); body.innerHTML=unitHTML(UNITS[cu],false); body.scrollTop=0; nav.querySelectorAll(".mm-u").forEach((b,k)=>b.setAttribute("aria-current",String(k===cu))); }
+  function curUnit(){
+    try{ const c = (typeof detectCur==="function") ? detectCur() : ""; const [k,id]=String(c).split(":");
+      if(k==="p") return Math.max(0,MAM.findIndex(m=>m.paras.includes(id)));
+      if(k==="q" && hasP) return unitOfItem(ITEMS[+id]);
+      if(k==="k") return MAM.length-1; }catch(e){}
+    return cu;
+  }
+  let oldFocus=null;
+  function open(){ oldFocus=document.activeElement; ov.hidden=false; show(curUnit()); ge("mm-close").focus(); }
+  function close(){ ov.hidden=true; if(oldFocus&&oldFocus.focus) oldFocus.focus(); }
+  const pdf = all => {
+    const list = all ? UNITS : [UNITS[cu]];
+    const html = `<h1 class="mm-cover">${DOC} — 마무리 정리 노트</h1>` + list.map(u=>unitHTML(u,true)).join("");
+    close();
+    if (typeof printNow === "function"){ printNow(html); return; }
+    const box = ge("mm-print"); box.innerHTML = html; box.hidden=false; document.body.classList.add("mm-print");
+    const done=()=>{ document.body.classList.remove("mm-print"); box.hidden=true; box.innerHTML=""; window.removeEventListener("afterprint",done); };
+    window.addEventListener("afterprint",done); window.print(); setTimeout(done,1500);
+  };
+  ge("mm-prev").onclick=()=>show(cu-1); ge("mm-next").onclick=()=>show(cu+1); ge("mm-close").onclick=close;
+  ge("mm-pdf1").onclick=()=>pdf(false); ge("mm-pdfall").onclick=()=>pdf(true);
+  ov.addEventListener("click", e=>{ if(e.target===ov) close(); });
+  window.addEventListener("keydown", e=>{ if(ov.hidden) return; if(e.key==="Escape") close(); else if(e.key==="ArrowLeft") show(cu-1); else if(e.key==="ArrowRight") show(cu+1); else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);
+  ge("mm-tab").onclick = e=>{ e.stopPropagation(); open(); };
+  window.MM_UNITS = UNITS;
+})();
+</script>
+</body></html>
