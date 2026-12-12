@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vocabulary 22000 · Chapter 06 — Enlarging Vocabulary Through Greek Word Elements</title>
+<style>
+:root{
+  --bg:#f6f5f1;--surface:#fff;--ink:#1f2328;--sub:#5f6670;--mute:#8d939b;--line:#e2dfd7;--line2:#d3cfc4;
+  --pri:#2c4a73;--pri-ink:#233c5e;--pri-soft:#edf1f6;
+  --ok:#2e7a4d;--ok-soft:#eef6f0;--no:#b3352f;--no-soft:#fbefee;--warn:#a06b14;--warn-soft:#faf5ea;
+  --r:10px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.serif{font-family:Georgia,"Times New Roman","Noto Serif KR",serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+#pnpdf-end,#pnpdf-tab{display:none!important}
+
+/* ---------- header ---------- */
+.bar{display:flex;align-items:flex-end;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.bar .t{flex:1;min-width:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--sub)}
+.bar h1{margin:4px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:26px;line-height:1.25;font-weight:700;color:var(--ink)}
+.bar h1 small{display:block;font-family:"Pretendard","Malgun Gothic",sans-serif;font-size:13.5px;font-weight:400;color:var(--sub);margin-top:4px}
+.prog-top{width:150px;flex:none;font-size:12px;color:var(--sub)}
+.prog-top b{color:var(--ink);font-size:14px}
+.prog-top .tr{height:4px;background:var(--line);border-radius:2px;margin-top:5px;overflow:hidden}
+.prog-top .tr>div{height:100%;background:var(--ok)}
+.icon-btn{white-space:nowrap;height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:var(--surface);display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--sub);flex:none}
+.icon-btn:hover{color:var(--ink)}
+
+/* ---------- group tabs ---------- */
+.chips{display:flex;gap:0;overflow-x:auto;margin:0 0 18px;border-bottom:1px solid var(--line2);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:10px 14px 9px;text-align:left;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--sub)}
+.chip b{display:block;font-size:14px;font-weight:600}
+.chip i{display:block;font-style:normal;font-size:11.5px;color:var(--mute);margin-top:1px}
+.chip .mini{height:3px;width:100%;background:var(--line);margin-top:6px;border-radius:2px;overflow:hidden}
+.chip .mini>div{height:100%;background:var(--ok)}
+.chip:hover{color:var(--ink)}
+.chip.on{color:var(--ink);border-bottom-color:var(--ink)}
+.chip.star b{color:var(--pri)}
+.chip.star.on{border-bottom-color:var(--pri)}
+
+/* ---------- unit header ---------- */
+.hero{margin-bottom:16px}
+.hero .u{font-size:12px;font-weight:600;color:var(--sub);letter-spacing:.04em}
+.hero h2{margin:2px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:21px;line-height:1.3}
+.hero .ko{color:var(--sub);font-size:14px}
+.tip{margin-top:12px;padding:10px 14px;border-left:3px solid #c9a24a;background:var(--warn-soft);font-size:14px;color:#5c4614}
+.tip b{font-weight:700;margin-right:6px}
+.stats{display:flex;gap:22px;margin-top:12px;font-size:13px;color:var(--sub)}
+.stat b{color:var(--ink);font-size:15px;margin-right:3px}
+
+/* ---------- section tabs ---------- */
+.seg{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border:1px solid var(--line2);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.seg button{padding:10px 4px;font-size:14px;font-weight:500;color:var(--sub);border-left:1px solid var(--line2);background:var(--surface)}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--ink);color:#fff}
+
+/* ---------- word list ---------- */
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.search{flex:1;min-width:160px;height:36px;border-radius:8px;border:1px solid var(--line2);background:var(--surface);padding:0 12px;font:inherit;font-size:14.5px;outline:none}
+.search:focus{border-color:var(--pri)}
+.pill{height:36px;padding:0 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line2);font-size:13px;color:var(--sub)}
+.pill:hover{color:var(--ink)}
+.pill.on{border-color:var(--pri);color:var(--pri-ink);background:var(--pri-soft);font-weight:600}
+.tools .lab{font-size:12px;color:var(--mute);margin:0 2px 0 6px}
+.words{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.w{border-top:1px solid var(--line)}
+.w:first-child{border-top:0}
+.w-row{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1.25fr) 32px;gap:12px;align-items:start;padding:12px 10px 12px 14px;width:100%;text-align:left;cursor:pointer}
+.w-row:hover{background:#fbfaf7}
+.w-n{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:3px}
+.w-en{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.w-en em{font-style:italic;font-weight:400;font-size:13px;color:var(--mute);margin-left:5px}
+.w-ko{font-size:14.5px;color:var(--ink);overflow-wrap:anywhere}
+.dot{width:6px;height:6px;border-radius:50%;background:transparent;display:inline-block;margin-right:7px;vertical-align:3px;border:1px solid var(--line2)}
+.dot.m{background:var(--ok);border-color:var(--ok)}.dot.l{background:#d9a23a;border-color:#d9a23a}
+.say{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;color:var(--mute)}
+.say:hover{background:var(--bg);color:var(--ink)}
+.hid{filter:blur(5px);user-select:none;cursor:pointer}
+.hid:hover{filter:blur(3.5px)}
+.w-more{display:none;padding:0 14px 14px 52px;font-size:14px;color:#3a3f45}
+.w.open .w-more{display:block}
+.w-more .ex{padding:8px 12px;border-left:2px solid var(--line2);font-family:Georgia,"Times New Roman",serif;font-size:15px}
+.w-more .sa{margin-top:7px;display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.tag{font-size:13px;color:var(--sub)}
+.tag em{font-style:normal;color:var(--mute);margin-right:4px}
+b.t{color:var(--pri-ink);font-weight:700;text-decoration:underline;text-decoration-color:#9fb1c9;text-underline-offset:3px}
+.legend{font-size:12px;color:var(--mute);margin:10px 2px}
+
+/* ---------- flashcards ---------- */
+.fc-wrap{perspective:1400px;margin:6px auto 14px;max-width:540px}
+.fc{position:relative;height:320px;transform-style:preserve-3d;transition:transform .5s ease;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.fc>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;background:var(--surface);border:1px solid var(--line2);box-shadow:0 1px 0 var(--line2),0 3px 0 -1px #fff,0 4px 0 -1px var(--line2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center}
+.fc .back{transform:rotateY(180deg);justify-content:flex-start;text-align:left;align-items:stretch;overflow:auto;background:#fdfcf8}
+.fc .big{font-family:Georgia,"Times New Roman",serif;font-size:40px;font-weight:700}
+.fc .pos{color:var(--mute);margin-top:2px;font-style:italic;font-family:Georgia,serif}
+.fc .hint{position:absolute;bottom:14px;font-size:12px;color:var(--mute)}
+.fc .back .hw{font-family:Georgia,serif;font-size:15px;color:var(--sub)}
+.fc .back .ko2{font-size:22px;font-weight:700;margin-top:2px}
+.fc .back .def{color:var(--sub);margin-top:4px}
+.fc .back .ex{margin-top:12px;padding:6px 12px;border-left:2px solid var(--line2);font-family:Georgia,serif;font-size:15.5px}
+.fc .back .sa{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
+.fc-meta{display:flex;justify-content:space-between;align-items:center;max-width:540px;margin:0 auto 8px;font-size:13px;color:var(--sub)}
+.fc-btns{display:grid;grid-template-columns:52px 1fr 1fr;gap:8px;max-width:540px;margin:0 auto}
+
+/* ---------- buttons ---------- */
+.btn{height:46px;border-radius:8px;font-weight:600;font-size:15px;background:var(--surface);border:1px solid var(--line2);padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--sub)}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.pri:hover{background:#000}
+.btn.ok{background:var(--surface);border-color:#9cc7ad;color:var(--ok)}
+.btn.no{background:var(--surface);border-color:#e0aaa6;color:var(--no)}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.4;cursor:default}
+
+/* ---------- setup ---------- */
+.launch{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px}
+.launch h3{margin:0 0 2px;font-size:18px}
+.launch .lead{margin:0 0 6px;color:var(--sub);font-size:14px}
+.opt-h{font-size:13px;font-weight:700;color:var(--ink);margin:18px 0 8px}
+.opt-h span{font-weight:400;color:var(--mute)}
+.opts-row{display:flex;gap:6px;flex-wrap:wrap}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+.type{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:8px;border:1px solid var(--line2);font-size:14px;text-align:left;line-height:1.35}
+.type small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
+.type.on{border-color:var(--pri);background:var(--pri-soft)}
+.type .ck{width:16px;height:16px;border-radius:3px;border:1.5px solid var(--mute);display:grid;place-items:center;font-size:11px;flex:none;margin-top:2px;color:#fff}
+.type.on .ck{background:var(--pri);border-color:var(--pri)}
+.best{margin-top:12px;font-size:12.5px;color:var(--mute)}
+.range-h{display:flex;justify-content:space-between;align-items:baseline}
+.range-h b{font-size:20px;font-variant-numeric:tabular-nums}.range-h b span{font-size:13px;color:var(--mute);font-weight:400;margin-left:3px}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.note{font-size:12px;color:var(--mute);margin:6px 0 0}
+
+/* ---------- quiz ---------- */
+.quiz{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.q-top{display:flex;align-items:center;gap:14px;padding:14px 18px;max-width:760px;width:100%;margin:0 auto}
+.q-x{height:32px;padding:0 10px;border-radius:6px;font-size:13px;color:var(--sub);border:1px solid var(--line2);background:var(--surface);flex:none}
+.q-prog{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.q-prog>div{height:100%;width:0;background:var(--ink);transition:width .3s}
+.q-cells{flex:1;display:flex;gap:3px;height:6px}
+.q-cells i{flex:1;background:var(--line);border-radius:1px}.q-cells i.cur{background:var(--mute)}.q-cells i.o{background:var(--ok)}.q-cells i.x{background:var(--no)}
+.q-info{display:flex;gap:12px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;flex:none}
+.q-info b{color:var(--ink)}
+.q-body{flex:1;overflow:auto;padding:10px 18px 190px}
+.q-inner{max-width:680px;margin:0 auto}
+.q-kind{font-size:12.5px;color:var(--sub);margin-bottom:12px}
+.q-kind b{color:var(--ink);font-weight:600}
+.q-no{margin-left:8px;color:var(--warn)}
+.q-p{font-family:Georgia,"Times New Roman","Noto Serif KR",serif;font-size:21px;line-height:1.6;margin:0 0 6px}
+.q-p small{display:block;font-family:"Pretendard","Malgun Gothic",sans-serif;font-size:14.5px;color:var(--sub);margin-top:10px}
+.q-p .kw{font-family:"Pretendard","Malgun Gothic",sans-serif;font-size:22px;font-weight:700;display:block;margin-top:6px}
+.blank{display:inline-block;min-width:84px;border-bottom:2px solid var(--ink);text-align:center;color:transparent;margin:0 2px}
+.choices{display:grid;gap:8px;margin-top:22px}
+.choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:8px;background:var(--surface);border:1px solid var(--line2);font-size:16px;transition:border-color .12s,background .12s}
+.choice:hover:not([disabled]){border-color:var(--ink)}
+.choice .k{width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;color:var(--sub);flex:none}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.choice.wrong{border-color:var(--no);background:var(--no-soft)}
+.choice.wrong .k{background:var(--no);border-color:var(--no);color:#fff}
+.choice[disabled]{cursor:default}
+.choice.dim{opacity:.5}
+.type-in{width:100%;height:52px;border-radius:8px;border:1px solid var(--line2);padding:0 14px;font-family:Georgia,serif;font-size:20px;outline:none;background:#fff;margin-top:22px}
+.type-in:focus{border-color:var(--ink)}
+.type-in.right{border-color:var(--ok);background:var(--ok-soft)}.type-in.wrong{border-color:var(--no);background:var(--no-soft)}
+.type-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.type-row .r{display:flex;gap:6px}
+.small-btn{height:36px;padding:0 14px;border-radius:8px;font-size:13.5px;border:1px solid var(--line2);background:var(--surface);color:var(--sub)}
+.small-btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.small-btn[disabled]{opacity:.4}
+
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;transform:translateY(105%);transition:transform .22s ease;padding:14px 18px calc(16px + env(safe-area-inset-bottom));background:var(--surface);border-top:3px solid var(--line2);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.sheet.show{transform:none}
+.sheet.ok{border-top-color:var(--ok)}
+.sheet.no{border-top-color:var(--no)}
+.sheet-in{max-width:680px;margin:0 auto}
+.sheet h4{margin:0 0 6px;font-size:17px}
+.sheet.ok h4{color:var(--ok)}.sheet.no h4{color:var(--no)}
+.sheet h4 span{font-weight:400;font-size:13px;color:var(--sub);margin-left:6px}
+.sheet .why{font-size:14px;color:#3a3f45;margin-bottom:12px;max-height:30vh;overflow:auto}
+.sheet .why .ans{font-family:Georgia,serif;font-weight:700;font-size:16px}
+.sheet .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+.kbd{font-size:11px;opacity:.6;font-weight:400;margin-left:4px}
+
+/* ---------- result ---------- */
+.res{padding:6px 0 0}
+.score{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line2);padding-bottom:14px}
+.score b{font-family:Georgia,serif;font-size:52px;line-height:1}
+.score span{color:var(--sub);font-size:15px}
+.res h3{margin:14px 0 2px;font-size:19px}
+.res p{margin:0;color:var(--sub);font-size:14px}
+.res-stats{display:flex;gap:26px;margin:14px 0 18px;font-size:13px;color:var(--sub)}
+.res-stats b{display:block;color:var(--ink);font-size:17px}
+.miss{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-top:10px}
+.miss h5{margin:0;padding:12px 16px 8px;font-size:14px}
+.rl{display:flex;gap:10px;align-items:flex-start;padding:9px 16px;border-top:1px solid var(--line);font-size:14px}
+.rl .m{width:18px;flex:none;font-weight:700;text-align:center}
+.rl .m.o{color:var(--ok)}.rl .m.x{color:var(--no)}
+.rl .w2{font-family:Georgia,serif;font-weight:700}
+.res-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.res-btns .full{grid-column:1/-1}
+.empty{color:var(--sub);text-align:center;padding:26px 0}
+.done-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px 18px;text-align:center}
+.done-box h3{margin:0 0 4px}.done-box p{color:var(--sub);margin:0 0 14px;font-size:14px}
+@media (max-width:560px){
+  .wrap{padding:18px 14px 56px}
+  .bar{flex-wrap:wrap;align-items:center}
+  .bar .t{flex-basis:100%}
+  .bar h1{font-size:21px}
+  .prog-top{flex:1;width:auto}
+  .w-row{grid-template-columns:22px minmax(0,1fr) 30px;row-gap:3px}
+  .w-row .w-ko{grid-column:2/3}
+  .w-row .say{grid-row:1/3;grid-column:3}
+  .w-more{padding-left:46px}
+  .q-p{font-size:18.5px}
+  .seg button{font-size:13.5px}
+  .fc{height:300px}
+  .fc .big{font-size:32px}
+  .kbd{display:none}
+  .stats{gap:14px}
+}
+/* ===== 2026-12 fresh look: bright, clean, sans ===== */
+:root{
+  --bg:#ffffff;--surface:#ffffff;--soft:#f3f5f8;--ink:#0f1720;--sub:#4b5563;--mute:#8a94a3;--line:#e8ebf0;--line2:#d9dee6;
+  --pri:#2457f5;--pri-ink:#1a44cc;--pri-soft:#eef3ff;
+  --ok:#0f9d58;--ok-soft:#e9f8f0;--no:#e5484d;--no-soft:#fff0f0;--warn:#b7791f;--warn-soft:#fff8e1;
+  --hl:#ffe45c;--r:14px;
+}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.005em}
+.serif,.bar h1,.hero h2,.w-en,.w-more .ex,.fc .big,.fc .pos,.fc .back .hw,.fc .back .ex,.q-p,.type-in,.sheet .why .ans,.score b,.rl .w2{font-family:inherit}
+.wrap{max-width:980px;padding:28px 22px 72px}
+/* header */
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px 20px;border-bottom:0;padding:0 0 18px;margin-bottom:6px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:var(--soft);color:var(--sub);font-size:12px;font-weight:600;letter-spacing:.02em}
+.ch-no{display:block;margin-top:14px;font-size:14px;font-weight:800;letter-spacing:.08em;color:var(--pri)}
+.bar h1{margin:2px 0 0;font-size:32px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.bar h1 small{margin-top:8px;font-size:15px;color:var(--sub);font-weight:500;letter-spacing:0}
+.bar .side{display:flex;align-items:center;gap:10px}
+.prog-top{width:210px;padding:12px 14px;border-radius:var(--r);background:var(--soft);font-size:13px;color:var(--sub)}
+.prog-top b{font-size:18px;font-weight:800;color:var(--ink)}
+.prog-top .tr{height:6px;border-radius:99px;background:#dfe4ec;margin-top:8px}
+.prog-top .tr>div{background:var(--ok);border-radius:99px}
+.icon-btn{height:52px;padding:0 16px;border-radius:var(--r);border:1px solid var(--line2);font-size:14px;font-weight:600;color:var(--ink);gap:6px}
+.icon-btn:hover{background:var(--soft)}
+/* group tabs */
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;overflow:visible;border-bottom:0;margin:4px 0 28px;padding:0}
+.chip{min-width:0;padding:11px 14px 10px;border:1px solid var(--line2);border-radius:var(--r);margin:0;background:#fff;color:var(--ink);transition:border-color .15s,background .15s}
+.chip b{font-size:15px;font-weight:700}
+.chip i{font-size:12.5px;color:var(--mute);margin-top:2px}
+.chip .mini{height:4px;border-radius:99px;background:var(--line);margin-top:9px}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on i{color:#c6ccd6}.chip.on .mini{background:#3a4350}
+.chip.star{border-color:var(--pri);background:var(--pri-soft)}
+.chip.star b{color:var(--pri-ink)}
+.chip.star.on{background:var(--pri);border-color:var(--pri)}.chip.star.on b{color:#fff}.chip.star.on i{color:#dbe4ff}
+/* unit header */
+.hero{margin-bottom:20px}
+.hero .u{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--pri)}
+.hero h2{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:4px}
+.hero .ko{font-size:15.5px;color:var(--sub);margin-top:2px}
+.tip{margin-top:16px;padding:14px 16px;border-left:0;border-radius:var(--r);background:var(--warn-soft);color:#4a3b10;font-size:15px;line-height:1.65}
+.tip b{display:inline-block;padding:1px 8px;margin-right:8px;border-radius:6px;background:var(--hl);color:#3d3000;font-size:12.5px;vertical-align:1px}
+.stats{gap:10px;margin-top:14px;flex-wrap:wrap}
+.stat{padding:7px 12px;border-radius:999px;background:var(--soft);font-size:13.5px}
+.stat b{font-size:15px;font-weight:800}
+/* section tabs */
+.seg{background:var(--soft);border:0;border-radius:var(--r);padding:4px;gap:4px;margin-bottom:18px;top:6px}
+.seg button{border:0;border-radius:10px;background:transparent;padding:11px 4px;font-size:15px;font-weight:600;color:var(--sub)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,32,.12)}
+/* list */
+.search,.pill{height:40px;border-radius:10px;font-size:14px}
+.pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.words{border-radius:var(--r);border-color:var(--line2)}
+.w-row{padding:14px 12px 14px 16px}
+.w-row:hover{background:#f8fafc}
+.w-en{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.w-en em{font-style:normal;font-size:12.5px;font-weight:500}
+.w-ko{font-size:15px}
+.dot.l{background:#f5a524;border-color:#f5a524}
+.w-more .ex{border-left:3px solid var(--pri);background:var(--pri-soft);border-radius:0 10px 10px 0;font-size:15.5px;color:var(--ink)}
+b.t{color:var(--ink);text-decoration:none;background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 1px}
+/* cards */
+.fc-wrap,.fc-meta,.fc-btns{max-width:640px}
+.fc{height:360px}
+.fc>div{border-radius:20px;border:1px solid var(--line2);box-shadow:0 10px 30px -12px rgba(15,23,32,.18)}
+.fc .back{background:#fff}
+.fc .big{font-size:46px;font-weight:800;letter-spacing:-.02em}
+.fc .back .ex{border-left:3px solid var(--pri);background:var(--pri-soft);border-radius:0 10px 10px 0}
+/* buttons */
+.btn{height:52px;border-radius:12px;font-size:16px;font-weight:700}
+.btn.pri,.sheet .btn,.small-btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri:hover{background:var(--pri-ink)}
+.launch{border-radius:var(--r);border-color:var(--line2);padding:24px 22px}
+.launch h3{font-size:20px;font-weight:800}
+.type{border-radius:10px;padding:11px 12px}
+.type.on{border-color:var(--pri);background:var(--pri-soft)}
+input[type=range]{accent-color:var(--pri)}
+/* quiz: bigger frame */
+.quiz{background:#fff}
+.q-top{max-width:960px;padding:18px 24px}
+.q-x{height:40px;padding:0 14px;border-radius:10px;font-size:14px}
+.q-cells{height:8px;gap:4px}.q-cells i{border-radius:99px}.q-cells i.cur{background:var(--pri)}
+.q-info{font-size:14.5px;gap:16px}
+.q-body{padding:18px 24px 200px}
+.q-inner{max-width:860px}
+.q-kind{font-size:14px;margin-bottom:16px}
+.q-kind b{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--pri-soft);color:var(--pri-ink)}
+.q-p{font-size:27px;line-height:1.55;font-weight:500;letter-spacing:-.01em}
+.q-p small{font-size:16px;margin-top:12px}
+.q-p .kw{font-size:30px;font-weight:800;margin-top:10px}
+.blank{min-width:110px;border-bottom:3px solid var(--pri)}
+.choices{gap:12px;margin-top:28px}
+.choice{padding:20px 22px;gap:16px;border-radius:16px;border:1.5px solid var(--line2);font-size:20px;font-weight:500}
+.choice:hover:not([disabled]){border-color:var(--pri);background:var(--pri-soft)}
+.choice .k{width:34px;height:34px;font-size:14px;font-weight:700}
+.type-in{height:62px;border-radius:14px;font-size:22px}
+.sheet{border-top-width:4px;border-radius:20px 20px 0 0}
+.sheet-in{max-width:860px}
+.sheet h4{font-size:19px}
+.sheet .why{font-size:15px}
+.score b{font-size:60px;font-weight:800;color:var(--pri)}
+.miss,.done-box{border-radius:var(--r);border-color:var(--line2)}
+@media (max-width:640px){
+  .wrap{padding:20px 16px 60px}
+  .bar{grid-template-columns:1fr}
+  .bar h1{font-size:25px}
+  .bar .side{width:100%}
+  .prog-top{flex:1;width:auto}
+  .icon-btn{height:48px}
+  .chips{display:flex;overflow-x:auto;margin-right:-16px;padding-right:16px}
+  .chip{min-width:104px;padding:10px 12px 9px}
+  .hero h2{font-size:22px}
+  .q-top{padding:14px 16px;gap:10px}
+  .q-body{padding:12px 16px 200px}
+  .q-p{font-size:21px}.q-p .kw{font-size:24px}
+  .choice{padding:16px 16px;font-size:17.5px;border-radius:14px}
+  .choice .k{width:30px;height:30px}
+  .fc{height:330px}.fc .big{font-size:36px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="t">
+      <div class="eyebrow">SGR Series · Vocabulary 22000</div>
+      <span class="ch-no">CHAPTER 06</span>
+      <h1>Enlarging Vocabulary Through Greek Word Elements<small>그리스어 단어 요소를 통한 어휘 확장 · 20 Elements · 8 Groups · <span id="totalWords"></span> words</small></h1>
+    </div>
+    <div class="side"><div class="prog-top" title="외운 단어"><span id="ringTxt"></span><div class="tr"><div id="ring"></div></div></div>
+    <button class="icon-btn" id="snd" title="소리 켜기/끄기"></button></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div id="main"></div>
+</div>
+<div id="quiz"></div>
+
+<script>
+const DATA = [{"unit":"Elements 1–2 · AUT, AUTO · CRACY","unitKo":"AUT, AUTO 자신 · CRACY 정치","group":1,"clue":"AUTO means “self” (autobiography = a life story written by oneself). CRACY means “government, rule” (democracy = rule by the people).","words":[["authentic","adj.","진짜의 (genuine), 확실한 (reliable), 진실의","real; not a copy","Experts say the signature is *authentic*.","genuine","fake"],["autobiography","n.","자서전","the story of a person’s life written by that person","In her *autobiography*, she describes growing up on a farm.","memoir","biography"],["autocrat","n.","전제군주, 독재자 (despot)","a ruler with total power","The *autocrat* allowed no elections.","dictator","—"],["autograph","n.","자필 서명","a famous person’s signature","The fans waited outside for the singer’s *autograph*.","signature","—"],["automatic","adj.","자동의, 스스로 조절하는","working by itself without a person controlling it","The doors are *automatic*; they open when you approach.","self-operating","manual"],["automation","n.","자동(화), 자동으로 조작되게 하는 기술","the use of machines to do work without people","*Automation* has replaced many factory jobs.","mechanization","—"],["autonomous","adj.","자치의, 자율의 (self-governing) ; 독립의","governing itself; independent","The island is an *autonomous* region with its own laws.","self-governing","dependent"],["autonomy","n.","자치(권)","the right to govern oneself; independence","Teenagers want more *autonomy* from their parents.","independence","dependence"],["autopsy","n.","사체검사, 검시 (postmortem examination)","an examination of a body after death","An *autopsy* showed the cause of death.","postmortem","—"],["aristocracy","n.","1. 귀족국가 2. 귀족 (nobility), 특권층 (privileged class)","the highest social class; government by nobles","Members of the *aristocracy* owned most of the land.","nobility","common people"],["autocracy","n.","독재정치","government by one person with unlimited power","The country slowly moved from *autocracy* to democracy.","dictatorship","democracy"],["bureaucracy","n.","관료정치","a system of government with many officials and complicated rules","Getting a permit means dealing with a slow *bureaucracy*.","officialdom","—"],["democracy","n.","민주정치","government by the people, usually through elected leaders","In a *democracy*, citizens vote for their leaders.","self-government","dictatorship"],["plutocracy","n.","금권정치, 부호정치 (government by the rich)","government by the wealthy","Critics say the country has become a *plutocracy*.","—","—"],["technocracy","n.","기술가 정치, 기술 전문가에 의해 통치되는 국가","government by technical experts","In a *technocracy*, engineers and scientists make the decisions.","—","—"],["aristocrat","n.","1. 귀족정치 옹호가 2. 귀족","a member of the nobility","The *aristocrat* lived in a castle with fifty servants.","noble","commoner"],["Democrat","n.","민주당의 당원","a member of the Democratic Party in the U.S.","The senator is a *Democrat* from New York.","—","Republican"]]},{"unit":"Elements 3–5 · DEM · PAN · CHRON","unitKo":"DEM, DEMO 국민 · PAN, PANTO 모두, 전부 · CHRON, CHRONO 시간","group":2,"clue":"DEM means “people” (epidemic = among the people). PAN means “all” (panorama = a view of all). CHRON means “time” (chronological = in time order).","words":[["demagogue","n.","민중 선동가 (rabble-rouser)","a leader who wins support by appealing to people’s fears and emotions","The *demagogue* blamed foreigners for every problem.","rabble-rouser","statesman"],["democratic","adj.","민주적인","based on the idea that all people are equal and should share power","The club made a *democratic* decision by voting.","egalitarian","autocratic"],["democratize","v.","민주화하다","to make more democratic","The internet helped *democratize* access to information.","—","—"],["epidemic","n.","1. 널리 퍼진 2. 유행병, 전염병","a disease that spreads quickly among many people","The flu *epidemic* closed schools for a week.","outbreak","—"],["panacea","n.","만병통치약","a cure for all problems or diseases","Money is not a *panacea* for every problem.","cure-all","—"],["Pan-American","adj.","범미의 (남북 아메리카 전 지역에 관한)","relating to all of North, Central, and South America","Athletes from twenty countries joined the *Pan-American* Games.","—","—"],["pandemonium","n.","대소란, 대혼란 ; 매우 시끄러움, 소음","wild noise and confusion","*Pandemonium* broke out when the team scored the winning goal.","chaos","order"],["panoply","n.","갑옷과 투구 한 벌, 완전한 복장이나 장비","a full, impressive set or display","The general arrived in the full *panoply* of his uniform.","array","—"],["panorama","n.","전경 (unobstructed view)","a wide view of a whole area","From the tower, we saw a *panorama* of the city.","vista","—"],["pantomime","n.","무언극, 판토마임","acting without words, using only gestures","The clown told the whole story in *pantomime*.","mime","—"],["anachronism","n.","시대착오","something placed in the wrong time period","A wristwatch in a movie about ancient Rome is an *anachronism*.","—","—"],["chronicle","n.","역사, 기록 ; 연대기 (annals)","a record of events in time order","The monk wrote a *chronicle* of the king’s reign.","record","—"],["chronological","adj.","연대순의, 시간순으로 정리된","arranged in the order that events happened","List the events in *chronological* order.","sequential","random"],["chronology","n.","연대기, 연대학","the order in which events happened","The detective worked out the *chronology* of the crime.","timeline","—"],["synchronize","v.","시간을 맞추다, 동시에 일어나게 하다","to make things happen at the same time","Let’s *synchronize* our watches before we split up.","coordinate","—"]]},{"unit":"Elements 6–8 · MANIA · PED · ORTHO","unitKo":"MANIA 광기, 열광 · PED 아이 · ORTHO 곧은, 바른","group":3,"clue":"MANIA means “madness, craze” (pyromania). PED means “child” (pediatrician = a children’s doctor). ORTHO means “straight, correct” (orthodontist straightens teeth).","words":[["kleptomania","n.","도벽증","an uncontrollable urge to steal","People with *kleptomania* may steal things they don’t need.","—","—"],["mania","n.","1. 광증 (madness), 정신이상 2. 열광 (craze)","an extreme enthusiasm or madness","There was a *mania* for collecting cards that year.","craze","indifference"],["maniac","n.","미치광이, 미친 사람","a person who acts wildly or dangerously","He drove like a *maniac* through the narrow streets.","madman","—"],["maniacal","adj.","미친 ; 헛소리하는, 미쳐 날뛰는 (raving)","wildly crazy","The villain let out a *maniacal* laugh.","raving","sane"],["pyromania","n.","방화광, 불을 지르려는 광적인 충동","an uncontrollable urge to set fires","The firefighters suspected *pyromania* after the fifth fire.","—","—"],["encyclopedia","n.","백과사전","a book or website with information on many subjects","I looked up volcanoes in the *encyclopedia*.","reference book","—"],["orthopedic","adj.","정형외과의","relating to bones and muscles","She wears *orthopedic* shoes for her back.","—","—"],["pedagogue","n.","교원, 교사 (schoolmaster)","a teacher, especially a strict one","The old *pedagogue* insisted on perfect handwriting.","schoolmaster","pupil"],["pedagogy","n.","교육학, 교수법","the method and practice of teaching","The workshop focused on modern *pedagogy*.","teaching","—"],["pediatrician","n.","소아과 의사","a doctor who treats children","The *pediatrician* checked the baby’s weight.","children’s doctor","—"],["pediatrics","n.","소아과","the branch of medicine dealing with children","She chose *pediatrics* because she loves working with kids.","—","—"],["orthodontist","n.","치열 교정을 전문으로 하는 치과의사","a dentist who straightens teeth","The *orthodontist* put braces on my teeth.","—","—"],["orthodox","adj.","전통적인 (conventional), 보수적인 (conservative)","following accepted or traditional beliefs","His teaching methods are very *orthodox*.","conventional","unorthodox"],["orthography","n.","올바른 철자법","the system of correct spelling","English *orthography* is full of exceptions.","spelling","—"],["orthopedist","n.","정형외과 의사","a doctor who treats bones and joints","After the ski accident, he saw an *orthopedist*.","—","—"],["unorthodox","adj.","정통이 아닌 (not orthodox), 이단적인","different from what is usual or accepted","The coach used an *unorthodox* strategy and won.","unconventional","orthodox"]]},{"unit":"Elements 9–10 · GEN, GENO · METER, METR","unitKo":"GEN, GENO, GENE 종족, 종류, 혈통 · METER, METR 측정","group":4,"clue":"GEN means “race, kind, birth” (homogeneous = of the same kind). METER means “measure” (speedometer measures speed).","words":[["genealogy","n.","가족의 역사, 계보 (lineage) ; 가계, 가문 (pedigree)","the study or record of a family’s history","She traced her *genealogy* back five hundred years.","lineage","—"],["genesis","n.","출생, 탄생 ; 기원","the beginning or origin of something","The *genesis* of the idea was a conversation over lunch.","origin","end"],["heterogeneous","adj.","종류가 다른, 같지 않은 (dissimilar) ; 다양한 (varied)","made up of different kinds","The class is a *heterogeneous* group of students from many countries.","diverse","homogeneous"],["homogeneous","adj.","같은 종류의, 동질의, 한결같은","all of the same kind","The small village had a *homogeneous* population.","uniform","heterogeneous"],["homogenize","v.","동질적으로 하다, 균질로 하다","to make uniform or the same throughout","Milk is *homogenize*d so the cream does not separate.","blend","—"],["barometer","n.","기압계, 고도계","an instrument that measures air pressure","The falling *barometer* warned of a storm.","—","—"],["chronometer","n.","정밀 시계","a very accurate clock used for navigation","Sailors used a *chronometer* to find their position at sea.","timepiece","—"],["diameter","n.","직경, 지름","a straight line through the center of a circle","The pizza has a *diameter* of thirty centimeters.","width","—"],["meter","n.","1. 측정기구, 계량기 2. 미터 (길이 단위)","a device that measures; a unit of length","The taxi *meter* showed twelve dollars.","gauge","—"],["odometer","n.","주행 거리계","an instrument that measures distance traveled by a vehicle","The *odometer* showed that the car had gone 80,000 km.","—","—"],["photometer","n.","광도계 (빛의 강도를 측정하는 기구)","an instrument that measures the strength of light","The scientist used a *photometer* to measure the lamp’s brightness.","light meter","—"],["speedometer","n.","속도계","an instrument that shows how fast a vehicle is going","Check the *speedometer* to stay under the limit.","—","—"],["symmetry","n.","대칭 ; 균형, 조화","exact matching of parts on opposite sides","The butterfly’s wings show perfect *symmetry*.","balance","asymmetry"]]},{"unit":"Elements 11–12 · ANT, ANTI · ONYM, ONOMATO","unitKo":"ANT, ANTI 대항하여, 반대의 · ONYM, ONOMATO 이름, 말","group":5,"clue":"ANTI means “against” (antidote = given against poison). ONYM means “name, word” (synonym = same name; pseudonym = false name).","words":[["antagonist","n.","1. 경쟁자, 적 (opponent, adversary, foe) 2. 상대역","an opponent; the main enemy in a story","The dragon is the *antagonist* of the story.","opponent","protagonist"],["antibiotic","n.","항생물질","a medicine that kills bacteria","The doctor gave her an *antibiotic* for the infection.","—","—"],["antibody","n.","항체, 항독소","a substance in the blood that fights disease","Vaccines help the body make *antibodies*.","—","—"],["antidote","n.","해독제","a medicine that stops the effects of a poison","The hospital had an *antidote* to the snake’s venom.","remedy","poison"],["antihistamine","n.","항히스타민제 (알레르기 증상에 쓰는 약)","a medicine used to treat allergies","She takes an *antihistamine* in spring for her hay fever.","—","—"],["antipathy","n.","반감 (feeling against), 싫어함 (distaste), 혐오","a strong feeling of dislike","He has a deep *antipathy* toward liars.","dislike","sympathy"],["antiseptic","n.","방부제","a substance that kills germs","Put some *antiseptic* on the cut.","disinfectant","—"],["antitoxin","n.","항독소, 면역소","a substance that works against a poison in the body","The *antitoxin* saved the boy after the spider bite.","—","toxin"],["antonym","n.","반의어","a word with the opposite meaning","“Hot” is the *antonym* of “cold.”","opposite","synonym"],["acronym","n.","약어, 두문자어","a word formed from the first letters of other words","NASA is an *acronym*.","abbreviation","—"],["anonymous","adj.","무명의 ; 작자 미상의","with a name that is not known","An *anonymous* donor gave a million dollars.","unnamed","named"],["homonym","n.","동음이의어","a word that sounds or is spelled like another but has a different meaning","“Bear” (the animal) and “bear” (to carry) are *homonym*s.","—","—"],["onomatopoeia","n.","의성어","a word that imitates a sound","“Buzz” and “splash” are examples of *onomatopoeia*.","—","—"],["pseudonym","n.","가명, 필명","a false name used by a writer","Mark Twain was the *pseudonym* of Samuel Clemens.","pen name","real name"],["synonym","n.","동의어","a word with the same or nearly the same meaning","“Big” is a *synonym* for “large.”","equivalent","antonym"]]},{"unit":"Elements 13–15 · DERM · NOM, NEM · PHAN, PHEN","unitKo":"DERM 피부 · NOM, NEM 관리, 분배, 법칙 · PHAN, PHEN 보이다, 나타나다","group":6,"clue":"DERM means “skin” (dermatologist = skin doctor). NOM means “management, law” (economy = household management). PHAN/PHEN means “show, appear” (phantom = an appearance).","words":[["dermatologist","n.","피부과 전문의사","a doctor who treats skin problems","She saw a *dermatologist* about her rash.","skin doctor","—"],["dermis","n.","피부의 내층, 진피","the inner layer of skin","Hair roots are found in the *dermis*.","—","epidermis"],["epidermis","n.","피부의 외층, 외피","the outer layer of skin","The *epidermis* protects the body from germs.","—","dermis"],["hypodermic","adj.","피하의 (beneath the skin)","under the skin, used of needles and injections","The nurse used a *hypodermic* needle.","—","—"],["taxidermist","n.","박제사 (박제표본을 만드는 사람)","a person who stuffs and mounts dead animals","The *taxidermist* prepared a deer for the museum.","—","—"],["agronomy","n.","농업, 경작 (husbandry)","the science of soil and crops","He studied *agronomy* to help farmers grow more rice.","agriculture","—"],["astronomical","adj.","1. 천문학의 2. 상상할 수 없을 만큼 큰","relating to stars; extremely large","The price of the house was *astronomical*.","enormous","tiny"],["economic","adj.","경제학의","relating to money and the economy","The country faces serious *economic* problems.","financial","—"],["economical","adj.","경제적인 (frugal) ; 절약하는 (sparing), 알뜰한 (thrifty)","using little money or resources","A small car is more *economical* than a large one.","thrifty","wasteful"],["gastronome","n.","미식가 (epicure)","a person who loves and knows about good food","The *gastronome* traveled to Italy just to taste the cheese.","gourmet","—"],["nemesis","n.","1. 응분의 벌을 주는 사람 2. 만만치 않은 강적","an enemy who is very hard to defeat","The champion finally beat his old *nemesis*.","archenemy","ally"],["cellophane","n.","셀로판, 포장에 이용되는 투명한 섬유 물질","a thin, clear material used for wrapping","The cookies were wrapped in *cellophane*.","plastic wrap","—"],["fancy","n.","상상, 공상 ; 환상 (illusion)","imagination; a strange idea","The story of the flying horse is pure *fancy*.","imagination","reality"],["fantastic","adj.","상상의 ; 비현실적인 (unreal) ; 이상한 (odd)","imaginary and strange; wonderful","The book is full of *fantastic* creatures.","fanciful","realistic"],["fantasy","n.","환영 (illusory image) ; 상상, 공상 (fancy)","something imagined, not real","Flying like a bird is a common *fantasy*.","daydream","reality"],["phantom","n.","유령 (apparition, ghost) ; 요괴 (specter)","a ghost","Villagers said a *phantom* walked the castle at night.","ghost","—"],["phenomenal","adj.","보통이 아닌 (extraordinary) ; 놀랄 만한 (remarkable)","extremely good or unusual","The band had *phenomenal* success with its first album.","extraordinary","ordinary"],["phenomenon","n.","1. 현상 2. 기적 (wonder), 신동, 천재 (prodigy)","an event that can be observed; a remarkable person","A rainbow is a natural *phenomenon*.","occurrence","—"]]},{"unit":"Elements 16–18 · THERM · PROT, PROTO · THESIS, THET","unitKo":"THERM 열 · PROT, PROTO 첫째 · THESIS, THET 맞추다, 놓다","group":7,"clue":"THERM means “heat” (thermometer). PROTO means “first” (prototype = the first model). THESIS/THET means “put, place” (synthesis = putting together).","words":[["diathermy","n.","투열 요법 (고주파 전류로 신체를 가열해 치료)","medical treatment using heat produced by electric currents","The physical therapist used *diathermy* on his sore shoulder.","—","—"],["thermal","adj.","뜨거운 (hot) ; 따뜻한 (warm)","relating to heat; designed to keep you warm","She wore *thermal* underwear on the ski trip.","warm","—"],["thermometer","n.","온도계","an instrument that measures temperature","The *thermometer* read minus ten degrees.","—","—"],["thermonuclear","adj.","열핵의, 원자핵의 융합과 관계있는","relating to the fusion of atoms at very high temperatures","The sun’s energy comes from *thermonuclear* reactions.","—","—"],["thermostat","n.","자동 온도 조절장치","a device that controls temperature automatically","Set the *thermostat* to 20 degrees.","—","—"],["protagonist","n.","중심인물, 주역, 주인공","the main character in a story","The *protagonist* of the novel is a young detective.","hero","antagonist"],["protocol","n.","1. 초안, 기록 2. 외교나 군대의 의전 규칙, 의례","a set of rules for formal situations","According to *protocol*, the president enters first.","etiquette","—"],["protoplasm","n.","(모든 생물이 이루어지는) 근본 물질, 원형질","the living material inside a cell","*Protoplasm* fills every living cell.","—","—"],["prototype","n.","원형 ; 모델 (model), 형 (pattern)","the first model of something, used for testing","Engineers tested the *prototype* of the new car.","model","copy"],["protozoan","n.","원생동물 (단 하나의 세포로 이루어진 동물)","a tiny one-celled animal","An amoeba is a *protozoan*.","—","—"],["antithesis","n.","정반대 (direct opposite) ; 반대의 것 (contrary)","the exact opposite","Her calm style is the *antithesis* of her brother’s loud one.","opposite","—"],["epithet","n.","특성을 묘사하는 어구, 형용어 ; 별명","a descriptive word or name added to a person’s name","Richard I was given the *epithet* “the Lionheart.”","nickname","—"],["hypothesis","n.","(추론이나 연구의 기초가 되는) 가정, 주장","an idea that can be tested","The experiment proved her *hypothesis* correct.","theory","—"],["synthesis","n.","합성, 종합","combining parts to make a whole","Her plan is a *synthesis* of the best ideas from the group.","combination","analysis"],["synthetic","adj.","인조의, 합성의 (man-made)","made by people, not natural","The jacket is made of *synthetic* fibers.","artificial","natural"],["thesis","n.","1. 제안된 주장, 명제 (proposition) 2. 졸업논문, 학위논문","a main idea or argument; a long research paper","State your *thesis* in the first paragraph.","proposition","—"]]},{"unit":"Elements 19–20 · ASTER, ASTRO · GRAM, GRAPH","unitKo":"ASTER, ASTR, ASTRO 별 · GRAM, GRAPH 철자, 글","group":8,"clue":"ASTRO means “star” (astronaut = star sailor; asterisk = little star). GRAM/GRAPH means “letter, writing” (stenographer = writer in shorthand).","words":[["aster","n.","과꽃, 작은 별처럼 생긴 꽃이 피는 식물","a garden flower with star-shaped petals","Purple *aster*s bloomed along the fence.","—","—"],["asterisk","n.","별표","the symbol *, used to mark something","An *asterisk* next to a name means the person is absent.","star","—"],["asteroid","n.","1. 소행성 2. 불가사리 (starfish)","a small rocky body that orbits the sun","Scientists track every *asteroid* that comes near Earth.","minor planet","—"],["astrologer","n.","점성가, 점술가","a person who claims to predict the future from the stars","The *astrologer* said it was a lucky day to travel.","stargazer","—"],["astronaut","n.","우주 비행사","a person trained to travel in space","The *astronaut* floated outside the space station.","cosmonaut","—"],["astronomer","n.","천문학자","a scientist who studies stars and planets","The *astronomer* discovered a new comet.","—","—"],["disaster","n.","재난 (calamity)","a sudden event that causes great damage","The earthquake was the worst *disaster* in the country’s history.","calamity","blessing"],["anagram","n.","철자의 순서를 바꾸어서 이루어진 단어나 구","a word made by rearranging the letters of another word","“Listen” is an *anagram* of “silent.”","—","—"],["cartographer","n.","지도 제작자","a person who makes maps","The *cartographer* drew a new map of the coast.","mapmaker","—"],["cryptogram","n.","암호","a message written in code","The spy sent a *cryptogram* that only his boss could read.","code","—"],["electrocardiogram","n.","심전도","a record of the heart’s electrical activity","The *electrocardiogram* showed a normal heartbeat.","ECG","—"],["epigram","n.","간결하고 재치 있는 생각, 경구, 풍자시","a short, clever saying","“Less is more” is a famous *epigram*.","witticism","—"],["graphic","adj.","분명하고 생생한 ; 생생한, 활기 있는 (vivid)","described in clear, vivid detail","He gave a *graphic* description of the accident.","vivid","vague"],["graphite","n.","흑연","a soft black carbon used in pencils","Pencil “lead” is actually *graphite*.","—","—"],["monogram","n.","짜 맞춘 글자, 이름의 머리글자를 결합한 도안","a design of a person’s initials","Her towels have a gold *monogram*.","initials","—"],["monograph","n.","전공 논문","a detailed scholarly study of one subject","The professor wrote a *monograph* on Korean pottery.","treatise","—"],["stenographer","n.","속기사","a person who writes down speech in shorthand","The court *stenographer* typed every word.","—","—"],["typographical","adj.","인쇄술의","relating to printing or typing","There is a *typographical* error on page five.","printing","—"]]}];
+const KEY = 'v22k_ch6_v1';
+const LETTERS = ['A','B','C','D'];
+
+// ---------- storage: mastery per word, best scores, sound ----------
+const S = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ return {}; } })();
+S.m = S.m || {}; S.best = S.best || {}; if (S.sound === undefined) S.sound = true;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+// word state: 0 new, 1 learning, 2 mastered (2 correct in a row)
+const wkey = x => x.g + ':' + x.w;
+const wstate = x => { const r = S.m[wkey(x)]; return !r ? 0 : r.s >= 2 ? 2 : 1; };
+function mark(x, ok){ const r = S.m[wkey(x)] || { s:0 }; r.s = ok ? Math.min(r.s + 1, 3) : 0; S.m[wkey(x)] = r; save(); }
+
+// ---------- utils ----------
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (arr, n, not) => shuffle(arr.filter(x => !not.includes(x))).slice(0, n);
+const $ = id => document.getElementById(id);
+const GROUPS = DATA.map(g => ({ ...g, list: g.words.map(([w,pos,ko,def,ex,syn,ant]) => ({ w, pos, ko, def, ex, syn, ant, g: g.group })) }));
+const ALL = GROUPS.flatMap(g => g.list);
+const exBold = ex => esc(ex).replace(/\*([^*]+)\*/, '<b class="t">$1</b>');
+const exBlank = ex => esc(ex).replace(/\*([^*]+)\*/, '<span class="blank">?</span>');
+const has = v => v && v !== '—';
+const fmtTime = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+
+// ---------- sound (Web Audio, no files) ----------
+let AC = null;
+function ac(){ if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+function tone(f, t0, dur, type, vol){
+  const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, a.currentTime + t0);
+  g.gain.setValueAtTime(0.0001, a.currentTime + t0);
+  g.gain.exponentialRampToValueAtTime(vol, a.currentTime + t0 + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + t0 + dur);
+  o.connect(g).connect(a.destination); o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur + 0.05);
+}
+function bell(f, t0, dur){ tone(f, t0, dur, 'sine', 0.32); tone(f * 2, t0, dur * 0.6, 'sine', 0.08); tone(f * 3, t0, dur * 0.35, 'triangle', 0.03); }
+const SFX = {
+  // 딩-동-댕 : 솔(G5) - 미(E5) - 높은 도(C6)
+  ok(){ if (!S.sound) return; bell(784, 0, 0.45); bell(659, 0.17, 0.45); bell(1047, 0.34, 0.8); },
+  // 삐— : buzzer
+  no(){ if (!S.sound) return; tone(880, 0, 0.55, 'square', 0.12); },
+  done(){ if (!S.sound) return; [523,659,784,1047].forEach((f,i) => bell(f, i * 0.12, 0.6)); },
+  flip(){ if (!S.sound) return; tone(1200, 0, 0.05, 'sine', 0.05); }
+};
+const SPK = '<svg class="i" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></svg>';
+const SPK_OFF = '<svg class="i" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+function sndBtn(){ $('snd').innerHTML = (S.sound ? SPK : SPK_OFF) + (S.sound ? '소리 켬' : '소리 끔'); }
+$('snd').onclick = () => { S.sound = !S.sound; save(); sndBtn(); if (S.sound) SFX.ok(); };
+
+// ---------- pronunciation ----------
+function speak(w){ try { const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e){} }
+
+// ---------- question generators ----------
+const TYPES = [
+  { id:'ctx', name:'Words in Context', ko:'문맥 속 의미', ok:x => true,
+    make(x, pool){ return { p:`${exBold(x.ex)}<small>As used in the sentence, <b>${esc(x.w)}</b> most nearly means…</small>`, opts:[x.def, ...pick(pool, 3, [x]).map(o => o.def)], ans:x.def }; } },
+  { id:'fill', name:'Sentence Completion', ko:'빈칸 완성', ok:x => true,
+    make(x, pool){ return { p:`${exBlank(x.ex)}<small>Which word best completes the sentence?</small>`, opts:[x.w, ...pick(pool, 3, [x]).map(o => o.w)], ans:x.w, fill:true }; } },
+  { id:'def', name:'Definition', ko:'영영 뜻', ok:x => true,
+    make(x, pool){ return { p:`“${esc(x.def)}”<small>Which word matches this definition?</small>`, opts:[x.w, ...pick(pool, 3, [x]).map(o => o.w)], ans:x.w }; } },
+  { id:'syn', name:'Synonym', ko:'동의어', ok:x => has(x.syn),
+    make(x, pool){ return { p:`Which word is closest in meaning to <b>“${esc(x.syn)}”</b>?`, opts:[x.w, ...pick(pool.filter(o => o.syn !== x.syn), 3, [x]).map(o => o.w)], ans:x.w }; } },
+  { id:'ant', name:'Antonym', ko:'반의어', ok:x => has(x.ant),
+    make(x, pool){ return { p:`Which word is most nearly <u>opposite</u> to <b>“${esc(x.ant)}”</b>?`, opts:[x.w, ...pick(pool.filter(o => o.ant !== x.ant), 3, [x]).map(o => o.w)], ans:x.w }; } },
+  { id:'ko', name:'Korean → English', ko:'뜻 → 단어', ok:x => true,
+    make(x, pool){ return { p:`다음 뜻을 가진 단어는?<span class="kw">${esc(x.ko)}</span>`, opts:[x.w, ...pick(pool.filter(o => o.ko !== x.ko), 3, [x]).map(o => o.w)], ans:x.w }; } },
+  { id:'en', name:'English → Korean', ko:'단어 → 뜻', ok:x => true,
+    make(x, pool){ return { p:`<b style="font-size:28px">${esc(x.w)}</b> <i style="color:var(--mute);font-size:15px">${esc(x.pos)}</i><small>알맞은 뜻을 고르세요.</small>`, opts:[x.ko, ...pick(pool.filter(o => o.ko !== x.ko), 3, [x]).map(o => o.ko)], ans:x.ko }; } },
+];
+const TYPE = Object.fromEntries(TYPES.map(t => [t.id, t]));
+function makeQ(x, pool, typeIds){
+  const ok = typeIds.filter(id => TYPE[id].ok(x));
+  const t = TYPE[(ok.length ? ok : ['en'])[Math.floor(Math.random() * (ok.length || 1))]];
+  const q = t.make(x, pool);
+  // de-duplicate options (some words share text); top up from the whole chapter if needed
+  let opts = [...new Set(q.opts)];
+  const field = q.ans === x.w ? 'w' : q.ans === x.ko ? 'ko' : 'def';
+  for (const o of shuffle(ALL)) { if (opts.length >= 4) break; if (o !== x && !opts.includes(o[field])) opts.push(o[field]); }
+  return { ...q, x, id:t.id, kind:t.name, kindKo:t.ko, opts:shuffle(opts.slice(0, 4)) };
+}
+function explain(q){
+  const x = q.x;
+  return `<div><span class="ans">${esc(x.w)}</span> <span style="color:var(--sub)">${esc(x.pos)}</span> — ${esc(x.ko)}</div>
+    <div style="color:var(--sub)">${esc(x.def)}</div>
+    <div style="margin-top:4px">${exBold(x.ex)}</div>
+    ${has(x.syn) || has(x.ant) ? `<div class="sa" style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${has(x.syn) ? `<span class="tag"><em>유의어</em>${esc(x.syn)}</span>` : ''}${has(x.ant) ? `<span class="tag ant"><em>반의어</em>${esc(x.ant)}</span>` : ''}</div>` : ''}`;
+}
+
+// ---------- app state ----------
+let cur = { g: 1, tab: 'list' };
+let listOpt = { hide: [], q: '', shuf: null };
+const opt = { practice: { types: TYPES.map(t => t.id), ans: 'choice' }, test: { types: ['ctx','fill','def','syn','ko'], ans: 'choice', n: 0 } };
+
+function renderTop(){
+  $('totalWords').textContent = ALL.length;
+  const m = ALL.filter(x => wstate(x) === 2).length, p = Math.round(m / ALL.length * 100);
+  $('ring').style.width = p + '%';
+  $('ringTxt').innerHTML = `외운 단어 <b>${m}</b> / ${ALL.length}`;
+  sndBtn();
+  $('chips').innerHTML = GROUPS.map(g => {
+    const mm = g.list.filter(x => wstate(x) === 2).length;
+    return `<button class="chip ${cur.g === g.group ? 'on' : ''}" data-g="${g.group}"><b>Group ${g.group}</b><i>${esc(g.unit.split('·')[0].trim())} · ${g.list.length}</i><div class="mini"><div style="width:${mm / g.list.length * 100}%"></div></div></button>`;
+  }).join('') + `<button class="chip star ${cur.g === 0 ? 'on' : ''}" data-g="0"><b>Chapter Test</b><i>전체 ${ALL.length}단어</i></button>`;
+  document.querySelectorAll('.chip').forEach(b => b.onclick = () => { cur.g = +b.dataset.g; if (cur.g === 0) cur.tab = 'test'; listOpt.q = ''; listOpt.shuf = null; opt.test.n = 0; render(); b.scrollIntoView({ inline:'nearest', block:'nearest' }); });
+}
+
+function render(){
+  renderTop();
+  const m = $('main');
+  if (cur.g === 0) { m.innerHTML = `<div class="hero"><div class="u">CHAPTER 06 · FINAL</div><h2>Chapter Test</h2><div class="ko">8개 그룹 ${ALL.length}단어 전체에서 출제됩니다.</div></div><div id="pane"></div>`; renderLauncher('test', ALL, 'chapter'); return; }
+  const g = GROUPS[cur.g - 1];
+  const mm = g.list.filter(x => wstate(x) === 2).length, lr = g.list.filter(x => wstate(x) === 1).length;
+  const best = S.best['g' + g.group];
+  m.innerHTML = `
+    <div class="hero">
+      <div class="u">${esc(g.unit.split('·')[0].trim().toUpperCase())} · GROUP ${g.group}</div>
+      <h2>${esc(g.unit.split('·').slice(1).join('·').trim())}</h2>
+      <div class="ko">${esc(g.unitKo)}</div>
+      <div class="tip"><b>Tip</b>${esc(g.clue)}</div>
+      <div class="stats">
+        <div class="stat"><b>${g.list.length}</b>단어</div>
+        <div class="stat">외운 단어 <b>${mm}</b>${lr ? ` · 학습 중 ${lr}` : ''}</div>
+        <div class="stat">시험 최고 점수 <b>${best !== undefined ? best + '점' : '—'}</b></div>
+      </div>
+    </div>
+    <div class="seg">${[['list','단어장'],['cards','카드'],['practice','연습 문제'],['test','시험']].map(([k,l]) => `<button data-t="${k}" class="${cur.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div id="pane"></div>`;
+  m.querySelectorAll('.seg button').forEach(b => b.onclick = () => { cur.tab = b.dataset.t; render(); });
+  if (cur.tab === 'list') renderList(g);
+  else if (cur.tab === 'cards') renderCards(g);
+  else renderLauncher(cur.tab, g.list, 'g' + g.group);
+}
+
+// ---------- word list ----------
+function renderList(g){
+  const pane = $('pane');
+  pane.innerHTML = `
+    <div class="tools">
+      <input class="search" id="q" placeholder="단어·뜻 검색" value="${esc(listOpt.q)}">
+      <span class="lab">가리기</span>${[['en','영단어'],['ko','한글 뜻'],['def','영영풀이']].map(([k,l]) => `<button class="pill ${listOpt.hide.includes(k) ? 'on' : ''}" data-h="${k}">${l}</button>`).join('')}
+      <button class="pill ${listOpt.shuf ? 'on' : ''}" data-s="1">순서 섞기</button>
+    </div>
+    <div class="words" id="words"></div>
+    <p class="legend">초록 점은 외운 단어, 노란 점은 학습 중인 단어입니다. 가린 칸은 누르면 보이고, 줄을 누르면 예문과 유의어·반의어가 열립니다.</p>`;
+  pane.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { const k = b.dataset.h, h = listOpt.hide; h.includes(k) ? h.splice(h.indexOf(k), 1) : h.push(k); renderList(g); });
+  pane.querySelector('[data-s]').onclick = () => { listOpt.shuf = listOpt.shuf ? null : shuffle(g.list.map((_, i) => i)); renderList(g); };
+  const q = $('q');
+  q.oninput = () => { listOpt.q = q.value; fill(); };
+  const H = k => listOpt.hide.includes(k) ? 'hid' : '';
+  function fill(){
+    const s = listOpt.q.trim().toLowerCase();
+    const order = listOpt.shuf && listOpt.shuf.length === g.list.length ? listOpt.shuf : g.list.map((_, i) => i);
+    const rows = order.map(i => ({ x: g.list[i], i })).filter(({ x }) => !s || (x.w + ' ' + x.ko + ' ' + x.def).toLowerCase().includes(s));
+    $('words').innerHTML = rows.length ? rows.map(({ x, i }) => {
+      const st = wstate(x);
+      return `<div class="w">
+        <div class="w-row" role="button" tabindex="0">
+          <span class="w-n">${i + 1}</span>
+          <span class="w-en"><span class="dot ${st === 2 ? 'm' : st === 1 ? 'l' : ''}"></span><span class="${H('en')}">${esc(x.w)}</span><em>${esc(x.pos)}</em></span>
+          <span class="w-ko"><span class="${H('ko')}" style="display:block">${esc(x.ko)}</span><span class="${H('def')}" style="display:block;font-size:12.5px;color:var(--sub);margin-top:1px">${esc(x.def)}</span></span>
+          <button class="say" title="발음 듣기" data-say="${esc(x.w)}">${SPK}</button>
+        </div>
+        <div class="w-more"><div class="ex">${listOpt.hide.includes('en') ? exBlank(x.ex) : exBold(x.ex)}</div>
+          <div class="sa">${has(x.syn) ? `<span class="tag"><em>유의어</em>${esc(x.syn)}</span>` : ''}${has(x.ant) ? `<span class="tag ant"><em>반의어</em>${esc(x.ant)}</span>` : ''}</div></div>
+      </div>`; }).join('') : `<div class="empty">검색 결과가 없습니다.</div>`;
+    $('words').querySelectorAll('.w').forEach(el => {
+      el.querySelector('.w-row').onclick = e => {
+        if (e.target.closest('.say')) { speak(e.target.closest('.say').dataset.say); return; }
+        const h = e.target.closest('.hid'); if (h) { h.classList.remove('hid'); return; }
+        el.classList.toggle('open');
+      };
+    });
+  }
+  fill();
+}
+
+// ---------- flashcards ----------
+function renderCards(g){
+  let deck = shuffle(g.list), i = 0, known = 0, again = [], hist = [];
+  const pane = $('pane');
+  function show(){
+    if (i >= deck.length) {
+      if (again.length) { deck = shuffle(again); again = []; i = 0; hist = []; }
+      else { pane.innerHTML = `<div class="done-box"><h3>카드를 모두 넘겼습니다</h3><p>‘몰라요’로 고른 카드는 다시 나와 끝까지 복습했습니다.</p><div class="res-btns"><button class="btn block" id="re">처음부터 다시</button><button class="btn pri block" id="go">연습 문제 풀기</button></div></div>`; SFX.done();
+        $('re').onclick = () => renderCards(g); $('go').onclick = () => { cur.tab = 'practice'; render(); }; return; }
+    }
+    const x = deck[i];
+    pane.innerHTML = `
+      <div class="fc-meta"><span>카드 ${i + 1} / ${deck.length}${again.length ? ` · 다시 볼 카드 ${again.length}` : ''}</span><span>알아요 ${known}</span></div>
+      <div class="q-prog" style="max-width:520px;margin:0 auto 12px;height:6px"><div style="width:${i / deck.length * 100}%"></div></div>
+      <div class="fc-wrap"><div class="fc" id="fc">
+        <div class="front"><div class="big">${esc(x.w)}</div><div class="pos">${esc(x.pos)}</div><button class="say" style="margin-top:10px" id="say">${SPK}</button><div class="hint">탭하거나 Space 키로 뒤집기</div></div>
+        <div class="back"><div class="hw">${esc(x.w)} <i>${esc(x.pos)}</i></div><div class="ko2">${esc(x.ko)}</div><div class="def">${esc(x.def)}</div><div class="ex">${exBold(x.ex)}</div>
+          <div class="sa">${has(x.syn) ? `<span class="tag"><em>유의어</em>${esc(x.syn)}</span>` : ''}${has(x.ant) ? `<span class="tag ant"><em>반의어</em>${esc(x.ant)}</span>` : ''}</div></div>
+      </div></div>
+      <div class="fc-btns"><button class="btn" id="pv" title="이전 카드" ${hist.length ? '' : 'disabled'}>이전</button><button class="btn no" id="dk">몰라요 <span class="kbd">←</span></button><button class="btn ok" id="kn">알아요 <span class="kbd">→</span></button></div>`;
+    const fc = $('fc');
+    fc.onclick = e => { if (e.target.closest('#say')) { speak(x.w); return; } fc.classList.toggle('flip'); SFX.flip(); };
+    $('dk').onclick = () => { hist.push(['dk', x]); again.push(x); i++; show(); };
+    $('kn').onclick = () => { hist.push(['kn', x]); known++; i++; show(); };
+    $('pv').onclick = () => { const h = hist.pop(); if (!h) return; if (h[0] === 'kn') known--; else again.splice(again.lastIndexOf(h[1]), 1); i--; show(); };
+  }
+  show();
+  keyHandler = e => {
+    if (cur.tab !== 'cards' || $('quiz').innerHTML) return;
+    if (e.key === ' ') { e.preventDefault(); $('fc') && $('fc').click(); }
+    else if (e.key === 'ArrowRight') $('kn') && $('kn').click();
+    else if (e.key === 'ArrowLeft') $('dk') && $('dk').click();
+  };
+}
+
+// ---------- practice / test setup ----------
+const typingOK = id => id !== 'ctx' && id !== 'en';   // answer is an English word
+function renderLauncher(mode, pool, bestKey){
+  const isTest = mode === 'test';
+  const o = opt[mode];
+  const avail = id => pool.filter(x => TYPE[id].ok(x)).length;
+  if (isTest) { o.n = Math.min(Math.max(1, o.n || (bestKey === 'chapter' ? 40 : 20)), pool.length); }
+  const best = S.best[bestKey];
+  const n = isTest ? o.n : pool.length;
+  $('pane').innerHTML = `
+    <div class="launch">
+      <h3>${isTest ? '시험 보기' : '연습 문제'}</h3>
+      <p class="lead">${isTest ? `단어 ${pool.length}개에서 출제됩니다. 한 문제씩 풀고 바로 채점합니다.` : `단어 ${pool.length}개를 모두 풉니다. 틀린 단어는 몇 문제 뒤에 다시 나오고, 두 번 연속 맞히면 ‘외운 단어’가 됩니다.`}</p>
+      <div class="opt-h">1. 문제 유형 <span>여러 개를 고르면 섞여서 나옵니다</span></div>
+      <div class="types">${TYPES.map(t => `<button class="type ${o.types.includes(t.id) ? 'on' : ''}" data-ty="${t.id}"><span class="ck">${o.types.includes(t.id) ? '✓' : ''}</span><span>${t.ko}<small>${t.name}</small></span></button>`).join('')}</div>
+      <div><div class="opt-h">2. 답하는 방식</div>
+        <div class="opts-row">${[['choice','객관식 (4지선다)'],['typing','주관식 (직접 쓰기)'],['mix','섞어서']].map(([k,l]) => `<button class="pill ${o.ans === k ? 'on' : ''}" data-a="${k}">${l}</button>`).join('')}</div>
+        ${o.ans !== 'choice' ? `<p class="note">‘문맥 속 의미’와 ‘단어 → 뜻’은 항상 객관식으로 나옵니다.</p>` : ''}</div>
+      ${isTest ? `<div><div class="range-h"><div class="opt-h">3. 문항 수</div><b>${n}<span>/ ${pool.length}</span></b></div>
+        <input type="range" id="rg" min="1" max="${pool.length}" value="${n}">
+        <div class="opts-row" style="margin-top:8px">${[10,20,30,40].filter(v => v < pool.length).map(v => `<button class="pill ${n === v ? 'on' : ''}" data-n="${v}">${v}문제</button>`).join('')}<button class="pill ${n === pool.length ? 'on' : ''}" data-n="${pool.length}">전체</button></div></div>` : ''}
+      <div style="margin-top:18px"><button class="btn pri block" id="start">${isTest ? `${n}문제 시작하기` : `연습 시작 (${n}단어)`}</button></div>
+      <div class="best">정답이면 ‘딩동댕’, 오답이면 ‘삐’ 소리가 납니다. 키보드 1–4로 고르고 Enter로 넘어갑니다.${isTest && best !== undefined ? ` 최고 점수 ${best}점.` : ''}</div>
+    </div>`;
+  const re = () => renderLauncher(mode, pool, bestKey);
+  $('pane').querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { const id = b.dataset.ty, s = o.types; if (s.includes(id)) { if (s.length > 1) s.splice(s.indexOf(id), 1); } else s.push(id); re(); });
+  $('pane').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { o.ans = b.dataset.a; re(); });
+  $('pane').querySelectorAll('[data-n]').forEach(b => b.onclick = () => { o.n = +b.dataset.n; re(); });
+  if ($('rg')) { $('rg').oninput = e => { o.n = +e.target.value; $('pane').querySelector('.range-h b').innerHTML = `${o.n}<span>/ ${pool.length}</span>`; $('start').textContent = `${o.n}문제 시작하기`; }; $('rg').onchange = re; }
+  $('start').onclick = () => { ac(); runQuiz({ mode, pool, bestKey, items: shuffle(pool).slice(0, n) }); };
+}
+
+// ---------- quiz engine ----------
+let keyHandler = null;
+document.addEventListener('keydown', e => { if (keyHandler) keyHandler(e); });
+const norm = s => String(s || '').toLowerCase().replace(/[^a-z가-힣0-9]/g, '');
+
+function runQuiz(cfg){
+  const isTest = cfg.mode === 'test';
+  const o = opt[cfg.mode];
+  const queue = cfg.items.map(x => ({ x, tries: 0 }));
+  const total = cfg.items.length;
+  let done = 0, correct = 0, streak = 0, bestStreak = 0, idx = 0, typedCount = 0;
+  const log = [], firstMiss = new Set();
+  const t0 = Date.now();
+  const box = $('quiz');
+  box.innerHTML = `<div class="quiz">
+      <div class="q-top"><button class="q-x" id="qx" title="그만하기">닫기</button>
+        ${isTest ? `<div class="q-cells" id="cells">${cfg.items.map(() => '<i></i>').join('')}</div>` : `<div class="q-prog"><div id="qp"></div></div>`}
+        <div class="q-info"><span id="qc"></span><span class="score-chip" id="sc"></span><span class="streak" id="qs"></span></div></div>
+      <div class="q-body"><div class="q-inner" id="qb"></div></div>
+      <div class="sheet" id="sheet"><div class="sheet-in"><h4 id="sh"></h4><div class="why" id="sw"></div><button class="btn block" id="sn">계속 <span class="kbd">Enter</span></button></div></div>
+    </div>`;
+  document.body.style.overflow = 'hidden';
+  $('qx').onclick = () => { if (done === 0 || confirm('그만하고 나갈까요? 지금까지 학습 기록은 저장됩니다.')) close(); };
+  function close(){ box.innerHTML = ''; document.body.style.overflow = ''; keyHandler = null; render(); }
+  let q, locked = false;
+
+  function head(){
+    if (isTest) $('cells').querySelectorAll('i').forEach((c, k) => c.className = k < log.length ? (log[k].ok ? 'o' : 'x') : k === log.length ? 'cur' : '');
+    else $('qp').style.width = (done / total * 100) + '%';
+    $('qc').textContent = `${Math.min(done + 1, total)}/${total}`;
+    $('sc').innerHTML = `정답 <b>${correct}</b>`;
+    $('qs').innerHTML = `연속 <b>${streak}</b>`;
+  }
+  function next(){
+    $('sheet').className = 'sheet';
+    if (idx >= queue.length) return finish();
+    const item = queue[idx];
+    q = makeQ(item.x, cfg.pool.length >= 8 ? cfg.pool : ALL, o.types);
+    q.item = item;
+    q.typing = q.ans === q.x.w && typingOK(q.id) && (o.ans === 'typing' || (o.ans === 'mix' && typedCount++ % 2 === 1));
+    locked = false;
+    head();
+    $('qb').innerHTML = `<div class="q-kind"><b>${esc(q.kindKo)}</b> · ${esc(q.kind)}${item.tries ? '<span class="q-no">다시 나온 단어</span>' : ''}</div>
+      <div class="q-p">${q.p}</div>
+      ${q.typing ? `<form id="tf"><input class="type-in" id="ti" placeholder="영어 단어를 입력하세요" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div class="type-row"><button type="button" class="small-btn" id="hint">힌트 보기</button><div class="r"><button type="button" class="small-btn" id="idk">모르겠어요</button><button class="small-btn pri" id="ok" disabled>확인</button></div></div></form>`
+      : `<div class="choices">${q.opts.map((c, i) => `<button class="choice" data-i="${i}"><span class="k">${i + 1}</span><span>${esc(c)}</span></button>`).join('')}</div>`}`;
+    if (q.typing) {
+      const ti = $('ti');
+      ti.oninput = () => $('ok').disabled = !ti.value.trim();
+      $('tf').onsubmit = e => { e.preventDefault(); if (ti.value.trim()) submit(ti.value.trim()); };
+      $('idk').onclick = () => submit('');
+      $('hint').onclick = () => { const a = q.ans, k = Math.ceil(a.length / 3); $('hint').textContent = '힌트: ' + a.slice(0, k) + '_'.repeat(Math.max(0, a.length - k)); };
+      setTimeout(() => ti.focus({ preventScroll: true }), 60);
+    } else $('qb').querySelectorAll('.choice').forEach(b => b.onclick = () => submit(q.opts[+b.dataset.i]));
+    $('qb').parentElement.scrollTop = 0;
+  }
+  function submit(v){
+    if (locked) return; locked = true;
+    const ok = norm(v) === norm(q.ans);
+    if (q.typing) { const ti = $('ti'); ti.disabled = true; ti.classList.add(ok ? 'right' : 'wrong'); $('qb').querySelector('.type-row').style.display = 'none'; }
+    else $('qb').querySelectorAll('.choice').forEach((b, j) => { b.disabled = true; const c = q.opts[j]; if (c === q.ans) { b.classList.add('right', 'pop'); b.querySelector('.k').textContent = '✓'; } else if (c === v) { b.classList.add('wrong'); b.querySelector('.k').textContent = '✕'; } else b.classList.add('dim'); });
+    if (ok) { streak++; bestStreak = Math.max(bestStreak, streak); SFX.ok(); }
+    else { streak = 0; SFX.no(); }
+    if (q.item.tries === 0) { if (ok) correct++; else firstMiss.add(q.x); log.push({ q, v, ok }); }
+    mark(q.x, ok);
+    if (ok || isTest) done++;
+    else { q.item.tries++; queue.splice(Math.min(idx + 4, queue.length), 0, { x: q.x, tries: q.item.tries }); }
+    idx++;
+    head();
+    const praise = ['정답입니다', '맞았습니다', '정답입니다', '잘했어요'];
+    $('sh').innerHTML = ok ? `${praise[Math.floor(Math.random() * praise.length)]}${streak >= 3 ? `<span>${streak}문제 연속 정답</span>` : ''}` : `오답입니다<span>정답: ${esc(q.ans)}</span>`;
+    $('sw').innerHTML = (q.typing && !ok && v ? `<div style="color:#9f1239;margin-bottom:4px">내 답: ${esc(v)}</div>` : '') + explain(q) + (!ok && !isTest ? `<div style="margin-top:6px;font-size:12px;color:#9f1239">이 단어는 잠시 후 다시 나옵니다.</div>` : '');
+    $('sn').textContent = idx >= queue.length ? '결과 보기' : '계속';
+    $('sheet').className = 'sheet show ' + (ok ? 'ok' : 'no');
+    setTimeout(() => $('sn').focus({ preventScroll: true }), 30);
+  }
+  $('sn').onclick = next;
+  keyHandler = e => {
+    if (!$('qb') || !q) return;
+    if (!locked) {
+      if (q.typing) return;
+      const n = '1234'.indexOf(e.key);
+      if (n >= 0 && n < q.opts.length) { e.preventDefault(); submit(q.opts[n]); }
+    } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); }
+    if (e.key === 'Escape') $('qx').click();
+  };
+  function finish(){
+    keyHandler = null; q = null;
+    const secs = Math.round((Date.now() - t0) / 1000);
+    const pct = Math.round(correct / total * 100);
+    let newBest = false;
+    if (isTest && !cfg.retry) { const prev = S.best[cfg.bestKey]; if (prev === undefined || pct > prev) { S.best[cfg.bestKey] = pct; save(); newBest = prev !== undefined; } }
+    const grade = pct >= 90 ? ['아주 잘했습니다', '이 단어들은 거의 완벽하게 알고 있어요.', 'var(--ok)'] : pct >= 70 ? ['잘했습니다', '틀린 단어만 한 번 더 복습해 보세요.', '#14b8a6'] : pct >= 50 ? ['조금만 더 연습해 봅시다', '카드로 복습한 뒤 다시 도전해 보세요.', 'var(--warn)'] : ['다시 도전해 봅시다', '단어장 → 카드 → 연습 순서로 복습해 보세요.', '#f43f5e'];
+    if (isTest) $('cells').querySelectorAll('i').forEach((c, k) => c.className = log[k] && log[k].ok ? 'o' : 'x'); else $('qp').style.width = '100%';
+    $('qb').innerHTML = `<div class="res">
+      <div class="score"><b>${pct}</b><span>${isTest ? '점' : '% · 첫 시도 정답률'}</span></div>
+      <h3>${grade[0]}${newBest ? ' · 최고 기록!' : ''}</h3><p>${grade[1]}</p>
+      <div class="res-stats">
+        <div><b>${correct} / ${total}</b>${isTest ? '정답' : '한 번에 맞힘'}</div>
+        <div><b>${bestStreak}</b>최고 연속 정답</div>
+        <div><b>${fmtTime(secs)}</b>걸린 시간</div>
+      </div>
+      <div class="res-btns" style="margin:0 0 10px">
+        ${firstMiss.size ? `<button class="btn pri block" id="rw">틀린 단어 다시 (${firstMiss.size})</button>` : ''}
+        <button class="btn block ${firstMiss.size ? '' : 'pri'}" id="ra">${isTest ? '새 시험 설정' : '처음부터 다시'}</button>
+      </div>
+      <div class="miss"><h5>문제별 결과</h5>${log.map(({ q, v, ok }) => `<div class="rl"><span class="m ${ok ? 'o' : 'x'}">${ok ? '✓' : '✕'}</span><div style="min-width:0;flex:1">
+        <div><span class="w2">${esc(q.x.w)}</span> ${esc(q.x.ko)} <span style="font-size:12px;color:var(--mute)">· ${esc(q.kindKo)}</span></div>
+        ${ok ? '' : `<div style="font-size:12.5px;color:var(--no)">내 답: ${esc(v || '(모름)')} → 정답: ${esc(q.ans)}</div>`}</div></div>`).join('')}</div>
+      <div style="margin-top:12px"><button class="btn block" id="rx">닫기</button></div></div>`;
+    $('sheet').className = 'sheet';
+    $('qb').parentElement.scrollTop = 0;
+    SFX.done();
+    if ($('rw')) $('rw').onclick = () => runQuiz({ ...cfg, retry: true, items: shuffle([...firstMiss]) });
+    $('ra').onclick = () => { close(); };
+    $('rx').onclick = close;
+  }
+  next();
+}
+
+
+render();
+</script>
+</body>
+</html>
