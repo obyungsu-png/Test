@@ -12,6 +12,8 @@
 //         정답은 시험지 뒤 정답표(.key 의 표)에서 읽음. 비밀번호는 글자 그대로 넣지 않고 해시값만 넣는다.
 //   · 펜 툴 바의 그리기 아래에 텍스트 형광펜이 항상 있으며(학생·Teachers 모두), 선택한 글과 색상은 다시 열어도 유지된다.
 // 자료에 펜 도구(#pbar · #ink · 오른쪽 위젯)가 이미 있으면 넣지 않는다.
+//
+// 국제학교 학습 자료(mode "study")에는 펜 · PDF 만 보인다: 정답표가 없으므로 SGR 은 숨기고, PDF 는 자료 전체 하나.
 
 export const EXAM_TOOLS_STYLE_ID = "pnexam-css";
 export const EXAM_TOOLS_SCRIPT_ID = "pnexam-js";
@@ -61,6 +63,7 @@ export const EXAM_TOOLS_CSS = [
   ".pnx-pdf .pnx-pi b{font-size:.9rem;font-weight:700;color:#fff}",
   ".pnx-pdf .pnx-pi small{font-size:.72rem;color:#aeb3bd}",
   ".pnx-pdf .pnx-pi[disabled]{opacity:.45;cursor:default}",
+  '.fab[data-mode="study"] .tab[data-t="sgr"]{display:none}',
   "/* SGR · Teachers: 정답 확인 */",
   ".fab .tab.sgr-on{opacity:1;box-shadow:inset 0 0 0 2px #16a34a;color:#15803d}",
   ".pnx-sgr input{all:unset;box-sizing:border-box;width:100%;padding:8px 10px;border-radius:9px;background:#fff;color:#111;font:500 .9rem/1.3 system-ui,sans-serif}",
@@ -157,6 +160,24 @@ export function sgrHash(t: string): number {
   return h;
 }
 const SGR_HASH = sgrHash(SGR_PASSWORD);
+
+/** 위젯 종류: exam = 모의고사 시험지(SGR · 펜 · PDF), study = 국제학교 학습 자료(펜 · PDF) */
+export type ExamToolsMode = "exam" | "study";
+
+/** PDF 메뉴 — study: 정답·해설 구분 없이 자료 전체 */
+const STUDY_PDF_MENU = `<div class="ppop pnx-pdf" id="pnxpdf" data-keep="1" hidden role="menu" aria-label="자료 PDF · 인쇄">
+    <div class="pph">자료 PDF · 인쇄</div>
+    <button class="pnx-pi" type="button" role="menuitem" data-print="study"><b>📄 자료 전체</b><small>처음부터 끝까지 인쇄 · PDF 저장</small></button>
+    <p class="pphint">인쇄 창에서 ‘PDF로 저장’을 고르면 PDF 파일로 받을 수 있어요. 펜 필기까지 저장하려면 자료 맨 아래 ‘💾 필기 저장’을 누르세요.</p>
+  </div>
+  `;
+function studyToolsHtml(): string {
+  const from = EXAM_TOOLS_HTML.indexOf('<div class="ppop pnx-pdf"');
+  const to = EXAM_TOOLS_HTML.indexOf('<div class="ppop pnx-sgr"');
+  return (EXAM_TOOLS_HTML.slice(0, from) + STUDY_PDF_MENU + EXAM_TOOLS_HTML.slice(to))
+    .replace('aria-label="시험지 도구"', 'aria-label="학습 도구" data-mode="study"')
+    .replace('title="시험지 PDF · 인쇄"', 'title="자료 PDF · 인쇄"');
+}
 
 export const EXAM_TOOLS_SCRIPT = String.raw`(function(){
 /* pnexam v2 — 모의고사 시험지 도구: SGR(Teachers 정답 확인) · 펜(보조자료 HTML 펜과 같은 동작) · 시험지 PDF/인쇄 (AllMyExam) */
@@ -427,7 +448,8 @@ function mark(){
   return parts.length;
 }
 function syncMenu(){
-  const has=mark()>0, all=menu.querySelector('[data-print="all"]');
+  const all=menu.querySelector('[data-print="all"]'); if(!all) return; /* 학습 자료: 메뉴가 '자료 전체' 하나 */
+  const has=mark()>0;
   all.disabled=!has; all.querySelector("small").textContent = has ? "문제 뒤에 정답·해설까지" : "이 시험지에는 정답·해설 부분이 없어요";
 }
 /* 저장 이름: 올린 HTML 파일 이름(사이트가 알려 줌) → 제목 */
@@ -486,7 +508,7 @@ function sgrHash(t){ let h=5381; for(let i=0;i<t.length;i++) h=(Math.imul(h,33)^
 const sgrTab=document.querySelector('#tabs .tab[data-t="sgr"]'), sgrMenu=$("pnxsgr");
 const sgrForm=sgrMenu.querySelector('[data-v="pw"]'), sgrIn=sgrForm.querySelector("input"), sgrErr=sgrForm.querySelector(".pnx-err");
 let teacher=false;
-try{ teacher=localStorage.getItem(SGR_KEY)===String(SGR_H); }catch(e){}
+try{ teacher=$("tabs").dataset.mode!=="study" && localStorage.getItem(SGR_KEY)===String(SGR_H); }catch(e){}
 function closeSgr(){ if(!sgrMenu) return; sgrMenu.hidden=true; if(sgrTab) sgrTab.setAttribute("aria-pressed","false"); }
 function sgrUI(){
   sgrMenu.querySelector('[data-v="lock"]').hidden=teacher;
@@ -611,13 +633,13 @@ function hasOwnPen(html: string): boolean {
 }
 
 /**
- * 모의고사 시험지 HTML 에 오른쪽 위젯(🔑 SGR · ✏️ 펜 · 🖨️ PDF)을 넣는다.
+ * HTML 에 오른쪽 위젯을 넣는다. exam: 🔑 SGR · ✏️ 펜 · 🖨️ PDF / study: ✏️ 펜 · 🖨️ PDF
  * 이미 넣었거나 자료에 펜 도구가 있으면 그대로 돌려준다.
  */
-export function addExamTools(html: string): string {
+export function addExamTools(html: string, mode: ExamToolsMode = "exam"): string {
   if (html.includes(`id="${EXAM_TOOLS_SCRIPT_ID}"`) || hasOwnPen(html)) return html;
   const style = `<style id="${EXAM_TOOLS_STYLE_ID}">\n${EXAM_TOOLS_CSS}\n</style>\n`;
-  const tail = `${EXAM_TOOLS_HTML}\n<script id="${EXAM_TOOLS_SCRIPT_ID}">\n${EXAM_TOOLS_SCRIPT}\n</script>\n`;
+  const tail = `${mode === "study" ? studyToolsHtml() : EXAM_TOOLS_HTML}\n<script id="${EXAM_TOOLS_SCRIPT_ID}">\n${EXAM_TOOLS_SCRIPT}\n</script>\n`;
   let out = html;
   const head = out.search(/<\/head>/i);
   out = head >= 0 ? out.slice(0, head) + style + out.slice(head) : style + out;
