@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Five Tips for Using Less Plastic — 예상문제 Set 1</title>
+<style>
+:root{--ink:#182235;--muted:#657084;--navy:#173d63;--blue:#eaf2fa;--paper:#fffdf8;--line:#dfe4eb;--red:#c92e38;--green:#16734b;--gold:#a36513;--shadow:0 12px 32px rgba(25,43,66,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5f8;color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.72}button,textarea,input{font:inherit}button{cursor:pointer}.top{background:linear-gradient(125deg,#102e4d,#245a82);color:#fff;padding:34px 24px 30px}.top-inner,.toolbar-inner,.layout,.footer{max-width:1500px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#bcd8ec;font-weight:800}.top h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4vw,48px);line-height:1.16;margin:7px 0 8px}.top p{margin:0;color:#dce9f3}.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.badge{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);border-radius:999px;padding:4px 11px;font-size:12px}.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 4px 15px rgba(25,43,66,.06)}.toolbar-inner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 20px}.toolbar button{border:1px solid #ccd5df;background:#fff;color:var(--navy);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700}.toolbar button:hover{background:var(--blue)}.toolbar button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.toolbar .spacer{flex:1}.score{font-size:13px;font-weight:800;color:var(--navy);min-width:180px;text-align:right}.layout{display:grid;grid-template-columns:minmax(360px,.9fr) minmax(520px,1.15fr);gap:24px;padding:24px 20px 50px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.passage{position:sticky;top:74px;max-height:calc(100vh - 94px);overflow:auto}.passage>summary{list-style:none;cursor:pointer;padding:16px 20px;background:#f8fafc;border-bottom:1px solid var(--line);font-weight:900;color:var(--navy);position:sticky;top:0;z-index:2}.passage>summary::-webkit-details-marker{display:none}.passage>summary:after{content:" 접기";float:right;color:var(--muted);font-size:11px;font-weight:500}.passage:not([open])>summary:after{content:" 펼치기"}.passage-body{padding:18px 22px 24px;background:var(--paper);font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.88}.passage-body h2{font-size:24px;margin:0 0 4px;color:#102e4d}.source-note{font-family:"Malgun Gothic",sans-serif;font-size:11px;color:var(--muted);margin-bottom:17px}.para{display:grid;grid-template-columns:25px 1fr;gap:6px;margin:0 0 15px}.para-label{font-family:"Malgun Gothic",sans-serif;font-size:11px;font-weight:900;color:#8a96a6;padding-top:5px}.para p{margin:0}.redline{color:var(--red);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:4px;font-weight:700}.footnotes{border-top:1px solid #e4ded2;padding-top:12px;font-family:"Malgun Gothic",sans-serif;font-size:11px;color:#5e6672;line-height:1.65}.footnotes b{color:#354255}.questions{padding:20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:18px}.section-head h2{font-size:21px;margin:0;color:var(--navy)}.section-head span{font-size:12px;color:var(--muted)}.question{padding:0 0 23px;margin:0 0 23px;border-bottom:1px solid var(--line);scroll-margin-top:80px}.q-title{display:flex;gap:10px;align-items:flex-start;margin-bottom:13px}.q-number{flex:0 0 31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:13px;font-weight:900;margin-top:1px}.q-text{font-size:15px;font-weight:700;line-height:1.65;padding-top:2px}.q-text .light{font-weight:400}.q-text em{font-weight:400}.tag{display:inline-block;font-size:10px;color:#536a82;background:#edf3f8;border-radius:4px;padding:1px 6px;margin-left:5px;vertical-align:1px;font-weight:800}.options{display:grid;gap:7px}.option{position:relative;display:flex;align-items:flex-start;gap:8px;border:1px solid #e1e6ec;border-radius:8px;padding:9px 11px;font-size:14px;line-height:1.55;cursor:pointer;transition:background .15s,border-color .15s}.option:hover{background:#f7fafe;border-color:#b9cbdc}.option input{position:absolute;opacity:0;pointer-events:none}.option:has(input:focus-visible){outline:3px solid #77a9d2;outline-offset:2px}.option .choice{font-family:"Malgun Gothic",sans-serif;color:#405671;min-width:20px;font-weight:700}.option.selected{border-color:#5284ae;background:#eef6fc}.option.answer-correct{border-color:#60a586;background:#edf9f3}.option.answer-wrong{border-color:#d66d74;background:#fff0f1}.option.answer-reveal{border-color:#60a586;background:#f2faf6}.mini-passage{background:#f7f8fa;border-left:3px solid #8ca4ba;padding:11px 14px;margin:4px 0 12px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.75;font-weight:400}.mini-passage p{margin:0 0 7px}.mini-passage p:last-child{margin-bottom:0}.blank{display:inline-block;min-width:90px;border-bottom:1px solid #354255;text-align:center}.feedback{display:none;margin-top:10px;padding:8px 11px;border-radius:7px;font-size:13px;font-weight:900}.feedback.ok{display:block;background:#e7f6ee;color:var(--green)}.feedback.no{display:block;background:#fff0f1;color:#a52b34}.feedback.wait{display:block;background:#fff7e8;color:#88540e}.explanation{display:none;margin-top:12px;padding:14px 15px;background:#f5f8fb;border:1px solid #d9e4ed;border-radius:9px;font-size:13px;line-height:1.7}.show-answers .explanation,.graded .explanation{display:block}.explanation h4{margin:0 0 7px;color:var(--navy);font-size:14px}.answer-key{font-weight:900;color:var(--green);margin-bottom:7px}.evidence{margin:7px 0;padding:8px 10px;background:#fff;border-left:3px solid #6b8daa;font-family:Georgia,"Times New Roman",serif}.why{margin:8px 0 0;padding-left:20px}.why li{margin:3px 0}.why .right{color:var(--green);font-weight:800}.written-wrap{margin-top:30px}.written-card{padding:18px;background:#fffdf9;border:1px solid #e7ddcb;border-radius:11px;margin-bottom:18px}.written-card h3{font-size:15px;margin:0 0 8px;color:#5e441b}.written-card textarea{width:100%;min-height:145px;resize:vertical;border:1px solid #d7d1c6;border-radius:8px;padding:12px;line-height:1.7;background:#fff;color:var(--ink);margin-top:12px}.model{display:none;margin-top:13px;padding:14px;background:#f7f4ed;border-radius:8px;font-size:13px}.show-answers .model,.graded .model{display:block}.model h4{margin:0 0 6px;color:var(--navy)}.model p{margin:6px 0}.rubric{padding-left:20px;margin:8px 0 0}.notice{font-size:12px;color:var(--muted);background:#f7f8fa;padding:10px 12px;border-radius:7px;margin-top:14px}.footer{padding:0 20px 35px;color:var(--muted);font-size:12px;text-align:center}.print-only{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.passage{position:static;max-height:none}.passage-body{font-size:15px}.questions{padding:18px}.toolbar .spacer{display:none}.score{width:100%;text-align:left;padding:3px}}
+@media(max-width:560px){.top{padding:25px 18px}.layout{padding:14px 10px 35px}.toolbar-inner{padding:8px 10px}.toolbar button{font-size:12px;padding:6px 9px}.passage-body{padding:15px 14px}.questions{padding:15px 12px}.q-text{font-size:14px}.option{font-size:13px;padding:9px}.section-head{align-items:start;flex-direction:column}.top h1{font-size:30px}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;font-size:10pt;color:#000}.top{padding:0 0 12px;background:#fff;color:#000;border-bottom:2px solid #000}.top h1{font-size:25px}.top p,.eyebrow{color:#333}.badge{color:#000;border-color:#999;background:#fff}.toolbar,.footer{display:none!important}.layout{display:block;padding:0;max-width:none}.panel{box-shadow:none;border:0;border-radius:0}.passage{position:static;max-height:none;overflow:visible;margin-bottom:14px}.passage>summary{display:none}.passage:not([open]) .passage-body{display:block!important}.passage-body{padding:0;background:#fff;font-size:10.5pt;line-height:1.55;column-count:2;column-gap:9mm}.passage-body h2{font-size:18px}.para{break-inside:avoid;margin-bottom:8px}.footnotes{font-size:8pt}.questions{padding:0}.section-head{margin-top:8px}.question{break-inside:avoid;margin-bottom:13px;padding-bottom:10px}.q-number{background:#fff;color:#000;border:1px solid #000;width:24px;height:24px;flex-basis:24px}.q-text{font-size:10pt}.option{break-inside:avoid;border:0;padding:2px 0;font-size:9.5pt}.option:hover{background:#fff}.mini-passage{font-size:9.5pt}.written-card{break-inside:avoid}.written-card textarea{border:0;border-bottom:1px solid #bbb;min-height:100px}.notice{display:none}.explanation,.model{display:none!important;font-size:8.5pt;background:#fff;border:0;padding:8px 0}.print-answers .explanation,.print-answers .model{display:block!important}.print-answers .why{columns:2}.print-answers .option.answer-reveal{border:0;background:#eef7f1}.print-answers .written-card textarea{display:none}.print-only{display:block}.score{display:none}.redline{color:#b02028}.page-break{break-before:page}}
+.keyword{color:var(--red);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="eyebrow">Middle School 3 · Lesson 12 · Reading & Language Use · Set 1</div>
+    <h1>Five Tips for Using Less Plastic</h1>
+    <p>본문과 빨간색 핵심 어휘를 반영한 예상문제</p>
+    <div class="badges"><span class="badge">객관식 18문항 · 90점</span><span class="badge">서술형 2문항 · 10점</span><span class="badge">총 100점</span><span class="badge">권장 시간 45분</span></div>
+  </div>
+</header>
+<nav class="toolbar" aria-label="문제 도구">
+  <div class="toolbar-inner">
+    <button type="button" id="print-questions">문제만 인쇄/PDF</button>
+    <button type="button" id="print-solutions">정답·해설 포함 인쇄/PDF</button>
+    <button type="button" id="toggle-answers" aria-pressed="false">전체 정답 보기</button>
+    <button type="button" class="primary" id="grade">객관식 채점하기</button>
+    <button type="button" id="reset">다시 풀기</button>
+    <span class="spacer"></span><span class="score" id="score" aria-live="polite">객관식은 90점 만점으로 자동 채점됩니다.</span>
+  </div>
+</nav>
+<main class="layout">
+  <details class="passage panel" open><summary>Original Passage · 빨간색 핵심 어휘</summary><article class="passage-body"><h2>Five Tips for Using Less Plastic</h2><div class="source-note">원문 문단 A–F · 빨간 굵은 글씨는 핵심 어휘이며 밑줄은 없습니다.</div><div class="para"><span class="para-label">A</span><p>The world has a plastic problem—and it is increasing. Scientists are working to find a long-term solution by making plastic more biodegradable. But in the meantime, here are five things you can do to <span class="keyword">reduce</span> plastic waste now.</p></div><div class="para"><span class="para-label">B</span><p><b>1. <span class="keyword">Quit using plastic bags.</span></b> Instead, take your own reusable shopping bag to the store. People use a trillion<sup>1</sup> plastic bags worldwide every year. Roughly 10 percent are used in the United States alone. That’s almost one bag per American per day. In contrast, the average Dane uses four single-use bags per year. In 1993, Denmark was the first country to place a <span class="keyword">tax</span> on plastic bags. Today, other countries (such as Chile, Kenya, Indonesia, Germany, and New Zealand) either make <span class="keyword">customers</span> pay for plastic bags, or have <span class="keyword">banned</span> them completely.</p></div><div class="para"><span class="para-label">C</span><p><b>2. <span class="keyword">Skip the straw.</span></b> Today, around 8.3 billion plastic straws <span class="keyword">pollute</span> the world’s beaches. So when you order a drink, say no to the straw, or bring your own reusable one. In 2018, Seattle became the first major U.S. city to ban plastic straws, and many other cities are set to follow its example.</p></div><div class="para"><span class="para-label">D</span><p><b>3. <span class="keyword">Don’t use plastic bottles.</span></b> Buy a reusable bottle and fill it with any type of beverage you like. Some cities, like Bundanoon in Australia and San Francisco in the U.S., have completely or partially banned bottled water. <span class="keyword">Globally</span>, however, people still buy nearly a million plastic bottles every minute.</p></div><div class="para"><span class="para-label">E</span><p><b>4. <span class="keyword">Avoid plastic packaging.</span></b> Buy bar soap instead of liquid soap in plastic <span class="keyword">containers</span>. Don’t buy fruit or vegetables in plastic packaging. In the United Kingdom, leaders are calling for<sup>2</sup> supermarkets to have plastic-free areas. They also want to tax plastic take-out containers.</p></div><div class="para"><span class="para-label">F</span><p><b>5. <span class="keyword">Recycle.</span></b> We can’t recycle all plastic items, but it is possible to recycle most bottles and milk or juice cartons. Today, Norway recycles 97 percent of its plastic bottles. How? Machines at most supermarkets take the bottles and give a <span class="keyword">refund</span> of up to 2.5 kroner (32 cents) per bottle.</p></div><div class="footnotes"><b>1.</b> 1 <b>trillion</b> = 1,000,000,000,000 or 1,000 billion &nbsp; <b>2.</b> If you <b>call for</b> something to happen, you make a strong request for it to happen.</div></article></details>
+  <section class="questions panel" aria-label="예상문제">
+    <div class="section-head"><h2>객관식</h2><span>각 5점 · 정답은 하나만 선택하세요.</span></div>
+    <div id="mcq-list"></div>
+    <div class="written-wrap" id="written">
+      <div class="section-head"><h2>서술형</h2><span>각 5점 · 모범답안과 채점 기준으로 확인하세요.</span></div>
+      <div id="written-list"></div>
+      <div class="notice">서술형은 자동 채점하지 않습니다. ‘객관식 채점하기’를 누르면 모범답안과 채점 포인트도 함께 확인할 수 있습니다.</div>
+    </div>
+  </section>
+</main>
+<footer class="footer">Five Tips for Using Less Plastic · 예상문제 Set 1 | 원본 학습 파일은 변경하지 않았습니다.</footer>
+<script>
+const circled = ["①","②","③","④","⑤"];
+const questions = [
+  {
+    "q": "What is the closest meaning of <u>reduce</u> in paragraph A?<span class=\"tag\">Vocabulary</span>",
+    "options": [
+      "To increase the amount of something",
+      "To move waste to another country",
+      "To make something smaller or less in amount",
+      "To make plastic more expensive",
+      "To study a long-term problem"
+    ],
+    "answer": 2,
+    "evidence": "A. “five things you can do to reduce plastic waste now.”",
+    "explain": "reduce는 ‘줄이다, 감소시키다’다. 플라스틱 쓰레기의 양을 지금 줄이는 실천법을 소개한다.",
+    "notes": [
+      "증가시키는 것은 반대다.",
+      "다른 나라로 옮기는 것은 감소와 다르다.",
+      "정답. 양을 줄이는 의미다.",
+      "가격 인상은 reduce의 직접 뜻이 아니다.",
+      "연구하는 것도 감소라는 의미가 아니다."
+    ]
+  },
+  {
+    "q": "What is a <u>refund</u> in paragraph F?<span class=\"tag\">Contextual Vocabulary</span>",
+    "options": [
+      "Money returned to someone",
+      "A machine that makes bottles",
+      "A tax added to a purchase",
+      "A new plastic container",
+      "A written recycling law"
+    ],
+    "answer": 0,
+    "evidence": "F. “Machines … take the bottles and give a refund of up to 2.5 kroner (32 cents) per bottle.”",
+    "explain": "병을 반납하면 최대 2.5크로네를 돌려주는 제도이므로 refund는 ‘환불, 반환금’이다.",
+    "notes": [
+      "정답. money returned가 정확하다.",
+      "병 제조 기계가 아니라 반납 기계다.",
+      "추가 세금이 아니라 돌려받는 돈이다.",
+      "새 용기는 환불금이 아니다.",
+      "법률 문서도 아니다."
+    ]
+  },
+  {
+    "q": "Which phrase best completes the sentence based on paragraph B?<div class=\"mini-passage\">Instead of taking a new plastic bag at the store, you should bring <span class=\"blank\"></span>.</div><span class=\"tag\">Blank · Action</span>",
+    "options": [
+      "a disposable straw",
+      "a plastic take-out container",
+      "a tax receipt",
+      "a bottle of liquid soap",
+      "your own reusable shopping bag"
+    ],
+    "answer": 4,
+    "evidence": "B. “Instead, take your own reusable shopping bag to the store.”",
+    "explain": "Quit using plastic bags의 대안으로 재사용 가능한 개인 쇼핑백을 가져가라고 한다.",
+    "notes": [
+      "일회용 빨대는 쇼핑백 대안이 아니다.",
+      "플라스틱 용기도 대안이 아니다.",
+      "세금 영수증은 쇼핑백 대체품이 아니다.",
+      "액체 비누는 포장 관련 다른 항목이다.",
+      "정답. your own reusable shopping bag이다."
+    ]
+  },
+  {
+    "q": "Which underlined part is <b>grammatically incorrect</b>?<span class=\"tag\">Grammar</span>",
+    "options": [
+      "<u>Quit using</u> plastic bags.",
+      "Machines at most supermarkets <u>gives</u> a refund.",
+      "Don’t <u>use</u> plastic bottles.",
+      "Avoid <u>using</u> plastic packaging.",
+      "<u>Skip</u> the straw."
+    ],
+    "answer": 1,
+    "evidence": "F. “Machines at most supermarkets take the bottles and give a refund …”",
+    "explain": "주어 Machines가 복수이므로 gives가 아니라 give를 써야 한다. 명령문 Quit/Skip/Don’t use와 avoid + 동명사도 올바르다.",
+    "notes": [
+      "명령문에서 동사원형 Quit과 using이 자연스럽다.",
+      "정답(어색한 부분). Machines give가 되어야 한다.",
+      "Don’t 뒤 동사원형 use가 맞다.",
+      "avoid + 동명사 using이 맞다.",
+      "명령문 Skip이 맞다."
+    ]
+  },
+  {
+    "q": "Which statement about Denmark and the United States is <b>correct</b>?<span class=\"tag\">Detail · Comparison</span>",
+    "options": [
+      "Denmark uses roughly 10 percent of the world’s plastic bags.",
+      "Americans use four bags per year, while Danes use almost one bag per day.",
+      "The United States was the first country to ban every plastic bag in 1993.",
+      "Denmark introduced a plastic-bag tax in 1993, while the average Dane uses only four single-use bags per year.",
+      "Both countries completely banned plastic bags in 2018."
+    ],
+    "answer": 3,
+    "evidence": "B. “average Dane uses four … per year. In 1993, Denmark … first … tax on plastic bags.”",
+    "explain": "덴마크의 1993년 세금 도입과 국민 1인당 연 4개 사용이 정확한 조합이다. 미국의 하루 1개와 대비된다.",
+    "notes": [
+      "전 세계 10%는 미국 사용량이다.",
+      "미국과 덴마크 사용량을 뒤바꿨다.",
+      "최초 세금 국가는 Denmark다.",
+      "정답. 두 사실이 모두 일치한다.",
+      "2018년 Seattle 빨대 금지와 혼동했다."
+    ]
+  },
+  {
+    "q": "What does <u>follow its example</u> mean in paragraph C?<span class=\"tag\">Implied Meaning</span>",
+    "options": [
+      "Other cities will begin producing more plastic straws.",
+      "Other cities will move their beaches closer to Seattle.",
+      "Other cities plan to copy Seattle by banning plastic straws.",
+      "Other cities want to replace Seattle as the largest U.S. city.",
+      "Other cities will require reusable bags instead of bottles."
+    ],
+    "answer": 2,
+    "evidence": "C. “Seattle became the first major U.S. city to ban plastic straws, and many other cities are set to follow its example.”",
+    "explain": "follow its example은 Seattle의 정책을 본받아 다른 도시도 빨대를 금지할 예정이라는 의미다.",
+    "notes": [
+      "생산 증가는 반대다.",
+      "해변 이동은 예시를 따른다는 의미가 아니다.",
+      "정답. 같은 금지 정책을 따른다는 뜻이다.",
+      "도시 규모 경쟁이 아니다.",
+      "쇼핑백·병 정책은 다른 항목이다."
+    ]
+  },
+  {
+    "q": "Which statement accurately combines the information in paragraph C?<span class=\"tag\">Detail · Numerical</span>",
+    "options": [
+      "About 8.3 billion plastic straws pollute beaches, and people can decline disposable straws or bring reusable ones.",
+      "Seattle banned plastic bags in 1993 and now gives a refund for them.",
+      "Only a few plastic straws remain, so no personal action is recommended.",
+      "About 8.3 million reusable straws are sold on beaches every year.",
+      "Every major United States city banned plastic straws before Seattle did."
+    ],
+    "answer": 0,
+    "evidence": "C. “around 8.3 billion plastic straws pollute the world’s beaches … say no to the straw, or bring your own reusable one.”",
+    "explain": "8.3 billion이라는 규모와 일회용 빨대 거절·재사용 빨대 지참이라는 실천을 함께 정리한 선택지다.",
+    "notes": [
+      "정답. 수치와 두 행동이 모두 일치한다.",
+      "1993년 Denmark 가방세와 다른 사건이다.",
+      "개인 실천 불필요는 skip the straw 권고와 반대다.",
+      "8.3 million과 reusable 판매는 수치·내용이 틀렸다.",
+      "Seattle이 최초의 주요 미국 도시였으므로 반대다."
+    ]
+  },
+  {
+    "q": "What contrast is emphasized in paragraph D?<span class=\"tag\">Comparison · Detail</span>",
+    "options": [
+      "Reusable bottles cannot hold different beverages, but plastic bottles can.",
+      "San Francisco has banned every plastic product worldwide.",
+      "People stopped buying plastic bottles after 2018.",
+      "Bundanoon and San Francisco produce all the world’s reusable bottles.",
+      "Although some cities have fully or partly banned bottled water, global purchases still reach nearly one million plastic bottles per minute."
+    ],
+    "answer": 4,
+    "evidence": "D. “Some cities … completely or partially banned bottled water. Globally, however … nearly a million plastic bottles every minute.”",
+    "explain": "지역적 금지 정책에도 전 세계 소비가 여전히 막대하다는 however의 대비다.",
+    "notes": [
+      "재사용 병은 어떤 음료도 담을 수 있다고 했다.",
+      "전 세계 모든 제품 금지가 아니다.",
+      "소비 중단은 수치와 반대다.",
+      "두 도시가 전 세계 재사용 병을 모두 생산한다는 내용이 아니다.",
+      "정답. 지역 정책과 세계 소비의 대비다."
+    ]
+  },
+  {
+    "q": "Which actions are recommended in paragraph E?<span class=\"tag\">Detail · Application</span>",
+    "options": [
+      "Buy liquid soap in plastic containers and packaged fruit.",
+      "Buy bar soap, avoid plastic-packaged produce, and support plastic-free areas and taxes on take-out containers.",
+      "Use more plastic take-out containers to reduce waste.",
+      "Avoid all supermarkets and refuse to recycle containers.",
+      "Replace fruit and vegetables with bottled beverages."
+    ],
+    "answer": 1,
+    "evidence": "E. “Buy bar soap … Don’t buy fruit or vegetables in plastic packaging … plastic-free areas … tax plastic take-out containers.”",
+    "explain": "개인의 구매 선택과 영국 지도자들이 요구하는 정책을 함께 정리한 선택지다.",
+    "notes": [
+      "액체 비누와 포장 과일은 권장 반대다.",
+      "정답. 개인 행동과 정책이 모두 일치한다.",
+      "일회용 용기 증가는 감축 목표와 반대다.",
+      "모든 슈퍼마켓 회피가 아니다.",
+      "음식 대신 음료수를 사라는 내용이 아니다."
+    ]
+  },
+  {
+    "q": "Which sequence correctly lists the five tips in the passage?<span class=\"tag\">Sequence</span>",
+    "options": [
+      "Bottles → bags → recycling → packaging → straws",
+      "Recycling → bottles → bags → straws → packaging",
+      "Straws → packaging → bags → recycling → bottles",
+      "Bags → straws → bottles → packaging → recycling",
+      "Packaging → straws → bottles → bags → recycling"
+    ],
+    "answer": 3,
+    "evidence": "B. plastic bags → C. straw → D. bottles → E. packaging → F. recycle",
+    "explain": "B–F 문단의 다섯 가지 실천 순서를 그대로 배열하면 된다.",
+    "notes": [
+      "bottles는 세 번째다.",
+      "recycling은 마지막이다.",
+      "bags가 straws보다 먼저다.",
+      "정답. 다섯 항목이 정확한 순서다.",
+      "packaging은 네 번째다."
+    ]
+  },
+  {
+    "q": "What does <u>them</u> refer to in <u>“have banned them completely”</u> in paragraph B?<span class=\"tag\">Reference</span>",
+    "options": [
+      "Customers",
+      "Reusable shopping bags",
+      "Plastic bags",
+      "Other countries",
+      "Taxes"
+    ],
+    "answer": 2,
+    "evidence": "B. “make customers pay for plastic bags, or have banned them completely.”",
+    "explain": "either make customers pay for plastic bags, or have banned them에서 them은 plastic bags다. 국가들이 금지하는 대상이다.",
+    "notes": [
+      "customers를 금지하는 것이 아니다.",
+      "재사용 가방은 권장 대상이다.",
+      "정답. plastic bags다.",
+      "다른 국가들은 금지의 주체다.",
+      "세금 자체를 금지하는 구조가 아니다."
+    ]
+  },
+  {
+    "q": "Why does the writer include Norway’s recycling system?<span class=\"tag\">Purpose · Detail</span>",
+    "options": [
+      "To show that every plastic item can be recycled without any system",
+      "To prove that refunds always cost more than bottles",
+      "To explain why Norway stopped using supermarkets",
+      "To compare Norway’s taxes with Denmark’s population",
+      "To illustrate how bottle returns with a financial refund can support a high recycling rate"
+    ],
+    "answer": 4,
+    "evidence": "F. “Norway recycles 97 percent … Machines … take the bottles and give a refund …”",
+    "explain": "97% 재활용률과 반납 시 환불 제도를 How?로 연결해 효과적인 실천 사례를 보여 준다.",
+    "notes": [
+      "모든 품목 재활용은 can’t recycle all과 반대다.",
+      "환불 비용이 병보다 항상 크다는 내용이 아니다.",
+      "슈퍼마켓 이용 중단이 아니라 반납 장소다.",
+      "인구 비교는 없다.",
+      "정답. 경제적 보상과 높은 재활용률을 연결한다."
+    ]
+  },
+  {
+    "q": "Which inference about plastic-bag policy is most reasonable?<span class=\"tag\">Inference · Comparison</span>",
+    "options": [
+      "Financial charges and bans are two policy approaches used to discourage plastic-bag consumption.",
+      "Plastic-bag use is identical in every country regardless of policy.",
+      "Taxes are intended to increase the number of bags customers use.",
+      "Denmark’s policy proves that reusable bags are unnecessary.",
+      "Only Denmark has ever attempted to reduce plastic-bag use."
+    ],
+    "answer": 0,
+    "evidence": "B. “place a tax … make customers pay … or have banned them completely.”",
+    "explain": "세금·고객 부담·전면 금지는 소비를 줄이기 위한 정책 수단이다. 덴마크의 낮은 사용량도 이런 맥락에서 제시된다.",
+    "notes": [
+      "정답. 요금 부과와 금지라는 두 접근을 정확히 추론했다.",
+      "미국과 덴마크 수치가 다르므로 동일하지 않다.",
+      "소비 증가가 아니라 억제가 목적이다.",
+      "재사용 가방은 대안으로 필요하다.",
+      "여러 다른 국가도 정책을 시행한다."
+    ]
+  },
+  {
+    "q": "Approximately how many of the one trillion plastic bags used worldwide each year are used in the United States?<span class=\"tag\">Numerical Inference</span>",
+    "options": [
+      "10 billion",
+      "100 billion",
+      "500 billion",
+      "1 trillion",
+      "10 trillion"
+    ],
+    "answer": 1,
+    "evidence": "B. “a trillion plastic bags worldwide every year. Roughly 10 percent are used in the United States alone.”",
+    "explain": "1 trillion × 0.10 = 0.1 trillion = 100 billion이다. 각주의 1 trillion = 1,000 billion을 활용한다.",
+    "notes": [
+      "10 billion은 1%에 해당한다.",
+      "정답. 10%는 약 100 billion개다.",
+      "500 billion은 50%다.",
+      "1 trillion은 전 세계 100%다.",
+      "10 trillion은 전 세계 수치의 10배다."
+    ]
+  },
+  {
+    "q": "Which daily plan follows <b>all five</b> tips?<span class=\"tag\">Synthesis · Application</span>",
+    "options": [
+      "Take a new bag and straw, buy bottled water, choose packaged vegetables, and discard every carton.",
+      "Use a reusable bottle but accept plastic bags, straws, and all packaging.",
+      "Avoid all beverages and food, and never visit a supermarket.",
+      "Carry a reusable bag, decline a straw, refill a reusable bottle, buy unwrapped produce and bar soap, and return recyclable bottles or cartons.",
+      "Buy liquid soap in a plastic container and recycle only after using it once."
+    ],
+    "answer": 3,
+    "evidence": "B–F. reusable bag / no straw / reusable bottle / avoid packaging / recycle",
+    "explain": "다섯 항목을 실제 생활 행동으로 모두 옮긴 계획이다. 모든 플라스틱 재활용이 불가능하다는 한계는 인정하되 가능한 품목을 재활용한다.",
+    "notes": [
+      "다섯 항목 모두와 반대되는 행동들이다.",
+      "재사용 병 외 네 항목을 지키지 않는다.",
+      "극단적 금지는 지문의 실천법이 아니다.",
+      "정답. 다섯 가지 실천을 정확히 포함한다.",
+      "포장 회피와 재활용 의미를 왜곡했다."
+    ]
+  },
+  {
+    "q": "What is the best title for the passage?<span class=\"tag\">Title</span>",
+    "options": [
+      "Why Plastic Bags Are Better for the Environment",
+      "A History of Supermarkets in Norway",
+      "Five Tips for Using Less Plastic",
+      "The Complete Elimination of All Plastic by 2018",
+      "How to Produce One Trillion Shopping Bags"
+    ],
+    "answer": 2,
+    "evidence": "A. “here are five things you can do to reduce plastic waste now.”",
+    "explain": "쇼핑백·빨대·병·포장·재활용의 다섯 실천을 안내하는 글이므로 원제가 주제를 정확히 반영한다.",
+    "notes": [
+      "플라스틱 가방 옹호가 아니다.",
+      "Norway는 recycling의 한 사례다.",
+      "정답. 다섯 실천이라는 구성과 목적을 포괄한다.",
+      "2018년은 Seattle 빨대 금지 연도이며 전체 소멸이 아니다.",
+      "생산량 증가 안내가 목적이 아니다."
+    ]
+  },
+  {
+    "q": "Which sentence best paraphrases <u>“Leaders are calling for supermarkets to have plastic-free areas”</u>?<span class=\"tag\">Paraphrase</span>",
+    "options": [
+      "Leaders want supermarkets to sell only bottled water.",
+      "Supermarkets are demanding that leaders buy more plastic containers.",
+      "Leaders have already forced every supermarket to close.",
+      "Supermarkets are asking customers to pay an additional bag tax.",
+      "Leaders are strongly requesting that supermarkets provide areas without plastic packaging."
+    ],
+    "answer": 4,
+    "evidence": "E. “leaders are calling for supermarkets to have plastic-free areas.” + footnote 2: make a strong request",
+    "explain": "call for는 ‘강력히 요구하다’이고 plastic-free areas는 플라스틱 포장이 없는 구역이다. 요구 주체와 대상이 바뀌면 안 된다.",
+    "notes": [
+      "생수만 판매하라는 뜻이 아니다.",
+      "요구 주체와 방향이 뒤바뀌었다.",
+      "모든 슈퍼마켓 폐쇄 강제는 없다.",
+      "고객 가방세 요구로 내용이 바뀌었다.",
+      "정답. 요구의 의미와 플라스틱 없는 구역이 정확하다."
+    ]
+  },
+  {
+    "q": "What can be inferred from paragraph A about immediate personal action and scientific research?<span class=\"tag\">Synthesis · Inference</span>",
+    "options": [
+      "People can reduce waste now while scientists continue developing longer-term biodegradable solutions.",
+      "Scientific research makes recycling and reusable products unnecessary.",
+      "Personal action has no value because only scientists can reduce waste.",
+      "The plastic problem is already decreasing without any effort.",
+      "People should wait for biodegradable plastic before changing any habits."
+    ],
+    "answer": 0,
+    "evidence": "A. “Scientists are working … long-term solution … But in the meantime … things you can do … now.”",
+    "explain": "in the meantime는 연구가 계속되는 동안 개인도 즉시 행동할 수 있음을 강조한다. 과학 연구와 개인 실천은 대립하지 않는다.",
+    "notes": [
+      "정답. 즉시 행동과 장기 연구의 병행을 정확히 추론했다.",
+      "연구가 재활용 불필요를 의미하지 않는다.",
+      "개인 실천 다섯 가지를 제시하므로 가치가 없다는 추론이 아니다.",
+      "문제는 increasing이라고 했다.",
+      "기다리기만 해야 한다는 말은 in the meantime와 반대다."
+    ]
+  }
+];
+const written = [
+  {
+    "q": "Compare four policy or incentive examples in the passage: <b>Denmark’s bag tax, Seattle’s straw ban, the United Kingdom’s packaging proposals, and Norway’s bottle refunds</b>. Explain how each aims to reduce plastic waste. Respond <b>in English</b>.",
+    "model": "<p>The four examples use different approaches to discourage plastic waste. Denmark introduced a tax on plastic bags in 1993, increasing the cost of disposable bags and encouraging reusable shopping bags. Seattle became the first major United States city to ban plastic straws in 2018, directly removing a common disposable item. In the United Kingdom, leaders are calling for plastic-free supermarket areas and want to tax plastic take-out containers, combining changes in product availability with financial pressure. Norway uses a positive incentive instead: supermarket machines accept plastic bottles and provide a refund of up to 2.5 kroner per bottle, helping the country recycle 97 percent of its plastic bottles.</p>",
+    "rubric": [
+      "1993년 Denmark 가방세와 재사용 유도 — 1점",
+      "2018년 Seattle 빨대 금지 — 1점",
+      "영국의 plastic-free 구역과 take-out 용기 과세 제안 — 1점",
+      "Norway의 병당 환불과 97% 재활용률 — 1점",
+      "네 접근의 공통 목적과 차이를 영어로 비교 — 1점"
+    ]
+  },
+  {
+    "q": "Write a personal one-day plan that applies <b>all five tips</b>. Include specific alternatives to plastic bags, straws, bottles, and packaging, and explain what you would recycle and why. Also explain why such actions should not wait for future technology. Respond <b>in English</b>.",
+    "model": "<p>Before shopping, I would pack a reusable shopping bag, a metal straw, and a refillable bottle. At a café, I would decline a plastic straw and use my own instead. At the supermarket, I would buy bar soap rather than liquid soap in a plastic container and choose fruit and vegetables without plastic packaging. I would carry everything in my reusable bag. After using a milk carton or an accepted beverage bottle, I would return it through an available recycling or refund system. These choices reduce disposable waste immediately. Although scientists are developing more biodegradable plastic, the world’s plastic problem is increasing now, so individual action should continue alongside longer-term technological solutions.</p>",
+    "rubric": [
+      "재사용 쇼핑백과 빨대 거절·대안 — 1점",
+      "재사용 병과 리필 — 1점",
+      "bar soap·무포장 농산물 등 포장 감축 — 1점",
+      "재활용 가능한 병·카톤 반납과 이유 — 1점",
+      "미래 기술을 기다리지 않고 즉시 행동하는 이유를 영어로 설명 — 1점"
+    ]
+  }
+];
+const list = document.getElementById("mcq-list");
+list.innerHTML = questions.map((q,i)=>`<article class="question" id="question-${i+1}"><div class="q-title"><span class="q-number">${i+1}</span><div class="q-text">${q.q}</div></div><div class="options">${q.options.map((opt,j)=>`<label class="option" data-option="${j}"><input type="radio" name="question-${i}" value="${j}"><span class="choice">${circled[j]}</span><span>${opt}</span></label>`).join("")}</div><div class="feedback" id="feedback-${i}"></div><div class="explanation"><h4>정답과 해설</h4><div class="answer-key">정답 ${circled[q.answer]} · 5점</div><div>${q.explain}</div><div class="evidence"><b>본문 근거</b><br>${q.evidence}</div><b>선택지 분석</b><ol class="why">${q.notes.map((note,j)=>`<li class="${j===q.answer?'right':''}"><b>${circled[j]}</b> ${note}</li>`).join("")}</ol></div></article>`).join("");
+document.getElementById("written-list").innerHTML = written.map((w,i)=>`<article class="written-card"><h3>${i+19}. ${w.q}</h3><textarea aria-label="${i+19}번 서술형 답안" placeholder="여기에 답안을 작성하세요."></textarea><div class="model"><h4>모범답안</h4>${w.model}<b>채점 포인트 · 5점</b><ul class="rubric">${w.rubric.map(r=>`<li>${r}</li>`).join("")}</ul></div></article>`).join("");
+function clearMarking(){
+  document.body.classList.remove("graded");
+  questions.forEach((q,i)=>{
+    document.querySelectorAll(`input[name="question-${i}"]`).forEach(input=>{
+      input.closest(".option").classList.remove("answer-correct","answer-wrong");
+    });
+    const feedback=document.getElementById(`feedback-${i}`);feedback.className="feedback";feedback.textContent="";
+  });
+  document.getElementById("score").textContent="객관식은 90점 만점으로 자동 채점됩니다.";
+}
+document.getElementById("mcq-list").addEventListener("change",event=>{
+  const input=event.target;
+  if(!input.matches('input[type="radio"]'))return;
+  const index=Number(input.name.split("-")[1]);
+  document.querySelectorAll(`input[name="question-${index}"]`).forEach(el=>el.closest(".option").classList.remove("selected"));
+  input.closest(".option").classList.add("selected");
+  clearMarking();
+  document.querySelectorAll(`input[name="question-${index}"]`).forEach(el=>{if(el.checked)el.closest(".option").classList.add("selected")});
+});
+document.getElementById("grade").addEventListener("click",()=>{
+  clearMarking();
+  document.body.classList.add("graded");
+  let correct=0,answered=0;
+  questions.forEach((q,i)=>{
+    const selected=document.querySelector(`input[name="question-${i}"]:checked`);
+    const feedback=document.getElementById(`feedback-${i}`);
+    if(!selected){feedback.className="feedback wait";feedback.textContent="미응답 · 정답과 해설을 확인하세요.";return}
+    answered++;
+    const value=Number(selected.value);
+    if(value===q.answer){correct++;selected.closest(".option").classList.add("answer-correct");feedback.className="feedback ok";feedback.textContent=`정답입니다. +5점`;}
+    else{selected.closest(".option").classList.add("answer-wrong");feedback.className="feedback no";feedback.textContent=`오답입니다. 정답은 ${circled[q.answer]}입니다.`;}
+  });
+  const unanswered=questions.length-answered;
+  document.getElementById("score").textContent=`객관식 ${correct} / 18 · ${correct*5} / 90점${unanswered?` · 미응답 ${unanswered}문항`:""}`;
+  document.getElementById("score").scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("toggle-answers").addEventListener("click",event=>{
+  const show=document.body.classList.toggle("show-answers");
+  event.currentTarget.setAttribute("aria-pressed",String(show));
+  event.currentTarget.textContent=show?"전체 정답 숨기기":"전체 정답 보기";
+  questions.forEach((q,i)=>document.querySelectorAll(`input[name="question-${i}"]`).forEach(input=>input.closest(".option").classList.toggle("answer-reveal",show&&Number(input.value)===q.answer)));
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  const hasAnswers=document.querySelectorAll('input[type="radio"]:checked').length||[...document.querySelectorAll("textarea")].some(t=>t.value.trim());
+  if(hasAnswers&&!window.confirm("작성한 답안을 모두 지우고 다시 푸시겠습니까?"))return;
+  document.querySelectorAll('input[type="radio"]').forEach(input=>{input.checked=false;input.closest(".option").classList.remove("selected","answer-correct","answer-wrong","answer-reveal")});
+  document.querySelectorAll("textarea").forEach(t=>t.value="");
+  document.body.classList.remove("show-answers","graded");
+  const toggle=document.getElementById("toggle-answers");toggle.textContent="전체 정답 보기";toggle.setAttribute("aria-pressed","false");
+  clearMarking();window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("print-questions").addEventListener("click",()=>{document.body.classList.remove("print-answers");window.print()});
+document.getElementById("print-solutions").addEventListener("click",()=>{document.body.classList.add("print-answers");window.print()});
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-answers"));
+</script>
+</body>
+</html>

@@ -1,0 +1,1995 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melting Glaciers — 독해 · 어휘</title>
+<style>
+:root{--navy:#1F3A68;--teal:#2E7D7A;--light:#EEF3F8;--line:#B7C3D0;--ink:#1a1a1a;--bg:#ffffff;--muted:#555}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#9DB8E3;--teal:#3A9C98;--light:#1E2A38;--line:#3B4B5E;--ink:#E8EAED;--bg:#14181D;--muted:#A9B0B8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+.bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;margin:0 -16px 16px;background:var(--bg);border-bottom:1px solid var(--line);font-size:14px}
+.bar button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--light);color:var(--ink);border-radius:16px;padding:4px 12px}
+.bar .pdf{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.bar .sw{width:26px;height:26px;padding:0;border-radius:50%}.bar .sw.sel{outline:3px solid var(--navy);outline-offset:1px}
+.bar .mode.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.bar .tools{display:none!important;gap:6px;align-items:center}.bar.m-hl .hlc,.bar.m-pen .penc{display:inline-flex!important}
+.bar .wd{width:34px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}.bar .wd i{display:block;width:18px;background:var(--ink);border-radius:4px}.bar .wd.sel{outline:3px solid var(--navy);outline-offset:1px}
+.bar .sep{width:1px;height:22px;background:var(--line);margin:0 2px}
+.bar .hint{margin:0 0 0 auto;font-size:13px}
+body{position:relative}#ink{position:absolute;left:0;top:0;z-index:5;pointer-events:none;touch-action:none}body.drawing #ink{pointer-events:auto;cursor:crosshair}
+mark.hl{color:inherit;border-radius:2px;padding:0 1px}mark.hl.y{background:#FFE866}mark.hl.g{background:#A8F0A0}mark.hl.p{background:#FFB3D1}
+body.erase mark.hl{cursor:pointer;outline:1px dashed #C62828}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) mark.hl{color:#111}}
+.unit{margin:0 0 14px;border-bottom:3px solid var(--navy);padding-bottom:4px}
+.ul{color:var(--teal);font-weight:700;font-size:14px}h1{margin:0;color:var(--navy);font-size:30px}
+h2{background:var(--teal);color:#fff;font-size:17px;padding:5px 12px;margin:30px 0 12px;border-radius:3px}
+h3{color:var(--navy);font-size:16px;margin:20px 0 8px}
+p{margin:0 0 10px}
+p.q{margin:14px 0 4px;font-weight:600}
+.n{display:inline-block;min-width:24px;color:var(--navy);font-weight:700}
+.cat{color:var(--teal);font-weight:700;font-size:13px;margin-right:6px}
+b.kw{color:#C62828}
+.tw{overflow-x:auto;margin:6px 0 14px}table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top;text-align:left}th{background:var(--light);color:var(--navy)}
+/* passage */
+
+/* PDF에 표시된 빨간 밑줄은 영어 본문만 적용 */
+.passage .pdf-red-underline{text-decoration-line:underline;text-decoration-color:#c62828;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-skip-ink:none}
+.passage p{margin:0 0 12px;font-size:19px;line-height:1.85}
+.orgbtn{font:inherit;cursor:pointer;border:0;background:none;color:var(--teal);font-weight:700;padding:4px 0;font-size:15px;margin:0 0 14px}
+.orgbtn:hover{text-decoration:underline}
+.orgbtn.on{text-decoration:underline;color:var(--navy)}
+.orgbox{border:1px solid var(--line);border-left:4px solid var(--teal);background:var(--light);border-radius:4px;padding:10px 14px;margin:0 0 16px}
+.orgbox p{margin:0 0 6px}.orgbox p:last-child{margin-bottom:0}
+.ol{display:inline-block;min-width:88px;font-weight:700;color:var(--teal);font-size:13px}
+/* mc */
+.tg{cursor:pointer;border-bottom:2px dotted var(--teal);user-select:none}.tg:hover,.tg:focus{background:var(--light);outline:none}.tg.on{background:var(--teal);color:#fff;border-radius:3px;padding:0 4px}
+.n.tg{display:inline-block;min-width:auto;margin-right:10px;padding:0 4px}
+.mc ol{list-style:lower-alpha;margin:0 0 4px 26px;padding-left:20px}
+.mc li{margin:2px 0;padding:1px 6px;border-radius:4px}
+.mc li.ok{background:#E2F2EA;color:#1B7A3D;font-weight:700}
+.expbox{margin:8px 0 16px}
+.expbox .ans{padding:7px 12px;border-left:4px solid #C62828;background:var(--light);border-radius:3px;margin:0 0 6px}.expbox .ans b{color:#C62828;margin-right:6px}
+.expbox .expl{padding:7px 12px;border-left:4px solid var(--navy);background:var(--light);border-radius:3px;font-size:14.5px}.expbox .expl b{color:var(--navy);margin-right:6px}
+/* 영영 단어 테스트 */
+details.vq{margin:4px 0 22px;border:2px solid var(--teal);border-radius:6px;overflow:hidden}
+details.vq summary{cursor:pointer;padding:9px 14px;background:var(--teal);color:#fff;font-weight:700;list-style-position:inside}
+details.vq summary span{font-weight:400;font-size:13px;opacity:.9;margin-left:6px}
+.vqb{padding:10px 16px 6px}
+.vi{color:var(--muted);font-size:14px}
+.vqi p.q{font-weight:400}
+.bank{display:flex;flex-wrap:wrap;gap:6px 8px;margin:4px 0 10px;padding:8px 10px;border:1px dashed var(--line);border-radius:4px}
+.bank span{background:var(--light);color:var(--navy);font-weight:700;padding:2px 9px;border-radius:12px;font-size:14px;cursor:grab;user-select:none;-webkit-user-select:none;transition:opacity .15s}
+.bank span:active{cursor:grabbing}
+.bank span.dragging{opacity:.4}
+.bank span.sel{outline:3px solid var(--navy);outline-offset:1px}
+.bank span.used{opacity:.35;pointer-events:none;text-decoration:line-through}
+.blank{color:var(--muted);white-space:nowrap;cursor:pointer}
+.blank.drop-hover{background:var(--teal);color:#fff;border-radius:3px}
+.blank.ok{color:#1B7A3D;font-weight:700;border-bottom:2px solid #1B7A3D;cursor:default}
+.blank.bad{color:#C62828;font-weight:700;border-bottom:2px solid #C62828}
+.vqi .ans{margin:6px 0 10px 28px;padding:7px 12px;border-left:4px solid #C62828;background:var(--light);border-radius:3px}.vqi .ans b{color:#C62828;margin-right:6px}
+@media print{
+  .bar,.orgbtn,.orgbox,.expbox,details.vq,#ink{display:none!important}
+  .tg{border:0}body{font-size:12pt}main{max-width:none;padding:0}h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* pen canvas + fab */
+#ink{position:fixed;left:0;top:0;z-index:5;pointer-events:none;touch-action:none}
+body.pendraw #ink{pointer-events:auto;cursor:crosshair}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:grid;gap:8px;transform-origin:100% 100%}
+.tab{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;align-content:center;gap:0;border-radius:12px;font-size:11px;font-weight:700;line-height:1.2;color:#1c2233;
+  background:rgb(255 255 255 / .55);border:1px solid rgb(0 0 0 / .08);box-shadow:0 2px 8px rgb(0 0 0 / .10);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:.75;transition:opacity .15s,background-color .15s}
+.tab .ic{font-size:17px;line-height:1.1}
+.tab:hover,.tab:focus-visible{opacity:1;background:rgb(255 255 255 / .9)}
+.tab[aria-pressed="true"]{opacity:1;background:rgb(31 58 104 / .88);color:#fff}
+.tab.live{opacity:1;box-shadow:inset 0 0 0 2px #D32F2F;color:#D32F2F}
+@media (prefers-color-scheme:dark){.tab{color:#e6e8ef;background:rgb(26 30 41 / .55);border-color:rgb(255 255 255 / .1)}.tab:hover{background:rgb(26 30 41 / .9)}}
+/* 내신 변형문제 (페이지에서 풀기) */
+#wsapp{margin-top:36px}
+.wsopen{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;font-weight:700;font-size:1.05rem;padding:13px 16px;border:2px solid var(--teal);border-radius:10px;color:var(--teal);background:var(--surface)}
+.wsopen:hover,.wsopen[aria-expanded="true"]{background:var(--teal);color:#fff}
+.wsopen:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wstabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;padding:8px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.wstabs button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:6px 14px;font-weight:700;font-size:.92rem;color:var(--ink);background:var(--surface);text-align:center}
+.wstabs button small{display:block;font-weight:400;font-size:.74rem;color:var(--muted)}
+.wstabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.wstabs button[aria-pressed="true"] small{color:var(--surface);opacity:.85}
+.wsp .wh2{font-size:1.08rem;font-weight:700;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:4px;margin:12px 0 8px}
+.wsp .wh2 span{font-weight:400;font-size:.88rem;color:var(--muted)}
+.wsp .part{margin:18px 0 6px;font-weight:700;color:var(--teal)}
+.wsbank{display:flex;flex-wrap:wrap;gap:6px;border:1px dashed var(--line);border-radius:6px;padding:7px 10px;margin:0 0 8px;font-size:.9rem;align-items:center}
+.wsbank span{background:var(--light);color:var(--navy);font-weight:700;border-radius:12px;padding:1px 9px}
+.wsbox{border:1px solid var(--line);border-radius:6px;padding:10px 14px;line-height:2.3;font-size:1.02rem;background:var(--surface)}
+.wsp .ch{font-weight:700;color:var(--navy);margin-right:3px}
+.wsin{font:inherit;width:9.5em;max-width:60vw;border:0;border-bottom:2px solid var(--teal);background:transparent;color:var(--ink);padding:0 4px;margin:0 3px}
+.wsin:focus{outline:none;background:var(--light)}
+.wsin.ok,.wsline.ok{border-color:var(--ok)}.wsin.ok{color:var(--ok);font-weight:700}
+.wsin.bad,.wsline.bad{border-color:var(--bad)}.wsin.bad{color:var(--bad);font-weight:700;text-decoration:line-through}
+.wso{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 7px;line-height:1.7;background:var(--bg)}
+.wso:hover{border-color:var(--accent)}
+.wso:focus-visible,.chunkb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.wso.sel{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.wso.ans{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.wso.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.wsol{margin:0;padding-left:24px}.wsol li{margin:8px 0}
+.tfb{display:inline-flex;gap:4px;margin-right:6px}.tfb .wso{min-width:1.6em;text-align:center;font-weight:700}
+.wsg{display:grid;gap:5px;margin:5px 0 0}.wsgo{display:block;padding:5px 10px}
+.tft2{font-family:var(--mono);font-size:.78rem;color:var(--accent);font-weight:700}
+.wsko{margin:0 0 6px}
+.wspool,.wsline{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;align-items:center;border-radius:6px;padding:6px 8px}
+.wspool{border:1px dashed var(--line)}
+.wsline{border:2px solid var(--line);margin-top:6px;background:var(--surface)}
+.wsline .ph{color:var(--muted);font-size:.86rem}
+.chunkb{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:4px;padding:2px 9px;background:var(--light);color:var(--ink)}
+.wsline .chunkb{background:var(--accent-soft);border-color:var(--accent)}
+.wsta{display:block;width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);resize:vertical}
+.wsvg{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.wsvg label{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
+.wsvg .wsin{flex:1;min-width:7em}
+.wsk,.wsk1{margin:8px 0 0;padding:7px 12px;border-left:4px solid #C62828;background:var(--light);border-radius:3px;font-size:.93rem}
+.wsk b,.wsk1 b{color:#C62828;margin-right:6px}
+.wsnote{color:var(--muted);font-size:.82rem}
+.wsact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 4px;padding-top:14px;border-top:2px solid var(--line)}
+.wsscore{font-size:1rem}.wsscore b{font-size:1.25rem;color:var(--accent)}
+.navbtn:disabled{opacity:.45;cursor:default}
+@media (max-width:700px){.wsvg{grid-template-columns:1fr}}
+.ws .pl,.wsbox .pl{display:inline-block;min-width:1.4em;color:#C62828;font-weight:700}
+/* 펜 툴바 (위젯 옆) */
+.pbar2{position:absolute;right:calc(100% + 8px);bottom:0;display:grid;gap:2px;padding:5px;background:#25272c;border-radius:13px;box-shadow:0 8px 24px rgb(0 0 0 / .28);color:#e9ebef}
+.pbar2 .pt{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:9px;color:#e9ebef;position:relative}
+.pbar2 .pt:hover{background:rgb(255 255 255 / .08)}
+.pbar2 .pt.on{background:#1a73e8;color:#fff}
+.pbar2 .pt.opt::after{content:"";position:absolute;right:3px;bottom:3px;border:2.5px solid transparent;border-right-color:currentColor;border-bottom-color:currentColor;opacity:.7}
+.pbar2 .pt[disabled]{opacity:.35;cursor:default}
+.pbar2 .pt:focus-visible{outline:2px solid #8ab4f8;outline-offset:1px}
+.pbar2 .pt svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.psep{height:1px;background:rgb(255 255 255 / .14);margin:2px 5px}
+.pdot{display:block;width:17px;height:17px;border-radius:50%;border:2px solid rgb(255 255 255 / .85)}
+.ppop{position:absolute;right:calc(100% + 8px);bottom:0;width:272px;background:#25272c;color:#e9ebef;border-radius:16px;padding:14px;box-shadow:0 8px 24px rgb(0 0 0 / .28);display:grid;gap:8px;font-size:.82rem}
+.pph{font-weight:700;font-size:.85rem}
+.ppr{display:flex;gap:6px;flex-wrap:wrap}
+.ppb{all:unset;cursor:pointer;width:44px;height:40px;display:grid;place-items:center;border-radius:10px}
+.ppb:hover{background:rgb(255 255 255 / .08)}
+.ppb.on{background:#1a73e8}
+.ppb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ppb i{display:block;width:24px;border-radius:3px;background:#e9ebef}
+.ppb .sw{display:block;width:24px;height:24px;border-radius:50%}
+.ppb.on .sw{outline:2px solid #fff;outline-offset:2px}
+.pphint{margin:0;color:#aeb3bd;font-size:.76rem;line-height:1.45}
+.ppbtn{all:unset;cursor:pointer;text-align:center;padding:8px 10px;border-radius:9px;background:rgb(255 255 255 / .1);font-weight:600}
+.ppbtn:hover{background:rgb(255 255 255 / .18)}
+.kopt{font-weight:700;color:#C62828;white-space:nowrap}
+.fn .capn{font-size:13px;color:var(--muted)}
+.wsAsec{position:relative}
+.wsAsec .wsbank{position:sticky;top:var(--barh,52px);z-index:6;background:var(--bg);border-style:solid;box-shadow:0 4px 10px -6px rgb(0 0 0 / .25)}
+.wsbank b{color:var(--muted);font-size:.85rem;margin-right:2px}
+.wsw{cursor:grab;-webkit-user-drag:element;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.wsw:hover{outline:1px solid var(--accent)}.wsw.sel{outline:3px solid var(--navy);outline-offset:1px}
+.wsw.used{opacity:.35;text-decoration:line-through;cursor:default}
+.wsw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wsin.dhover{background:var(--teal);color:#fff}.wsin.placed{font-weight:700}
+/* ===== 마무리 ===== */
+.tab.mm-tab{background:rgb(255 244 214 / .7)}
+.mm-ov{position:fixed;inset:0;z-index:1000;background:rgb(10 14 24 / .45);display:grid;place-items:center;padding:2vh 2vw}
+.mm-ov[hidden]{display:none}
+.mm-box{background:var(--surface);color:var(--ink);width:min(1180px,96vw);height:94vh;height:94dvh;border-radius:16px;box-shadow:0 20px 60px rgb(0 0 0 / .35);display:flex;flex-direction:column;overflow:hidden}
+.mm-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
+.mm-hd h2{margin:0;font-size:1.05rem;font-weight:800;white-space:nowrap}
+.mm-units{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.mm-u{all:unset;cursor:pointer;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-family:var(--mono);font-size:.72rem;white-space:nowrap}
+.mm-u[aria-current="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mm-btn{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:.78rem;font-weight:700;white-space:nowrap}
+.mm-btn:hover,.mm-u:hover{border-color:var(--accent)}
+.mm-btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mm-body{flex:1;overflow:auto;padding:20px 26px 40px}
+.mm-unit{max-width:1040px;margin:0 auto;font-size:.92rem;line-height:1.75}
+.mm-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.mm-top .no{font-family:var(--mono);font-weight:800;font-size:1.25rem}
+.mm-top .lb{font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:99px}
+.mm-one{border-left:5px solid #e0a400;background:rgb(255 214 102 / .16);padding:10px 14px;border-radius:8px;font-weight:700;margin:6px 0 18px}
+.mm-one b.k{color:#9a6b00;margin-right:6px}
+.mm-part{border:1px solid var(--line);border-radius:14px;margin:0 0 18px;overflow:hidden}
+.mm-part>h3{margin:0;padding:10px 16px;font-size:1rem;font-weight:800;color:#fff}
+.mm-part.ko>h3{background:#2f6b4f}
+.mm-part.en>h3{background:#2f4a8a}
+.mm-part.ex>h3{background:#a3392f}
+.mm-sec{padding:12px 18px;border-top:1px solid var(--line)}
+.mm-part>h3+.mm-sec{border-top:0}
+.mm-sec h4{margin:0 0 6px;font-size:.88rem;font-weight:800;color:var(--accent)}
+.mm-part.ko .mm-sec h4{color:#2f6b4f}
+.mm-part.ex .mm-sec h4{color:#a3392f}
+.mm-tr{font-size:.9rem;line-height:1.85}
+.mm-kw{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px;margin:0;padding:0;list-style:none}
+.mm-kw li{display:flex;gap:8px;border-bottom:1px dashed var(--line);padding:2px 0;font-size:.86rem}
+.mm-kw li b{font-family:var(--serif);white-space:nowrap}
+.mm-kw.en{grid-template-columns:1fr}
+.mm-kw.en li span{color:var(--muted)}
+.mm-meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 8px}
+.mm-meta dt{font-weight:800;white-space:nowrap}
+.mm-meta dd{margin:0}
+.mm-flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.mm-flow li{counter-increment:f;position:relative;padding:5px 10px 5px 40px;margin:0 0 4px;background:var(--bg);border-radius:8px}
+.mm-flow li::before{content:counter(f);position:absolute;left:9px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;font-family:var(--mono)}
+.mm-part.ko .mm-flow li::before{background:#2f6b4f}
+.mm-facts{margin:0;padding-left:20px}
+.mm-facts li{margin:2px 0}
+.mm-sum{font-family:var(--serif);font-size:.98rem;line-height:1.8}
+.mm-pts{list-style:none;margin:0;padding:0}
+.mm-pts li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.mm-pts li:last-child{border-bottom:0}
+.mm-pts .q{font-weight:700}
+.mm-pts .a{display:inline-block;margin:3px 0;padding:1px 8px;border-radius:6px;background:var(--ok-soft);color:var(--ok);font-weight:800}
+.mm-pts .w{display:block;color:var(--muted);font-size:.84rem}
+.mm-part.bz>h3{background:#5b4a9e}.mm-part.bz .mm-sec h4{color:#5b4a9e}.mm-ops{display:flex;flex-wrap:wrap;gap:2px 12px;margin:3px 0 0;font-size:.86rem;color:var(--muted)}.mm-ops .ok{color:var(--ok);font-weight:800;text-decoration:underline}.mm-bzp{margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;line-height:1.7}.mm-bzp table{width:100%}.mm-bzp td{background:none!important}.mm-bzp .mm-fill,.mm-pts .mm-fill{background:rgb(255 214 102 / .45);font-weight:700;padding:0 3px;border-radius:3px}.mm-tip{font-size:.86rem;color:var(--muted);margin:0 0 6px}.mm-tip p{margin:0 0 4px}
+.mm-ans{display:none}.mm-it.on .mm-ans,.mm-bzp.on .mm-ans{display:block}.mm-it,.mm-part.bz .mm-bzp{cursor:pointer}.mm-it:hover{background:rgb(0 0 0 / .02)}.mm-gap{cursor:pointer;font-weight:700;white-space:nowrap}.mm-gap .mm-gw{display:none;background:rgb(255 214 102 / .45);padding:0 3px;border-radius:3px}.mm-gap.on .mm-gw,.mm-it.on .mm-gap .mm-gw,.mm-bzp.on .mm-gap .mm-gw{display:inline}.mm-gap.on .mm-gu,.mm-it.on .mm-gap .mm-gu,.mm-bzp.on .mm-gap .mm-gu{display:none}.mm-ops .ok{color:inherit;font-weight:inherit;text-decoration:none}.mm-it.on .mm-ops .ok{color:var(--ok);font-weight:800;text-decoration:underline}.mm-wbox{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 0 8px}.mm-wbox span{border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-weight:700}.mm-dir{margin:0 0 6px;font-size:.9rem}.mm-hint{margin:0 0 10px;font-size:.84rem;color:var(--muted)}.mm-more{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.mm-more summary{cursor:pointer;font-weight:800;color:var(--accent)}.mm-more[open] summary{margin-bottom:8px}
+@media print{.mm-ans,.mm-hint,.mm-more{display:none!important}.mm-gap .mm-gw{display:none!important}.mm-gap .mm-gu{display:inline!important}}
+.mm-src{font-family:var(--serif);font-size:.9rem;line-height:1.8}
+.mm-src .mm-fill{background:rgb(255 214 102 / .45);font-weight:700;padding:0 3px;border-radius:3px}
+.mm-src details summary{cursor:pointer;font-weight:700;color:var(--accent);font-family:inherit}
+.mm-src img{max-width:100%}
+.mm-tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.mm-tbl th,.mm-tbl td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+.mm-tbl th{background:var(--bg);white-space:nowrap}
+.mm-tbl td.n{font-family:var(--mono);font-weight:800;white-space:nowrap}
+.mm-tbl td.ans{font-weight:800;color:var(--ok);white-space:nowrap}
+.mm-sl{margin:0;padding:0;list-style:none}
+.mm-sl li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.mm-sl li .n{font-family:var(--mono);font-weight:800;margin-right:6px}
+.mm-sl.en li{font-family:var(--serif)}
+.mm-sl b.mm-fill{background:rgb(255 214 102 / .45);padding:0 3px;border-radius:3px}
+.mm-grp{display:flex;flex-wrap:wrap;gap:6px}
+.mm-grp span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:.84rem}
+.mm-grp span b{margin-right:6px}
+@media (max-width:700px){.mm-hd{gap:6px;padding:10px}.mm-units{order:9;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto}.mm-btn{padding:5px 9px;font-size:.72rem}.mm-body{padding:14px}.mm-hd h2{font-size:.95rem}.mm-meta{grid-template-columns:1fr}}
+@media print{
+  .mm-ov{display:none!important}
+  #printall .mm-unit{max-width:none;font-size:11.5px;line-height:1.6;break-after:page}
+  #printall .mm-unit:last-child{break-after:auto}
+  #printall .mm-part{break-inside:auto;border-color:#bbb;overflow:visible}
+  #printall .mm-part>h3{border-radius:13px 13px 0 0}
+  #printall .mm-part>h3{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printall .mm-flow li::before,#printall .mm-one,#printall .mm-pts .a,#printall .mm-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printall .mm-part>h3,#printall .mm-sec h4{break-after:avoid}
+  #printall .mm-kw li,#printall .mm-tbl tr,#printall .mm-pts li,#printall .mm-flow li{break-inside:avoid}
+  #printall .mm-kw{grid-template-columns:repeat(3,1fr)}
+  #printall .mm-kw.en{grid-template-columns:1fr}
+  #printall h1.mm-cover{font-size:20px;margin:0 0 6px}
+}
+/* ===== 학습 현황 ===== */
+#progbtn{display:inline-flex;align-items:center;gap:7px;border-color:#2E7D7A;color:var(--ink);font-weight:700;padding-left:8px}
+#progbtn b{color:#2E7D7A}
+.pring{width:22px;height:22px;transform:rotate(-90deg)}
+.pring circle{fill:none;stroke-width:4.5}.pring .rb{stroke:var(--line)}.pring .rf{stroke:#2E7D7A;stroke-linecap:round;transition:stroke-dasharray .4s}
+.pbadge{float:right;display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:700;background:rgb(255 255 255 / .2);border-radius:12px;padding:1px 10px;margin-left:8px}
+.pbadge:empty{display:none}.pbadge.full{background:#fff;color:var(--teal)}
+.pbadge svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#wstabs button.didit{position:relative}
+#wstabs button.didit::after{content:"";position:absolute;top:-5px;right:-5px;width:16px;height:16px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.6L12 5.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:0 0 0 2px var(--bg)}
+#progapp{margin-top:30px}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0}
+#pname{font:inherit;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:160px}
+.ptime{font-size:13px;color:var(--muted)}
+.pbar{position:relative;height:26px;border-radius:13px;background:var(--light);border:1px solid var(--line);overflow:hidden;margin:6px 0 12px}
+.pbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#2E7D7A,#3A9C98)}
+.pbar span{position:relative;display:block;text-align:center;line-height:24px;font-weight:700;font-size:14px}
+.ptab{width:100%;border-collapse:collapse;font-size:14px}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:middle}
+.ptab th{background:var(--light);color:var(--navy);white-space:nowrap}.ptab th:nth-child(n+2){width:1%}
+.ptab td:nth-child(n+2):nth-child(-n+6){text-align:center;white-space:nowrap}
+.pst{display:inline-flex;align-items:center;gap:4px;font-weight:700;white-space:nowrap;font-size:12.5px;padding:2px 9px 2px 6px;border-radius:999px}
+.pst svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pst.ok{color:#1B7A3D;background:#E2F2EA}.pst.mid{color:#8A5300;background:#FFF1D6}.pst.no{color:var(--muted);background:var(--light)}
+.rk{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:5px;vertical-align:-3px;margin-left:2px}
+.rk svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rk.o{background:#1B7A3D}.rk.x{background:#C62828}.rk.p{background:#5B6B8C}.rk.f{background:#8A5300}.rk.n{background:#C9CFD8}
+.plist .pi{display:inline-flex;align-items:center;gap:1px;margin:0 8px 3px 0;font-family:var(--mono);font-size:.85em}
+.prepp .pname{display:inline-block;min-width:140px;border-bottom:1px solid #000}
+.prepp .pst,.prepp .rk,.prepp .pbar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media (max-width:700px){.ptab{font-size:12.5px}.ptab th,.ptab td{padding:4px 5px}.pbadge{float:none}#progbtn span{font-size:.85rem}}
+@media print{#progapp{display:none!important}}
+.pbar2{position:absolute;right:calc(100% + 8px);bottom:0;display:grid;gap:2px;padding:5px;background:#25272c;border-radius:13px;box-shadow:0 8px 24px rgb(0 0 0 / .28);color:#e9ebef}
+.pbar2 .pt{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:9px;color:#e9ebef;position:relative}
+.pbar2 .pt:hover{background:rgb(255 255 255 / .08)}
+.pbar2 .pt.on{background:#1a73e8;color:#fff}
+.pbar2 .pt.opt::after{content:"";position:absolute;right:3px;bottom:3px;border:2.5px solid transparent;border-right-color:currentColor;border-bottom-color:currentColor;opacity:.7}
+.pbar2 .pt[disabled]{opacity:.35;cursor:default}
+.pbar2 .pt:focus-visible{outline:2px solid #8ab4f8;outline-offset:1px}
+.pbar2 .pt svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.psep{height:1px;background:rgb(255 255 255 / .14);margin:2px 5px}
+.pdot{display:block;width:17px;height:17px;border-radius:50%;border:2px solid rgb(255 255 255 / .85)}
+.ppop{position:absolute;right:calc(100% + 8px);bottom:0;width:272px;background:#25272c;color:#e9ebef;border-radius:16px;padding:14px;box-shadow:0 8px 24px rgb(0 0 0 / .28);display:grid;gap:8px;font-size:.82rem}
+.pph{font-weight:700;font-size:.85rem}
+.ppr{display:flex;gap:6px;flex-wrap:wrap}
+.ppb{all:unset;cursor:pointer;width:44px;height:40px;display:grid;place-items:center;border-radius:10px}
+.ppb:hover{background:rgb(255 255 255 / .08)}
+.ppb.on{background:#1a73e8}
+.ppb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ppb i{display:block;width:24px;border-radius:3px;background:#e9ebef}
+.ppb .sw{display:block;width:24px;height:24px;border-radius:50%}
+.ppb.on .sw{outline:2px solid #fff;outline-offset:2px}
+.pphint{margin:0;color:#aeb3bd;font-size:.76rem;line-height:1.45}
+.ppbtn{all:unset;cursor:pointer;text-align:center;padding:8px 10px;border-radius:9px;background:rgb(255 255 255 / .1);font-weight:600}
+.ppbtn:hover{background:rgb(255 255 255 / .18)}
+/* highlight */
+mark.hl{color:inherit;border-radius:2px;padding:0 1px;background:var(--hl-y)}mark.hl.b{background:var(--hl-b)}mark.hl.r{background:var(--hl-r)}
+body.hlon mark.hl{cursor:pointer}
+.hlpop{all:unset;position:fixed;z-index:20;cursor:pointer;background:var(--ink);color:var(--bg);font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px;box-shadow:0 4px 14px rgb(0 0 0 / .2)}
+.hlpop .sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--hl-y);margin-right:6px;vertical-align:-1px}
+
+:root{--surface:var(--bg);--accent:var(--navy);--accent-soft:var(--light);--ok:#1B7A3D;--ok-soft:#E2F2EA;--bad:#C62828;--bad-soft:#FBE6E5;--hl-y:#FFE866;--hl-b:#A9D4FF;--hl-r:#FFB3C1;--mono:Consolas,monospace}
+[hidden]{display:none!important} .bar{z-index:12}.bar .navbtn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--light);color:var(--ink);border-radius:16px;padding:4px 12px}.bar #wsibtn{background:var(--teal);color:white}.bar #progbtn{background:var(--bg)}.navbtn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--light);color:var(--ink);border-radius:9px;padding:6px 14px}.navbtn.primary{background:var(--navy);color:#fff}.wsopen{background:var(--bg)}.wsp{padding-bottom:20px}.wsbox{line-height:2.5}.wsact button{font-size:14px}.fab .tab{font-family:Arial,sans-serif}main{scroll-margin-top:80px}#wsapp,#progapp{scroll-margin-top:80px}#ink{position:fixed!important;left:0;top:0;width:100vw;height:100vh} .ppop{max-width:calc(100vw - 80px)}
+@media print{.fab,.hlpop,#wsapp,#progapp{display:none!important} body.reportprint main{display:none!important}body.reportprint #reportprint{display:block!important;padding:18px} #reportprint{color:#000}}
+/* ===== 마무리 ===== */
+.tab.mm-tab{background:rgb(255 244 214 / .7)}
+.mm-ov{position:fixed;inset:0;z-index:1000;background:rgb(10 14 24 / .45);display:grid;place-items:center;padding:2vh 2vw}
+.mm-ov[hidden]{display:none}
+.mm-box{background:var(--surface);color:var(--ink);width:min(1180px,96vw);height:94vh;height:94dvh;border-radius:16px;box-shadow:0 20px 60px rgb(0 0 0 / .35);display:flex;flex-direction:column;overflow:hidden}
+.mm-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
+.mm-hd h2{margin:0;font-size:1.05rem;font-weight:800;white-space:nowrap}
+.mm-units{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.mm-u{all:unset;cursor:pointer;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-family:var(--mono);font-size:.72rem;white-space:nowrap}
+.mm-u[aria-current="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mm-btn{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:.78rem;font-weight:700;white-space:nowrap}
+.mm-btn:hover,.mm-u:hover{border-color:var(--accent)}
+.mm-btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mm-body{flex:1;overflow:auto;padding:20px 26px 40px}
+.mm-unit{max-width:1040px;margin:0 auto;font-size:.92rem;line-height:1.75}
+.mm-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.mm-top .no{font-family:var(--mono);font-weight:800;font-size:1.25rem}
+.mm-top .lb{font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:99px}
+.mm-one{border-left:5px solid #e0a400;background:rgb(255 214 102 / .16);padding:10px 14px;border-radius:8px;font-weight:700;margin:6px 0 18px}
+.mm-one b.k{color:#9a6b00;margin-right:6px}
+.mm-part{border:1px solid var(--line);border-radius:14px;margin:0 0 18px;overflow:hidden}
+.mm-part>h3{margin:0;padding:10px 16px;font-size:1rem;font-weight:800;color:#fff}
+.mm-part.ko>h3{background:#2f6b4f}
+.mm-part.en>h3{background:#2f4a8a}
+.mm-part.ex>h3{background:#a3392f}
+.mm-sec{padding:12px 18px;border-top:1px solid var(--line)}
+.mm-part>h3+.mm-sec{border-top:0}
+.mm-sec h4{margin:0 0 6px;font-size:.88rem;font-weight:800;color:var(--accent)}
+.mm-part.ko .mm-sec h4{color:#2f6b4f}
+.mm-part.ex .mm-sec h4{color:#a3392f}
+.mm-tr{font-size:.9rem;line-height:1.85}
+.mm-kw{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px;margin:0;padding:0;list-style:none}
+.mm-kw li{display:flex;gap:8px;border-bottom:1px dashed var(--line);padding:2px 0;font-size:.86rem}
+.mm-kw li b{font-family:var(--serif);white-space:nowrap}
+.mm-kw.en{grid-template-columns:1fr}
+.mm-kw.en li span{color:var(--muted)}
+.mm-meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 8px}
+.mm-meta dt{font-weight:800;white-space:nowrap}
+.mm-meta dd{margin:0}
+.mm-flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.mm-flow li{counter-increment:f;position:relative;padding:5px 10px 5px 40px;margin:0 0 4px;background:var(--bg);border-radius:8px}
+.mm-flow li::before{content:counter(f);position:absolute;left:9px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;font-family:var(--mono)}
+.mm-part.ko .mm-flow li::before{background:#2f6b4f}
+.mm-facts{margin:0;padding-left:20px}
+.mm-facts li{margin:2px 0}
+.mm-sum{font-family:var(--serif);font-size:.98rem;line-height:1.8}
+.mm-pts{list-style:none;margin:0;padding:0}
+.mm-pts li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.mm-pts li:last-child{border-bottom:0}
+.mm-pts .q{font-weight:700}
+.mm-pts .a{display:inline-block;margin:3px 0;padding:1px 8px;border-radius:6px;background:var(--ok-soft);color:var(--ok);font-weight:800}
+.mm-pts .w{display:block;color:var(--muted);font-size:.84rem}
+.mm-src{font-family:var(--serif);font-size:.9rem;line-height:1.8}
+.mm-src .mm-fill{background:rgb(255 214 102 / .45);font-weight:700;padding:0 3px;border-radius:3px}
+.mm-src details summary{cursor:pointer;font-weight:700;color:var(--accent);font-family:var(--sans)}
+.mm-src img{max-width:100%}
+.mm-tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.mm-tbl th,.mm-tbl td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+.mm-tbl th{background:var(--bg);white-space:nowrap}
+.mm-tbl td.n{font-family:var(--mono);font-weight:800;white-space:nowrap}
+.mm-tbl td.ans{font-weight:800;color:var(--ok);white-space:nowrap}
+.mm-sl{margin:0;padding:0;list-style:none}
+.mm-sl li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.mm-sl li .n{font-family:var(--mono);font-weight:800;margin-right:6px}
+.mm-sl.en li{font-family:var(--serif)}
+.mm-sl b.mm-fill{background:rgb(255 214 102 / .45);padding:0 3px;border-radius:3px}
+.mm-grp{display:flex;flex-wrap:wrap;gap:6px}
+.mm-grp span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:.84rem}
+.mm-grp span b{margin-right:6px}
+@media (max-width:700px){.mm-hd{gap:6px;padding:10px}.mm-units{order:9;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto}.mm-btn{padding:5px 9px;font-size:.72rem}.mm-body{padding:14px}.mm-hd h2{font-size:.95rem}.mm-meta{grid-template-columns:1fr}}
+@media print{
+  .mm-ov{display:none!important}
+  #printall .mm-unit{max-width:none;font-size:11.5px;line-height:1.6;break-after:page}
+  #printall .mm-unit:last-child{break-after:auto}
+  #printall .mm-part{break-inside:auto;border-color:#bbb;overflow:visible}
+  #printall .mm-part>h3{border-radius:13px 13px 0 0}
+  #printall .mm-part>h3{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printall .mm-flow li::before,#printall .mm-one,#printall .mm-pts .a,#printall .mm-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printall .mm-part>h3,#printall .mm-sec h4{break-after:avoid}
+  #printall .mm-kw li,#printall .mm-tbl tr,#printall .mm-pts li,#printall .mm-flow li{break-inside:avoid}
+  #printall .mm-kw{grid-template-columns:repeat(3,1fr)}
+  #printall .mm-kw.en{grid-template-columns:1fr}
+  #printall h1.mm-cover{font-size:20px;margin:0 0 6px}
+}
+#wsibtn{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+#progbtn{border-color:var(--bad);color:var(--bad)}
+.sech{background:var(--accent);color:var(--surface);font-size:1.02rem;padding:7px 14px;border-radius:8px;margin:0 0 10px}
+.sdesc{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+#wsapp,#progapp{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.wsopen{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;font-weight:700;font-size:1rem;padding:12px 16px;border:2px solid var(--accent);border-radius:10px;color:var(--accent);background:var(--surface)}
+.wsopen:hover,.wsopen[aria-expanded="true"]{background:var(--accent);color:var(--surface)}
+.wstabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;padding:8px 0;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.wstabs button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:6px 14px;font-weight:700;font-size:.9rem;background:var(--surface);text-align:center}
+.wstabs button small{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
+.wstabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.wstabs button[aria-pressed="true"] small{color:var(--surface);opacity:.85}
+.wstabs button.didit::after{content:" ✓";color:var(--ok);font-weight:800}
+.extab{border-color:var(--bad)!important}.extab[aria-pressed="true"]{background:var(--bad)!important;color:#fff!important}
+.wsp .wh2{font-size:1.05rem;font-weight:700;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:4px;margin:12px 0 8px}
+.wsp .wh2 span{font-weight:400;font-size:.85rem;color:var(--muted)}
+.wsp .part{margin:18px 0 6px;font-weight:700;color:var(--accent)}
+.wsbank{display:flex;flex-wrap:wrap;gap:6px;border:1px dashed var(--line);border-radius:6px;padding:7px 10px;margin:0 0 8px;font-size:.88rem;align-items:center}
+.wsbank span{background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:12px;padding:1px 9px}
+.wsbox{border:1px solid var(--line);border-radius:6px;padding:10px 14px;line-height:2.3;font-size:1rem;font-family:var(--serif)}
+.wsp .ch{font-weight:700;color:var(--accent);margin-right:3px}
+.wsin{font:inherit;width:9em;max-width:60vw;border:0;border-bottom:2px solid var(--accent);background:transparent;color:var(--ink);padding:0 4px;margin:0 3px}
+.wsin:focus{outline:none;background:var(--accent-soft)}
+.wsin.ok,.wsline.ok{border-color:var(--ok)}.wsin.ok{color:var(--ok);font-weight:700}
+.wsin.bad,.wsline.bad{border-color:var(--bad)}.wsin.bad{color:var(--bad);font-weight:700;text-decoration:line-through}
+.wso{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 7px;line-height:1.7;background:var(--bg)}
+.wso:hover{border-color:var(--accent)}
+.wso.sel{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.wso.ans{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.wso.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.wsol{margin:0;padding-left:24px}.wsol li{margin:8px 0}
+.tfb{display:inline-flex;gap:4px;margin-right:6px}.tfb .wso{min-width:1.6em;text-align:center;font-weight:700}
+.wsg{display:grid;gap:5px;margin:5px 0 0}.wsgo{display:block;padding:5px 10px}
+.tft2{font-family:var(--mono);font-size:.76rem;color:var(--accent);font-weight:700}
+.wsko{margin:0 0 6px}
+.wspool,.wsline{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;align-items:center;border-radius:6px;padding:6px 8px}
+.wspool{border:1px dashed var(--line)}
+.wsline{border:2px solid var(--line);margin-top:6px}
+.wsline .ph{color:var(--muted);font-size:.84rem}
+.chunkb{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:4px;padding:2px 9px;background:var(--accent-soft)}
+.wsline .chunkb{border-color:var(--accent)}
+.wsta{display:block;width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);resize:vertical}
+.wsvg{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.wsvg label{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
+.wsvg .wsin{flex:1;min-width:7em}
+.wsk,.wsk1{margin:8px 0 0;padding:7px 12px;border-left:4px solid var(--bad);background:var(--accent-soft);border-radius:3px;font-size:.9rem}
+.wsk b,.wsk1 b{color:var(--bad);margin-right:6px}
+.wsnote{color:var(--muted);font-size:.82rem}
+.wsact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 4px;padding-top:14px;border-top:2px solid var(--line)}
+.wsscore b{font-size:1.2rem;color:var(--accent)}
+.navbtn:disabled{opacity:.45;cursor:default}
+.exo{padding-left:28px}.exo>li{margin:14px 0}.exc{display:grid;gap:2px;margin:4px 0 0 4px}
+.exin{display:block;width:100%;max-width:none;margin:8px 0 0}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0}
+#pname{font:inherit;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:160px}
+.ptime{font-size:.8rem;color:var(--muted)}
+.pgbar{position:relative;height:26px;border-radius:13px;background:var(--accent-soft);border:1px solid var(--line);overflow:hidden;margin:6px 0 12px}
+.pgbar i{position:absolute;inset:0 auto 0 0;background:var(--accent);opacity:.8}.pgbar span{position:relative;display:block;text-align:center;line-height:24px;font-weight:700;font-size:.85rem}
+.ptab{width:100%;border-collapse:collapse;font-size:.85rem}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 8px;text-align:left}.ptab th{background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.ptab td:nth-child(n+2):nth-child(-n+5){text-align:center;white-space:nowrap}
+.ptab .pu td{background:var(--accent);color:var(--surface);font-weight:700}
+.pst{font-weight:700;white-space:nowrap}.pst.ok{color:var(--ok)}.pst.mid{color:#B26A00}.pst.no{color:var(--muted)}
+.plist span{display:inline-block;margin:0 6px 2px 0;font-family:var(--mono);font-size:.85em}
+.pp{font-size:12.5px;line-height:1.6;color:#000}.pp .pt{font-size:1.3rem;margin:0 0 6px}
+.prepp .pname{display:inline-block;min-width:140px;border-bottom:1px solid #000}
+@media (max-width:700px){.wsvg{grid-template-columns:1fr}}
+#progbtn{min-width:0;padding-left:14px;padding-right:14px;font-size:1.15rem;line-height:1}
+.wsbox .doc{border:0;padding:0;background:transparent}
+.wsbox .doc p{margin:0 0 8px}
+.wsbox .sms .m{background:transparent}
+.wsbox .mk{font-size:.8em}
+@media print{#wsapp,#progapp{display:none!important}}
+
+.mm-ov,.mm-ov *{box-sizing:border-box}
+.mm-ov{z-index:1002}
+.mm-box{background:var(--surface,#fff);color:var(--ink,#202638)}
+.mm-ov .mm-body{overflow:auto;flex:1;min-height:0;padding:22px}
+.mm-ov .mm-part>h3{margin:0;padding:10px 16px;color:#fff}
+.mm-ov .mm-sec{padding:14px 18px}
+.mm-ov .mm-source{white-space:normal;line-height:1.85}
+.mm-ov .mm-source b{color:#aa3930}
+.mm-ov .mm-answers{line-height:1.8;padding-left:1.5rem}
+.mm-ov .mm-answers li{margin:0 0 5px}
+.mm-ov button:focus-visible{outline:3px solid #20639b;outline-offset:2px}
+@media (max-width:700px){.mm-ov{padding:0}.mm-box{width:100vw;height:100dvh;border-radius:0}.mm-ov .mm-body{padding:12px}.mm-hd{gap:5px}.mm-units{order:9;flex-basis:100%;overflow:auto;flex-wrap:nowrap}}
+@media print{body.mm-print > *{display:none!important}body.mm-print > #mm-print{display:block!important;position:static!important}#mm-print .mm-unit{break-after:page;max-width:none}#mm-print .mm-unit:last-child{break-after:auto}#mm-print .mm-part{break-inside:avoid}}
+
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&family=Gamja+Flower&family=Hi+Melody&family=Nanum+Brush+Script&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<style id="pentool-compact">
+#pbar.pbar2{gap:1px;padding:4px;border-radius:11px}
+#pbar.pbar2 .pt{width:32px;height:32px;border-radius:8px}
+#pbar.pbar2 .pt svg{width:17px;height:17px}
+#pbar.pbar2 .pt.opt::after{right:2px;bottom:2px;border-width:2px}
+#pbar.pbar2 .psep{margin:2px 4px}
+#pbar.pbar2 .pdot{width:15px;height:15px}
+/* 그리기·형광펜·지우개 설정 창 (붙여넣기 글상자 설정 창과 같은 크기) */
+.ppop:not(.npop){box-sizing:border-box;width:236px;padding:10px 12px;gap:5px;border-radius:14px;font-size:.78rem}
+.ppop:not(.npop) .pph{font-size:.72rem;font-weight:600;color:#aeb3bd}
+.ppop:not(.npop) .ppr{gap:3px}
+.ppop:not(.npop) .ppb{width:36px;height:30px;border-radius:8px}
+.ppop:not(.npop) .ppb svg{width:18px;height:18px}
+.ppop:not(.npop) .ppb .sw{width:17px;height:17px}
+.ppop:not(.npop) .ppb i{width:20px}
+.ppop:not(.npop) .pphint{font-size:.7rem;line-height:1.4}
+.ppop:not(.npop) .ppbtn{padding:6px 8px;font-size:.78rem}
+</style>
+<script id="pentool-scroll">
+(function(){
+/* 펜 모드 두 손가락 스크롤 — 손가락을 그대로 따라가고, 손을 떼면 살짝 미끄러짐.
+   모바일(특히 iPhone·iPad)은 터치 이벤트로 처리하고, 터치 이벤트가 없는 기기만 펜 코드(포인터)로 처리 */
+var root=document.documentElement, saved=null, raf=0, hist=[], total=0, tY=null, tLast=0;
+function instant(){ if(saved===null){ saved=root.style.scrollBehavior; root.style.scrollBehavior="auto"; } }
+function restore(){ if(saved!==null){ root.style.scrollBehavior=saved; saved=null; } }
+function move(d){
+  cancelAnimationFrame(raf); instant();
+  var now=performance.now(); total+=d; hist.push([now,total]);
+  while(hist.length>2 && now-hist[0][0]>120) hist.shift();
+  window.scrollBy(0,d);
+}
+function fling(){
+  var now=performance.now(), a=hist[0], b=hist[hist.length-1]; hist=[]; total=0;
+  if(!a||!b||now-b[0]>80||b[0]-a[0]<16){ restore(); return; }
+  var v=Math.max(-3,Math.min(3,(b[1]-a[1])/(b[0]-a[0]))), last=now;
+  cancelAnimationFrame(raf);
+  function step(t){
+    var dt=Math.min(32,Math.max(0,t-last)); last=t;
+    v*=Math.pow(0.92,dt/16);
+    if(Math.abs(v)<0.03){ restore(); return; }
+    window.scrollBy(0,v*dt); raf=requestAnimationFrame(step);
+  }
+  raf=requestAnimationFrame(step);
+}
+function avgY(ts){ var s=0; for(var i=0;i<ts.length;i++) s+=ts[i].clientY; return s/ts.length; }
+function drawing(){ return document.body.classList.contains("pendraw"); }
+var opt={capture:true,passive:true};
+document.addEventListener("touchstart",function(e){
+  cancelAnimationFrame(raf); /* 미끄러지는 중에 다시 닿으면 멈춤 */
+  if(e.touches.length>=2 && (tY!==null || drawing())){ instant(); tY=avgY(e.touches); tLast=performance.now(); }
+  else if(tY===null) restore();
+},opt);
+document.addEventListener("touchmove",function(e){
+  if(tY===null || e.touches.length<2) return;
+  var y=avgY(e.touches); move(tY-y); tY=y; tLast=performance.now();
+},opt);
+function tEnd(e){
+  if(tY===null) return;
+  tLast=performance.now();
+  if(e.touches.length>=2){ tY=avgY(e.touches); return; }
+  tY=null; fling();
+}
+document.addEventListener("touchend",tEnd,opt);
+document.addEventListener("touchcancel",tEnd,opt);
+/* 두 손가락으로 움직이는 동안에는 필기 선이 그어지지 않게 */
+window.addEventListener("pointermove",function(e){ if(tY!==null && e.pointerType==="touch") e.stopImmediatePropagation(); },true);
+/* 펜 코드(포인터 이벤트)가 부르는 함수 — 터치 이벤트로 처리 중이면 건너뜀(두 번 움직이지 않게) */
+function byTouch(){ return tY!==null || performance.now()-tLast<500; }
+window.__pnScroll=function(d){ if(!byTouch()) move(d); };
+window.__pnFling=function(){ if(!byTouch()) fling(); };
+})();
+</script>
+<style id="vq-sticky-bank">
+/* 영영 단어 테스트: 보기 상자를 화면 위(메뉴 바 아래)에 고정 */
+details.vq{overflow:visible!important}
+details.vq>summary{border-radius:3px}
+details.vq .bank{position:sticky;top:var(--barh,52px);z-index:6;background:var(--bg);border-style:solid;box-shadow:0 4px 10px -6px rgb(0 0 0 / .25)}
+@media (max-width:600px){details.vq .bank{gap:4px 5px;padding:6px 8px}details.vq .bank span{font-size:12.5px;padding:1px 7px}}
+</style>
+</head><body><main>
+<div class="bar" id="hlbar"><button class="pdf" type="button" onclick="window.print()">📄 PDF 저장</button><button class="navbtn" id="wsibtn" type="button" aria-expanded="false" aria-controls="wsbody">📝 내신 변형문제 ▾</button><button class="navbtn" id="progbtn" type="button" title="학습 현황">학습 현황 0%</button><p class="hint" id="hint">※ 문제 번호(점선)를 누르면 정답·해설이 보입니다.</p></div><div id="lesson">
+<div class="unit"><div class="ul">Reading · Global Warming</div><h1>Melting Glaciers</h1></div>
+<h3>Key Words</h3>
+<div class="tw"><table><tr><th>Key Words</th><th>뜻</th><th>Key Words</th><th>뜻</th></tr><tr><td><b>host</b></td><td>개최하다</td><td><b>critical</b></td><td>심각한, 중대한</td></tr><tr><td><b>absorb</b></td><td>흡수하다</td><td><b>consequence</b></td><td>결과</td></tr><tr><td><b>terrifying</b></td><td>끔찍한, 무서운</td><td><b>shift</b></td><td>(태도·생각의) 변화</td></tr><tr><td><b>exceed</b></td><td>초과하다, 넘어서다</td><td><b>glacier</b></td><td>빙하</td></tr><tr><td><b>unexpected</b></td><td>예상치 못한</td><td><b>ice sheet</b></td><td>빙상 (대륙을 덮는 큰 얼음)</td></tr><tr><td><b>crack</b></td><td>금, 갈라진 틈</td><td><b>drought</b></td><td>가뭄</td></tr><tr><td><b>slide</b></td><td>미끄러지다</td><td><b>heat wave</b></td><td>폭염, 혹서기</td></tr><tr><td><b>sea level</b></td><td>해수면</td><td><b>awareness</b></td><td>인식, 관심</td></tr><tr><td><b>documentary</b></td><td>다큐멘터리</td><td><b>at stake</b></td><td>위태로운, 걸려 있는</td></tr></table></div>
+<details class="vq"><summary>✎ 영영 단어 테스트 <span>(눌러서 펼치기 · 건너뛰어도 됩니다)</span></summary><div class="vqb"><p class="vi">Read the definition and write the correct word from the box. <span style="font-size:13px">(단어를 드래그해서 빈칸에 놓으세요 · 터치는 단어 탭 → 빈칸 탭 · 빈칸을 다시 탭하면 취소)</span></p><div class="bank"><span>absorb</span><span>at stake</span><span>awareness</span><span>consequence</span><span>crack</span><span>critical</span><span>documentary</span><span>drought</span><span>exceed</span><span>glacier</span><span>heat wave</span><span>host</span><span>ice sheet</span><span>sea level</span><span>shift</span><span>slide</span><span>terrifying</span><span>unexpected</span></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg8" title="눌러서 정답 보기">1</span>a long period with little or no rain  <span class="blank">→ ______________</span></p><div class="ans" id="mg8" hidden><b>정답</b> drought</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg9" title="눌러서 정답 보기">2</span>to be greater than a number or amount  <span class="blank">→ ______________</span></p><div class="ans" id="mg9" hidden><b>정답</b> exceed</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg10" title="눌러서 정답 보기">3</span>a large mass of ice that moves slowly over land  <span class="blank">→ ______________</span></p><div class="ans" id="mg10" hidden><b>정답</b> glacier</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg11" title="눌러서 정답 보기">4</span>a long period of unusually hot weather  <span class="blank">→ ______________</span></p><div class="ans" id="mg11" hidden><b>정답</b> heat wave</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg12" title="눌러서 정답 보기">5</span>to organize an event and provide the place for it  <span class="blank">→ ______________</span></p><div class="ans" id="mg12" hidden><b>정답</b> host</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg13" title="눌러서 정답 보기">6</span>a very large, thick layer of ice that covers land  <span class="blank">→ ______________</span></p><div class="ans" id="mg13" hidden><b>정답</b> ice sheet</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg14" title="눌러서 정답 보기">7</span>the average height of the surface of the sea  <span class="blank">→ ______________</span></p><div class="ans" id="mg14" hidden><b>정답</b> sea level</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg15" title="눌러서 정답 보기">8</span>a change in position, direction, or attitude  <span class="blank">→ ______________</span></p><div class="ans" id="mg15" hidden><b>정답</b> shift</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg16" title="눌러서 정답 보기">9</span>to move smoothly over a surface  <span class="blank">→ ______________</span></p><div class="ans" id="mg16" hidden><b>정답</b> slide</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg17" title="눌러서 정답 보기">10</span>causing great fear; very frightening  <span class="blank">→ ______________</span></p><div class="ans" id="mg17" hidden><b>정답</b> terrifying</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg18" title="눌러서 정답 보기">11</span>not expected; surprising  <span class="blank">→ ______________</span></p><div class="ans" id="mg18" hidden><b>정답</b> unexpected</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg1" title="눌러서 정답 보기">12</span>to take in something such as heat, water, or light  <span class="blank">→ ______________</span></p><div class="ans" id="mg1" hidden><b>정답</b> absorb</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg2" title="눌러서 정답 보기">13</span>at risk of being lost or damaged  <span class="blank">→ ______________</span></p><div class="ans" id="mg2" hidden><b>정답</b> at stake</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg3" title="눌러서 정답 보기">14</span>knowledge or understanding of a subject or situation  <span class="blank">→ ______________</span></p><div class="ans" id="mg3" hidden><b>정답</b> awareness</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg4" title="눌러서 정답 보기">15</span>a result or effect of something  <span class="blank">→ ______________</span></p><div class="ans" id="mg4" hidden><b>정답</b> consequence</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg5" title="눌러서 정답 보기">16</span>a thin line where something has broken but not separated  <span class="blank">→ ______________</span></p><div class="ans" id="mg5" hidden><b>정답</b> crack</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg6" title="눌러서 정답 보기">17</span>very serious or important  <span class="blank">→ ______________</span></p><div class="ans" id="mg6" hidden><b>정답</b> critical</div></div><div class="vqi"><p class="q"><span class="n tg" role="button" tabindex="0" aria-expanded="false" data-for="mg7" title="눌러서 정답 보기">18</span>a film or program about real events and facts  <span class="blank">→ ______________</span></p><div class="ans" id="mg7" hidden><b>정답</b> documentary</div></div></div></details>
+<h2>Reading Passage</h2>
+<div class="passage">
+<p><span class="n">A</span>The Chacaltaya ski area sits upon a small mountain glacier in Bolivia. Although the area is less than a kilometer long, it once <b class="kw">hosted</b> international ski competitions. In the past ten years, however, the snow has melted very quickly. As the Chacaltaya glacier melts, dark rocks are uncovered. These rocks <b class="kw">absorb</b> more heat, causing temperatures to increase, so the remaining snow melts faster. The cycle seems unstoppable. Today, the snow is almost gone, and so are Chacaltaya's days as a popular ski resort.</p>
+<button class="orgbtn" type="button">📖 Organization ▾</button>
+<div class="orgbox" hidden>
+<p><span class="ol">Organization</span> 볼리비아 차칼타야 빙하 소개 → 최근 급속히 녹음 → 어두운 바위가 열을 흡수하는 악순환 → 스키장 폐쇄. 구체 사례로 글을 여는 도입부.</p><p><span class="ol">단어</span> glacier(빙하) · absorb(흡수하다) · host(개최하다) · melt(녹다)</p>
+<p><span class="ol">숙어</span> sit upon(~에 자리 잡다) · less than(~보다 작은) · so are …(~도 마찬가지다)</p>
+<p><span class="ol">문법</span> Although + 절(양보) · "As the glacier melts" 시간/원인 부사절 · "causing temperatures to increase" 분사구문(결과)</p>
+</div>
+<h3>A Global Problem</h3>
+<p><span class="n">B</span>In recent years, scientists all around the world have come to a <b class="kw">terrifying</b> conclusion. Global warming is a real problem, and one largely caused by human activity. But as experts debate how to solve the problem, ice near the North and South Poles is melting even faster than environmentalists once feared. Ten years ago, scientists warned that the Arctic Ocean could lose all its ice in about a hundred years. Now, they think it could happen much sooner. As climate scientist Mark Serreze says, "Reality is <b class="kw">exceeding</b> expectations."</p>
+<button class="orgbtn" type="button">📖 Organization ▾</button>
+<div class="orgbox" hidden>
+<p><span class="ol">Organization</span> 과학자들의 무서운 결론(문제 제기) → 북극 해빙이 예상보다 빨리 녹음(과거 예측 vs 현재) → 세레즈 인용으로 강조.</p><p><span class="ol">단어</span> terrifying(무서운) · exceeding(초과하는) · environmentalist(환경 보호론자)</p>
+<p><span class="ol">숙어</span> come to a conclusion(결론에 이르다) · largely caused by(~에 크게 기인한) · even faster than(~보다 훨씬 빠르게)</p>
+<p><span class="ol">문법</span> "faster than … once feared" 비교 구문 · "Reality is exceeding expectations" 진행형 · 인용문(quotation)</p>
+</div>
+<h3>Glacier Run</h3>
+<p><span class="n">C</span>The ice sheet of Greenland is also melting more quickly than scientists predicted. One of its largest glaciers, Jakobshavn Isbræ, is moving toward the sea faster than expected. In fact, the glacier is moving twice as fast as it was in 1995. Rising air and sea temperatures are two well-known causes. Researchers have also discovered other <b class="kw">unexpected</b> processes that cause glaciers to melt faster. For instance, water from melting ice runs down <b class="kw">cracks</b> in the surface and gets between the ice and rock below. This makes it easier for the glacier to <b class="kw">slide</b> into the warmer sea water.</p>
+<button class="orgbtn" type="button">📖 Organization ▾</button>
+<div class="orgbox" hidden>
+<p><span class="ol">Organization</span> 그린란드 빙상도 빨리 녹음 → 야콥스하운 빙하 2배 속도 → 원인 2가지(기온·해수온) → 추가로 발견된 과정(물이 틈새로 스며듦). 원인 나열 구조.</p><p><span class="ol">단어</span> ice sheet(빙상) · unexpected(예상치 못한) · crack(금) · slide(미끄러지다)</p>
+<p><span class="ol">숙어</span> move toward(~을 향해 움직이다) · run down(흘러내리다) · make it easier(더 쉽게 만들다)</p>
+<p><span class="ol">문법</span> "twice as fast as it was in 1995" 배수 비교 · "Rising air and sea temperatures" 동명사 주어 · for instance(예시 표지)</p>
+</div>
+<p><span class="n">D</span>Some researchers believe that the melting of Greenland's ice, if it continues, could add at least a meter to global sea levels by 2100. If the ice sheet of Antarctica continues to melt at its current rate, the next few centuries could see at least a two-meter rise in sea levels, forcing tens of millions of people out of their homes.</p>
+<button class="orgbtn" type="button">📖 Organization ▾</button>
+<div class="orgbox" hidden>
+<p><span class="ol">Organization</span> 해수면 상승 예측: 그린란드 1m(2100) → 남극 2m(수세기) → 수천만 명 이주. 수치로 결과 제시.</p><p><span class="ol">단어</span> sea level(해수면) · century(세기) · force(내몰다)</p>
+<p><span class="ol">숙어</span> add … to(~에 더하다) · at least(최소한) · tens of millions of(수천만의) · out of their homes(집 밖으로)</p>
+<p><span class="ol">문법</span> "If … continues to melt" 조건절 · "could add / could see" 가능성 조동사 · "forcing …" 분사구문(결과)</p>
+</div>
+<h3>Drying Out</h3>
+<p><span class="n">E</span>While the melting of glaciers may flood some areas of the Earth, in other places, global warming is making water disappear. Many scientists think the glaciers of the Himalayas and the Andes could disappear in this century. As a result, millions of people in India, Bangladesh, Bolivia, and Peru—who depend on water from mountain glaciers like Chacaltaya—could find themselves in a <b class="kw">critical</b> situation. An increasing number of heat waves and droughts worldwide also suggests global warming is having an impact on humans right now, and that it could change the face of the world in the future.</p>
+<button class="orgbtn" type="button">📖 Organization ▾</button>
+<div class="orgbox" hidden>
+<p><span class="ol">Organization</span> 홍수 지역 ↔ 물이 사라지는 지역 대조 → 히말라야·안데스 빙하 소멸 → 물에 의존하는 수백만 명 위기 → 폭염·가뭄 증가.</p><p><span class="ol">단어</span> critical(심각한) · drought(가뭄) · heat wave(폭염) · disappear(사라지다)</p>
+<p><span class="ol">숙어</span> depend on(~에 의존하다) · as a result(그 결과) · have an impact on(~에 영향을 주다)</p>
+<p><span class="ol">문법</span> "While … may flood" 양보절 · "who depend on" 관계대명사 · "suggests that …" 동사구</p>
+</div>
+<p><span class="n">F</span>How can we avoid these terrible <b class="kw">consequences</b>? "We all have a role to play in saving our planet," says Oscar-winning actor Leonardo DiCaprio, a producer of the documentary movie <i>Before the Flood</i>, which helped to raise awareness of the problem. DiCaprio believes that an immediate <b class="kw">shift</b> in people's attitude to climate change is needed. "We need to vote for leaders who understand the serious issues impacting our climate," he says. "There is no issue this important—because the future of the planet is at stake."</p>
+<button class="orgbtn" type="button">📖 Organization ▾</button>
+<div class="orgbox" hidden>
+<p><span class="ol">Organization</span> 해결책 촉구 → 디카프리오 다큐 소개 → 태도 변화·투표 요구 → "지구의 미래가 위태롭다" 결론. 행동 촉구 구조.</p><p><span class="ol">단어</span> consequence(결과) · shift(변화) · awareness(인식) · documentary(다큐멘터리)</p>
+<p><span class="ol">숙어</span> at stake(위태로운) · raise awareness(인식을 높이다) · have a role to play(할 역할이 있다)</p>
+<p><span class="ol">문법</span> "How can we avoid …?" 의문문 · "leaders who understand …" 관계대명사 · "There is no issue this important" 강조 구문</p>
+</div>
+</div>
+<h2>독해 (Reading Comprehension)</h2>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">1</span><span class="cat">Main Idea</span>What is the main idea of the reading passage?</p>
+<ol><li data-i="0">The movie <i>Before the Flood</i> is raising awareness of climate change.</li><li data-i="1">Global warming is causing many problems on Earth.</li><li data-i="2">Scientists are finding ways to slow the melting of glaciers.</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. Global warming is causing many problems on Earth.</div>
+<div class="expl"><b>해설</b> 각 문단이 빙하 소멸·해수면 상승·가뭄 등 온난화가 만든 여러 '문제'를 나열하므로 b가 전체 주제입니다.</div>
+</div>
+</div>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">2</span><span class="cat">Reasons</span>What reason is NOT given for the faster glacier movement in Greenland?</p>
+<ol><li data-i="0">warming air temperatures</li><li data-i="1">unusual rainfall patterns</li><li data-i="2">water getting beneath the ice</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. unusual rainfall patterns</div>
+<div class="expl"><b>해설</b> C 문단의 원인은 기온 상승과 얼음 밑으로 스며든 물 두 가지. "이상 강수 패턴"은 언급되지 않았습니다.</div>
+</div>
+</div>
+<div class="mc" data-a="0">
+<p class="q"><span class="n tg" role="button" tabindex="0">3</span><span class="cat">Detail</span>What do some researchers believe will happen by the year 2100?</p>
+<ol><li data-i="0">Global sea levels will rise by at least a meter.</li><li data-i="1">Millions of homes will be lost in Greenland.</li><li data-i="2">The ice sheet of Antarctica will completely melt.</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> a. Global sea levels will rise by at least a meter.</div>
+<div class="expl"><b>해설</b> D 문단 "could add at least a meter to global sea levels by 2100"이 직접 근거입니다.</div>
+</div>
+</div>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">4</span><span class="cat">Inference</span>What does DiCaprio mean by "the future of the planet is at stake"?</p>
+<ol><li data-i="0">Nobody knows what the world will be like in years to come.</li><li data-i="1">There is a risk that the entire world could be seriously affected.</li><li data-i="2">There is much disagreement about how the world is changing.</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. There is a risk that the entire world could be seriously affected.</div>
+<div class="expl"><b>해설</b> at stake(위태롭다)는 심각한 위험에 처해 있다는 뜻 → 전 세계가 심각한 영향을 받을 위험이 있다.</div>
+</div>
+</div>
+<div class="mc" data-a="0">
+<p class="q"><span class="n tg" role="button" tabindex="0">5</span><span class="cat">Main Idea</span>What would be the best heading for the final paragraph?</p>
+<ol><li data-i="0">What Can We Do?</li><li data-i="1">What Is the Cause?</li><li data-i="2">Who Is to Blame?</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> a. What Can We Do?</div>
+<div class="expl"><b>해설</b> 마지막 문단(F)은 역할·투표 등 행동 방안을 제시하므로 "우리가 무엇을 할 수 있나?"가 제목입니다.</div>
+</div>
+</div>
+<h2>근거 찾기 (Identifying Supporting Information)</h2>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">6</span><span class="cat">Supporting Detail</span>Which sentence best supports the claim that <i>global warming is a real problem, and one largely caused by human activity</i> (B)?</p>
+<ol><li data-i="0">"Today, the snow is almost gone, and so are Chacaltaya's days as a popular ski resort."</li><li data-i="1">"In recent years, scientists all around the world have come to a terrifying conclusion."</li><li data-i="2">"The ice sheet of Greenland is also melting more quickly than scientists predicted."</li><li data-i="3">"There is no issue this important—because the future of the planet is at stake."</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. "In recent years, scientists all around the world have come to a terrifying conclusion."</div>
+<div class="expl"><b>해설</b> 주장이 있는 B 문단에서 과학자들의 결론을 말하는 문장이 근거입니다.</div>
+</div>
+</div>
+<div class="mc" data-a="0">
+<p class="q"><span class="n tg" role="button" tabindex="0">7</span><span class="cat">Supporting Detail</span>Which sentence best supports the claim that <i>the ice sheet of Greenland is melting more quickly than scientists predicted</i> (C)?</p>
+<ol><li data-i="0">"In fact, the glacier is moving twice as fast as it was in 1995."</li><li data-i="1">"Ten years ago, scientists warned that the Arctic Ocean could lose all its ice in about a hundred years."</li><li data-i="2">"Many scientists think the glaciers of the Himalayas and the Andes could disappear in this century."</li><li data-i="3">"Today, the snow is almost gone, and so are Chacaltaya's days as a popular ski resort."</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> a. "In fact, the glacier is moving twice as fast as it was in 1995."</div>
+<div class="expl"><b>해설</b> "1995년보다 두 배 빠르게 움직인다"는 구체적 수치가 근거입니다.</div>
+</div>
+</div>
+<div class="mc" data-a="2">
+<p class="q"><span class="n tg" role="button" tabindex="0">8</span><span class="cat">Supporting Detail</span>Which sentence best supports the claim that <i>researchers discovered other unexpected processes that cause glaciers to melt faster</i> (C)?</p>
+<ol><li data-i="0">"Rising air and sea temperatures are two well-known causes."</li><li data-i="1">"This makes it easier for the glacier to slide into the warmer sea water."</li><li data-i="2">"Water from melting ice runs down cracks in the surface and gets between the ice and rock below."</li><li data-i="3">"The cycle seems unstoppable."</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> c. "Water from melting ice runs down cracks in the surface and gets between the ice and rock below."</div>
+<div class="expl"><b>해설</b> "녹은 물이 틈새로 흘러 얼음과 바위 사이로 들어간다"가 예상치 못한 과정의 예시입니다.</div>
+</div>
+</div>
+<div class="mc" data-a="0">
+<p class="q"><span class="n tg" role="button" tabindex="0">9</span><span class="cat">Supporting Detail</span>Which sentence best supports the claim that <i>the melting of Greenland's ice could add at least a meter to global sea levels by 2100</i> (D)?</p>
+<ol><li data-i="0">"If the ice sheet of Antarctica continues to melt at its current rate, the next few centuries could see at least a two-meter rise in sea levels, forcing tens of millions of people out of their homes."</li><li data-i="1">"Ten years ago, scientists warned that the Arctic Ocean could lose all its ice in about a hundred years."</li><li data-i="2">"An increasing number of heat waves and droughts worldwide also suggests global warming is having an impact on humans right now."</li><li data-i="3">"Reality is exceeding expectations."</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> a. "If the ice sheet of Antarctica continues to melt … two-meter rise in sea levels …"</div>
+<div class="expl"><b>해설</b> 같은 문단(D)의 남극 빙상 예측이 "빙하 소멸 → 해수면 상승"이라는 같은 논리로 주장을 뒷받침합니다.</div>
+</div>
+</div>
+<div class="mc" data-a="0">
+<p class="q"><span class="n tg" role="button" tabindex="0">10</span><span class="cat">Supporting Detail</span>Which sentence best supports the claim that <i>global warming is having an impact on humans right now</i> (E)?</p>
+<ol><li data-i="0">"An increasing number of heat waves and droughts worldwide also suggests global warming is having an impact on humans right now."</li><li data-i="1">"The ice sheet of Greenland is also melting more quickly than scientists predicted."</li><li data-i="2">"This makes it easier for the glacier to slide into the warmer sea water."</li><li data-i="3">"Today, the snow is almost gone, and so are Chacaltaya's days as a popular ski resort."</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> a. "An increasing number of heat waves and droughts worldwide …"</div>
+<div class="expl"><b>해설</b> 폭염과 가뭄이 늘고 있다는 구체적 사실이 근거입니다.</div>
+</div>
+</div>
+<div class="mc" data-a="0">
+<p class="q"><span class="n tg" role="button" tabindex="0">11</span><span class="cat">Supporting Detail</span>Which sentence best supports the claim that <i>an immediate shift in people's attitude to climate change is needed</i> (F)?</p>
+<ol><li data-i="0">"We need to vote for leaders who understand the serious issues impacting our climate."</li><li data-i="1">"Ten years ago, scientists warned that the Arctic Ocean could lose all its ice in about a hundred years."</li><li data-i="2">"Rising air and sea temperatures are two well-known causes."</li><li data-i="3">"Many scientists think the glaciers of the Himalayas and the Andes could disappear in this century."</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> a. "We need to vote for leaders who understand the serious issues impacting our climate."</div>
+<div class="expl"><b>해설</b> F 문단의 인용 "기후 문제를 이해하는 지도자에게 투표해야 한다"가 근거입니다.</div>
+</div>
+</div>
+<h2>어휘 완성 (Vocabulary Completion)</h2>
+<div class="tw"><table><tr><td style="background:var(--light)">The Arctic ice is melting quickly. As more ice disappears, the exposed ocean <b>(1) ______</b> more sunlight. As a <b>(2) ______</b>, air temperatures increase, which leads to even more melting ice. This remaining ice is unlikely to be centered around the North Pole. It is a <b>(3) ______</b> thought, but this final area of ice may be the "last stand" for much of the Arctic's wildlife. For the few species that remain, the situation will be even more <b>(4) ______</b> than today.</td></tr></table></div>
+<div class="mc" data-a="0">
+<p class="q"><span class="n tg" role="button" tabindex="0">12</span><span class="cat">Completion</span>Choose the best word for blank <b>(1)</b>.</p>
+<ol><li data-i="0">absorbs</li><li data-i="1">consequence</li><li data-i="2">critical</li><li data-i="3">exceeds</li><li data-i="4">terrifying</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> a. absorbs</div>
+<div class="expl"><b>해설</b> 목적어 more sunlight(햇빛)와 어울리는 "흡수하다(absorbs)"가 정답입니다. (남는 단어: exceeds)</div>
+</div>
+</div>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">13</span><span class="cat">Completion</span>Choose the best word for blank <b>(2)</b>.</p>
+<ol><li data-i="0">absorbs</li><li data-i="1">consequence</li><li data-i="2">critical</li><li data-i="3">exceeds</li><li data-i="4">terrifying</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. consequence</div>
+<div class="expl"><b>해설</b> "As a ___"(그 결과)에는 명사 consequence가 들어갑니다.</div>
+</div>
+</div>
+<div class="mc" data-a="4">
+<p class="q"><span class="n tg" role="button" tabindex="0">14</span><span class="cat">Completion</span>Choose the best word for blank <b>(3)</b>.</p>
+<ol><li data-i="0">absorbs</li><li data-i="1">consequence</li><li data-i="2">critical</li><li data-i="3">exceeds</li><li data-i="4">terrifying</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> e. terrifying</div>
+<div class="expl"><b>해설</b> "a ___ thought"(무서운 생각) → terrifying.</div>
+</div>
+</div>
+<div class="mc" data-a="2">
+<p class="q"><span class="n tg" role="button" tabindex="0">15</span><span class="cat">Completion</span>Choose the best word for blank <b>(4)</b>.</p>
+<ol><li data-i="0">absorbs</li><li data-i="1">consequence</li><li data-i="2">critical</li><li data-i="3">exceeds</li><li data-i="4">terrifying</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> c. critical</div>
+<div class="expl"><b>해설</b> "even more ___ than today" → 상황이 더 "심각할(critical)" 것이라는 뜻.</div>
+</div>
+</div>
+<h2>어휘 정의 (Vocabulary Definitions)</h2>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">16</span><span class="cat">Definition</span>A <b class="kw">crack</b> in an object is damage in the shape of ___.</p>
+<ol><li data-i="0">a large hole</li><li data-i="1">a thin line</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. a thin line</div>
+<div class="expl"><b>해설</b> crack은 물체가 갈라진 "가는 선" 모양의 손상입니다.</div>
+</div>
+</div>
+<div class="mc" data-a="0">
+<p class="q"><span class="n tg" role="button" tabindex="0">17</span><span class="cat">Definition</span>An event that is <b class="kw">unexpected</b> will probably ___ you.</p>
+<ol><li data-i="0">surprise</li><li data-i="1">not surprise</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> a. surprise</div>
+<div class="expl"><b>해설</b> unexpected(예상치 못한) → 놀라게 한다(surprise).</div>
+</div>
+</div>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">18</span><span class="cat">Definition</span>If you have a <b class="kw">shift</b> in your opinion, it ___.</p>
+<ol><li data-i="0">becomes stronger</li><li data-i="1">changes</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. changes</div>
+<div class="expl"><b>해설</b> shift는 "변화" → 의견이 바뀐다(changes).</div>
+</div>
+</div>
+<div class="mc" data-a="1">
+<p class="q"><span class="n tg" role="button" tabindex="0">19</span><span class="cat">Definition</span>When something <b class="kw">slides</b> forward, it moves ___.</p>
+<ol><li data-i="0">with difficulty</li><li data-i="1">smoothly</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> b. smoothly</div>
+<div class="expl"><b>해설</b> slide = 미끄러지듯 부드럽게 움직이다(smoothly).</div>
+</div>
+</div>
+<div class="mc" data-a="0">
+<p class="q"><span class="n tg" role="button" tabindex="0">20</span><span class="cat">Definition</span>To <b class="kw">host</b> an event means to ___ it.</p>
+<ol><li data-i="0">provide the facilities for</li><li data-i="1">take part in</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> a. provide the facilities for</div>
+<div class="expl"><b>해설</b> host = 개최하다 = 장소·시설을 제공하다. "참가하다"는 take part in.</div>
+</div>
+</div>
+<div class="mc" data-a="0">
+<p class="q"><span class="n tg" role="button" tabindex="0">21</span><span class="cat">Definition</span>If the temperature <b class="kw">exceeds</b> 35 degrees, it is ___ than 35 degrees.</p>
+<ol><li data-i="0">more</li><li data-i="1">less</li></ol>
+<div class="expbox" hidden>
+<div class="ans"><b>정답</b> a. more</div>
+<div class="expl"><b>해설</b> exceed = 초과하다 → 35도보다 더 높다(more).</div>
+</div>
+</div>
+</div><div id="wsapp"></div><div id="progapp"></div></main><div id="reportprint" hidden></div><nav class="fab" id="tabs" aria-label="필기 도구">
+  <button class="tab" data-t="pen" aria-pressed="false" type="button"><span class="ic">✏️</span>펜</button>
+  <div class="pbar2" id="pbar" hidden role="toolbar" aria-label="필기 도구">
+    <button class="pt" type="button" data-tool="none" title="선택 (필기 끄기)" aria-label="선택"><svg viewBox="0 0 24 24"><path d="M6 3l13 7.5-6 1.5-2.5 6z"/></svg></button>
+    <button class="pt opt" type="button" data-tool="draw" title="그리기 (한 번 더 누르면 옵션)" aria-label="그리기"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></button>
+    <button class="pt opt" type="button" data-tool="hl" title="텍스트 형광펜 (한 번 더 누르면 색)" aria-label="텍스트 형광펜"><svg viewBox="0 0 24 24"><path d="M4 21h8"/><path d="M8 17l-2-2 9-9 4 4-9 9z"/><path d="M6 15l-2 3h4"/></svg></button>
+    <button class="pt opt" type="button" data-tool="eraser" title="지우개 (한 번 더 누르면 옵션)" aria-label="지우개"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/><path d="M9 10l6 6"/></svg></button>
+    <span class="psep"></span>
+    <button class="pt" type="button" id="pcolor" title="색상·두께" aria-label="색상"><i class="pdot" id="pdot"></i></button>
+    <button class="pt" type="button" id="pundo" title="실행 취소 (Ctrl+Z)" aria-label="실행 취소"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button>
+    <button class="pt" type="button" id="predo" title="다시 실행" aria-label="다시 실행"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button>
+    <span class="psep"></span>
+    <button class="pt" type="button" id="pclose" title="툴바 닫기 (지금 쓰던 기능은 유지)" aria-label="툴바 닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="ppop" id="ppop" hidden></div>
+  </div>
+<button class="tab mm-tab" id="mm-tab" type="button" title="마무리 정리 노트"><span class="ic">📒</span>마무리</button>
+</nav><script>
+function toggleMC(el){
+  var mc=el.closest('.mc'); if(!mc) return;
+  var box=mc.querySelector('.expbox'); if(!box) return;
+  var shown=!box.hidden; box.hidden=shown;
+  el.classList.toggle('on',!box.hidden);
+  el.setAttribute('aria-expanded',String(!box.hidden));
+  var a=mc.getAttribute('data-a');
+  mc.querySelectorAll('li').forEach(function(li){ li.classList.toggle('ok', !box.hidden && li.getAttribute('data-i')===a); });
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.tg');
+  if(t){ revealTg(t); return; }
+  var b=e.target.closest('.orgbtn');
+  if(b){ var box=b.nextElementSibling; if(box && box.classList.contains('orgbox')){ box.hidden=!box.hidden; b.classList.toggle('on',!box.hidden); } }
+});
+function revealTg(el){
+  if(el.hasAttribute('data-for')){
+    var a=document.getElementById(el.getAttribute('data-for'));
+    if(a){ a.hidden=!a.hidden; el.classList.toggle('on',!a.hidden); el.setAttribute('aria-expanded',String(!a.hidden)); }
+  } else {
+    toggleMC(el);
+  }
+}
+document.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('tg')){ e.preventDefault(); revealTg(e.target); }
+});
+</script><script>(function(){
+function norm(s){return (s||'').trim().replace(/^정답\s*/,'').replace(/\s+/g,' ').toLowerCase();}
+document.querySelectorAll('details.vq').forEach(function(det){
+  var bank=det.querySelector('.bank'); if(!bank) return;
+  var words=Array.prototype.slice.call(bank.querySelectorAll('span'));
+  var picked=null;
+  function clearSel(){words.forEach(function(w){w.classList.remove('sel');});picked=null;}
+  words.forEach(function(w){
+    w.draggable=true;w.tabIndex=0;
+    w.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',w.textContent);w.classList.add('dragging');});
+    w.addEventListener('dragend',function(){w.classList.remove('dragging');});
+    w.addEventListener('click',function(e){e.stopPropagation();
+      if(w.classList.contains('used'))return;
+      if(picked===w){clearSel();return;}
+      clearSel();picked=w;w.classList.add('sel');});
+  });
+  det.querySelectorAll('.vqi').forEach(function(qi){
+    var blank=qi.querySelector('.blank'); if(!blank) return;
+    var ansEl=qi.querySelector('.ans');
+    var ans=ansEl?norm(ansEl.textContent):'';
+    function hover(on){blank.classList.toggle('drop-hover',on);}
+    blank.addEventListener('dragover',function(e){e.preventDefault();hover(true);});
+    blank.addEventListener('dragleave',function(){hover(false);});
+    blank.addEventListener('drop',function(e){e.preventDefault();hover(false);
+      var word=e.dataTransfer.getData('text/plain'),src=null;
+      for(var i=0;i<words.length;i++){if(words[i].textContent===word&&!words[i].classList.contains('used')){src=words[i];break;}}
+      if(src)place(src);});
+    blank.addEventListener('click',function(e){e.stopPropagation();
+      if(blank.classList.contains('ok'))return;
+      if(picked)place(picked);
+      else if(blank.dataset.placed)removePlaced();});
+    function removePlaced(){
+      var cur=blank.dataset.placed||'';
+      for(var i=0;i<words.length;i++){if(words[i].textContent===cur){words[i].classList.remove('used');break;}}
+      delete blank.dataset.placed;blank.classList.remove('ok','bad');
+      blank.textContent='\u2192 ______________';
+    }
+    function place(src){
+      removePlaced();
+      var good=norm(src.textContent)===ans;
+      blank.dataset.placed=src.textContent;
+      blank.textContent='\u2192 '+src.textContent;
+      blank.classList.remove('ok','bad');
+      blank.classList.add(good?'ok':'bad');
+      clearSel();
+      if(good)src.classList.add('used');
+    }
+  });
+});
+})();</script><script>
+const $=id=>document.getElementById(id);
+/* ===== 형광펜 ===== */
+let hlOn=false, hlc="y", gid=0;
+const HLNAME={y:"노랑",b:"파랑",r:"빨강"};
+const pop=document.createElement("button"); pop.type="button"; pop.className="hlpop"; pop.hidden=true;
+pop.innerHTML='<span class="sw"></span>형광펜'; document.body.append(pop);
+let pending=null;
+function hlUI(){ document.body.classList.toggle("hlon",hlOn); if(!hlOn) pop.hidden=true; pop.querySelector(".sw").style.background=`var(--hl-${hlc})`; }
+function checkSel(){
+  const sel=getSelection(), root=$("lesson");
+  if (!hlOn || !sel.rangeCount || sel.isCollapsed){ pop.hidden=true; pending=null; return; }
+  const r=sel.getRangeAt(0);
+  if (!root.contains(r.commonAncestorContainer)){ pop.hidden=true; pending=null; return; }
+  pending=r.cloneRange();
+  const box=r.getBoundingClientRect();
+  pop.hidden=false;
+  const w=pop.offsetWidth||80;
+  pop.style.left=Math.max(8,Math.min(innerWidth-w-8, box.left+box.width/2-w/2))+"px";
+  pop.style.top=Math.max(8, box.top-44)+"px";
+}
+let selT; document.addEventListener("selectionchange",()=>{ clearTimeout(selT); selT=setTimeout(checkSel,120); });
+addEventListener("scroll",()=>{ pop.hidden=true; },{passive:true});
+pop.addEventListener("mousedown",e=>e.preventDefault());
+pop.onclick=()=>{
+  const r=pending; if (!r) return;
+  const rootN = r.commonAncestorContainer.nodeType===3 ? r.commonAncestorContainer.parentNode : r.commonAncestorContainer;
+  const w=document.createTreeWalker(rootN, NodeFilter.SHOW_TEXT, {acceptNode:n=>r.intersectsNode(n)&&n.nodeValue.trim()&&!n.parentNode.closest("mark.hl")?1:2});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  gid++;
+  nodes.forEach(n=>{
+    const s=n===r.startContainer?r.startOffset:0, e=n===r.endContainer?r.endOffset:n.nodeValue.length;
+    if (s>=e) return;
+    let t=n; if (s>0) t=t.splitText(s); if (e-s<t.nodeValue.length) t.splitText(e-s);
+    const m=document.createElement("mark"); m.className="hl "+hlc; m.dataset.g=gid; t.parentNode.insertBefore(m,t); m.appendChild(t);
+  });
+  pending=null; pop.hidden=true; getSelection().removeAllRanges();
+};
+function unwrap(m){ const p=m.parentNode; if(!p) return; while(m.firstChild) p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize(); }
+$("lesson").addEventListener("click", e=>{
+  const m=e.target.closest("mark.hl");
+  if (!hlOn || !m || !getSelection().isCollapsed) return;
+  e.stopPropagation(); e.preventDefault();
+  document.querySelectorAll(`mark.hl[data-g="${m.dataset.g}"]`).forEach(unwrap);
+}, true);
+function clearHL(){ document.querySelectorAll("mark.hl").forEach(unwrap); }
+
+function saveHl(){}
+/* ===== 펜 (위젯 옆 툴바) ===== */
+var penReady=false;
+let penOn=false, pc="#D32F2F", pw=4, pmode="pen", tool="none", barOpen=false, popKind=null;
+let strokes=[], curS=null, dpr=1, undoS=[], redoS=[], erasing=false, erased=false;
+const PCOL=[["#111111","검정"],["#1565C0","파랑"],["#D32F2F","빨강"],["#2E7D32","초록"],["#F9A825","노랑"]], PWID=[[2,"가늘게"],[4,"보통"],[8,"굵게"]];
+const cv=document.createElement("canvas"); cv.id="ink"; document.body.append(cv);
+const cx=cv.getContext("2d");
+/* 화면 크기만 한 선명한 캔버스: 필기는 문서 좌표로 저장하고 스크롤할 때 보이는 부분만 다시 그림 */
+function setPen(on){ penOn=on; document.body.classList.toggle("pendraw",on); cv.style.cursor = tool==="eraser" ? "cell" : "crosshair"; }
+let INKW=0, INKH=0;
+function size(){
+  INKW=window.innerWidth; INKH=window.innerHeight;
+  dpr=Math.min(window.devicePixelRatio||1,3);
+  cv.style.width=INKW+"px"; cv.style.height=INKH+"px";
+  cv.width=Math.round(INKW*dpr); cv.height=Math.round(INKH*dpr);
+  draw();
+}
+const sx=()=>window.scrollX||window.pageXOffset||0, sy=()=>window.scrollY||window.pageYOffset||0;
+function viewT(){ cx.setTransform(dpr,0,0,dpr,-sx()*dpr,-sy()*dpr); }
+const segW=(s,a,b)=> s.m ? s.w : s.w*(0.55+0.9*(((a[2]||0.5)+(b[2]||0.5))/2));
+function strokeBox(s){ if(!s.box||s.box.n!==s.pts.length){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; s.pts.forEach(q=>{x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1]);}); s.box={x0,y0,x1,y1,n:s.pts.length}; } return s.box; }
+function visible(s){ const b=strokeBox(s), m=s.w*2+4, X=sx(), Y=sy(); return b.x1>=X-m && b.x0<=X+INKW+m && b.y1>=Y-m && b.y0<=Y+INKH+m; }
+const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,((a[2]||0.5)+(b[2]||0.5))/2];
+/* 부드러운 곡선: 점과 점의 중간을 지나가는 2차 곡선으로 연결 */
+function strokeLine(s){
+  const P=s.pts; if(!P.length) return;
+  cx.strokeStyle=s.c; cx.lineCap="round"; cx.lineJoin="round";
+  if(P.length===1){ cx.globalAlpha=s.m?0.35:1; cx.fillStyle=s.c; cx.beginPath(); cx.arc(P[0][0],P[0][1],segW(s,P[0],P[0])/2,0,Math.PI*2); cx.fill(); cx.globalAlpha=1; return; }
+  if(s.m){ /* 형광펜: 한 경로로 그려야 겹친 곳이 진해지지 않음 */
+    cx.globalAlpha=0.35; cx.lineWidth=s.w; cx.beginPath(); cx.moveTo(P[0][0],P[0][1]);
+    for(let i=1;i<P.length-1;i++){ const m=mid(P[i],P[i+1]); cx.quadraticCurveTo(P[i][0],P[i][1],m[0],m[1]); }
+    cx.lineTo(P[P.length-1][0],P[P.length-1][1]); cx.stroke(); cx.globalAlpha=1; return;
+  }
+  cx.globalAlpha=1;
+  let a=P[0];
+  for(let i=1;i<P.length;i++){
+    const b = i<P.length-1 ? mid(P[i],P[i+1]) : P[i];
+    cx.lineWidth=segW(s,P[i-1],P[i]); cx.beginPath(); cx.moveTo(a[0],a[1]); cx.quadraticCurveTo(P[i][0],P[i][1],b[0],b[1]); cx.stroke();
+    a=b;
+  }
+}
+function draw(){ cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height); viewT(); strokes.forEach(s=>{ if(visible(s)) strokeLine(s); }); }
+let rafId=0; function drawSoon(){ if(!rafId) rafId=requestAnimationFrame(()=>{ rafId=0; draw(); }); }
+function penPt(e){ return [e.clientX+sx(), e.clientY+sy(), e.pointerType==="pen" && e.pressure>0 ? e.pressure : 0.5]; }
+function snap(){ undoS.push(strokes.slice()); if(undoS.length>100) undoS.shift(); redoS=[]; }
+function undo(){ if(!undoS.length) return; redoS.push(strokes.slice()); strokes=undoS.pop(); curS=null; draw(); pbUI(); }
+function redo(){ if(!redoS.length) return; undoS.push(strokes.slice()); strokes=redoS.pop(); curS=null; draw(); pbUI(); }
+function eraseAt(p){
+  const keep=strokes.filter(s=>!s.pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<10+s.w/2));
+  if(keep.length!==strokes.length){ if(!erased){ snap(); erased=true; } strokes=keep; draw(); pbUI(); }
+}
+/* 진행 중인 선: 새로 들어온 구간만 곡선으로 이어 그림 (빠르고 끊김 없음) */
+function liveSeg(s){
+  const P=s.pts, n=P.length; if(n<2) return;
+  viewT(); cx.strokeStyle=s.c; cx.lineCap="round"; cx.lineJoin="round"; cx.globalAlpha=1;
+  const a = n>2 ? mid(P[n-3],P[n-2]) : P[0], c=P[n-2], b=mid(P[n-2],P[n-1]);
+  cx.lineWidth=segW(s,P[n-2],P[n-1]); cx.beginPath(); cx.moveTo(a[0],a[1]); cx.quadraticCurveTo(c[0],c[1],b[0],b[1]); cx.stroke();
+}
+let touches={}, lastY=null;
+function avgY(){ const k=Object.keys(touches); return k.reduce((a,i)=>a+touches[i],0)/k.length; }
+cv.addEventListener("pointerdown",e=>{
+  if(!penOn) return;
+  e.preventDefault(); cv.setPointerCapture(e.pointerId);
+  closePop();
+  if(e.pointerType==="touch"){
+    touches[e.pointerId]=e.clientY;
+    if(Object.keys(touches).length>=2){ if(curS){ strokes.pop(); undoS.pop(); curS=null; draw(); } erasing=false; lastY=avgY(); return; }
+  }
+  const p=penPt(e);
+  if(tool==="eraser"){ erasing=true; erased=false; eraseAt(p); return; }
+  snap();
+  curS={c:pc,w:pmode==="marker"?pw*4:pw,m:pmode==="marker",pts:[p]}; strokes.push(curS);
+  viewT(); strokeLine(curS); pbUI();
+});
+cv.addEventListener("pointermove",e=>{
+  if(e.pointerType==="touch" && touches[e.pointerId]!==undefined){
+    touches[e.pointerId]=e.clientY;
+    if(Object.keys(touches).length>=2){ const a=avgY(); if(lastY!==null) __pnScroll(lastY-a); lastY=a; return; }
+  }
+  if(erasing){ eraseAt(penPt(e)); return; }
+  if(!curS) return;
+  e.preventDefault();
+  const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  (evs.length?evs:[e]).forEach(ev=>{
+    const p=penPt(ev), l=curS.pts[curS.pts.length-1];
+    if(Math.hypot(p[0]-l[0],p[1]-l[1])<0.8) return;   /* 너무 가까운 점은 생략(떨림 방지) */
+    curS.pts.push(p);
+    if(!curS.m){ if(curS.pts.length===2){ draw(); } else liveSeg(curS); }
+  });
+  if(curS.m) drawSoon();
+},{passive:false});
+function penUp(e){ delete touches[e.pointerId]; if(Object.keys(touches).length<2){ if(lastY!==null) __pnFling(); lastY=null; } if(curS){ curS=null; draw(); } erasing=false; }
+cv.addEventListener("pointerup",penUp); cv.addEventListener("pointercancel",penUp);
+window.addEventListener("scroll",drawSoon,{passive:true});
+window.addEventListener("resize",size);
+if(window.visualViewport) window.visualViewport.addEventListener("resize",size);
+size();
+
+/* 툴바 동작 */
+const ICO={pen:'<svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>',
+  marker:'<svg viewBox="0 0 24 24"><path d="M9 15l-1-1 8-8 3 3-8 8z"/><path d="M8 14l-3 3 2 2 3-3"/><path d="M4 21h9" stroke-width="3" opacity=".6"/></svg>'};
+function setTool(t){
+  tool=t;
+  hlOn = t==="hl"; saveHl(); hlUI();
+  setPen(t==="draw"||t==="eraser");
+  pbUI();
+}
+function openBar(){ barOpen=true; $("pbar").hidden=false; if(tool==="none"||(tool==="hl"&&!hlOn)) setTool("draw"); else setTool(tool); }
+function closeBar(){ barOpen=false; closePop(); $("pbar").hidden=true; pbUI(); }
+function closePop(){ popKind=null; const p=$("ppop"); if(p){ p.hidden=true; p.innerHTML=""; } }
+function openPop(kind){
+  popKind=kind; const p=$("ppop"); let h="";
+  if(kind==="draw"){
+    h=`<div class="pph">그리기</div><div class="ppr">${[["pen","펜"],["marker","마커"]].map(([m,n])=>`<button class="ppb ${pmode===m?"on":""}" type="button" data-pm="${m}" title="${n}" aria-label="${n}">${ICO[m]}</button>`).join("")}</div>
+      <div class="pph">선 두께</div><div class="ppr">${PWID.map(([w,n])=>`<button class="ppb ${pw===w?"on":""}" type="button" data-pw="${w}" title="${n}" aria-label="${n}"><i style="height:${w}px"></i></button>`).join("")}</div>
+      <div class="pph">색상</div><div class="ppr">${PCOL.map(([c,n])=>`<button class="ppb ${pc===c?"on":""}" type="button" data-pc="${c}" title="${n}" aria-label="${n}"><span class="sw" style="background:${c}"></span></button>`).join("")}</div>`;
+  } else if(kind==="hl"){
+    h=`<div class="pph">텍스트 형광펜</div><div class="ppr">${["y","b","r"].map(c=>`<button class="ppb ${hlc===c?"on":""}" type="button" data-hc="${c}" title="${HLNAME[c]}" aria-label="${HLNAME[c]}"><span class="sw" style="background:var(--hl-${c})"></span></button>`).join("")}</div>
+      <p class="pphint">본문을 드래그한 뒤 뜨는 ‘형광펜’ 버튼을 누르면 칠해지고, 칠한 곳을 누르면 지워집니다.</p><button class="ppbtn" type="button" data-act="hlclear">형광펜 모두 지우기</button>`;
+  } else if(kind==="eraser"){
+    h=`<div class="pph">지우개</div><p class="pphint">필기 위를 문지르면 그 선이 지워집니다.</p><button class="ppbtn" type="button" data-act="clear">필기 모두 지우기</button>`;
+  }
+  p.innerHTML=h; p.hidden=false;
+  p.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{ pmode=b.dataset.pm; if(tool!=="draw") setTool("draw"); openPop("draw"); pbUI(); });
+  p.querySelectorAll("[data-pw]").forEach(b=>b.onclick=()=>{ pw=+b.dataset.pw; if(tool!=="draw") setTool("draw"); openPop("draw"); });
+  p.querySelectorAll("[data-pc]").forEach(b=>b.onclick=()=>{ pc=b.dataset.pc; if(tool!=="draw") setTool("draw"); openPop("draw"); pbUI(); });
+  p.querySelectorAll("[data-hc]").forEach(b=>b.onclick=()=>{ hlc=b.dataset.hc; setTool("hl"); openPop("hl"); });
+  p.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.act==="clear"){ if(strokes.length){ snap(); strokes=[]; curS=null; draw(); pbUI(); } }
+    else clearHL();
+    closePop();
+  });
+}
+function pbUI(){
+  const bar=document.getElementById("pbar"); if(!bar || !penReady) return;
+  bar.querySelectorAll("[data-tool]").forEach(b=>{
+    const t=b.dataset.tool, on = t==="hl" ? hlOn : (t==="none" ? (!hlOn && tool==="none") : tool===t);
+    b.classList.toggle("on",on); b.setAttribute("aria-pressed",String(on));
+  });
+  $("pdot").style.background = (tool==="hl"||(hlOn&&tool==="none")) ? `var(--hl-${hlc})` : pc;
+  $("pundo").disabled=!undoS.length; $("predo").disabled=!redoS.length;
+  const pt=document.querySelector('.tab[data-t="pen"]'); if(pt){ pt.setAttribute("aria-pressed",String(barOpen)); pt.classList.toggle("live", !barOpen && (penOn || hlOn)); pt.title = !barOpen && (penOn||hlOn) ? "필기 기능 켜짐 · 누르면 툴바 열기" : ""; }
+}
+$("pbar").querySelectorAll("[data-tool]").forEach(b=>b.onclick=e=>{
+  e.stopPropagation();
+  const t=b.dataset.tool;
+  if(t==="none"){ closePop(); setTool("none"); return; }
+  const active = t==="hl" ? hlOn : tool===t;
+  if(active){ popKind===t ? closePop() : openPop(t); }
+  else { setTool(t); closePop(); }
+});
+$("pcolor").onclick=e=>{ e.stopPropagation(); const k=(tool==="hl"||hlOn)?"hl":"draw"; popKind===k ? closePop() : openPop(k); };
+$("pundo").onclick=e=>{ e.stopPropagation(); undo(); };
+$("predo").onclick=e=>{ e.stopPropagation(); redo(); };
+$("pclose").onclick=e=>{ e.stopPropagation(); closeBar(); };
+$("ppop").addEventListener("click",e=>e.stopPropagation());
+document.addEventListener("click",e=>{ if(popKind && !e.target.closest("#pbar")) closePop(); });
+document.addEventListener("keydown",e=>{
+  if(!barOpen || e.target.closest("input,textarea")) return;
+  if(e.key==="Escape" && popKind){ closePop(); e.stopPropagation(); return; }
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="z"){ e.preventDefault(); e.shiftKey ? redo() : undo(); }
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="y"){ e.preventDefault(); redo(); }
+});
+penReady=true; pbUI();
+hlUI();
+
+
+$("tabs").querySelector('.tab[data-t="pen"]').onclick=()=>{ if(barOpen) closeBar(); else openBar(); };
+
+const W = [
+{name:"A–B 문단",kind:"차칼타야 빙하와 지구 온난화",
+blank:`<b class="pl">A</b> The Chacaltaya ski area sits upon a small mountain {{glacier}} in Bolivia. Dark rocks {{absorb}} more heat as the glacier melts.<br><b class="pl">B</b> Scientists have come to a {{terrifying}} conclusion: global warming is largely caused by human activity. Arctic ice is melting {{faster}} than environmentalists once feared.`,
+choose:`<b class="pl">A</b> Dark rocks [absorb*/reflect] more heat, [causing*/caused] temperatures to increase.<br><b class="pl">B</b> Ice near the poles is melting [faster*/slower] than environmentalists once feared.`,
+tf:[["Chacaltaya once hosted international ski competitions.",true,"It once hosted international ski competitions."],["Dark rocks reflect heat and slow the melting of snow.",false,"Dark rocks absorb more heat, so the remaining snow melts faster."],["Scientists say global warming is largely caused by human activity.",true,"One largely caused by human activity."]],
+ord:{ko:"이 바위들은 더 많은 열을 흡수하여 기온을 상승시킨다.",w:["temperatures to increase.","These rocks", "more heat, causing", "absorb"],a:"These rocks absorb more heat, causing temperatures to increase."},
+qa:{q:"Why does the remaining snow at Chacaltaya melt faster? (영어로 쓰시오)",a:"The uncovered dark rocks absorb more heat, causing temperatures to increase."},
+v:[["glacier","빙하"],["absorb","흡수하다"],["host","개최하다"],["terrifying","끔찍한"],["exceed","초과하다"],["ice sheet","빙상"]],
+tq:[{t:"Cause and Effect",q:"Why does the remaining snow at Chacaltaya melt faster?",c:["The exposed rocks absorb more heat.","The rocks reflect sunlight.","The ski area hosts more visitors.","The glacier becomes longer."],a:0,w:"The rocks absorb more heat, raising temperatures."},{t:"Inference",q:"What can be inferred about the Chacaltaya ski resort?",c:["It has lost nearly all its snow.","It is moving toward the sea.","It is located in Antarctica.","It opened ten years ago."],a:0,w:"Today, the snow is almost gone, and so are its days as a popular ski resort."}]},
+{name:"C–D 문단",kind:"그린란드 빙하 이동과 해수면 상승",
+blank:`<b class="pl">C</b> Jakobshavn Isbræ is moving {{twice}} as fast as it was in 1995. Meltwater runs down {{cracks}} and gets between the ice and rock below.<br><b class="pl">D</b> Greenland's melting ice could add at least a {{meter}} to global {{sea levels}} by 2100.`,
+choose:`<b class="pl">C</b> The glacier is moving [twice*/half] as fast as it was in 1995. Water runs down cracks and makes it [easier*/harder] for the glacier to slide into the sea.<br><b class="pl">D</b> Rising sea levels could [force*/allow] millions of people out of their homes.`,
+tf:[["Jakobshavn Isbræ moves twice as fast as it did in 1995.",true,"The glacier is moving twice as fast as it was in 1995."],["Meltwater flows down cracks and helps the glacier slide.",true,"Water runs down cracks … makes it easier for the glacier to slide."],["Antarctic ice could raise sea levels by at least one meter over the next few centuries.",false,"The text says at least a two-meter rise for Antarctica."]],
+ord:{ko:"물이 얼음과 아래의 바위 사이로 들어간다.",w:["between the ice", "and rock below.", "gets", "Water"],a:"Water gets between the ice and rock below."},
+qa:{q:"What makes it easier for a glacier to slide into warmer seawater? (영어로 쓰시오)",a:"Water from melting ice runs down cracks and gets between the ice and rock below."},
+v:[["crack","금, 갈라진 틈"],["slide","미끄러지다"],["sea level","해수면"],["unexpected","예상치 못한"],["consequence","결과"],["shift","변화"]],
+tq:[{t:"Factual Information",q:"How fast is Jakobshavn Isbræ moving compared with 1995?",c:["Twice as fast","Half as fast","At the same speed","Three times as fast"],a:0,w:"The glacier is moving twice as fast as it was in 1995."},{t:"Cause and Effect",q:"What could melting Antarctic ice do over the next few centuries?",c:["Raise sea levels by at least two meters","Stop glacier movement","Lower sea levels by one meter","Create a new ski area"],a:0,w:"At least a two-meter rise in sea levels is projected in the passage."}]},
+{name:"E 문단",kind:"산악 빙하 소멸과 인간의 삶",
+blank:`<b class="pl">E</b> Global warming is making water {{disappear}} in some places. People who {{depend}} on water from mountain glaciers could face a {{critical}} situation. Heat waves and {{droughts}} show that warming is affecting humans now.`,
+choose:`<b class="pl">E</b> The glaciers of the Himalayas and the Andes [could*/could not] disappear this century. Millions of people [depend*/depends] on water from mountain glaciers. Heat waves and droughts [suggest*/prove not] an impact on humans.`,
+tf:[["Global warming may cause floods in some places and water shortages in others.",true,"Melting may flood some areas; in other places, water disappears."],["Mountain glaciers supply water to people in several countries.",true,"People in India, Bangladesh, Bolivia, and Peru depend on them."],["The passage says warming will affect humans only in the distant future.",false,"Heat waves and droughts suggest an impact on humans right now."]],
+ord:{ko:"지구 온난화는 다른 곳에서는 물을 사라지게 만들고 있다.",w:["water disappear.","in other places,","is making","global warming"],a:"In other places, global warming is making water disappear."},
+qa:{q:"Which four countries are mentioned as depending on water from mountain glaciers? (영어로 쓰시오)",a:"India, Bangladesh, Bolivia, and Peru."},
+v:[["critical","심각한"],["drought","가뭄"],["heat wave","폭염"],["awareness","인식"],["documentary","다큐멘터리"],["at stake","위태로운"]],
+tq:[{t:"Main Idea",q:"What contrast does paragraph E describe?",c:["Some regions flood while others lose water.","All regions gain glacier water.","Only coastal regions are affected.","Mountain glaciers are growing."],a:0,w:"Flooding in some areas contrasts with disappearing water elsewhere."},{t:"Inference",q:"Why could people who rely on mountain glaciers be in a critical situation?",c:["Their water source could disappear.","Their rivers will freeze forever.","They are hosting ski competitions.","The glaciers will move faster than cars."],a:0,w:"The glaciers could disappear, threatening their water supply."}]}
+];
+/* 빨간 밑줄을 우선하여 만든 내신 A 빈칸 / B 고르기. 나머지 유형은 기존 그대로. */
+const UNDERLINE_WS = [{"blank": "<b class=\"pl\">A</b> The Chacaltaya ski area sits upon a small mountain glacier in Bolivia. Although the area is less than a kilometer long, it once hosted international ski competitions. In the past ten years, however, the snow has {{melted very quickly}}. As the Chacaltaya glacier melts, {{dark rocks are uncovered}}. These rocks {{absorb more heat}}, causing temperatures to increase, so the remaining {{snow melts faster}}. The cycle seems unstoppable. Today, the snow is almost gone, and so are Chacaltaya's days as a popular ski resort.<br><b class=\"pl\">B</b> In recent years, scientists all around the world have come to a terrifying conclusion. Global warming is a {{real problem}}, and one largely caused by {{human activity}}. But as experts debate how to solve the problem, ice near the North and South Poles is melting even faster than environmentalists once feared. Ten years ago, scientists warned that the Arctic Ocean could lose all its ice in about a hundred years. Now, they think it could happen {{much sooner}}. As climate scientist Mark Serreze says, \"Reality is {{exceeding expectations}}.\"", "choose": "<b class=\"pl\">A</b> The Chacaltaya ski area sits upon a small mountain glacier in Bolivia. Although the area is less than a kilometer long, it once hosted international ski competitions. In the past ten years, however, the snow has [melted very quickly*/melted very slowly]. As the Chacaltaya glacier melts, [dark rocks are uncovered*/fresh snow is uncovered]. These rocks [absorb more heat*/reflect more heat], causing temperatures to increase, so the remaining [snow melts faster*/snow freezes faster]. The cycle seems unstoppable. Today, the snow is almost gone, and so are Chacaltaya's days as a popular ski resort.<br><b class=\"pl\">B</b> In recent years, scientists all around the world have come to a terrifying conclusion. Global warming is a [real problem*/minor issue], and one largely caused by [human activity*/natural cycles]. But as experts debate how to solve the problem, ice near the North and South Poles is melting even faster than environmentalists once feared. Ten years ago, scientists warned that the Arctic Ocean could lose all its ice in about a hundred years. Now, they think it could happen [much sooner*/much later]. As climate scientist Mark Serreze says, \"Reality is [exceeding expectations*/meeting expectations].\""}, {"blank": "<b class=\"pl\">C</b> The ice sheet of Greenland is also melting more quickly than scientists predicted. One of its largest glaciers, Jakobshavn Isbræ, is moving toward the sea faster than expected. In fact, the glacier is moving {{twice as fast}} as it was in 1995. Rising air and sea temperatures are two well-known causes. Researchers have also discovered other unexpected processes that cause glaciers to melt faster. For instance, water from melting ice runs down {{cracks in the surface}} and gets between the ice and rock below. This makes it easier for the glacier to slide into the warmer sea water.<br><b class=\"pl\">D</b> Some researchers believe that the melting of Greenland's ice, if it continues, could add at least {{a meter}} to global sea levels by 2100. If the ice sheet of Antarctica continues to melt at its current rate, the next few centuries could see at least a two-meter rise in sea levels, forcing {{tens of millions}} of people out of their homes.", "choose": "<b class=\"pl\">C</b> The ice sheet of Greenland is also melting more quickly than scientists predicted. One of its largest glaciers, Jakobshavn Isbræ, is moving toward the sea faster than expected. In fact, the glacier is moving [twice as fast*/half as fast] as it was in 1995. Rising air and sea temperatures are two well-known causes. Researchers have also discovered other unexpected processes that cause glaciers to melt faster. For instance, water from melting ice runs down [cracks in the surface*/clouds in the atmosphere] and gets between the ice and rock below. This makes it easier for the glacier to slide into the warmer sea water.<br><b class=\"pl\">D</b> Some researchers believe that the melting of Greenland's ice, if it continues, could add at least [a meter*/a centimeter] to global sea levels by 2100. If the ice sheet of Antarctica continues to melt at its current rate, the next few centuries could see at least a two-meter rise in sea levels, forcing [tens of millions*/a handful] of people out of their homes."}, {"blank": "<b class=\"pl\">E</b> While the melting of glaciers may flood some areas of the Earth, in other places, global warming is making water disappear. Many scientists think the glaciers of the Himalayas and the Andes could disappear in this century. As a result, millions of people in India, Bangladesh, Bolivia, and Peru—who depend on water from mountain glaciers like Chacaltaya—could find themselves in a critical situation. An increasing number of {{heat waves and droughts}} worldwide also suggests global warming is having an impact on {{humans right now}}, and that it could change the face of the world in the future.", "choose": "<b class=\"pl\">E</b> While the melting of glaciers may flood some areas of the Earth, in other places, global warming is making water disappear. Many scientists think the glaciers of the Himalayas and the Andes could disappear in this century. As a result, millions of people in India, Bangladesh, Bolivia, and Peru—who depend on water from mountain glaciers like Chacaltaya—could find themselves in a critical situation. An increasing number of [heat waves and droughts*/snowstorms and blizzards] worldwide also suggests global warming is having an impact on [humans right now*/only distant ecosystems], and that it could change the face of the world in the future."}];
+W.forEach((w,i)=>{w.blank=UNDERLINE_WS[i].blank;w.choose=UNDERLINE_WS[i].choose;});
+
+const CN=[..."①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"];
+(function(){const POS=[1,3,0,2,2,1];let n=0;W.forEach(w=>w.tq.forEach(t=>{let p=POS[n++];[t.c[t.a],t.c[p]]=[t.c[p],t.c[t.a]];t.a=p;}));})();
+
+/* ===== 내신 변형문제 — 페이지에서 직접 풀기 ===== */
+const WS = {gi:0, graded:{}, shown:{}};
+const L=["a","b","c","d"];
+const hasKo = t => /[가-힣]/.test(t);
+const wsNorm = t => (t||"").toLowerCase().replace(/[’'"“”.,!?;:]/g,"").replace(/\s+/g," ").trim();
+function koOk(input, ans){
+  const v = input.replace(/\s+/g,""); if (!v) return false;
+  const parts = ans.replace(/\(.*?\)/g,"").split(/[,/·]/).map(x=>x.replace(/\s+/g,"")).filter(Boolean);
+  return parts.some(p=>p===v || (v.length>=2 && (p.includes(v) || v.includes(p))));
+}
+function wsData(gi){
+  const w = W[gi];
+  const A = []; w.blank.replace(/\{\{(.+?)\}\}/g,(m,a)=>{ A.push(a); return m; });
+  const B = []; w.choose.replace(/\[([^\]]+)\]/g,(m,s)=>{ const o=s.split("/"); B.push({o:o.map(x=>x.replace("*","")), a:o.findIndex(x=>x.endsWith("*"))}); return m; });
+  const F = w.v.map(([e,kr],j)=> j%2===0 ? {q:e, a:kr} : {q:`${kr} (${e[0]}…)`, a:e});
+  return {w, A, B, F};
+}
+function renderWSApp(){
+  const root = $("wsapp"); if (!root || typeof W==="undefined") return;
+  root.innerHTML = `<h2>내신 평가문제 (Practice)</h2>
+    <p class="sdesc">PDF ‘내신 평가문제’와 같은 문제를 여기서 바로 풉니다. 다 풀고 <b>채점하기</b>를 누르세요. (서술형 E는 모범 답안과 직접 비교)</p>
+    <button class="wsopen" id="wsopen" type="button" aria-expanded="false" aria-controls="wsbody">📝 내신 평가문제 풀기 ▾</button>
+    <div id="wsbody" hidden>
+      <div class="wstabs" id="wstabs">${W.map((w,i)=>`<button type="button" data-g="${i}" aria-pressed="${i===WS.gi}">지문 ${i+1}<small>${w.name}</small></button>`).join("")}</div>
+      <div id="wspanel"></div>
+    </div>`;
+  function setWSOpen(open){
+    const b=$("wsbody"), wasClosed=b.hidden;
+    b.hidden=!open;
+    $("wsopen").setAttribute("aria-expanded",String(open));
+    $("wsopen").textContent=open ? "📝 내신 평가문제 접기 ▴" : "📝 내신 평가문제 풀기 ▾";
+    $("wsibtn").setAttribute("aria-expanded",String(open));
+    $("wsibtn").textContent=`📝 내신 변형문제 ${open?"▴":"▾"}`;
+    if(open && wasClosed) renderWSPanel();
+  }
+  $("wsopen").onclick=()=>setWSOpen($("wsbody").hidden);
+  $("wsibtn").onclick=()=>{
+    const open=$("wsbody").hidden;
+    setWSOpen(open);
+    if(open) $("wsapp").scrollIntoView({block:"start"});
+  };
+  root.querySelectorAll("#wstabs button").forEach(b=>b.onclick=()=>{
+    WS.gi=+b.dataset.g;
+    root.querySelectorAll("#wstabs button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    renderWSPanel();
+    $("wstabs").scrollIntoView({block:"start"});
+  });
+}
+function renderWSPanel(){
+  const gi = WS.gi, {w,A,B,F} = wsData(gi);
+  delete $("wspanel").dataset.locked;
+  let ia=0, ib=0;
+  const blankTxt = w.blank.replace(/\{\{(.+?)\}\}/g,()=>{ const k=ia++; return `<span class="ch">${CN[k]}</span><input class="wsin" data-s="A" data-k="${k}" type="text" autocomplete="off" spellcheck="false" aria-label="A ${k+1}">`; });
+  const chooseTxt = w.choose.replace(/\[([^\]]+)\]/g,()=>{ const k=ib++; return `<span class="wsch" data-k="${k}"><span class="ch">${CN[k]}</span>[ ${B[k].o.map((o,i)=>`<button type="button" class="wso" data-s="B" data-k="${k}" data-i="${i}">${o}</button>`).join(" / ")} ]</span>`; });
+  const bank = [...A].sort((a,b)=>a.localeCompare(b));
+  $("wspanel").innerHTML = `<div class="wsp">
+    <p class="wh2">지문 ${gi+1} · ${w.name} <span>(${w.kind})</span></p>
+    <div class="wsAsec"><p class="part">A. 핵심 빈칸 채우기 — 보기를 빈칸으로 끌어다 놓거나, 보기를 누른 뒤 빈칸을 누르세요. (직접 써도 됩니다)</p>
+    <div class="wsbank"><b>보기</b>${bank.map((x,i)=>`<span class="wsw" role="button" tabindex="0" draggable="true" data-i="${i}">${x}</span>`).join("")}</div>
+    <div class="wsbox">${blankTxt}</div>
+    <div class="wsk" data-s="A" hidden></div></div>
+    <p class="part">B. 어법·어휘 고르기 — [ ] 안에서 어법·문맥상 알맞은 것을 고르시오.</p>
+    <div class="wsbox">${chooseTxt}</div>
+    <div class="wsk" data-s="B" hidden></div>
+    <p class="part">C. 내용 일치 — 본문과 일치하면 T, 일치하지 않으면 F.</p>
+    <ol class="wsol">${w.tf.map((t,k)=>`<li><span class="tfb">${["T","F"].map((x,i)=>`<button type="button" class="wso" data-s="C" data-k="${k}" data-i="${i}">${x}</button>`).join("")}</span> ${t[0]}<div class="wsk1" data-s="C" data-k="${k}" hidden></div></li>`).join("")}</ol>
+    <p class="part">D. 배열 영작 — 우리말과 같은 뜻이 되도록 어구를 눌러 순서대로 배열하시오.</p>
+    <p class="wsko">${w.ord.ko}</p>
+    <div class="wspool" id="wspool">${w.ord.w.map((x,i)=>`<button type="button" class="chunkb" data-i="${i}">${x}</button>`).join("")}</div>
+    <div class="wsline" id="wsline"><span class="ph">← 위의 어구를 눌러 문장을 만드세요 (누르면 다시 빠짐)</span></div>
+    <div class="wsk" data-s="D" hidden></div>
+    <p class="part">E. 서술형 — ${w.qa.q}</p>
+    <textarea class="wsta" rows="3" placeholder="여기에 답을 쓰세요"></textarea>
+    <div class="wsk" data-s="E" hidden></div>
+    <p class="part">F. 단어 시험 — 영어는 우리말로, 우리말은 영어로 쓰시오.</p>
+    <div class="wsvg">${F.map((v,k)=>`<label><span>${k+1}. ${v.q}</span><input class="wsin" data-s="F" data-k="${k}" type="text" autocomplete="off" spellcheck="false"></label>`).join("")}</div>
+    <div class="wsk" data-s="F" hidden></div>
+    <p class="part">G. TOEFL 유형 — 가장 알맞은 답을 고르시오.</p>
+    <ol class="wsol">${w.tq.map((t,k)=>`<li><span class="tft2">[${t.t}]</span> ${t.q}<div class="wsg">${t.c.map((c,i)=>`<button type="button" class="wso wsgo" data-s="G" data-k="${k}" data-i="${i}">(${L[i]}) ${c}</button>`).join("")}</div><div class="wsk1" data-s="G" data-k="${k}" hidden></div></li>`).join("")}</ol>
+    <div class="wsact"><button class="navbtn primary" id="wsgrade" type="button">채점하기</button><button class="navbtn" id="wsshow" type="button">정답 모두 보기</button><button class="navbtn" id="wsreset" type="button">다시 풀기</button><span class="wsscore" id="wsscore"></span></div>
+  </div>`;
+  const P = $("wspanel");
+  P.querySelectorAll(".wso").forEach(b=>b.onclick=()=>{
+    if (P.dataset.locked) return;
+    P.querySelectorAll(`.wso[data-s="${b.dataset.s}"][data-k="${b.dataset.k}"]`).forEach(x=>x.classList.toggle("sel",x===b));
+  });
+  const line=$("wsline"), pool=$("wspool");
+  function lineEmpty(){ const ph=line.querySelector(".ph"); if (ph) ph.hidden = !!line.querySelector(".chunkb"); }
+  pool.querySelectorAll(".chunkb").forEach(b=>b.onclick=()=>{
+    if (P.dataset.locked) return;
+    (b.parentNode===pool ? line : pool).appendChild(b); lineEmpty();
+  });
+  P.querySelectorAll(".wsin").forEach(inp=>inp.addEventListener("keydown",e=>{
+    if (e.key!=="Enter") return; e.preventDefault();
+    const all=[...P.querySelectorAll(".wsin")], i=all.indexOf(inp);
+    if (all[i+1]) all[i+1].focus();
+  }));
+  $("wsgrade").onclick=()=>gradeWS(true);
+  $("wsshow").onclick=()=>gradeWS(false);
+  $("wsreset").onclick=()=>renderWSPanel();
+}
+function gradeWS(byUser){
+  const P=$("wspanel"), gi=WS.gi, {w,A,B,F}=wsData(gi);
+  P.dataset.locked="1";
+  let got=0, tot=0;
+  const mark=(el,ok)=>{ el.classList.remove("ok","bad"); el.classList.add(ok?"ok":"bad"); };
+  // A
+  P.querySelectorAll('.wsin[data-s="A"]').forEach(inp=>{ const a=A[+inp.dataset.k], ok=wsNorm(inp.value)===wsNorm(a); tot++; if(ok) got++; mark(inp,ok); if(!ok) inp.title="정답: "+a; });
+  const kA=P.querySelector('.wsk[data-s="A"]'); kA.hidden=false; kA.innerHTML=`<b>정답</b> ${A.map((a,i)=>CN[i]+" "+a).join("  ")}`;
+  // B
+  B.forEach((q,k)=>{ const sel=P.querySelector(`.wso.sel[data-s="B"][data-k="${k}"]`), ok=sel&&+sel.dataset.i===q.a; tot++; if(ok) got++;
+    P.querySelectorAll(`.wso[data-s="B"][data-k="${k}"]`).forEach(x=>{ if(+x.dataset.i===q.a) x.classList.add("ans"); else if(x===sel) x.classList.add("wrong"); }); });
+  const kB=P.querySelector('.wsk[data-s="B"]'); kB.hidden=false; kB.innerHTML=`<b>정답</b> ${B.map((q,i)=>CN[i]+" "+q.o[q.a]).join("  ")}`;
+  // C
+  w.tf.forEach((t,k)=>{ const right=t[1]?0:1, sel=P.querySelector(`.wso.sel[data-s="C"][data-k="${k}"]`), ok=sel&&+sel.dataset.i===right; tot++; if(ok) got++;
+    P.querySelectorAll(`.wso[data-s="C"][data-k="${k}"]`).forEach(x=>{ if(+x.dataset.i===right) x.classList.add("ans"); else if(x===sel) x.classList.add("wrong"); });
+    const kk=P.querySelector(`.wsk1[data-s="C"][data-k="${k}"]`); kk.hidden=false; kk.innerHTML=`<b>${t[1]?"T":"F"}</b> — ${t[2]}`; });
+  // D
+  const built=[...$("wsline").querySelectorAll(".chunkb")].map(b=>b.textContent).join(" ");
+  const okD = wsNorm(built)===wsNorm(w.ord.a); tot++; if(okD) got++; mark($("wsline"),okD);
+  const kD=P.querySelector('.wsk[data-s="D"]'); kD.hidden=false; kD.innerHTML=`<b>정답</b> ${w.ord.a}`;
+  // E (self check)
+  const kE=P.querySelector('.wsk[data-s="E"]'); kE.hidden=false; kE.innerHTML=`<b>모범 답안</b> ${w.qa.a} <span class="wsnote">(직접 비교 — 점수에 포함되지 않음)</span>`;
+  // F
+  P.querySelectorAll('.wsin[data-s="F"]').forEach(inp=>{ const a=F[+inp.dataset.k].a, ok= hasKo(a) ? koOk(inp.value,a) : wsNorm(inp.value)===wsNorm(a); tot++; if(ok) got++; mark(inp,ok); });
+  const kF=P.querySelector('.wsk[data-s="F"]'); kF.hidden=false; kF.innerHTML=`<b>정답</b> ${F.map((v,i)=>`${i+1}. ${v.a}`).join(" · ")}`;
+  // G
+  w.tq.forEach((t,k)=>{ const sel=P.querySelector(`.wso.sel[data-s="G"][data-k="${k}"]`), ok=sel&&+sel.dataset.i===t.a; tot++; if(ok) got++;
+    P.querySelectorAll(`.wso[data-s="G"][data-k="${k}"]`).forEach(x=>{ if(+x.dataset.i===t.a) x.classList.add("ans"); else if(x===sel) x.classList.add("wrong"); });
+    const kk=P.querySelector(`.wsk1[data-s="G"][data-k="${k}"]`); kk.hidden=false; kk.innerHTML=`<b>(${L[t.a]})</b> ${t.w}`; });
+  P.querySelectorAll(".wsin,.wsta").forEach(x=>x.readOnly=true);
+  $("wsgrade").disabled=true;
+  if (byUser) progWS(WS.gi, got, tot);
+  $("wsscore").innerHTML = byUser ? `점수 <b>${got}</b> / ${tot} <small>(${Math.round(got/tot*100)}%)</small>` : `정답을 표시했습니다. ‘다시 풀기’로 새로 풀 수 있어요.`;
+}
+renderWSApp();
+
+/* ===== 내신 A 핵심 빈칸: 보기 끌어다 놓기 · 탭해서 넣기 ===== */
+let wsPick=null;
+const wsTgt = e => e.target && e.target.closest && e.target.closest('#wspanel .wsin[data-s="A"]');
+function wsChip(i){ return document.querySelector(`#wspanel .wsw[data-i="${i}"]`); }
+function wsClearPick(){ document.querySelectorAll("#wspanel .wsw.sel").forEach(x=>x.classList.remove("sel")); wsPick=null; }
+function wsFree(inp){ if(inp.dataset.chip!=null){ const c=wsChip(inp.dataset.chip); if(c) c.classList.remove("used"); delete inp.dataset.chip; } inp.classList.remove("placed"); }
+function wsPlace(inp, chip){
+  if(!chip || $("wspanel").dataset.locked) return;
+  wsFree(inp);
+  document.querySelectorAll('#wspanel .wsin[data-s="A"]').forEach(x=>{ if(x!==inp && x.dataset.chip===chip.dataset.i){ x.value=""; wsFree(x); } });
+  inp.value = chip.textContent; inp.dataset.chip = chip.dataset.i; inp.classList.add("placed"); chip.classList.add("used");
+  wsClearPick();
+}
+document.addEventListener("click", e=>{
+  const c = e.target.closest && e.target.closest("#wspanel .wsw"); if(!c) return;
+  if($("wspanel").dataset.locked || c.classList.contains("used")) return;
+  const on = !c.classList.contains("sel"); wsClearPick(); if(on){ c.classList.add("sel"); wsPick=c.dataset.i; }
+});
+document.addEventListener("keydown", e=>{ const c=e.target.closest&&e.target.closest("#wspanel .wsw"); if(c && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); c.click(); } });
+/* 보기를 고른 상태에서 빈칸을 누르면 키보드 없이 바로 들어감 */
+function wsTap(e){ if(wsPick==null) return; const t=wsTgt(e); if(!t) return; e.preventDefault(); wsPlace(t, wsChip(wsPick)); }
+document.addEventListener("pointerdown", wsTap, true);
+
+document.addEventListener("input", e=>{ const t=wsTgt(e); if(t && t.dataset.chip!=null){ const c=wsChip(t.dataset.chip); if(!c || t.value!==c.textContent) wsFree(t); } });
+document.addEventListener("dragstart", e=>{ const c=e.target.closest&&e.target.closest("#wspanel .wsw"); if(!c) return; if($("wspanel").dataset.locked||c.classList.contains("used")){ e.preventDefault(); return; } e.dataTransfer.setData("text/plain", c.textContent); e.dataTransfer.setData("text/x-ws", c.dataset.i); e.dataTransfer.effectAllowed="copy"; });
+document.addEventListener("dragover", e=>{ const t=wsTgt(e); if(t){ e.preventDefault(); t.classList.add("dhover"); } });
+document.addEventListener("dragleave", e=>{ const t=wsTgt(e); if(t) t.classList.remove("dhover"); });
+document.addEventListener("drop", e=>{ const t=wsTgt(e); if(!t) return; e.preventDefault(); t.classList.remove("dhover"); const i=e.dataTransfer.getData("text/x-ws"); if(i!=="") wsPlace(t, wsChip(i)); });
+
+
+
+const PKEY="melting-glaciers-10a-progress-v1";
+let PROG={};try{PROG=JSON.parse(localStorage.getItem(PKEY)||"{}")||{};}catch(e){}
+if(PROG.version!==1)PROG={version:1,name:PROG.name||"",items:{},vq:{},ws:{},peek:{}};
+for(const k of ["items","vq","ws","peek"])if(!PROG[k])PROG[k]={};
+const Q=[...document.querySelectorAll("#lesson .mc")];Q.forEach((mc,i)=>{mc.dataset.k=i;mc.querySelectorAll("li").forEach(li=>{li.tabIndex=0;li.setAttribute("role","button");});});
+const nowStr=()=>new Date().toLocaleString("ko-KR");
+function saveProgress(){PROG.last=nowStr();if(!PROG.first)PROG.first=PROG.last;try{localStorage.setItem(PKEY,JSON.stringify(PROG));}catch(e){}progUI();}
+function progItem(k,v,ok){PROG.items[k]={v,ok,t:nowStr()};saveProgress();}
+function progPeek(k){if(!PROG.items[k]){PROG.peek[k]=true;saveProgress();}}
+function progWS(gi,got,tot){PROG.ws[gi]={got,tot,t:nowStr()};saveProgress();}
+function progVQ(ans,word,ok){if(word==null)delete PROG.vq[ans];else PROG.vq[ans]={w:word,ok};saveProgress();}
+const vqBlocks=[...document.querySelectorAll("details.vq .vqi")];
+vqBlocks.forEach(q=>{q.querySelector(".blank").dataset.ans=q.querySelector(".ans").id;});
+function progStats(){const qn=Q.length,vn=vqBlocks.length,wn=W.length;
+const qi=Object.values(PROG.items),vi=Object.values(PROG.vq),wi=Object.values(PROG.ws);
+const done=qi.length+vi.length+wi.length,total=qn+vn+wn;
+return{qn,vn,wn,qd:qi.length,vd:vi.length,wd:wi.length,qo:qi.filter(x=>x.ok).length,vo:vi.filter(x=>x.ok).length,pct:Math.round(done/total*100),done,total};}
+function ringSVG(p){let c=2*Math.PI*15;return `<svg class="pring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="rb"/>${p?`<circle cx="18" cy="18" r="15" class="rf" stroke-dasharray="${(c*p/100).toFixed(1)} ${c.toFixed(1)}"/>`:""}</svg>`;}
+function progUI(){const s=progStats();$("progbtn").innerHTML=`${ringSVG(s.pct)}<span>학습 현황 <b>${s.pct}%</b></span>`;document.querySelectorAll("#wstabs button[data-g]").forEach(b=>b.classList.toggle("didit",!!PROG.ws[b.dataset.g]));const b=$("progbody");if(b&&!b.hidden&&document.activeElement.id!=="pname")b.querySelector(".prep").innerHTML=report(false);}
+const safe=t=>String(t||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const badge=(d,n)=>`<span class="pst ${!d?"no":d===n?"ok":"mid"}">${!d?"시작 전":d===n?"완료":"진행 중"}</span>`;
+function report(print){const s=progStats();let h=`${print?"<h1>Melting Glaciers (10A) · 학습 현황 보고서</h1>":""}<div class="prow"><b>이름</b> ${print?`<span class="pname">${safe(PROG.name)||"&nbsp;"}</span>`:`<input id="pname" type="text" placeholder="이름을 쓰세요" value="${safe(PROG.name)}">`}<span class="ptime">처음 학습 ${PROG.first||"-"} · 마지막 학습 ${PROG.last||"-"}${print?` · 출력 ${nowStr()}`:""}</span></div><div class="pbar"><i style="width:${s.pct}%"></i><span>전체 진도 ${s.pct}% (${s.done}/${s.total})</span></div><div class="tw"><table class="ptab"><tr><th>영역</th><th>문항</th><th>푼 문항</th><th>맞음</th><th>상태</th></tr><tr><td>영영 단어 테스트</td><td>${s.vn}</td><td>${s.vd}</td><td>${s.vo}</td><td>${badge(s.vd,s.vn)}</td></tr><tr><td>독해·어휘 문제</td><td>${s.qn}</td><td>${s.qd}</td><td>${s.qo}</td><td>${badge(s.qd,s.qn)}</td></tr>`;
+W.forEach((w,i)=>{let r=PROG.ws[i];h+=`<tr><td>내신 평가 세트 ${i+1} (${w.name})</td><td>${r?r.tot:"-"}</td><td>${r?"채점함":"-"}</td><td>${r?`${r.got}/${r.tot}`:"-"}</td><td>${badge(r?1:0,1)}</td></tr>`});h+='</table></div>';
+if(print){h+='<h3>문항별 기록</h3><p>O 맞음 · X 틀림 · 눈 정답만 봄 · - 안 함</p><p>';Q.forEach((mc,i)=>{let r=PROG.items[i],label=r?(r.ok?'O':'X'):PROG.peek[i]?'눈':'-';h+=`${i+1}번 ${label}　`});h+='</p>';}return h;}
+$("progapp").innerHTML=`<h2>학습 현황 · 다시 풀기</h2><p>문제 풀이와 채점 결과는 이 브라우저에 저장됩니다. 인쇄 대화상자에서 PDF로 저장할 수 있습니다.</p><button class="wsopen" id="progopen" type="button" aria-expanded="false">학습 현황 보기 ▾</button><div id="progbody" hidden><div class="prep"></div><div class="wsact"><button class="navbtn primary" id="progpdf" type="button">제출용 학습 현황 PDF</button><button class="navbtn" id="progreset" type="button">전체 다시 풀기</button></div></div>`;
+function progOpen(on){$("progbody").hidden=!on;$("progopen").setAttribute("aria-expanded",String(on));$("progopen").textContent=on?"학습 현황 접기 ▴":"학습 현황 보기 ▾";if(on)$("progbody").querySelector(".prep").innerHTML=report(false);}
+$("progopen").onclick=()=>progOpen($("progbody").hidden);
+$("progbtn").onclick=()=>{progOpen(true);$("progapp").scrollIntoView({block:"start"});};
+$("progapp").addEventListener("input",e=>{if(e.target.id==="pname"){PROG.name=e.target.value;try{localStorage.setItem(PKEY,JSON.stringify(PROG));}catch(x){}}});
+$("progpdf").onclick=()=>{if(!PROG.name&&!confirm("이름이 비어 있습니다. 그대로 PDF를 만들까요?"))return;$("reportprint").innerHTML=report(true);$("reportprint").hidden=false;document.body.classList.add("reportprint");const off=()=>{document.body.classList.remove("reportprint");$("reportprint").hidden=true;$("reportprint").innerHTML="";removeEventListener("afterprint",off)};addEventListener("afterprint",off);window.print();};
+$("progreset").onclick=()=>{if(!confirm("모든 풀이 기록을 지우고 처음부터 다시 풀까요? (이름은 유지됩니다)"))return;PROG={version:1,name:PROG.name,items:{},vq:{},ws:{},peek:{}};saveProgress();location.reload();};
+Q.forEach((mc,i)=>{let r=PROG.items[i];if(r){let li=mc.querySelector(`li[data-i="${r.v}"]`);if(li)li.classList.add(r.ok?"ok":"bad");mc.dataset.done="1";}});
+vqBlocks.forEach(q=>{const bl=q.querySelector('.blank'),r=PROG.vq[bl.dataset.ans];if(!r)return;bl.dataset.placed=r.w;bl.textContent="→ "+r.w;bl.classList.add(r.ok?'ok':'bad');if(r.ok){let w=[...document.querySelectorAll('details.vq .bank span')].find(x=>x.textContent===r.w&&!x.classList.contains('used'));if(w)w.classList.add('used');}});
+progUI();
+// Event capture records original static questions without changing their answer/explanation markup.
+document.addEventListener('click',e=>{const li=e.target.closest('#lesson .mc li');if(li){const mc=li.closest('.mc');if(mc.dataset.done)return;let ok=li.dataset.i===mc.dataset.a;li.classList.add(ok?'ok':'bad');mc.dataset.done='1';progItem(mc.dataset.k,li.dataset.i,ok);return;}const t=e.target.closest('#lesson .mc .tg');if(t)progPeek(t.closest('.mc').dataset.k);},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('#lesson .mc li')){e.preventDefault();e.target.click();}});
+
+document.querySelectorAll('details.vq .blank').forEach(bl=>{new MutationObserver(()=>{if(!bl.dataset.ans)return;let w=bl.dataset.placed;let a=bl.closest('.vqi').querySelector('.ans').textContent.trim().replace(/^정답\s*/,'').trim();if(w)progVQ(bl.dataset.ans,w,w.trim().toLowerCase()===a.toLowerCase());else if(PROG.vq[bl.dataset.ans])progVQ(bl.dataset.ans,null,false);}).observe(bl,{attributes:true,attributeFilter:['data-placed']});});
+
+</script><script>
+(function(){
+  // 원문의 강조(<b>, <i>)와 각주(<sup>)를 남긴 채 텍스트 범위만 감싼다.
+  const underlines = {"A": ["the snow has melted very quickly", "dark rocks are uncovered", "absorb more heat", "temperatures to increase", "snow melts faster", "The cycle seems unstoppable", "the snow is almost gone", "so are"], "B": ["Global warming is a real problem", "one largely caused by human activity", "is melting even faster than environmentalists once feared", "the Arctic Ocean could lose all its ice in about a hundred years", "Now, they think it could happen much sooner", "Reality is exceeding expectations"], "C": ["In fact, the glacier is moving twice as fast as it was in 1995", "For instance, water from melting ice runs down cracks in the surface and gets between the ice and rock below"], "D": ["if it continues, could add at least a meter to global sea levels by 2100", "If the ice sheet of Antarctica continues to melt at its current rate, the next few centuries could see at least a two-meter rise in sea levels, forcing tens of millions of people out of their homes"], "E": ["An increasing number of heat waves and droughts worldwide also suggests global warming is having an impact on humans right now, and that it could change the face of the world in the future"], "F": ["We need to vote for leaders who understand the serious issues impacting our climate", "There is no issue this important—because the future of the planet is at stake"]};
+  document.querySelectorAll('.passage > p').forEach(p => {
+    const letter=p.querySelector('.n'); if(!letter) return;
+    const phrases=underlines[letter.textContent.trim()] || [];
+    for(const phrase of phrases){
+      // 뒤에서 앞으로 적용해야 이전의 문자열 위치가 바뀌지 않는다.
+    }
+    const text=p.textContent, hits=[];
+    phrases.forEach(phrase=>{const at=text.indexOf(phrase);if(at<0)console.warn('밑줄 문구 없음',letter.textContent,phrase);else hits.push([at,at+phrase.length]);});
+    hits.sort((a,b)=>b[0]-a[0]);
+    for(const [start,end] of hits){
+      const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);
+      let node,offset=0,first=null,last=null;
+      while((node=walker.nextNode())){
+        const next=offset+node.length;
+        if(!first && start>=offset && start<next) first=[node,start-offset];
+        if(end>offset && end<=next){last=[node,end-offset];break;}
+        offset=next;
+      }
+      if(!first||!last)continue;
+      const range=document.createRange();range.setStart(first[0],first[1]);range.setEnd(last[0],last[1]);
+      const mark=document.createElement('span');mark.className='pdf-red-underline';
+      mark.appendChild(range.extractContents());range.insertNode(mark);
+    }
+  });
+})();
+</script>
+<!-- ===== 붙여넣기 글상자 (펜 툴바에 통합) ===== -->
+<style id="pnote-css">
+.pnote{position:absolute;z-index:6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;line-height:1.25;padding:2px 5px;border-radius:6px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;min-width:24px}
+.pnote.sel{outline:2px dashed #1a73e8;outline-offset:2px}
+.pnote.edit{outline:2px solid #1a73e8;outline-offset:2px;background:rgb(255 255 255/.88);cursor:text;-webkit-user-select:text;user-select:text;touch-action:auto}
+.pnote.edit:empty::before{content:"여기에 붙여넣기 (길게 누르기 · Ctrl+V)";color:#9aa0aa;font:14px/1.4 system-ui,sans-serif}
+.pnote.drag{cursor:grabbing;opacity:.85}
+body.pendraw .pnote{pointer-events:none}
+.floating-paste{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:#1c2233;background:rgba(255,255,255,.8);border:1px solid #c4cbd6;box-shadow:0 2px 8px #0002}
+.floating-paste svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.npop .pph{font-weight:700}.npop .ppr{display:flex;gap:6px;flex-wrap:wrap}.npop .ppb{all:unset;cursor:pointer;width:38px;height:36px;display:grid;place-items:center;border-radius:8px;background:#393c43;color:#fff}.npop .ppb.on{outline:2px solid #72a9ff}.npop .sw{display:block;width:20px;height:20px;border-radius:50%}.npop .ppbtn{cursor:pointer;background:#393c43;color:#fff;border:1px solid #666;border-radius:7px;padding:6px}.npop .pphint{font-size:12px;line-height:1.4;color:#ddd}
+.npop{position:fixed!important;width:272px;box-sizing:border-box;background:#25272c;color:#e9ebef;border-radius:16px;padding:14px;box-shadow:0 8px 24px #0005;display:grid;gap:8px;font-size:13px;right:auto!important;bottom:auto!important;z-index:40;max-height:calc(100vh - 24px);overflow:auto}
+.ppop .nfont{width:auto;min-width:76px;padding:0 8px;height:38px;font-size:19px;color:#e9ebef}
+.ppop .nw b{font-size:17px;color:#e9ebef}
+.ppop .nrow2{display:flex;gap:6px}
+.ppop .nrow2 .ppbtn{flex:1}
+@media print{.pnote{display:none!important}}
+</style>
+<script>
+(function(){
+"use strict";
+/* pnote v3 — 붙여넣기 글상자 (AllMyExam START 플레이어가 예전 버전을 이 코드로 바꿔 실행) */
+const bar=document.getElementById("pbar"), main=document.querySelector("main");
+if(!bar||!main) return;
+const FONTS=[["'Nanum Pen Script',cursive","펜글씨",1.25],["'Gaegu',cursive","개구",1],["'Gamja Flower',cursive","감자꽃",1],["'Hi Melody',cursive","멜로디",1.1],["'Nanum Brush Script',cursive","붓글씨",1.25],["'Caveat','Nanum Pen Script',cursive","Caveat",1.15]];
+const SIZES=[[12,"가장 작게"],[15,"아주 작게"],[18,"작게"],[24,"보통"],[32,"크게"],[44,"아주 크게"]];
+const WEIGHTS=[[1,"보통"],[2,"굵게"],[3,"아주 굵게"]];
+const COLS=[["#111111","검정"],["#1565C0","파랑"],["#D32F2F","빨강"],["#2E7D32","초록"],["#F9A825","노랑"]];
+const MIN_S=10, MAX_S=120, MIN_W=40;
+/* 이만큼 길면 접어서 첫 줄만 보여 줌 */
+const FOLD_LINES=3, FOLD_CHARS=60;
+/* 사이트 미리보기(blob 주소)는 열 때마다 주소가 바뀌므로 제목으로만 저장 */
+const KEY="pnotes:"+(/^(blob|about|data):$/.test(location.protocol)?"":location.pathname.split("/").pop())+":"+document.title;
+let style={f:0,s:24,w:1,c:"#D32F2F"}, notes=[], selId=null, editId=null, popOpen=false, last=null;
+
+/* ---- 추가 스타일 (기존 pnote-css 뒤에 덮어씀) ---- */
+const css=document.createElement("style"); css.id="pnote-css2";
+css.textContent=[
+".pnote{box-sizing:border-box}",
+".pnote .pnfold{display:inline-block;margin-left:6px;padding:0 7px;border-radius:9px;background:rgb(26 115 232/.1);color:#1a73e8;font:600 12px/19px system-ui,-apple-system,'Malgun Gothic',sans-serif;-webkit-text-stroke:0;vertical-align:middle;white-space:nowrap;cursor:pointer}",
+".pnote.fold{display:flex;align-items:center;white-space:nowrap;background:rgb(255 255 255/.85);box-shadow:0 0 0 1px rgb(0 0 0/.08)}",
+".pnote.fold .pnt{overflow:hidden;text-overflow:ellipsis;min-width:0}",
+".pnote.fold .pnfold{flex:none}",
+".pnote.edit .pnfold{display:none}",
+".pnframe{position:absolute;z-index:7;pointer-events:none}",
+".pnframe[hidden]{display:none}",
+".pnh{position:absolute;pointer-events:auto;touch-action:none;box-sizing:border-box;background:#fff;border:2px solid #1a73e8;box-shadow:0 1px 4px rgb(0 0 0/.3)}",
+".pnh::after{content:'';position:absolute;inset:-9px}",
+".pnh-w{right:-14px;top:50%;width:11px;height:28px;margin-top:-14px;border-radius:6px;cursor:ew-resize}",
+".pnh-s{right:-16px;bottom:-16px;width:20px;height:20px;border-radius:50%;cursor:nwse-resize}",
+".pnh-s::before{content:'';position:absolute;right:4px;bottom:4px;width:6px;height:6px;border-right:2px solid #1a73e8;border-bottom:2px solid #1a73e8}",
+"body.pendraw .pnframe{display:none}",
+".ppop.npop{width:264px;padding:10px 12px;gap:5px;border-radius:14px}",
+".ppop.npop .pph{display:flex;justify-content:space-between;font-size:.72rem;font-weight:600;color:#aeb3bd}",
+".ppop.npop .ppr{gap:3px}",
+".ppop.npop .ppb{width:38px;height:30px;border-radius:8px}",
+".ppop.npop .nfont{flex:1 1 30%;width:auto;min-width:0;padding:0 2px;height:32px;font-size:17px;color:#e9ebef}",
+".ppop.npop .nsz{width:36px}",
+".ppop.npop .nw,.ppop.npop .ncol{width:25px}",
+".ppop.npop .nw b{font-size:15px;color:#e9ebef}",
+".ppop.npop .ppb .sw{width:17px;height:17px}",
+".ppop.npop .nsep{width:1px;align-self:stretch;margin:4px 3px;background:rgb(255 255 255/.16)}",
+".ppop.npop .nrow2{display:flex;gap:5px;margin-top:3px}",
+".ppop.npop .nrow2 .ppbtn{flex:1;padding:6px 4px;font-size:.78rem}",
+".ppop.npop .pphint{font-size:.7rem;line-height:1.4}",
+".ppop.npop .nlinks{display:flex;justify-content:center;gap:14px}",
+".ppop.npop .nclear{background:none;padding:2px;font-size:.72rem;font-weight:500;color:#aeb3bd;text-decoration:underline}",
+"@media print{.pnframe{display:none!important}}"
+].join("\n");
+document.body.append(css);
+
+/* ---- 저장/불러오기 ---- */
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify({style,notes})); }catch(e){} }
+try{ const d=JSON.parse(localStorage.getItem(KEY)||"null"); if(d){ notes=d.notes||[]; Object.assign(style,d.style||{}); } }catch(e){}
+
+/* ---- 좌표: 본문(main) 왼쪽 기준이라 창 크기가 바뀌어도 따라감 ---- */
+const mLeft=()=>main.getBoundingClientRect().left+window.scrollX;
+const mRight=()=>main.getBoundingClientRect().right+window.scrollX;
+const pageRight=()=>Math.max(document.documentElement.scrollWidth,window.innerWidth+window.scrollX)-6;
+const elOf=id=>document.querySelector('.pnote[data-id="'+id+'"]');
+const noteOf=id=>notes.find(n=>n.id===id);
+const clamp=(v,a,b)=>Math.min(Math.max(v,a),Math.max(a,b));
+/* 붙여 넣은 글 다듬기: 앞뒤 빈 줄·공백 제거, 빈 줄 여러 개는 하나로 */
+const tidy=t=>String(t||"").replace(/\r\n?/g,"\n").replace(/[ \t ]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+
+/* ---- 선택한 글상자의 손잡이: 오른쪽 가운데 = 줄 길이, 오른쪽 아래 = 크기 ---- */
+const frame=document.createElement("div"); frame.className="pnframe"; frame.hidden=true;
+frame.innerHTML='<span class="pnh pnh-w" data-h="w" title="좌우로 끌어서 줄 길이 조절"></span><span class="pnh pnh-s" data-h="s" title="끌어서 크기 조절"></span>';
+document.body.append(frame);
+function syncFrame(){
+  const el=selId&&!editId&&elOf(selId);
+  if(!el){ frame.hidden=true; return; }
+  const h=el.offsetHeight, fh=Math.max(h,52);
+  frame.hidden=false;
+  frame.style.left=(parseFloat(el.style.left)||0)+"px";
+  frame.style.top=((parseFloat(el.style.top)||0)-(fh-h)/2)+"px";
+  frame.style.width=el.offsetWidth+"px"; frame.style.height=fh+"px";
+}
+const ro=window.ResizeObserver?new ResizeObserver(()=>{ syncFrame(); if(popOpen) place(); }):null;
+
+/* ---- 접기·펼치기: 긴 글은 첫 줄 + ▸ 버튼, 펼치면 끝에 ▾ 접기 ---- */
+const foldable=n=>n.t.split("\n").length>=FOLD_LINES || n.t.length>FOLD_CHARS;
+const folded=n=>!!n.fold && editId!==n.id && foldable(n);
+function render(n,el){
+  el=el||elOf(n.id); if(!el||editId===n.id) return;
+  el.textContent="";
+  const f=folded(n); el.classList.toggle("fold",f);
+  const chip=document.createElement("span"); chip.className="pnfold";
+  if(f){
+    const L=n.t.split("\n"), rest=L.length-1;
+    const s=document.createElement("span"); s.className="pnt"; s.textContent=L[0];
+    chip.textContent="▸ "+(rest>0?"+"+rest+"줄":"더보기"); chip.title="펼치기";
+    el.append(s,chip);
+  } else {
+    el.append(document.createTextNode(n.t));
+    if(foldable(n)){ chip.textContent="▾ 접기"; chip.title="접기"; el.append(chip); }
+  }
+}
+function setFold(n,v){ n.fold=v; render(n); paint(n); save(); refreshPop(); }
+
+function paint(n,el){
+  el=el||elOf(n.id); if(!el) return;
+  const F=FONTS[n.f]||FONTS[0], left=mLeft()+n.x, px=Math.round(n.s*F[2]);
+  el.style.left=left+"px"; el.style.top=n.y+"px";
+  el.style.fontFamily=F[0]; el.style.fontSize=px+"px"; el.style.color=n.c;
+  el.style.fontWeight=n.w>1?"700":"400";
+  el.style.webkitTextStroke=n.w>2?"0.7px "+n.c:"0";
+  const maxW=Math.max(160,mRight()-left-4);
+  if(n.wd){ el.style.width=n.wd+"px"; el.style.maxWidth="none"; }
+  else { el.style.width=""; el.style.maxWidth=(folded(n)?Math.min(maxW,px*16):maxW)+"px"; }
+  if(n.id===selId) syncFrame();
+}
+function build(n){
+  const el=document.createElement("div"); el.className="pnote"; el.dataset.id=n.id;
+  document.body.append(el); render(n,el); paint(n,el); return el;
+}
+function relayout(){ notes.forEach(n=>paint(n)); syncFrame(); if(popOpen) place(); }
+notes.forEach(build);
+window.addEventListener("resize",relayout);
+if(window.visualViewport) window.visualViewport.addEventListener("resize",relayout);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ syncFrame(); if(popOpen) place(); });
+
+/* 붙여 넣은 뒤 바로 옮기고 크기를 바꿀 수 있게 그리기·지우개 모드를 끔 (툴바의 '선택') */
+function stopDrawing(){
+  if(!document.body.classList.contains("pendraw")) return;
+  const b=bar.querySelector('[data-tool="none"]'); if(b) b.click();
+}
+function add(text,px,py,edit){
+  text=tidy(text);
+  stopDrawing();
+  const n={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:text,x:px-mLeft(),y:py,f:style.f,s:style.s,w:style.w,c:style.c};
+  if(text) n.fold=foldable(n);
+  notes.push(n); build(n); select(n.id);
+  if(edit||!text) startEdit(n.id); else save();
+  return n;
+}
+function remove(id){
+  const el=elOf(id); if(el) el.remove();
+  notes=notes.filter(n=>n.id!==id);
+  if(selId===id) selId=null; if(editId===id) editId=null;
+  syncFrame(); save();
+  if(!selId) closePop(); else refreshPop();
+}
+function select(id){
+  if(editId&&editId!==id) endEdit();
+  document.querySelectorAll(".pnote.sel").forEach(e=>e.classList.remove("sel"));
+  selId=id; const el=id&&elOf(id); if(el) el.classList.add("sel");
+  if(id){ const n=noteOf(id); if(n) style={f:n.f,s:n.s,w:n.w,c:n.c}; }
+  if(ro){ ro.disconnect(); if(el) ro.observe(el); }
+  syncFrame(); refreshPop();
+}
+function startEdit(id){
+  const el=elOf(id), n=noteOf(id); if(!el||!n) return; editId=id;
+  el.classList.remove("fold"); el.textContent=n.t; paint(n,el);
+  el.classList.add("edit"); el.contentEditable="true"; el.focus();
+  const r=document.createRange(); r.selectNodeContents(el); r.collapse(false); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+  syncFrame();
+}
+function endEdit(){
+  const id=editId; if(!id) return; editId=null;
+  const el=elOf(id), n=noteOf(id); if(!el||!n) return;
+  el.contentEditable="false"; el.classList.remove("edit");
+  n.t=el.innerText.replace(/\n$/,"");
+  if(!n.t.trim()){ remove(id); return; }
+  if(n.fold===undefined) n.fold=foldable(n);
+  render(n,el); paint(n,el); save(); syncFrame();
+}
+
+/* ---- 툴바 버튼 (형광펜 다음 칸) ---- */
+const btn=document.createElement("button");
+btn.className="pt"; btn.type="button"; btn.title="복사한 글 붙여넣기 (PC는 화면에서 Ctrl+V)"; btn.setAttribute("aria-label","복사한 글 붙여넣기");
+btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 6V4h14v2"/><path d="M12 4v16"/><path d="M9 20h6"/></svg>';
+const hlBtn=bar.querySelector('[data-tool="hl"]'); (hlBtn||bar.firstChild).after(btn);
+const pop=document.createElement("div"); pop.className="ppop npop"; pop.hidden=true; document.body.append(pop);
+btn.addEventListener("click",e=>{ e.stopPropagation(); pasteBtn(); });
+
+/* ---- 설정 창: 글상자(+손잡이)와 겹치지 않는 자리 — 아래 → 위 → 오른쪽 → 왼쪽 → 화면 구석 ---- */
+function place(){
+  const el=selId&&elOf(selId); if(!el||pop.hidden) return;
+  const r=el.getBoundingClientRect(), pw=pop.offsetWidth, ph=pop.offsetHeight, W=innerWidth, H=innerHeight, m=8, g=24;
+  const L=r.left-g, T=r.top-g, R=r.right+g, B=r.bottom+g;
+  const cands=[[r.left,B],[r.left,T-ph],[R,r.top],[L-pw,r.top],[W-pw-m,H-ph-m],[m,H-ph-m],[W-pw-m,m],[m,m]];
+  let best=null, cost=Infinity;
+  cands.forEach((c,i)=>{
+    const x=clamp(c[0],m,W-pw-m), y=clamp(c[1],m,H-ph-m);
+    const ox=Math.max(0,Math.min(x+pw,R)-Math.max(x,L)), oy=Math.max(0,Math.min(y+ph,B)-Math.max(y,T));
+    const k=ox*oy*100+i;
+    if(k<cost){ cost=k; best=[x,y]; }
+  });
+  pop.style.left=best[0]+"px"; pop.style.top=best[1]+"px";
+}
+function openPop(){ popOpen=true; pop.hidden=false; refreshPop(); }
+function closePop(){ popOpen=false; pop.hidden=true; }
+window.addEventListener("scroll",()=>{ if(popOpen) place(); },{passive:true});
+function refreshPop(){
+  if(!popOpen) return;
+  const cur=selId&&noteOf(selId), long=notes.filter(foldable), allFolded=long.length>0&&long.every(x=>x.fold);
+  pop.innerHTML=
+    '<div class="pph">글씨체</div><div class="ppr">'+FONTS.map((F,i)=>'<button class="ppb nfont '+(style.f===i?"on":"")+'" type="button" data-nf="'+i+'" style="font-family:'+F[0].replace(/"/g,"")+'" title="'+F[1]+'">'+(i===5?"Abc":"가나다")+'</button>').join("")+'</div>'+
+    '<div class="pph"><span>크기</span><span>'+style.s+'</span></div><div class="ppr">'+SIZES.map(([s,nm])=>'<button class="ppb nsz '+(style.s===s?"on":"")+'" type="button" data-ns="'+s+'" title="'+nm+'" aria-label="'+nm+'"><b style="font-size:'+(9+s/3)+'px;color:#e9ebef">가</b></button>').join("")+'</div>'+
+    '<div class="pph">두께 · 색상</div><div class="ppr">'+WEIGHTS.map(([w,nm])=>'<button class="ppb nw '+(style.w===w?"on":"")+'" type="button" data-nw="'+w+'" title="'+nm+'" aria-label="'+nm+'"><b style="font-weight:'+(w>1?700:400)+';-webkit-text-stroke:'+(w>2?".8px #e9ebef":"0")+'">가</b></button>').join("")+'<span class="nsep"></span>'+COLS.map(([c,nm])=>'<button class="ppb ncol '+(style.c===c?"on":"")+'" type="button" data-nc="'+c+'" title="'+nm+'" aria-label="'+nm+'"><span class="sw" style="background:'+c+'"></span></button>').join("")+'</div>'+
+    '<div class="nrow2"><button class="ppbtn" type="button" data-na="edit">✏️ 고치기</button>'+(cur&&foldable(cur)?'<button class="ppbtn" type="button" data-na="fold">'+(cur.fold?"▸ 펼치기":"▾ 접기")+'</button>':'')+'<button class="ppbtn" type="button" data-na="del">🗑 삭제</button></div>'+
+    '<p class="pphint">⤡ 모서리: 크기 · ↔ 옆: 줄 길이<br>끌어서 옮기기 · 두 번 누르면 글 고치기</p>'+
+    '<div class="nlinks">'+(long.length?'<button class="ppbtn nclear" type="button" data-na="foldall">'+(allFolded?"모두 펼치기":"긴 글 모두 접기")+'</button>':'')+'<button class="ppbtn nclear" type="button" data-na="clear">모두 지우기</button></div>';
+  place();
+}
+pop.addEventListener("click",e=>{
+  e.stopPropagation();
+  const b=e.target.closest("button"); if(!b) return;
+  const d=b.dataset, n=selId&&noteOf(selId);
+  if(d.nf!==undefined) style.f=+d.nf;
+  else if(d.ns){ if(n&&n.wd) n.wd=Math.max(MIN_W,Math.round(n.wd*(+d.ns)/n.s)); style.s=+d.ns; }
+  else if(d.nw) style.w=+d.nw;
+  else if(d.nc) style.c=d.nc;
+  else if(d.na==="edit"){ const id=selId; closePop(); if(id) startEdit(id); return; }
+  else if(d.na==="fold"){ if(n) setFold(n,!n.fold); return; }
+  else if(d.na==="foldall"){ const long=notes.filter(foldable), v=!(long.length&&long.every(x=>x.fold)); long.forEach(x=>{ x.fold=v; render(x); paint(x); }); save(); refreshPop(); return; }
+  else if(d.na==="del"){ if(selId) remove(selId); closePop(); return; }
+  else if(d.na==="clear"){ if(notes.length && confirm("붙여 넣은 글을 모두 지울까요?")){ notes.forEach(x=>{ const el=elOf(x.id); if(el) el.remove(); }); notes=[]; selId=editId=null; syncFrame(); save(); } closePop(); return; }
+  else return;
+  if(n){ Object.assign(n,{f:style.f,s:style.s,w:style.w,c:style.c}); paint(n); }
+  save(); refreshPop();
+});
+document.addEventListener("pointerdown",e=>{ if(e.target.closest(".npop,.pnote,.pnframe")) return; if(popOpen) closePop(); if(selId&&!editId) select(null); },true);
+
+/* ---- 붙여넣을 위치: 마지막으로 누른 곳, 없으면 화면 가운데 ---- */
+function spot(){
+  const vx=window.scrollX, vy=window.scrollY, ml=mLeft();
+  if(last && last.y>vy+40 && last.y<vy+innerHeight-40) return last;
+  return {x:Math.max(ml+20,vx+innerWidth*0.15),y:vy+innerHeight*0.35};
+}
+async function pasteBtn(){
+  closePop(); const p=spot(); let t="";
+  try{ t=await navigator.clipboard.readText(); }catch(e){}
+  add(t,p.x,p.y,!tidy(t));
+}
+
+document.addEventListener("pointerdown",e=>{ if(!e.target.closest("#pbar,.fab,.npop,.pnframe")) last={x:e.pageX,y:e.pageY}; },true);
+
+/* ---- Ctrl+V: 어디서든 복사한 글을 글상자로 ----
+   (Safari·미리보기 창 등은 입력칸이 아니면 붙여넣기 신호를 안 보내므로, 숨은 입력칸으로 받는다) */
+const catcher=document.createElement("textarea");
+catcher.setAttribute("aria-hidden","true"); catcher.tabIndex=-1;
+catcher.style.cssText="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;border:0;padding:0;resize:none;z-index:-1";
+document.body.append(catcher);
+let catchT=0;
+function fromCatcher(t){
+  clearTimeout(catchT); catcher.value=""; catcher.blur();
+  if(tidy(t)){ const p=spot(); add(t,p.x,p.y,false); }
+}
+document.addEventListener("keydown",e=>{
+  if(!(e.ctrlKey||e.metaKey) || e.altKey || e.key.toLowerCase()!=="v") return;
+  const a=document.activeElement;
+  if(editId || (a&&a!==catcher&&a.closest&&a.closest("input,textarea,select,[contenteditable='true']"))) return;
+  catcher.value=""; catcher.focus({preventScroll:true});
+  /* 붙여넣기 신호가 안 와도 입력칸에 들어온 글로 처리 */
+  catchT=setTimeout(()=>{ if(catcher.value) fromCatcher(catcher.value); else catcher.blur(); },400);
+},true);
+catcher.addEventListener("input",()=>{ clearTimeout(catchT); catchT=setTimeout(()=>{ if(catcher.value) fromCatcher(catcher.value); },30); });
+document.addEventListener("paste",e=>{
+  const t=(e.clipboardData||window.clipboardData).getData("text");
+  if(e.target===catcher){ e.preventDefault(); fromCatcher(t); return; }
+  const ed=e.target.closest&&e.target.closest(".pnote.edit");
+  if(ed){ e.preventDefault(); document.execCommand("insertText",false,tidy(t)); return; }
+  if(e.target.closest&&e.target.closest("input,textarea,[contenteditable='true']")) return;
+  if(!tidy(t)) return;
+  e.preventDefault(); const p=spot(); add(t,p.x,p.y,false);
+});
+
+/* ---- 끌어서 옮기기 · 손잡이로 크기/줄 길이 · 누르면 선택(한 번 더 누르면 창 닫기) · 두 번 누르면 고치기 ---- */
+let drag=null, lastTap={id:null,t:0};
+document.addEventListener("pointerdown",e=>{
+  const h=e.target.closest&&e.target.closest(".pnh");
+  if(h){
+    const n=selId&&noteOf(selId), el=n&&elOf(n.id); if(!n||!el) return;
+    e.preventDefault(); e.stopPropagation();
+    drag={kind:h.dataset.h,n,el,sx:e.pageX,sy:e.pageY,w0:el.offsetWidth,h0:el.offsetHeight,s0:n.s,wd0:n.wd||el.offsetWidth,hadWd:!!n.wd,moved:false,id:e.pointerId};
+    try{ h.setPointerCapture(e.pointerId); }catch(_){}
+    return;
+  }
+  const el=e.target.closest(".pnote"); if(!el||el.classList.contains("edit")) return;
+  e.preventDefault(); e.stopPropagation();
+  const n=noteOf(el.dataset.id); drag={kind:"m",n,el,sx:e.pageX,sy:e.pageY,x0:n.x,y0:n.y,moved:false,id:e.pointerId,chip:!!e.target.closest(".pnfold")};
+  try{ el.setPointerCapture(e.pointerId); }catch(_){}
+},true);
+document.addEventListener("pointermove",e=>{
+  if(!drag||e.pointerId!==drag.id) return;
+  const dx=e.pageX-drag.sx, dy=e.pageY-drag.sy;
+  if(!drag.moved){
+    if(Math.hypot(dx,dy)<(drag.kind==="m"?5:2)) return;
+    drag.moved=true; drag.el.classList.add("drag"); pop.style.visibility="hidden";
+  }
+  const n=drag.n;
+  if(drag.kind==="m"){ n.x=drag.x0+dx; n.y=drag.y0+dy; }
+  else if(drag.kind==="w"){ n.wd=Math.round(clamp(drag.w0+dx,MIN_W,pageRight()-(mLeft()+n.x))); }
+  else {
+    /* 오른쪽 아래로 끌면 커지고, 왼쪽 위로 끌면 작아짐 */
+    const k=1+(dx*drag.w0+dy*drag.h0)/(drag.w0*drag.w0+drag.h0*drag.h0);
+    n.s=Math.round(clamp(drag.s0*k,MIN_S,MAX_S)); style.s=n.s;
+    if(drag.hadWd) n.wd=Math.max(MIN_W,Math.round(drag.wd0*n.s/drag.s0));
+  }
+  paint(n,drag.el);
+  e.preventDefault();
+},{passive:false});
+function dragEnd(e){
+  if(!drag||e.pointerId!==drag.id) return;
+  const {n,el,moved,kind,chip}=drag; drag=null; el.classList.remove("drag"); pop.style.visibility="";
+  if(kind!=="m"){ if(moved) save(); syncFrame(); refreshPop(); return; }
+  if(moved){ select(n.id); save(); return; }
+  if(chip){ lastTap={id:null,t:0}; setFold(n,!folded(n)); return; }
+  const now=Date.now(), dbl=lastTap.id===n.id && now-lastTap.t<400;
+  lastTap={id:n.id,t:now};
+  if(dbl){ closePop(); startEdit(n.id); }
+  else if(selId===n.id && popOpen) closePop();
+  else { select(n.id); openPop(); }
+}
+document.addEventListener("pointerup",dragEnd); document.addEventListener("pointercancel",dragEnd);
+document.addEventListener("click",e=>{ if(e.target.closest(".pnote,.pnframe")) e.stopPropagation(); },true);
+
+document.addEventListener("focusout",e=>{ if(e.target.classList&&e.target.classList.contains("pnote")) setTimeout(()=>{ if(editId===e.target.dataset.id && document.activeElement!==e.target) endEdit(); },0); });
+document.addEventListener("keydown",e=>{
+  if(editId){ if(e.key==="Escape"){ e.preventDefault(); endEdit(); } e.stopPropagation(); return; }
+  if(selId && (e.key==="Delete"||e.key==="Backspace") && !e.target.closest("input,textarea")){ e.preventDefault(); remove(selId); }
+  else if(e.key==="Escape" && selId){ select(null); closePop(); }
+},true);
+
+/* PDF 저장 직전: 선택·편집 표시 지우기 */
+const sv=document.getElementById("savepdf");
+if(sv) sv.addEventListener("click",()=>{ endEdit(); select(null); closePop(); },true);
+})();
+</script>
+
+
+<div class="mm-ov" id="mmodal" hidden role="dialog" aria-modal="true" aria-label="마무리 정리">
+  <div class="mm-box"><div class="mm-hd"><h2>📒 마무리</h2>
+    <nav class="mm-units" id="mm-units" aria-label="문단 묶음 선택"></nav>
+    <button class="mm-btn" id="mm-prev" type="button">← 이전</button>
+    <button class="mm-btn" id="mm-next" type="button">다음 →</button>
+    <button class="mm-btn" id="mm-pdf1" type="button">이 묶음 PDF</button>
+    <button class="mm-btn pri" id="mm-pdfall" type="button">전체 마무리 PDF</button>
+    <button class="mm-btn" id="mm-close" type="button" aria-label="닫기">✕</button>
+  </div><div class="mm-body" id="mm-body"></div></div>
+</div><div id="mm-print" hidden></div>
+<script>
+const MAM = [
+{key:"AB", title:"A–B", paras:["A","B"], qs:[0,5], type:"설명문 · 도입 (구체 사례 → 전 지구적 문제)",
+ one:"볼리비아 차칼타야 빙하는 한때 국제 스키 대회를 열었지만, 녹으면서 드러난 어두운 바위가 열을 흡수해 눈이 더 빨리 녹는 악순환 끝에 거의 사라졌다. 과학자들은 지구 온난화가 주로 인간 때문이며, 극지방의 얼음이 예상보다 훨씬 빨리 녹고 있다고 경고한다.",
+ purpose:"구체적인 빙하 사례로 시작해 지구 온난화가 예상보다 심각한 전 지구적 문제임을 알리려고",
+ tr:[["A","차칼타야 스키장은 볼리비아의 작은 산악 빙하 위에 자리 잡고 있다. 그 지역은 길이가 1킬로미터도 안 되지만, 한때 국제 스키 대회를 개최했다. 그러나 지난 10년 동안 눈이 매우 빠르게 녹았다. 차칼타야 빙하가 녹으면서 어두운 바위들이 드러난다. 이 바위들은 더 많은 열을 흡수해 기온을 올리고, 그래서 남은 눈은 더 빨리 녹는다. 이 순환은 멈출 수 없는 것처럼 보인다. 오늘날 눈은 거의 사라졌고, 인기 있는 스키 리조트로서 차칼타야의 시절도 마찬가지로 끝났다."],
+     ["B","최근 몇 년 동안 전 세계 과학자들은 끔찍한 결론에 이르렀다. 지구 온난화는 실제 문제이며, 주로 인간 활동이 일으킨 문제라는 것이다. 그러나 전문가들이 문제 해결 방법을 논의하는 동안, 북극과 남극 근처의 얼음은 환경 운동가들이 한때 우려했던 것보다 훨씬 더 빨리 녹고 있다. 10년 전 과학자들은 북극해가 약 100년 안에 모든 얼음을 잃을 수 있다고 경고했다. 이제 그들은 그 일이 훨씬 더 빨리 일어날 수 있다고 생각한다. 기후 과학자 마크 세레즈의 말처럼, “현실이 예상을 넘어서고 있다.”"]],
+ kw:[["glacier","빙하"],["host","개최하다"],["absorb","흡수하다"],["uncover","드러내다"],["remaining","남아 있는"],["unstoppable","멈출 수 없는"],["terrifying","끔찍한, 무서운"],["conclusion","결론"],["debate","논의하다"],["environmentalist","환경 운동가"],["exceed","초과하다, 넘어서다"],["expectation","예상"]],
+ flow:["사례: 볼리비아 차칼타야 — 작은 산악 빙하 위의 스키장, 한때 국제 대회 개최","변화: 지난 10년간 눈이 매우 빠르게 녹음","악순환: 빙하가 녹음 → 어두운 바위 노출 → 열 흡수 → 기온 상승 → 더 빨리 녹음","결과: 눈이 거의 사라지고 스키 리조트로서의 시절도 끝남","확대: 과학자들의 결론 — 지구 온난화는 실제 문제이고 주로 인간 탓","심각성: 극지방 얼음이 우려보다 훨씬 빨리 녹음 (북극 얼음 100년 → 훨씬 더 빨리)","인용: “현실이 예상을 넘어서고 있다.” (마크 세레즈)"],
+ facts:["Although the area is less than a kilometer long, it once hosted international ski competitions.","These rocks absorb more heat, causing temperatures to increase (분사구문 · 결과)","so are Chacaltaya’s days (so + 동사 + 주어: ~도 마찬가지다)","global warming … largely caused by human activity","melting even faster than environmentalists once feared (비교급 강조 even)","“Reality is exceeding expectations.” — Mark Serreze"],
+ en:{sum:"The Chacaltaya glacier in Bolivia once hosted international ski competitions, but as it melted, dark rocks absorbed more heat and sped up the melting, so the snow is now almost gone. Scientists agree that global warming is real and largely caused by humans, and polar ice is melting even faster than experts once feared.",
+  flow:["Example: the Chacaltaya ski area in Bolivia","Cycle: dark rocks absorb heat → faster melting","Result: the ski resort’s days are over","Global problem: warming caused largely by humans","Faster than expected: “Reality is exceeding expectations.”"],
+  expr:[["sit upon","~ 위에 자리 잡다"],["less than","~보다 적은"],["cause A to-v","A가 ~하게 하다"],["so are …","~도 마찬가지다"],["come to a conclusion","결론에 이르다"],["even faster than","~보다 훨씬 더 빨리"],["exceed expectations","예상을 넘어서다"]]}},
+{key:"CD", title:"C–D", paras:["C","D"], qs:[1,2,6,7,8], type:"설명문 · 원인과 결과 (빙하 이동 → 해수면 상승)",
+ one:"그린란드 빙상도 예측보다 빨리 녹고 있으며, 야콥스하운 빙하는 1995년보다 두 배 빠르게 바다로 움직인다. 기온·수온 상승뿐 아니라 녹은 물이 틈으로 스며들어 빙하가 미끄러지기 쉬워지는 과정도 원인이다. 이대로라면 2100년까지 해수면이 최소 1m 오르고, 남극까지 녹으면 수천만 명이 집을 잃을 수 있다.",
+ purpose:"빙하가 빨리 녹는 원인을 설명하고, 그 결과(해수면 상승)의 심각성을 보여 주려고",
+ tr:[["C","그린란드의 빙상도 과학자들이 예측했던 것보다 더 빨리 녹고 있다. 가장 큰 빙하 중 하나인 야콥스하운 빙하는 예상보다 빠르게 바다 쪽으로 움직이고 있다. 실제로 그 빙하는 1995년보다 두 배 빠르게 움직이고 있다. 기온과 해수 온도의 상승은 잘 알려진 두 가지 원인이다. 연구자들은 빙하를 더 빨리 녹게 하는 예상치 못한 다른 과정들도 발견했다. 예를 들어, 녹은 얼음에서 나온 물이 표면의 갈라진 틈으로 흘러내려 얼음과 그 아래 바위 사이로 들어간다. 이것은 빙하가 더 따뜻한 바닷물 속으로 미끄러져 들어가기 쉽게 만든다."],
+     ["D","일부 연구자들은 그린란드 얼음이 계속 녹는다면 2100년까지 전 세계 해수면을 최소 1미터 높일 수 있다고 믿는다. 남극의 빙상이 현재 속도로 계속 녹는다면, 앞으로 몇 세기 동안 해수면이 최소 2미터 상승해 수천만 명의 사람들을 집에서 내몰 수 있다."]],
+ kw:[["ice sheet","빙상"],["predict","예측하다"],["unexpected","예상치 못한"],["process","과정"],["crack","금, 갈라진 틈"],["surface","표면"],["slide","미끄러지다"],["sea level","해수면"],["current","현재의"],["rate","속도"],["rise","상승"],["force A out of B","A를 B에서 내몰다"]],
+ flow:["사실: 그린란드 빙상도 예측보다 빨리 녹는 중","예: 야콥스하운 빙하 — 1995년보다 두 배 빠르게 바다로 이동","잘 알려진 원인: 기온 상승 + 해수 온도 상승","예상치 못한 원인: 녹은 물이 틈으로 흘러내려 얼음과 바위 사이로 들어감","결과: 빙하가 따뜻한 바다로 미끄러지기 쉬워짐","전망 ①: 그린란드 → 2100년까지 해수면 최소 1m 상승","전망 ②: 남극 → 몇 세기 동안 최소 2m 상승, 수천만 명이 집을 잃음"],
+ facts:["Jakobshavn Isbræ = one of Greenland’s largest glaciers","twice as fast as it was in 1995 (배수 비교)","Rising air and sea temperatures are two well-known causes.","water … runs down cracks and gets between the ice and rock below","This makes it easier for the glacier to slide (가목적어 it)","Greenland: at least a meter by 2100 ↔ Antarctica: at least two meters over the next few centuries","이상 강수(rainfall)는 원인으로 언급되지 않음 (2번 문제)"],
+ en:{sum:"Greenland’s ice sheet is melting faster than predicted, and its Jakobshavn glacier now moves twice as fast as in 1995. Besides warmer air and sea temperatures, meltwater runs down cracks and helps the glacier slide into the sea. Greenland’s melting could raise sea levels at least a meter by 2100, and Antarctica’s could force tens of millions from their homes.",
+  flow:["Greenland’s ice sheet is melting faster than predicted","Jakobshavn Isbræ moves twice as fast as in 1995","Known causes: warmer air and sea","Unexpected cause: meltwater under the ice","Results: sea levels could rise 1–2 meters or more"],
+  expr:[["more quickly than predicted","예측보다 더 빨리"],["twice as fast as","~보다 두 배 빠르게"],["for instance","예를 들어"],["run down","~을 흘러내리다"],["make it easier for A to-v","A가 ~하기 쉽게 하다"],["at its current rate","현재 속도로"],["force A out of B","A를 B에서 내몰다"]]}},
+{key:"EF", title:"E–F", paras:["E","F"], qs:[3,4,9,10], type:"설명문 · 영향과 해결책 (가뭄·폭염 → 태도 변화)",
+ one:"빙하가 녹으면 어떤 곳은 홍수가 나지만 다른 곳은 물이 사라져, 산악 빙하에 의존하는 수백만 명이 위기에 처할 수 있고, 늘어나는 폭염과 가뭄은 온난화가 지금 이미 인간에게 영향을 준다는 증거다. 디캐프리오는 지구의 미래가 걸려 있으므로 기후 변화에 대한 태도를 즉시 바꾸고 이를 이해하는 지도자에게 투표해야 한다고 말한다.",
+ purpose:"온난화가 인간에게 미치는 영향을 보여 주고, 우리가 할 수 있는 일(태도 변화)로 글을 마무리하려고",
+ tr:[["E","빙하가 녹으면 지구의 일부 지역은 물에 잠길 수 있지만, 다른 곳에서는 지구 온난화가 물을 사라지게 하고 있다. 많은 과학자들은 히말라야와 안데스의 빙하가 이번 세기에 사라질 수 있다고 생각한다. 그 결과, 차칼타야 같은 산악 빙하의 물에 의존하는 인도, 방글라데시, 볼리비아, 페루의 수백만 명이 심각한 상황에 처할 수 있다. 전 세계적으로 늘어나는 폭염과 가뭄 또한 지구 온난화가 지금 바로 인간에게 영향을 미치고 있으며, 앞으로 세상의 모습을 바꿀 수 있음을 보여 준다."],
+     ["F","어떻게 하면 이런 끔찍한 결과를 피할 수 있을까? “우리 모두에게는 지구를 구하는 데 해야 할 역할이 있습니다.”라고 오스카상 수상 배우 레오나르도 디캐프리오는 말한다. 그는 이 문제에 대한 인식을 높이는 데 도움이 된 다큐멘터리 영화 ‘비포 더 플러드’의 제작자이다. 디캐프리오는 기후 변화에 대한 사람들의 태도가 즉시 바뀌어야 한다고 믿는다. “우리는 기후에 영향을 미치는 심각한 문제를 이해하는 지도자에게 투표해야 합니다.”라고 그는 말한다. “이만큼 중요한 문제는 없습니다. 지구의 미래가 걸려 있기 때문입니다.”"]],
+ kw:[["flood","물에 잠기게 하다"],["depend on","~에 의존하다"],["critical","심각한, 중대한"],["heat wave","폭염"],["drought","가뭄"],["impact","영향; 영향을 주다"],["consequence","결과"],["documentary","다큐멘터리"],["awareness","인식"],["immediate","즉각적인"],["shift","변화"],["at stake","위태로운, 걸려 있는"]],
+ flow:["대조: 어떤 곳은 홍수 ↔ 다른 곳은 물이 사라짐","예측: 히말라야·안데스 빙하가 이번 세기에 사라질 수도","영향: 인도·방글라데시·볼리비아·페루의 수백만 명이 심각한 상황","증거: 늘어나는 폭염과 가뭄 → 온난화가 지금 이미 인간에게 영향","질문: 이 끔찍한 결과를 어떻게 피할까?","해결책: 디캐프리오 — 모두에게 역할이 있다, 태도의 즉각적 변화 필요","행동: 기후 문제를 이해하는 지도자에게 투표 → 지구의 미래가 걸려 있다"],
+ facts:["While A, B (대조): flood some areas ↔ making water disappear","people who depend on water from mountain glaciers like Chacaltaya (A 문단 사례와 연결)","heat waves and droughts → impact on humans right now (온난화는 먼 미래의 일이 아님)","Before the Flood = 문제에 대한 인식을 높인 다큐멘터리","an immediate shift in people’s attitude to climate change is needed","the future of the planet is at stake = 전 세계가 심각한 영향을 받을 위험","마지막 문단의 제목: What Can We Do?"],
+ en:{sum:"While melting glaciers may flood some places, global warming is drying up others: if mountain glaciers disappear, millions who depend on them could face a crisis, and more heat waves and droughts show that warming already affects people. Leonardo DiCaprio says everyone has a role to play, calling for an immediate shift in attitude and votes for leaders who understand climate issues.",
+  flow:["Floods in some places, water shortages in others","Himalayan and Andean glaciers could disappear","Millions of people could face a critical situation","Heat waves and droughts: an impact right now","Solution: change our attitude and vote wisely"],
+  expr:[["as a result","그 결과"],["depend on","~에 의존하다"],["find oneself in","~한 상황에 처하다"],["have an impact on","~에 영향을 미치다"],["have a role to play in","~에서 해야 할 역할이 있다"],["raise awareness of","~에 대한 인식을 높이다"],["be at stake","위태롭다, 걸려 있다"]]}},
+{key:"VOC", title:"어휘 지문", paras:[], qs:[11,12,13,14,15,16,17,18,19,20], type:"어휘 연습 지문 (북극 얼음의 마지막 보루)",
+ one:"북극 얼음이 사라지면 드러난 바다가 햇빛을 더 많이 흡수해 기온이 오르고 얼음이 더 녹는 악순환이 생긴다. 남은 얼음은 북극점 주변에 있지 않을 가능성이 크며, 많은 북극 야생 동물에게 ‘마지막 보루’가 될 수 있어 그들의 상황은 지금보다 더 심각해질 것이다.",
+ purpose:"본문 핵심 어휘(absorb, consequence, terrifying, critical)와 단어 정의를 새 문맥에서 연습하려고",
+ src:`<p>The Arctic ice is melting quickly. As more ice disappears, the exposed ocean <b class="mm-fill">absorbs</b> more sunlight. As a <b class="mm-fill">consequence</b>, air temperatures increase, which leads to even more melting ice. This remaining ice is unlikely to be centered around the North Pole. It is a <b class="mm-fill">terrifying</b> thought, but this final area of ice may be the “last stand” for much of the Arctic’s wildlife. For the few species that remain, the situation will be even more <b class="mm-fill">critical</b> than today.</p>`,
+ tr:[["어휘","북극의 얼음이 빠르게 녹고 있다. 더 많은 얼음이 사라질수록 드러난 바다는 햇빛을 더 많이 흡수한다. 그 결과 기온이 올라가고, 이는 더 많은 얼음이 녹는 것으로 이어진다. 이 남은 얼음은 북극점 주변에 모여 있지 않을 가능성이 크다. 끔찍한 생각이지만, 이 마지막 얼음 지역은 북극 야생 동물 대부분에게 ‘마지막 보루’가 될 수 있다. 남아 있는 몇 안 되는 종들에게 상황은 오늘날보다 훨씬 더 심각해질 것이다."]],
+ kw:[["absorb","흡수하다"],["consequence","결과"],["terrifying","끔찍한"],["critical","심각한"],["exceed","초과하다"],["crack","금, 갈라진 틈"],["unexpected","예상치 못한"],["shift","변화"],["slide","미끄러지다"],["host","개최하다"]],
+ flow:["사실: 북극 얼음이 빠르게 녹는 중","악순환: 드러난 바다가 햇빛을 흡수(absorbs) → 그 결과(consequence) 기온 상승 → 더 많이 녹음","전망: 남은 얼음은 북극점 주변이 아닐 가능성","끔찍한(terrifying) 생각: 마지막 얼음 = 야생 동물의 ‘마지막 보루’","결론: 남은 종들의 상황은 더 심각해질(critical) 것","단어 정의: crack · unexpected · shift · slide · host · exceed"],
+ facts:["absorb more sunlight (목적어 → 동사 absorbs)","As a consequence = 그 결과 (명사)","a terrifying thought (명사 앞 형용사)","even more critical than today (비교급)","남는 단어: exceeds","crack = a thin line / unexpected → surprise / shift → changes","slide → smoothly / host = provide the facilities for / exceed 35° → more"],
+ en:{sum:"As Arctic ice melts, the exposed ocean absorbs more sunlight, which raises air temperatures and melts even more ice. The ice that remains may not be around the North Pole, and this last area of ice could be the final refuge for much of the Arctic’s wildlife, whose situation will become even more critical.",
+  flow:["Arctic ice is melting quickly","The ocean absorbs more sunlight","As a consequence, temperatures rise","The last ice may be wildlife’s “last stand”","The situation will become more critical"],
+  expr:[["as a consequence","그 결과"],["lead to","~로 이어지다"],["be unlikely to-v","~할 것 같지 않다"],["be centered around","~ 주변에 모여 있다"],["last stand","마지막 보루"],["even more ~ than","~보다 훨씬 더"]]}}
+];
+
+/* ===== 마무리: 한글 정리 → English 정리 → 시험 포인트 ===== */
+(()=>{
+  const ge = id => document.getElementById(id);
+  const ov = ge("mmodal"), body = ge("mm-body"), nav = ge("mm-units");
+  if (!ov || typeof MAM === "undefined") return;
+  const hasP = typeof PARAS !== "undefined" && typeof ITEMS !== "undefined";
+  const DOC = document.title.replace(/\s*—.*$/,"").trim();
+  const plain = h => String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+  /* 영영 정의: 단어장(V) → 영영 단어 테스트 순서로 찾기 */
+  const VQD = {};
+  document.querySelectorAll("details.vq .vqi").forEach(q=>{
+    const a = (q.querySelector(".ans")||{}).textContent||""; const p = q.querySelector("p.q"); if(!p) return;
+    const c = p.cloneNode(true); c.querySelectorAll(".n,.blank").forEach(x=>x.remove());
+    VQD[a.replace(/^\s*정답\s*/,"").trim().toLowerCase()] = c.textContent.trim();
+  });
+  const defOf = w => { const k=String(w).toLowerCase();
+    try{ const v=V.find(x=>x.w.toLowerCase()===k); if(v&&v.d) return v.d; }catch(e){}
+    return VQD[k] || ""; };
+  /* 본문 문단 (화면의 지문에서 가져오기) */
+  const PDOM = {};
+  document.querySelectorAll(".passage > p").forEach(p=>{ const n=p.querySelector(".n"); if(!n) return;
+    const c=p.cloneNode(true); c.querySelectorAll(".n").forEach(x=>x.remove()); PDOM[n.textContent.trim()] = c.innerHTML; });
+  const boldFill = (h, words) => { (words||[]).forEach(w=>{ h = h.replace(new RegExp(`\\b(${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")})\\b`), '<b class="mm-fill">$1</b>'); }); return h; };
+  const uniq = arr => { const s=new Set(), o=[]; arr.forEach(x=>{ const k=x[0].toLowerCase(); if(!s.has(k)){ s.add(k); o.push(x); } }); return o; };
+
+  const unitOfItem = it => { const ps=it.p||[]; for(const p of ps){ const u=MAM.findIndex(m=>m.paras.includes(p)); if(u>=0) return u; } return MAM.length-1; };
+  const UNITS = MAM.map((m,ui)=>{
+    const isVoc = m.key==="VOC";
+    let tr, kw, src, pts;
+    if (hasP){
+      const P = isVoc ? [] : PARAS.filter(p=>m.paras.includes(p.id));
+      tr = isVoc ? `<p>${KIRI.s.map(x=>x[1]).join(" ")}</p>` : P.map(p=>`<p><b>${p.id}</b> ${p.s.map(x=>x[1]).join(" ")}</p>`).join("");
+      kw = uniq(isVoc ? (KIRI.w||[]) : P.flatMap(p=>p.w||[]));
+      src = isVoc ? `<p>${boldFill(KIRI.s.map(x=>x[0].replace(/<b>/g,'<b class="mm-fill">')).join(" "), m.fill)}</p>`
+                  : P.map(p=>`${p.h?`<p style="margin:10px 0 2px"><b><i>${p.h}</i></b></p>`:""}<p><b>${p.id}</b> ${p.s.map(x=>x[0]).join(" ")}</p>`).join("");
+      pts = ITEMS.filter(it=>unitOfItem(it)===ui).map(it=>({n:it.no||it.n, q:`[${it.cat}] ${plain(it.q).replace(/_{3,}/g,"_____")}`, a:ansText(it), ko:it.tr||"", w:plain(it.ev||it.rule||"")}));
+    } else {
+      tr = (m.tr||[]).map(([k,t])=>`<p><b>${k}</b> ${t}</p>`).join("");
+      kw = m.kw||[];
+      src = m.src || m.paras.map(k=>PDOM[k]?`<p><b>${k}</b> ${PDOM[k]}</p>`:"").join("");
+      const MC = [...document.querySelectorAll(".mc")];
+      pts = (m.qs||[]).map(i=>MC[i]).filter(Boolean).map(mc=>{
+        const q=mc.querySelector("p.q").cloneNode(true); const n=(q.querySelector(".n")||{}).textContent||""; const cat=(q.querySelector(".cat")||{}).textContent||"";
+        q.querySelectorAll(".n,.cat").forEach(x=>x.remove());
+        return {n, q:`[${cat}] ${plain(q.innerHTML).replace(/_{3,}/g,"_____")}`, a:plain((mc.querySelector(".ans")||{}).innerHTML||"").replace(/^정답\s*/,""), ko:"", w:plain((mc.querySelector(".expl")||{}).innerHTML||"").replace(/^해설\s*/,"")};
+      });
+    }
+    return {m, tr, kw, src, pts};
+  });
+
+  const kwKo = kw => `<ul class="mm-kw">${kw.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>`;
+  const kwEn = kw => `<ul class="mm-kw en">${kw.map(x=>{ const d=defOf(x[0]); return `<li><b>${x[0]}</b><span>— ${d||x[1]}</span></li>`; }).join("")}</ul>`;
+  const sec = (h,b) => `<div class="mm-sec"><h4>${h}</h4>${b}</div>`;
+  function unitHTML(u, print){
+    if (u.bz || (u.m && u.m.key==="VOC")) return practiceHTML(u, print);
+    const m=u.m, en=m.en;
+    const ko = `<section class="mm-part ko"><h3>🇰🇷 한글로 먼저 정리</h3>
+      ${sec("① 한글 번역", `<div class="mm-tr">${u.tr}</div>`)}
+      ${sec("② 핵심 단어", kwKo(u.kw))}
+      ${sec("③ 핵심 내용 정리 (Organization)", `<dl class="mm-meta"><dt>글의 종류</dt><dd>${m.type}</dd><dt>글의 목적</dt><dd>${m.purpose}</dd></dl><ol class="mm-flow">${m.flow.map(x=>`<li>${x}</li>`).join("")}</ol>`)}
+      ${sec("④ 꼭 기억할 정보", `<ul class="mm-facts">${m.facts.map(x=>`<li>${x}</li>`).join("")}</ul>`)}</section>`;
+    const srcBody = print ? `<div class="mm-src">${u.src}</div>` : `<div class="mm-src"><details><summary>원문 펼쳐 보기</summary>${u.src}</details></div>`;
+    const eng = `<section class="mm-part en"><h3>🇺🇸 Then in English</h3>
+      ${sec("① Summary", `<p class="mm-sum" style="margin:0">${en.sum}</p>`)}
+      ${sec("② Organization", `<ol class="mm-flow">${en.flow.map(x=>`<li>${x}</li>`).join("")}</ol>`)}
+      ${sec("③ Key Expressions", `<ul class="mm-kw">${en.expr.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>`)}
+      ${sec("④ Original Text", srcBody)}</section>`;
+    const ex = `<section class="mm-part ex"><h3>✅ 시험 포인트 — 문제 · 정답 · 근거</h3><div class="mm-sec"><ul class="mm-pts">${u.pts.map(p=>`<li><span class="q">${p.n}. ${p.q}</span><br><span class="a">${p.a}</span>${p.ko?` <span>${p.ko}</span>`:""}${p.w?`<span class="w">근거 · 포인트: ${p.w}</span>`:""}</li>`).join("")||"<li>이 묶음에 연결된 문제가 없습니다.</li>"}</ul></div></section>`;
+    return `<article class="mm-unit"><div class="mm-top"><span class="no">${m.title}</span><span class="lb">${m.type}</span></div><div class="mm-one"><b class="k">📌 한 줄 요약</b>${m.one}</div>${ko}${eng}</article>`;
+  }
+  /* ===== 보조자료 문제 · 어휘 탭 (화면: 눌러서 정답/해설 · PDF: 원래 문제 형태) ===== */
+  const BZ_SKILL = false;
+  const BZ_IN = /Reading Comprehension|내용 일치|빈칸 완성|어휘 완성|Completion|정의|Definitions|문맥 속 (단어|어휘)|연어|Collocations|구동사/;
+  const BZ_SK = /독해 기술|Reading Skill|연구 요약|문맥으로 의미 찾기|Identifying Supporting|Writer’s Use of Quotes|Outline Summary|Visual Summary/;
+  const BZ_VOC = /어휘|빈칸|정의|연어|구동사|단어|접두사|Vocabulary|Collocation|Word|Completion|Definition/;
+  const bzSkill = t => BZ_SK.test(t);
+  const bzPick = t => !/Scanning/.test(t) && (bzSkill(t) ? BZ_SKILL : BZ_IN.test(t));
+  const gap = (a, lab) => `<b class="mm-gap"><span class="mm-gu">${lab?lab+" ":""}________</span><span class="mm-gw">${lab?lab+" ":""}${a}</span></b>`;
+  const bzFill = (q,a) => /_{2,}/.test(q) ? q.replace(/_{2,}/, gap(a)) : "";
+  const bzItem = x => {
+    const fq = x.a!=="" ? bzFill(x.q, x.a) : "";
+    const ops = x.ops && x.ops.length ? `<span class="mm-ops">${x.ops.map((o,k)=>`<span${k===x.ai?' class="ok"':""}>${"abcdefg"[k]}. ${o}</span>`).join("")}</span>` : "";
+    const ans = (x.a!==""?`<span class="a">${x.a}</span>`:"") + (x.tr?` <span>${x.tr}</span>`:"") + (x.exp?`<span class="w">해설: ${x.exp}</span>`:"");
+    return `<li class="mm-it"><span class="q">${x.n?x.n+". ":""}${fq||x.q}</span>${ops}${ans?`<div class="mm-ans">${ans}</div>`:""}</li>`;
+  };
+  const secHTML = s => sec(s.t, `${s.pre||""}${s.list.length?`<ul class="mm-pts">${s.list.map(bzItem).join("")}</ul>`:""}`);
+  const HINT = `<p class="mm-hint">✋ 문제나 빈칸을 누르면 정답 · 해석 · 해설이 보입니다. (PDF에는 정답 없이 원래 문제만 나옵니다)</p>`;
+  function bzSections(){
+    const out = [];
+    if (typeof SECS!=="undefined" && Array.isArray(SECS) && SECS.length){
+      SECS.forEach(s=>{
+        if (!s.items || !s.items.length) return;
+        const fill = !!s.fill;
+        const list = s.items.map(it=>{
+          const own = it.o || null, opts = own || s.o || [];
+          const a = fill ? (it.ans||"") : (it.form || (typeof it.a==="number" && opts[it.a]!=null ? opts[it.a] : ""));
+          return {n: it.no||"", q: it.q, a, ops: own && !s.kiri ? own : null, ai: it.a, tr: it.tr||"", exp: it.exp||""};
+        });
+        let pre = "";
+        if (s.tip) pre += `<div class="mm-tip">${s.tip}</div>`;
+        if (s.d) pre += `<p class="mm-dir">${s.d.replace(/ \((빈칸에 )?직접 쓰고 Enter[^)]*\)/,"")}</p>`;
+        if (s.o && s.o.length && s.items.every(it=>!it.o)) pre += `<p class="mm-wbox">${s.o.map((o,k)=>`<span>${s.kiri||s.nolet?"":"abcdefg"[k]+". "}${o}</span>`).join("")}</p>`;
+        let kiri = false;
+        if (s.kiri && typeof KIRI!=="undefined" && KIRI.text){
+          const ans = {}; s.items.forEach((it,i)=>ans[i+1]=it.form||(s.o||[])[it.a]||"");
+          pre += `<div class="mm-bzp">${KIRI.text.replace(/\{(\d+)\}/g,(_,n)=>gap(ans[n]||"", `(${n})`))}</div>`; kiri = true;
+        }
+        out.push({t:s.t, pre, list: kiri ? [] : list, kiri});
+      });
+    } else {
+      const seen = new Set();
+      const ansOf = box => { const s = plain((box||{}).innerHTML||""); const m = s.match(/정답\s*(.*?)(?:\s*해설\s*(.*))?$/); return m ? [m[1].trim(), (m[2]||"").trim()] : ["",""]; };
+      document.querySelectorAll("main h2, #lesson h2, body > h2").forEach(h=>{
+        if (seen.has(h) || h.closest("#mmodal")) return; seen.add(h);
+        const t = h.textContent.trim();
+        let pre = "", list = [], el = h.nextElementSibling, keys = [];
+        while (el && el.tagName!=="H2"){
+          if (el.classList.contains("mc") && el.querySelector("p.q")){
+            const q = el.querySelector("p.q").cloneNode(true); const n=((q.querySelector(".n,.tg")||{}).textContent||"").trim();
+            q.querySelectorAll(".n,.cat,.tg").forEach(x=>x.remove());
+            const ops = [...el.querySelectorAll("ol > li")].map(li=>li.textContent.trim().replace(/^[a-f]\.\s*/,""));
+            const [a, e0] = ansOf(el.querySelector(".ans")||el.querySelector(".expbox"));
+            const exp = plain((el.querySelector(".expl")||{}).innerHTML||"").replace(/^해설\s*/,"") || e0;
+            const bare = a.replace(/^[a-f]\.\s*/,"");
+            const ai = el.dataset.a!=null ? +el.dataset.a : ops.findIndex(o=>o===bare);
+            const blank = (q.innerHTML.match(/blank <b>\((\d+)\)<\/b>/)||[])[1];
+            keys.push(a);
+            list.push({n, q:q.innerHTML.trim(), a, ops: ops.length<2 ? null : ops, ai, tr:"", exp, blank, bare});
+          } else if (!el.matches("script,style,button,.actions,.note")){
+            const c = el.cloneNode(true);
+            c.querySelectorAll("script,style,button,.actions,.status,.note").forEach(x=>x.remove());
+            c.querySelectorAll(".expbox,.ans").forEach(x=>{ keys.push(x.textContent); x.removeAttribute("hidden"); x.classList.add("mm-ans"); });
+            c.querySelectorAll("[hidden]").forEach(x=>x.removeAttribute("hidden"));
+            c.querySelectorAll("input[data-answer]").forEach(x=>{ const w=document.createElement("span"); w.innerHTML=gap(x.dataset.answer); x.replaceWith(w.firstChild); });
+            pre += c.outerHTML;
+          }
+          el = el.nextElementSibling;
+        }
+        keys.forEach(s=>{ (String(s).match(/[①-⑳]\s*[^·①-⑳/]+/g)||[]).forEach(p=>{ const k=p[0], w=p.slice(1).trim(); pre = pre.replace(new RegExp(`<b>${k}\\s*_{3,}</b>`), gap(w, k)); }); });
+        list.filter(x=>x.blank).forEach(x=>{ pre = pre.replace(new RegExp(`<b>\\(${x.blank}\\) _+</b>`), gap(x.bare, `(${x.blank})`)); });
+        out.push({t, pre: pre ? `<div class="mm-bzp">${pre}</div>` : "", list, kiri: list.some(x=>x.blank)});
+      });
+    }
+    return out;
+  }
+  let BZS = [];
+  try{ BZS = bzSections(); }catch(e){ console.warn("보조자료 문제 정리 실패", e); }
+  const BZ_TAB = BZS.filter(s=>bzPick(s.t));
+  if (BZ_TAB.length) UNITS.push({bz:true, m:{title:"보조자료 문제", type:"독해 · 내용 일치 · 빈칸 완성 · 단어 정의 · 연어"}});
+  /* 어휘 탭: 어휘 연습 섹션(원문 빈칸 지문 + 문제) */
+  const VOC_U = UNITS.find(u=>u.m && u.m.key==="VOC");
+  const VOC_SECS = BZS.filter(s=>BZ_VOC.test(s.t) && !/Reading Comprehension|^독해 \(|내용 일치|Scanning/.test(s.t) && (!bzSkill(s.t) || (VOC_U && /독해 기술|활동/.test(VOC_U.m.title))));
+  if (VOC_U && !VOC_SECS.some(s=>s.kiri) && typeof KIRI!=="undefined" && KIRI.text){
+    const ans = {}; VOC_SECS.forEach(s=>s.list.forEach(x=>{ const k=(plain(x.q).match(/\((\d+)\)/)||[])[1]; if(k && !ans[k]) ans[k]=x.a; }));
+    VOC_SECS.unshift({t:"원문 (Vocabulary Passage)", pre:`<div class="mm-bzp">${KIRI.text.replace(/\{(\d+)\}/g,(_,n)=>gap(ans[n]||"", `(${n})`))}</div>`, list:[], kiri:true});
+  }
+  function practiceHTML(u, print){
+    const m = u.m, isVoc = !u.bz;
+    const secs = isVoc ? VOC_SECS : BZ_TAB;
+    let more = "";
+    if (isVoc && !print){
+      const ex = (m.en && m.en.expr) || [];
+      const tr = plain(u.tr) ? `<div class="mm-tr">${u.tr}</div>` : "";
+      if (ex.length || tr) more = `<details class="mm-more"><summary>Key Expressions · 해석 보기</summary>${ex.length?sec("Key Expressions", `<ul class="mm-kw">${ex.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>`):""}${tr?sec("해석", tr):""}</details>`;
+    }
+    const h3 = isVoc ? "✏️ 원문과 문제" : "📝 보조자료 문제";
+    return `<article class="mm-unit"><div class="mm-top"><span class="no">${m.title}</span><span class="lb">${m.type}</span></div>${print?"":HINT}<section class="mm-part bz"><h3>${h3}</h3>${secs.map(secHTML).join("")||`<div class="mm-sec"><p>${isVoc && u.src ? u.src : "문제가 없습니다."}</p></div>`}</section>${more}</article>`;
+  }
+  body.addEventListener("click", e=>{
+    if (e.target.closest("summary")) return;
+    const g = e.target.closest(".mm-gap"); if (g){ g.classList.toggle("on"); return; }
+    const it = e.target.closest(".mm-it, .mm-part.bz .mm-bzp"); if (it) it.classList.toggle("on");
+  });
+
+  let cu=0;
+  nav.innerHTML = UNITS.map((u,i)=>`<button class="mm-u" type="button" data-i="${i}">${u.m.title}</button>`).join("");
+  nav.onclick = e=>{ const b=e.target.closest(".mm-u"); if(b) show(+b.dataset.i); };
+  function show(i){ cu=Math.max(0,Math.min(UNITS.length-1,i)); body.innerHTML=unitHTML(UNITS[cu],false); body.scrollTop=0; nav.querySelectorAll(".mm-u").forEach((b,k)=>b.setAttribute("aria-current",String(k===cu))); }
+  function curUnit(){
+    try{ const c = (typeof detectCur==="function") ? detectCur() : ""; const [k,id]=String(c).split(":");
+      if(k==="p") return Math.max(0,MAM.findIndex(m=>m.paras.includes(id)));
+      if(k==="q" && hasP) return unitOfItem(ITEMS[+id]);
+      if(k==="k") return MAM.length-1; }catch(e){}
+    return cu;
+  }
+  let oldFocus=null;
+  function open(){ oldFocus=document.activeElement; ov.hidden=false; show(curUnit()); ge("mm-close").focus(); }
+  function close(){ ov.hidden=true; if(oldFocus&&oldFocus.focus) oldFocus.focus(); }
+  const pdf = all => {
+    const list = all ? UNITS : [UNITS[cu]];
+    const html = `<h1 class="mm-cover">${DOC} — 마무리 정리 노트</h1>` + list.map(u=>unitHTML(u,true)).join("");
+    close();
+    if (typeof printNow === "function"){ printNow(html); return; }
+    const box = ge("mm-print"); box.innerHTML = html; box.hidden=false; document.body.classList.add("mm-print");
+    const done=()=>{ document.body.classList.remove("mm-print"); box.hidden=true; box.innerHTML=""; window.removeEventListener("afterprint",done); };
+    window.addEventListener("afterprint",done); window.print(); setTimeout(done,1500);
+  };
+  ge("mm-prev").onclick=()=>show(cu-1); ge("mm-next").onclick=()=>show(cu+1); ge("mm-close").onclick=close;
+  ge("mm-pdf1").onclick=()=>pdf(false); ge("mm-pdfall").onclick=()=>pdf(true);
+  ov.addEventListener("click", e=>{ if(e.target===ov) close(); });
+  window.addEventListener("keydown", e=>{ if(ov.hidden) return; if(e.key==="Escape") close(); else if(e.key==="ArrowLeft") show(cu-1); else if(e.key==="ArrowRight") show(cu+1); else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);
+  ge("mm-tab").onclick = e=>{ e.stopPropagation(); open(); };
+  window.MM_UNITS = UNITS;
+})();
+</script>
+<script id="vq-sticky-barh">(function(){var b=document.querySelector(".bar");if(!b)return;function f(){document.documentElement.style.setProperty("--barh",b.offsetHeight+"px");}f();addEventListener("resize",f);if(window.ResizeObserver)new ResizeObserver(f).observe(b);})();</script>
+</body></html>

@@ -11,6 +11,7 @@
 | 부분 | 바뀐 점 |
 |---|---|
 | 펜 툴바 | 버튼 36px → 30px, 아이콘 19px → 16px. 기존 개선판(32px)에서도 2px 더 줄여 모든 자료에 같은 크기 적용 |
+| 펜 툴 바 화살표 | **한 번 클릭하면 선택(필기 끄기), 두 번 연속 클릭하면 툴 바 닫기**. 기존 X도 계속 즉시 닫기로 동작하며, 마우스를 올리면 두 동작을 안내함 |
 | 오른쪽 학습 도구 탭 | 펜·해설·분석·단어·마무리 탭을 44px → 40px, 아이콘 17px → 15px, 글자 11px → 10px, 탭 간격 8px → 6px로 통일. 시험마다 다른 크기도 실행 시 같은 공통 스타일로 교체 |
 | 그리기·형광펜·지우개 설정 창 | 폭 272px → 236px. 글자·버튼을 붙여넣기 설정 창과 같은 크기로 맞춤 |
 | 펜 모드 두 손가락 스크롤 | 예전에는 휴대폰에서 거의 움직이지 않았음(부드러운 스크롤 설정과 충돌). 이제 손가락을 그대로 따라가고, 손을 떼면 살짝 미끄러짐. 두 손가락으로 움직이는 동안에는 선이 그어지지 않음. 손가락 사이를 벌리거나 오므리면(확대) 그동안은 스크롤하지 않음 |
@@ -23,7 +24,7 @@
 | 저장 | 사이트에서 다시 열어도 붙여 넣은 글(접힘 상태 포함)이 남아 있음 |
 | 필기 저장 (문제 이동형 자료) | **쓴 위치로 나눠 저장**: 지문 영역에 쓴 것(밑줄·동그라미·지문 위 글상자)은 **세트 공유**(예: 149–151 세 문제 모두에서 보임), 문제·선택지 쪽에 쓴 것은 **문제별**. Part 5처럼 문제마다 문장이 다른 곳은 전부 문제별. 다른 문제에 갔다 와도, 다시 열어도 그대로 |
 | 필기 지우기 (문제 이동형 자료) | 지우개 설정 창의 **이 문제 필기 지우기**는 그 문제의 문제 쪽 필기만 지움. 세트 지문이면 **지문 필기 지우기 (149–151 공통)** 버튼이 따로 있음. 글상자의 **이 문제 글상자 지우기**도 그 문제 것만 |
-| 펜 필기 저장 (한 페이지 자료) | 화학·독해처럼 문제 이동이 없는 자료도 펜으로 쓴 것이 저장되어, 닫았다가 다시 열어도 남음. '필기 모두 지우기'를 누르면 저장된 것도 지워짐 |
+| 펜 필기 저장 (한 페이지 자료) | 펜으로 쓴 것이 저장되어 닫았다가 다시 열어도 남음. **모바일 위치 보정**: 문서 좌표(pageX/Y)로 저장하고, 각 선이 시작된 문단·제목·표 칸의 위치를 함께 기억해 다시 열거나 문단이 움직여도 같은 자리에 맞춤. 기존 필기는 현재 위치에서 새 방식으로 이어서 저장 |
 | 문제 번호 칸 (Part 가 여럿인 자료) | 위쪽에 번호가 60개 넘게 한꺼번에 보이던 것을 **Part 5 · 9/16 · Part 6 · 0/16 · Part 7 · 0/28** 탭 한 줄 + 고른 Part 의 번호만 보이게. 탭을 누르면 그 Part 의 안 푼 첫 문제로 이동, 이전/다음으로 Part 가 바뀌면 탭도 따라감. 다 푼 Part 탭은 초록색 |
 | 자료 맨 끝의 필기 저장 (모든 HTML 자료) | **맨 마지막 페이지의 마지막 글 바로 뒤에 점선 칸 + 둥근 💾 필기 저장 버튼** 하나와 "펜·붙여넣기로 쓴 필기를 포함해 PDF로 저장합니다" 안내문(PC·모바일 같음). 필기 도구가 없는 자료에도 넣음. 마무리 패널 안이나 화면 오른쪽 아래에는 두지 않음. **문제 이동형은 마지막 문제에서만** 보이고, 한 페이지 자료는 항상 보임. 화학처럼 자료에 '필기 저장' 칸(`#savepdf`)이 이미 있으면 새로 만들지 않고 그 칸을 쓰며, 그 칸이 중간에 있으면 마지막 글 뒤로 옮김. 누르면 펜 선·붙여 넣은 글을 포함해 PDF 로 저장. 파일 이름은 **올린 HTML 파일 이름**(예: `TOEIC_Test05_P5-7_101-185.html` → `TOEIC_Test05_P5-7_101-185.pdf`, 끝의 ` (1)` 같은 번호는 뺌). 문제 이동형은 **필기한 문제만** 문제마다 한 쪽씩(지문에만 쓴 세트는 그 세트 첫 문제 쪽), 한 페이지 자료는 본문 전체를 A4 비율로 나눠 저장. 자료 안의 '필기 포함 PDF로 저장' 버튼은 그 기능을 그대로 쓰고 이름만 바꿈 |
 | 모바일 – 위쪽 메뉴 한 줄 | 화학 틀의 위쪽 메뉴(PDF 저장·인쇄 · 모든 정답·해설 열기 · 단원 링크)가 좁은 화면에서 두 줄로 꺾이던 것을 **한 줄**로. 넘치면 옆으로 밀어서 보고, 더 있는 쪽 가장자리에 옅은 그림자. PC 화면은 그대로 |
@@ -31,8 +32,9 @@
 | 모바일 – 화면 최적화 (모든 HTML) | 폭 760px 이하에서만: **맨 처음 제목을 한 줄로**(글자 크기 자동으로 줄임, 원래의 55%·15px 아래로는 안 줄임) · **표·좁은 칸의 한글이 한 글자씩 세로로 쌓이지 않게** 단어 단위 줄바꿈(그래서 넓어진 표는 표 안에서 옆으로 밀기) · 위쪽 버튼 줄이 두 줄 이상이면 **한 줄 + 옆으로 밀기**(문제 번호 칸·보기 칸은 그대로) · 페이지가 옆으로 흔들리지 않게 · 그림은 화면 폭에 맞춤 · 입력칸 글자 16px 이상(iPhone 에서 입력칸 누를 때 확대 안 됨) · viewport 가 없는 자료는 넣어 줌 · **'※ 번호·보기 누르면 해설' 같은 사용 안내 줄 숨김**(※ 로 시작하고 '누르면' 이 든 안내만) · **오른쪽 학습 도구(위젯)는 본문이 잘 보이도록 반투명, 누르면 원래 색**(본문을 누르면 다시 반투명, 켜 둔 펜 등은 원래 색 유지). PC 화면은 그대로 |
 | 오른쪽 위젯의 PDF 탭 | 오른쪽 학습 도구(`.fab`)에 PDF·필기 저장 탭이 남아 있으면 지움 — 필기 저장은 자료 맨 끝 칸 하나뿐 |
 | 변형 문제 보기 상자 | 인쇄용 `.ws .bank`와 페이지 풀이용 `.wsp .wsbank`를 모두 `position: sticky`로 바꿔 보기가 있는 문제 세트를 푸는 동안 메뉴 아래에 계속 표시. 고1뿐 아니라 같은 변형 문제 형식의 모든 HTML에 적용되며, 인쇄할 때는 원래 위치로 출력 |
-| 모의고사 시험지 (사이트에서 START) | 한국학교 '모의고사' 탭의 HTML 시험지(펜 도구가 없는 인쇄용 시험지)를 열면 오른쪽 아래에 보조자료와 같은 위젯 2개 — **✏️ 펜**(보조자료 펜과 같은 툴바·필기 저장·두 손가락 스크롤/확대) · **🖨️ PDF**(📄 순수 시험지 = 정답·해설 빼고 / 📝 시험지 + 정답·해설 → 인쇄, 인쇄 창에서 'PDF로 저장'). PC 는 그 자리에서 인쇄, 휴대폰·태블릿은 시험지만 담은 새 창에서 인쇄. 저장된 파일은 바꾸지 않음(사이트 코드 `src/components/utils/examTools.ts`). 위젯 탭·메뉴에 `data-keep` 이 있으면 7단계 코드가 지우지 않음 |
-| 모의고사 SGR · Teachers | 시험지 위젯 맨 위 **🔑 SGR** 탭 → **👩‍🏫 Teachers** → 비밀번호를 넣은 사람만 보기(①~⑤)를 눌러 정답(초록)·오답(빨강)과 해설을 봄. 서술형은 '정답 보기' 버튼. 정답은 시험지 뒤 정답표(`.key` 표·해설)에서 읽음. 한 번 넣으면 그 기기에서 유지되고 메뉴의 'Teachers 끄기'로 잠금. 비밀번호는 `examTools.ts` 의 `SGR_PASSWORD` (페이지에는 해시값만 들어감). 인쇄에는 표시가 나오지 않음 |
+| 모의고사 시험지 (사이트에서 START) | 한국학교 '모의고사' 탭의 HTML 시험지(펜 도구가 없는 인쇄용 시험지)를 열면 오른쪽 아래에 **🔑 SGR · ✏️ 펜 · 🖨️ PDF** 위젯 3개 — **✏️ 펜**(보조자료 펜과 같은 툴바·필기 저장·두 손가락 스크롤/확대) · **🖨️ PDF**(📄 순수 시험지 = 정답·해설 빼고 / 📝 시험지 + 정답·해설 → 인쇄, 인쇄 창에서 'PDF로 저장'). PC 는 그 자리에서 인쇄, 휴대폰·태블릿은 시험지만 담은 새 창에서 인쇄. 저장된 파일은 바꾸지 않음(사이트 코드 `src/components/utils/examTools.ts`). 위젯 탭·메뉴에 `data-keep` 이 있으면 7단계 코드가 지우지 않음 |
+| 모의고사 SGR · Teachers | 시험지 위젯 맨 위 **🔑 SGR** 탭 → **👩‍🏫 Teachers** → 비밀번호를 넣은 사람만 보기(①~⑤)를 눌러 정답(초록)·오답(빨강)과 **정답·오답 모두의 해설**을 바로 봄. 정답이 여러 개인 문제는 보기를 여러 개 고를 수 있고, 고른 정답은 초록·고른 오답은 빨강으로 표시. 서술형은 '정답 보기' 버튼. 정답은 시험지 뒤 정답표(`.key` 자체가 표인 경우 포함, 번호·정답·해설 3열 표 및 번호 줄·정답 줄 표, `.op`·`.opts` 선택지)에서 읽음. 한 번 넣으면 그 기기에서 유지되고 메뉴의 'Teachers 끄기'로 잠금. 비밀번호는 `examTools.ts` 의 `SGR_PASSWORD` (페이지에는 해시값만 들어감). 인쇄에는 표시가 나오지 않음 |
+| 모의고사 텍스트 형광펜 | 펜 툴 바의 **그리기 아래에 항상** 텍스트 형광펜 버튼이 있음(학생·Teachers 모두 · 예전에는 Teachers 전용). 여러 문단을 드래그해 노랑·파랑·빨강으로 칠하고, 칠한 곳을 클릭하면 해제하며, 모두 지우기도 가능. 선택한 글과 색상은 저장되어 다시 열어도 유지. |
 | 펜 기본 선 두께 | 펜을 처음 켜면 선 두께가 **가장 가는 것**(`PWID` 첫 값, 보통 2)으로 바로 그려짐. 예전 기본값은 '보통'(4). 굵기는 그리기 설정 창에서 바꿀 수 있음 |
 | 인쇄·PDF 모양 | 인쇄·PDF 는 항상 PC 모양(머리글 가로 3칸·문제 2단). A4 인쇄 폭이 약 700px 이라 휴대폰용 `@media (max-width:…)` 규칙이 인쇄 때도 켜지던 것을, START·CMS 다운로드 때 `<style>` 안의 그 규칙을 `@media screen and (max-width:…)` 로 바꿔 화면에서만 쓰이게 함. 휴대폰 화면은 그대로 |
 | CMS HTML 다운로드 | 일반 자료 다운로드, HTML 자료 관리, 콘텐츠 관리에서 다운로드하는 HTML에도 START와 같은 최신 공통 도구를 모두 적용. 저장소 원본은 바꾸지 않고 다운로드용 Blob을 만들어 저장 |
@@ -663,14 +665,59 @@ let strokes=[], curS=null, dpr=1, undoS=[], redoS=[], erasing=false, erased=fals
 2. 그 줄 **바로 다음 줄**에 아래 코드를 그대로 붙여 넣습니다. (새 `<script>`를 만들지 말고, 같은 스크립트 안에 넣어야 합니다)
 
 ```js
-/* pnsave v1 — 펜 필기 저장: 닫았다가 다시 열어도 남음 (AllMyExam) */
+/* pnsave v2 — 문서 좌표 + 본문 기준 위치 보정: 모바일에서 다시 열어도 같은 자리 */
 const PNSAVE_KEY="pnpen:"+(/^(blob|about|data):$/.test(location.protocol)?"":location.pathname.split("/").pop())+":"+document.title;
 try{ const d=JSON.parse(localStorage.getItem(PNSAVE_KEY)||"null"); if(Array.isArray(d)) strokes=d.filter(s=>s&&Array.isArray(s.pts)&&s.pts.length); }catch(e){}
+const PN_BLOCKS="main p,main li,main h1,main h2,main h3,main h4,main td,main th,main .question,main .q";
+function pnRect(el){ const r=el.getBoundingClientRect(); return {x:r.left+window.scrollX,y:r.top+window.scrollY,w:r.width,h:r.height}; }
+function pnRef(){ return pnRect(document.querySelector("main")||document.body); }
+function pnAnchorAt(cx,cy){
+  const els=document.elementsFromPoint?document.elementsFromPoint(cx,cy):[document.elementFromPoint(cx,cy)], list=[...document.querySelectorAll(PN_BLOCKS)];
+  for(const el of els){
+    if(!el||el.id==="ink"||el.closest("#pbar,.fab,.ppop")) continue;
+    const b=el.closest(PN_BLOCKS), i=b?list.indexOf(b):-1;
+    if(i>=0) return {i,...pnRect(b)};
+  }
+  return null;
+}
+document.addEventListener("pointerdown",e=>{ if(curS&&!curS.a) curS.a=pnAnchorAt(e.clientX,e.clientY); });
+function pnSync(){
+  const r=pnRef(); if(!r.w||!r.h) return false;
+  const blocks=[...document.querySelectorAll(PN_BLOCKS)];
+  let changed=false;
+  strokes.forEach(s=>{
+    const a=s.a, b=a&&blocks[a.i];
+    if(b&&a.w&&a.h){
+      const q=pnRect(b);
+      if(q.x!==a.x||q.y!==a.y||q.w!==a.w||q.h!==a.h){
+        const kx=q.w/a.w, ky=q.h/a.h;
+        s.pts=s.pts.map(p=>[q.x+(p[0]-a.x)*kx,q.y+(p[1]-a.y)*ky,p[2]]);
+        s.a=q; changed=true;
+      }
+      s.r=r; s.box=null; return;
+    }
+    const o=s.r;
+    if(!o||!o.w||!o.h){ s.r=r; return; }
+    if(o.x===r.x&&o.y===r.y&&o.w===r.w&&o.h===r.h) return;
+    const kx=r.w/o.w, ky=r.h/o.h;
+    s.pts=s.pts.map(p=>[r.x+(p[0]-o.x)*kx,r.y+(p[1]-o.y)*ky,p[2]]);
+    s.r=r; s.box=null; changed=true;
+  });
+  return changed;
+}
+function pnReposition(){ try{ pnSync(); draw(); }catch(e){} }
+let pnposT=0;
+function pnRepositionSoon(){ clearTimeout(pnposT); pnposT=setTimeout(pnReposition,80); }
+window.addEventListener("load",pnReposition);
+window.addEventListener("resize",pnRepositionSoon);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pnReposition);
+setTimeout(pnReposition,0);
 let pnsaveT=0;
 function pnsaveNow(){
   clearTimeout(pnsaveT);
   try{
-    if(strokes.length) localStorage.setItem(PNSAVE_KEY,JSON.stringify(strokes.map(s=>({c:s.c,w:s.w,m:s.m,pts:s.pts.map(p=>[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10,Math.round((p[2]==null?0.5:p[2])*100)/100])}))));
+    pnSync();
+    if(strokes.length) localStorage.setItem(PNSAVE_KEY,JSON.stringify(strokes.map(s=>({c:s.c,w:s.w,m:s.m,r:s.r,a:s.a,pts:s.pts.map(p=>[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10,Math.round((p[2]==null?0.5:p[2])*100)/100])}))));
     else localStorage.removeItem(PNSAVE_KEY);
   }catch(e){}
 }
@@ -1260,6 +1307,9 @@ body.pendraw .pnote{pointer-events:none}
 - [ ] (휴대폰) '※ … 누르면 …' 안내 줄이 보이지 않고, 오른쪽 학습 도구가 반투명했다가 누르면 원래 색이 된다
 - [ ] 오른쪽 위젯에 PDF·필기 저장 탭이 없다
 - [ ] (휴대폰) 사이트에서 START 를 눌러도 전체화면이 되지 않고, 두 손가락으로 벌리면 확대된다. 펜 모드에서도 벌리면 확대되고(안드로이드), 나란히 움직이면 스크롤된다
+- [ ] (모의고사) Teachers 잠금 상태에서도 그리기 아래에 형광펜이 보인다. 여러 문단을 선택해 칠하고 다시 열어도 유지된다
+- [ ] (모바일) 필기 후 닫았다가 다시 열어도 같은 문단에 그대로 있고, 위 문단 높이가 바뀌어도 필기가 자기 문단을 따라간다
+- [ ] 펜 툴 바 화살표를 한 번 클릭하면 필기가 꺼지고, 두 번 연속 클릭하면 툴 바가 닫힌다. X도 즉시 닫기로 동작한다
 - [ ] 펜을 누르고 바로 그리면 가장 가는 선으로 그려진다 (그리기 설정 창에서 '가늘게'가 선택되어 있다)
 - [ ] **필기 저장**을 누르면 '파일 이름.pdf' 로 저장되며 펜 선·붙여 넣은 글이 함께 나온다
 
@@ -1272,7 +1322,7 @@ body.pendraw .pnote{pointer-events:none}
   - 2단계: 붙여넣기 코드가 이 문서의 새 버전(코드 안에 `pnote v6`)이면 건너뜀
   - 3단계: 파일에 `id="pentool-scroll"` 스크립트가 이미 있으면 그 스크립트만 새 코드로 교체함
   - 4단계: 파일에 `pnpage v2` 가 있으면 건너뜀 (`pnpage v1` 이 있으면 새 버전으로 바꿔 실행)
-  - 5단계: 파일에 `pnsave v1` 이 있거나 문제 이동형 자료면 건너뜀
+  - 5단계: 파일에 `pnsave v2` 가 있으면 건터뜀 (`pnsave v1` 은 문서 좌표·문단 위치 보정 v2로 교체)
   - 6단계: 파일에 `pnparts v1` 이 있거나 Part 가 하나뿐이면 건너뜀
   - 7단계: 파일에 기존 PDF 스크립트(`pnpdf v1`~`pnpdf v4`)가 있으면 `pnpdf v5`로 교체하고, 저장 이름은 올린 파일 이름으로 알려 줌. 필기 도구가 없는 파일에도 넣음
   - 8단계: `class="ws"`인 변형 문제에만 적용하며, 기존 `id="variant-bank-sticky"` 스타일은 최신 고정 규칙으로 교체함

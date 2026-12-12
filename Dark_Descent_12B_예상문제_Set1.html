@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 12B Dark Descent — 예상문제 Set 1</title>
+<style>
+:root{--ink:#182235;--muted:#657084;--navy:#173d63;--blue:#eaf2fa;--paper:#fffdf8;--line:#dfe4eb;--red:#c92e38;--green:#16734b;--gold:#a36513;--shadow:0 12px 32px rgba(25,43,66,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5f8;color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.72}button,textarea,input{font:inherit}button{cursor:pointer}.top{background:linear-gradient(125deg,#102e4d,#245a82);color:#fff;padding:34px 24px 30px}.top-inner,.toolbar-inner,.layout,.footer{max-width:1500px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#bcd8ec;font-weight:800}.top h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4vw,48px);line-height:1.16;margin:7px 0 8px}.top p{margin:0;color:#dce9f3}.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.badge{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);border-radius:999px;padding:4px 11px;font-size:12px}.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 4px 15px rgba(25,43,66,.06)}.toolbar-inner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 20px}.toolbar button{border:1px solid #ccd5df;background:#fff;color:var(--navy);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700}.toolbar button:hover{background:var(--blue)}.toolbar button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.toolbar .spacer{flex:1}.score{font-size:13px;font-weight:800;color:var(--navy);min-width:180px;text-align:right}.layout{display:grid;grid-template-columns:minmax(360px,.9fr) minmax(520px,1.15fr);gap:24px;padding:24px 20px 50px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.passage{position:sticky;top:74px;max-height:calc(100vh - 94px);overflow:auto}.passage>summary{list-style:none;cursor:pointer;padding:16px 20px;background:#f8fafc;border-bottom:1px solid var(--line);font-weight:900;color:var(--navy);position:sticky;top:0;z-index:2}.passage>summary::-webkit-details-marker{display:none}.passage>summary:after{content:" 접기";float:right;color:var(--muted);font-size:11px;font-weight:500}.passage:not([open])>summary:after{content:" 펼치기"}.passage-body{padding:18px 22px 24px;background:var(--paper);font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.88}.passage-body h2{font-size:24px;margin:0 0 4px;color:#102e4d}.source-note{font-family:"Malgun Gothic",sans-serif;font-size:11px;color:var(--muted);margin-bottom:17px}.para{display:grid;grid-template-columns:25px 1fr;gap:6px;margin:0 0 15px}.para-label{font-family:"Malgun Gothic",sans-serif;font-size:11px;font-weight:900;color:#8a96a6;padding-top:5px}.para p{margin:0}.redline{color:var(--red);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:4px;font-weight:700}.footnotes{border-top:1px solid #e4ded2;padding-top:12px;font-family:"Malgun Gothic",sans-serif;font-size:11px;color:#5e6672;line-height:1.65}.footnotes b{color:#354255}.questions{padding:20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:18px}.section-head h2{font-size:21px;margin:0;color:var(--navy)}.section-head span{font-size:12px;color:var(--muted)}.question{padding:0 0 23px;margin:0 0 23px;border-bottom:1px solid var(--line);scroll-margin-top:80px}.q-title{display:flex;gap:10px;align-items:flex-start;margin-bottom:13px}.q-number{flex:0 0 31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:13px;font-weight:900;margin-top:1px}.q-text{font-size:15px;font-weight:700;line-height:1.65;padding-top:2px}.q-text .light{font-weight:400}.q-text em{font-weight:400}.tag{display:inline-block;font-size:10px;color:#536a82;background:#edf3f8;border-radius:4px;padding:1px 6px;margin-left:5px;vertical-align:1px;font-weight:800}.options{display:grid;gap:7px}.option{position:relative;display:flex;align-items:flex-start;gap:8px;border:1px solid #e1e6ec;border-radius:8px;padding:9px 11px;font-size:14px;line-height:1.55;cursor:pointer;transition:background .15s,border-color .15s}.option:hover{background:#f7fafe;border-color:#b9cbdc}.option input{position:absolute;opacity:0;pointer-events:none}.option:has(input:focus-visible){outline:3px solid #77a9d2;outline-offset:2px}.option .choice{font-family:"Malgun Gothic",sans-serif;color:#405671;min-width:20px;font-weight:700}.option.selected{border-color:#5284ae;background:#eef6fc}.option.answer-correct{border-color:#60a586;background:#edf9f3}.option.answer-wrong{border-color:#d66d74;background:#fff0f1}.option.answer-reveal{border-color:#60a586;background:#f2faf6}.mini-passage{background:#f7f8fa;border-left:3px solid #8ca4ba;padding:11px 14px;margin:4px 0 12px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.75;font-weight:400}.mini-passage p{margin:0 0 7px}.mini-passage p:last-child{margin-bottom:0}.blank{display:inline-block;min-width:90px;border-bottom:1px solid #354255;text-align:center}.feedback{display:none;margin-top:10px;padding:8px 11px;border-radius:7px;font-size:13px;font-weight:900}.feedback.ok{display:block;background:#e7f6ee;color:var(--green)}.feedback.no{display:block;background:#fff0f1;color:#a52b34}.feedback.wait{display:block;background:#fff7e8;color:#88540e}.explanation{display:none;margin-top:12px;padding:14px 15px;background:#f5f8fb;border:1px solid #d9e4ed;border-radius:9px;font-size:13px;line-height:1.7}.show-answers .explanation,.graded .explanation{display:block}.explanation h4{margin:0 0 7px;color:var(--navy);font-size:14px}.answer-key{font-weight:900;color:var(--green);margin-bottom:7px}.evidence{margin:7px 0;padding:8px 10px;background:#fff;border-left:3px solid #6b8daa;font-family:Georgia,"Times New Roman",serif}.why{margin:8px 0 0;padding-left:20px}.why li{margin:3px 0}.why .right{color:var(--green);font-weight:800}.written-wrap{margin-top:30px}.written-card{padding:18px;background:#fffdf9;border:1px solid #e7ddcb;border-radius:11px;margin-bottom:18px}.written-card h3{font-size:15px;margin:0 0 8px;color:#5e441b}.written-card textarea{width:100%;min-height:145px;resize:vertical;border:1px solid #d7d1c6;border-radius:8px;padding:12px;line-height:1.7;background:#fff;color:var(--ink);margin-top:12px}.model{display:none;margin-top:13px;padding:14px;background:#f7f4ed;border-radius:8px;font-size:13px}.show-answers .model,.graded .model{display:block}.model h4{margin:0 0 6px;color:var(--navy)}.model p{margin:6px 0}.rubric{padding-left:20px;margin:8px 0 0}.notice{font-size:12px;color:var(--muted);background:#f7f8fa;padding:10px 12px;border-radius:7px;margin-top:14px}.footer{padding:0 20px 35px;color:var(--muted);font-size:12px;text-align:center}.print-only{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.passage{position:static;max-height:none}.passage-body{font-size:15px}.questions{padding:18px}.toolbar .spacer{display:none}.score{width:100%;text-align:left;padding:3px}}
+@media(max-width:560px){.top{padding:25px 18px}.layout{padding:14px 10px 35px}.toolbar-inner{padding:8px 10px}.toolbar button{font-size:12px;padding:6px 9px}.passage-body{padding:15px 14px}.questions{padding:15px 12px}.q-text{font-size:14px}.option{font-size:13px;padding:9px}.section-head{align-items:start;flex-direction:column}.top h1{font-size:30px}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;font-size:10pt;color:#000}.top{padding:0 0 12px;background:#fff;color:#000;border-bottom:2px solid #000}.top h1{font-size:25px}.top p,.eyebrow{color:#333}.badge{color:#000;border-color:#999;background:#fff}.toolbar,.footer{display:none!important}.layout{display:block;padding:0;max-width:none}.panel{box-shadow:none;border:0;border-radius:0}.passage{position:static;max-height:none;overflow:visible;margin-bottom:14px}.passage>summary{display:none}.passage:not([open]) .passage-body{display:block!important}.passage-body{padding:0;background:#fff;font-size:10.5pt;line-height:1.55;column-count:2;column-gap:9mm}.passage-body h2{font-size:18px}.para{break-inside:avoid;margin-bottom:8px}.footnotes{font-size:8pt}.questions{padding:0}.section-head{margin-top:8px}.question{break-inside:avoid;margin-bottom:13px;padding-bottom:10px}.q-number{background:#fff;color:#000;border:1px solid #000;width:24px;height:24px;flex-basis:24px}.q-text{font-size:10pt}.option{break-inside:avoid;border:0;padding:2px 0;font-size:9.5pt}.option:hover{background:#fff}.mini-passage{font-size:9.5pt}.written-card{break-inside:avoid}.written-card textarea{border:0;border-bottom:1px solid #bbb;min-height:100px}.notice{display:none}.explanation,.model{display:none!important;font-size:8.5pt;background:#fff;border:0;padding:8px 0}.print-answers .explanation,.print-answers .model{display:block!important}.print-answers .why{columns:2}.print-answers .option.answer-reveal{border:0;background:#eef7f1}.print-answers .written-card textarea{display:none}.print-only{display:block}.score{display:none}.redline{color:#b02028}.page-break{break-before:page}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="eyebrow">Unit 12B · Reading & Language Use · Set 1</div>
+    <h1>Dark Descent</h1>
+    <p>기출 유형과 본문 빨간 밑줄 표현을 반영한 예상문제</p>
+    <div class="badges"><span class="badge">객관식 18문항 · 90점</span><span class="badge">서술형 2문항 · 10점</span><span class="badge">총 100점</span><span class="badge">권장 시간 45분</span></div>
+  </div>
+</header>
+<nav class="toolbar" aria-label="문제 도구">
+  <div class="toolbar-inner">
+    <button type="button" id="print-questions">문제만 인쇄/PDF</button>
+    <button type="button" id="print-solutions">정답·해설 포함 인쇄/PDF</button>
+    <button type="button" id="toggle-answers" aria-pressed="false">전체 정답 보기</button>
+    <button type="button" class="primary" id="grade">객관식 채점하기</button>
+    <button type="button" id="reset">다시 풀기</button>
+    <span class="spacer"></span><span class="score" id="score" aria-live="polite">객관식은 90점 만점으로 자동 채점됩니다.</span>
+  </div>
+</nav>
+<main class="layout">
+  <details class="passage panel" open>
+    <summary>원문 · 빨간 밑줄 핵심 표현</summary>
+    <article class="passage-body">
+      <h2>Dark Descent</h2>
+      <div class="source-note">원문의 문단 A–F · 빨간 밑줄은 핵심 출제 대상 표현</div>
+      <div class="para"><span class="para-label">A</span><p>It’s August 2004. <span class="redline">Caver Sergio García-Dils de la Vega</span> kisses his girlfriend good-bye at the entrance of Krubera Cave. Krubera, in the western Caucasus Mountains,<sup>1</sup> is the deepest known cave in the world. It will be weeks before he sees her again.</p></div>
+      <div class="para"><span class="para-label">B</span><p>A member of an international team of 56 cavers from seven countries, García-Dils’s mission was to <span class="redline">explore Krubera</span>. The team also hoped to be <span class="redline">the first to reach a depth of 2,000 meters</span>, a feat <span class="redline">compared to conquering the North and South Poles</span>. One team member even described descending into Krubera as “like climbing an inverted<sup>2</sup> mountain.”</p></div>
+      <div class="para"><span class="para-label">C</span><p>Like climbers making their way up that famous peak, the cavers descended slowly. They climbed down ropes through huge tunnels, and crawled through tight passages known as “squeezes.” Bringing over five tons<sup>3</sup> of <span class="redline">equipment and other necessities</span> with them, they <span class="redline">established underground camps</span> along the route. At each camp, they stopped to rest, eat, sleep, and plan the next part of the journey. Some days, they worked for up to 20 hours at a time. And each day, they <span class="redline">left miles of rope</span> behind them to ease their <span class="redline">return ascent</span>, and <span class="redline">phone lines</span> to communicate with people above.</p></div>
+      <div class="para"><span class="para-label">D</span><p>In the third week, they reached 1,775 meters, the deepest point achieved by cavers so far. Here, progress was <span class="redline">blocked by a sump</span>—a passage filled with water. The cavers had only a few options: They could <span class="redline">empty out all the water, dive through, or go around it</span>. <span class="redline">Gennady Samokhin dove</span> to the bottom but was disappointed: “<span class="redline">No chance to get through</span>,” he said. Searching for a way around the sump, García-Dils risked <span class="redline">entering a cascade</span><sup>4</sup> <span class="redline">of near-freezing water</span>. “The water was so cold, I lost the feeling in my fingers,” he said. He, too, was <span class="redline">unsuccessful</span>.</p></div>
+      <div class="para"><span class="para-label">E</span><p>Finally, the team <span class="redline">found a way around</span> the sump through a tight passage they called the “Way to the Dream.” At first, they were thrilled. However, it soon led to <span class="redline">yet another sump</span> at 1,840 meters. After a short test dive, Samokhin emerged, smiling. There was a promising passage, he reported. <span class="redline">Sadly, it would have to wait</span>. After nearly four weeks underground, with supplies running low, the team was out of time. They would have to <span class="redline">return to the surface</span>.</p></div>
+      <div class="para"><span class="para-label">F</span><p><span class="redline">Four weeks later</span>, following the path opened by García-Dils’s team, <span class="redline">a team of Ukrainian cavers</span> reached the sump at 1,840 meters relatively quickly. After much searching, they discovered a pit—an area of a cave that falls straight down. Named “Millennium Pit,” it allowed them to pass the 2,000-meter depth. More pits and passages led them to <span class="redline">2,080 meters</span>, a spot they named “Game Over.” But the caving game is never over. <span class="redline">In 2009, Gennady Samokhin</span> returned to Krubera. This time, he reached a depth of <span class="redline">2,191 meters</span>. Then, in <span class="redline">2012</span>, he broke his own record, diving to a point six meters deeper, at a total depth of <span class="redline">2,197 meters</span>. And so <span class="redline">the game goes on</span>, with deeper and deeper caves <span class="redline">calling out</span> to be explored.</p></div>
+      <div class="footnotes"><b>1.</b> Caucasus Mountains: 흑해와 카스피해 사이, 조지아에 있는 산맥 &nbsp; <b>2.</b> inverted: 거꾸로 된 &nbsp; <b>3.</b> ton: 무게의 단위 &nbsp; <b>4.</b> cascade: 폭포, 쏟아지는 물</div>
+    </article>
+  </details>
+  <section class="questions panel" aria-label="예상문제">
+    <div class="section-head"><h2>객관식</h2><span>각 5점 · 정답은 하나만 선택하세요.</span></div>
+    <div id="mcq-list"></div>
+    <div class="written-wrap" id="written">
+      <div class="section-head"><h2>서술형</h2><span>각 5점 · 모범답안과 채점 기준으로 확인하세요.</span></div>
+      <div id="written-list"></div>
+      <div class="notice">서술형은 자동 채점하지 않습니다. ‘객관식 채점하기’를 누르면 모범답안과 채점 포인트도 함께 확인할 수 있습니다.</div>
+    </div>
+  </section>
+</main>
+<footer class="footer">Unit 12B · Dark Descent · 예상문제 Set 1 | 원본 학습 파일은 변경하지 않았습니다.</footer>
+<script>
+const circled = ["①","②","③","④","⑤"];
+const questions = [
+  {
+    "q": "What is the meaning of <u>return ascent</u> in the passage?<span class=\"tag\">Vocabulary</span>",
+    "options": [
+      "Preparation exercises performed before descending through the cave entrance",
+      "Diving through a passage filled with water",
+      "Establishing underground camps along the expedition route",
+      "Climbing back up from underground toward the surface",
+      "Searching for a new branching passage deeper inside the cave"
+    ],
+    "answer": 3,
+    "evidence": "C. “they left miles of rope behind them to ease their return ascent”",
+    "explain": "ascent는 ‘오르기, 상승’이고 return은 ‘돌아옴’이므로 return ascent는 탐사 후 지상으로 다시 올라가는 과정이다. descent와 방향이 반대라는 점에 주의하자.",
+    "notes": [
+      "입구에서 하는 준비 운동은 본문에 없다.",
+      "sump를 통과하는 행위는 ascent와 무관하다.",
+      "캠프 설치는 established underground camps에 해당한다.",
+      "정답. 지상으로 돌아오는 상승이다.",
+      "새로운 하강 경로 탐색은 descent에 가깝다."
+    ]
+  },
+  {
+    "q": "Which phrase is closest in meaning to <u>necessities</u> in <u>equipment and other necessities</u>?<span class=\"tag\">Contextual Vocabulary</span>",
+    "options": [
+      "Supplies essential for exploration and daily life",
+      "Souvenirs to give to people on the surface",
+      "Artistic works used to draw maps of the cave",
+      "Research papers prepared for publishing expedition records",
+      "Evidence proving that a new passage has been discovered"
+    ],
+    "answer": 0,
+    "evidence": "C. “Bringing over five tons of equipment and other necessities with them …”",
+    "explain": "necessities는 생활이나 활동에 필요한 ‘필수품’이다. 장비와 함께 5톤이 넘는 물자를 지하로 가져간 문맥에 맞다.",
+    "notes": [
+      "정답. 필요한 물품이라는 뜻이다.",
+      "기념품은 장기 지하 탐사의 필수 물자라는 문맥에 맞지 않는다.",
+      "예술 작품은 해당하지 않는다.",
+      "논문은 탐사 중 필요한 보급품으로 제시되지 않았다.",
+      "발견의 증거는 necessity의 뜻이 아니다."
+    ]
+  },
+  {
+    "q": "Which pair best completes the sentence based on paragraph C?<div class=\"mini-passage\">They left ropes behind to <span class=\"blank\"></span> and phone lines to <span class=\"blank\"></span>.</div><span class=\"tag\">Blank · Purpose</span>",
+    "options": [
+      "empty out the water / measure the deepest point",
+      "mark the location of sumps / entertain the other cavers",
+      "ease their return ascent / communicate with people above",
+      "climb down the first pit / warn other countries about the expedition",
+      "find the “Way to the Dream” / record Samokhin’s later records"
+    ],
+    "answer": 2,
+    "evidence": "C. “left miles of rope behind them to ease their return ascent, and phone lines to communicate with people above.”",
+    "explain": "밧줄의 목적은 귀환 상승을 수월하게 하는 것이고, 전화선의 목적은 지상 사람들과 연락하는 것이다. 두 목적의 to부정사가 각각 대응된다.",
+    "notes": [
+      "물 빼기는 sump의 선택지 중 하나였고 밧줄 용도가 아니다.",
+      "밧줄이 sump 위치를 표시하거나 전화선이 오락용이라는 내용은 없다.",
+      "정답. 두 목적을 정확히 짝지었다.",
+      "첫 수직굴 하강용 밧줄이나 타국 경고용 전화선이라는 설명이 아니다.",
+      "Way to the Dream 발견과 이후 기록 기록은 뒤 사건으로 이 빈칸의 목적이 아니다."
+    ]
+  },
+  {
+    "q": "Which underlined part is <b>grammatically incorrect</b>?<span class=\"tag\">Grammar</span>",
+    "options": [
+      "Like climbers <u>making</u> their way up that famous peak, the cavers descended slowly.",
+      "They crawled through tight passages <u>known</u> as “squeezes.”",
+      "García-Dils risked <u>entering</u> a cascade of near-freezing water.",
+      "<u>Named</u> “Millennium Pit,” it allowed them to pass the 2,000-meter depth.",
+      "They returned with supplies <u>run</u> low."
+    ],
+    "answer": 4,
+    "evidence": "C–F. 분사 수식, risk + 동명사, 분사구문, with + 명사 + 분사",
+    "explain": "‘보급품이 바닥나 가는 상태에서’는 with supplies running low가 되어야 한다. supplies와 run low는 능동 관계이므로 현재분사 running을 쓴다.",
+    "notes": [
+      "climbers가 능동으로 making하는 관계이므로 자연스럽다.",
+      "passages가 known as의 수동 관계이므로 과거분사가 맞다.",
+      "risk는 동명사를 목적어로 취하므로 entering이 맞다.",
+      "it(=pit)이 Named의 수동 의미를 받는 분사구문으로 자연스럽다.",
+      "정답(어색한 부분). run 대신 running이어야 한다."
+    ]
+  },
+  {
+    "q": "Which statement most accurately describes the international team’s goals in 2004?<span class=\"tag\">Detail</span>",
+    "options": [
+      "To improve the already known record of 2,197 meters by six meters",
+      "To explore Krubera and become the first to reach a depth of 2,000 meters",
+      "To organize 56 separate teams representing seven countries",
+      "To conquer the North and South Poles before beginning the cave expedition",
+      "To set a record for the fastest return from the cave to the surface"
+    ],
+    "answer": 1,
+    "evidence": "B. “García-Dils’s mission was to explore Krubera. The team also hoped to be the first to reach a depth of 2,000 meters.”",
+    "explain": "2004년 팀의 임무는 크루베라 탐사이며 추가 목표는 최초 2,000미터 도달이었다. 2,191·2,197미터는 이후 Samokhin의 기록이다.",
+    "notes": [
+      "2,197미터와 6미터 경신은 2012년 일이다.",
+      "정답. 탐사와 최초 2,000미터 도달을 함께 제시한다.",
+      "56명은 팀 수가 아니라 총 인원이고 국가는 7개국이다.",
+      "극지 정복은 위업의 규모를 설명하는 비유다.",
+      "가장 빠른 귀환 기록은 팀의 목표로 제시되지 않았다."
+    ]
+  },
+  {
+    "q": "What is emphasized by the expression <u>like climbing an inverted mountain</u>?<span class=\"tag\">Metaphor</span>",
+    "options": [
+      "Krubera actually has the physical shape of an upside-down mountain.",
+      "Direction is unimportant when comparing cave exploration with mountain climbing.",
+      "The cavers moved instantly from a mountain summit into the cave.",
+      "Descending requires sustained effort and involves difficulties comparable to climbing a high mountain.",
+      "No climbing equipment is needed when returning to the surface."
+    ],
+    "answer": 3,
+    "evidence": "B–C. “descending … like climbing an inverted mountain” / “Like climbers … the cavers descended slowly.”",
+    "explain": "inverted mountain은 단순한 지형 묘사가 아니라 하강도 등산만큼 힘든 탐험이라는 비유다. 뒤이어 느린 하강, 밧줄, 기어가기, 캠프, 장시간 작업이 근거로 제시된다.",
+    "notes": [
+      "실제 동굴 형태를 뒤집힌 산이라고 단정한 것이 아니다.",
+      "방향이 중요하지 않다는 뜻이 아니라 반대 방향의 어려움을 비교한다.",
+      "순식간 이동은 slowly와 배치된다.",
+      "정답. 하강과 등반의 힘든 과정을 연결한 비유다.",
+      "밧줄과 장비를 대량 사용했으므로 반대다."
+    ]
+  },
+  {
+    "q": "Which statement about the underground camps and travel preparations is <b>correct</b>?<span class=\"tag\">Detail</span>",
+    "options": [
+      "The cavers established camps along the route for rest and planning, and left equipment for their return and communication with the surface.",
+      "The cavers slept for exactly 20 hours each day and spent all remaining time descending.",
+      "The cavers abandoned all their equipment and stopped using phone lines in the narrow passages called “squeezes.”",
+      "Underground camps were established only after the team reached 2,000 meters.",
+      "The cavers recovered every rope they had used in order to speed up their return."
+    ],
+    "answer": 0,
+    "evidence": "C. “established underground camps along the route … stopped to rest, eat, sleep, and plan … left miles of rope … and phone lines …”",
+    "explain": "캠프의 기능과 밧줄·전화선을 남긴 목적을 함께 서술한 선택지가 옳다. up to 20 hours는 수면이 아니라 작업 시간이다.",
+    "notes": [
+      "정답. 캠프 기능과 귀환·연락 준비가 모두 일치한다.",
+      "최대 20시간은 일한 시간이며 수면 시간이 아니다.",
+      "장비를 모두 버리거나 전화선을 쓰지 않았다는 내용은 없다.",
+      "2,000미터 이후가 아니라 경로를 따라 캠프를 세웠다.",
+      "밧줄을 회수한 것이 아니라 뒤에 남겨 두었다."
+    ]
+  },
+  {
+    "q": "Which pair correctly matches the two cavers’ actions and results at the 1,775-meter sump?<span class=\"tag\">Comparison</span>",
+    "options": [
+      "Samokhin — discovered a bypass / García-Dils — passed 2,000 meters by diving",
+      "Samokhin — discovered Millennium Pit / García-Dils — returned immediately because of low supplies",
+      "Samokhin — dove to the bottom but found no way through / García-Dils — tried a bypass through freezing water but failed",
+      "Samokhin — emptied out all the water / García-Dils — called rescuers by phone and succeeded",
+      "Samokhin — set a record at 2,191 meters / García-Dils — named a location “Game Over”"
+    ],
+    "answer": 2,
+    "evidence": "D. “Gennady Samokhin dove … ‘No chance to get through’ … García-Dils risked entering a cascade … He, too, was unsuccessful.”",
+    "explain": "두 사람은 서로 다른 방식으로 1,775미터 sump를 돌파하려 했지만 모두 실패했다. 뒤의 기록 경신이나 Millennium Pit 발견과 혼동하면 안 된다.",
+    "notes": [
+      "이 시점의 우회로는 팀이 나중에 찾았고 2,000미터 돌파는 우크라이나 팀이 했다.",
+      "Millennium Pit은 우크라이나 팀이 발견했고 즉시 귀환은 이 장면이 아니다.",
+      "정답. 행동·방식·실패 결과가 모두 일치한다.",
+      "물을 모두 빼내는 방법은 선택지로 언급됐지만 실행 성공 사실이 없다.",
+      "2,191미터는 2009년 사건이고 Game Over는 우크라이나 팀이 명명했다."
+    ]
+  },
+  {
+    "q": "Which sequence places the events in the correct chronological order?<div class=\"mini-passage\">(a) Samokhin reported a promising passage after a short test dive.<br>(b) The team bypassed the first sump through the “Way to the Dream.”<br>(c) The team had to return to the surface because of low supplies and limited time.<br>(d) The team encountered another sump at 1,840 meters.</div><span class=\"tag\">Sequence</span>",
+    "options": [
+      "(b) → (a) → (d) → (c)",
+      "(d) → (b) → (c) → (a)",
+      "(a) → (b) → (c) → (d)",
+      "(b) → (d) → (c) → (a)",
+      "(b) → (d) → (a) → (c)"
+    ],
+    "answer": 4,
+    "evidence": "E. found a way around → yet another sump at 1,840 meters → a short test dive / promising passage → return to the surface",
+    "explain": "첫 sump 우회 성공 후 기쁨도 잠시, 두 번째 sump가 나타난다. Samokhin이 유망한 통로를 발견했지만 물자와 시간 부족으로 더 탐사하지 못하고 귀환한다.",
+    "notes": [
+      "유망한 통로 보고는 1,840미터 두 번째 sump 이후다.",
+      "첫 우회 b가 두 번째 sump d보다 먼저다.",
+      "시험 잠수는 우회로 발견 이후이며 귀환이 마지막이다.",
+      "유망한 통로 보고 a는 귀환 c 이전이다.",
+      "정답. E의 사건 순서와 정확히 일치한다."
+    ]
+  },
+  {
+    "q": "What does <b>it</b> refer to in <u>Sadly, it would have to wait</u>?<span class=\"tag\">Reference</span>",
+    "options": [
+      "Arriving at the first sump at 1,775 meters",
+      "Further exploration of the promising passage Samokhin had found",
+      "Communicating with people on the surface through phone lines",
+      "Meeting his girlfriend again at the entrance of Krubera Cave",
+      "The Ukrainian team’s naming of Millennium Pit"
+    ],
+    "answer": 1,
+    "evidence": "E. “There was a promising passage, he reported. Sadly, it would have to wait.”",
+    "explain": "바로 앞에 promising passage가 있고 뒤에 물자·시간 부족과 귀환이 이어지므로, 그 통로의 추가 탐사를 미뤄야 한다는 뜻이다.",
+    "notes": [
+      "첫 sump 도착은 이미 일어난 사건이며 기다릴 대상이 아니다.",
+      "정답. 유망한 통로의 추가 탐사다.",
+      "전화 연락은 귀환 직전에 미뤄진 행동이 아니다.",
+      "재회는 표면적 상황일 뿐 it의 직접 선행 내용이 아니다.",
+      "우크라이나 팀의 명명은 다음 문단 사건이다."
+    ]
+  },
+  {
+    "q": "Why did the 2004 team have to return despite discovering a promising passage?<span class=\"tag\">Cause</span>",
+    "options": [
+      "The passage actually turned out to be an exit leading to the surface.",
+      "Every phone line had been cut, so the team members could no longer contact one another.",
+      "García-Dils no longer wanted to continue exploring the cave.",
+      "After nearly four weeks underground, the team’s supplies were running low and it was out of time.",
+      "The Ukrainian team asked them to leave the cave immediately."
+    ],
+    "answer": 3,
+    "evidence": "E. “After nearly four weeks underground, with supplies running low, the team was out of time.”",
+    "explain": "통로가 없어서가 아니라 유망한 통로가 있었지만 계속 탐사할 물자와 시간이 부족했다는 점이 핵심이다.",
+    "notes": [
+      "통로가 출구라는 내용은 없다.",
+      "전화선 단절은 귀환 이유로 언급되지 않았다.",
+      "García-Dils의 의지 상실도 언급되지 않았다.",
+      "정답. 보급품과 시간 제약이 명시되어 있다.",
+      "우크라이나 팀은 4주 후에 그 길을 따라왔으며 귀환 요구는 없었다."
+    ]
+  },
+  {
+    "q": "Which statement about the Ukrainian team four weeks after the 2004 international team’s return is <b>correct</b>?<span class=\"tag\">Achievement</span>",
+    "options": [
+      "It used García-Dils’s team’s path to reach 1,840 meters quickly, then passed Millennium Pit and other passages to reach 2,080 meters.",
+      "It arrived at Krubera before the 2004 team and was the first to discover the “Way to the Dream.”",
+      "It set the 2012 record of 2,197 meters with Samokhin before naming a location “Game Over.”",
+      "It passed 2,000 meters by emptying all the water out of the first sump.",
+      "Cave exploration was permanently stopped after it reached 2,080 meters."
+    ],
+    "answer": 0,
+    "evidence": "F. “following the path opened by García-Dils’s team … Named ‘Millennium Pit’ … led them to 2,080 meters.”",
+    "explain": "우크라이나 팀의 성공은 이전 팀의 경로 활용과 Millennium Pit 발견에 기반한다. 최종 도달 지점은 2,080미터이며 이후 탐사는 계속된다.",
+    "notes": [
+      "정답. 기존 경로·Millennium Pit·2,080미터가 모두 일치한다.",
+      "4주 후에 왔고 기존 경로를 이용했으므로 첫 발견자가 아니다.",
+      "2012년 기록과 Game Over 명명의 시기·주체가 뒤섞였다.",
+      "물을 빼낸 방법이 아니라 Millennium Pit을 통해 돌파했다.",
+      "But the caving game is never over와 반대다."
+    ]
+  },
+  {
+    "q": "Which statement best explains the relationship between <b>“Game Over”</b> and <u>“the game goes on”</u>?<span class=\"tag\">Irony</span>",
+    "options": [
+      "“Game Over” was an official order to stop a dangerous expedition, making all later expeditions violations of the rule.",
+      "Both expressions literally mean that cave exploration was conducted as a computer game.",
+      "The 2,080-meter spot was named as though it were the end, but later records showed that exploration had not ended.",
+      "“Game Over” marks Samokhin’s failure, while “the game goes on” means García-Dils immediately succeeded.",
+      "Both expressions emphasize that no deeper caves remain to be explored."
+    ],
+    "answer": 2,
+    "evidence": "F. “a spot they named ‘Game Over.’ But the caving game is never over … And so the game goes on …”",
+    "explain": "특정 지점의 이름과 실제 탐험의 지속 사이에 대비가 있다. 2009년과 2012년 기록 경신이 ‘끝나지 않음’의 구체적 증거다.",
+    "notes": [
+      "공식 중단 명령이나 규칙 위반은 본문에 없다.",
+      "컴퓨터 게임이 아니라 탐험을 게임에 비유한 표현이다.",
+      "정답. 명명과 이후 기록의 대비를 정확히 설명한다.",
+      "두 주체의 실패·즉시 성공이라는 관계가 아니다.",
+      "deeper and deeper caves calling out to be explored와 반대다."
+    ]
+  },
+  {
+    "q": "How much deeper was Samokhin’s 2012 endpoint than the Ukrainian team’s <b>Game Over</b>?<span class=\"tag\">Numerical Inference</span>",
+    "options": [
+      "6 meters",
+      "80 meters",
+      "111 meters",
+      "117 meters",
+      "123 meters"
+    ],
+    "answer": 3,
+    "evidence": "F. Game Over = 2,080 meters / Samokhin (2012) = 2,197 meters",
+    "explain": "2,197 − 2,080 = 117미터다. 6미터는 2009년 2,191미터에서 2012년 2,197미터로 자신의 기록을 경신한 차이다.",
+    "notes": [
+      "6미터는 2009년과 2012년 기록의 차이다.",
+      "80미터는 계산 근거가 없는 수치다.",
+      "111미터는 2,191 − 2,080으로, 2009년 기록과 Game Over의 차이다.",
+      "정답. 2012년 기준 117미터다.",
+      "123미터는 본문 수치로 계산되지 않는다."
+    ]
+  },
+  {
+    "q": "Which sequence best represents the organization of the entire passage?<div class=\"mini-passage\">(a) An international team begins an expedition with the goal of becoming the first to reach 2,000 meters.<br>(b) After two failed attempts and the discovery of a bypass, the team returns because of limited supplies and time.<br>(c) A Ukrainian team follows the established path and reaches 2,080 meters.<br>(d) Samokhin sets deeper records in 2009 and 2012.</div><span class=\"tag\">Sequence</span>",
+    "options": [
+      "(a) → (c) → (b) → (d)",
+      "(a) → (b) → (c) → (d)",
+      "(b) → (a) → (d) → (c)",
+      "(c) → (b) → (a) → (d)",
+      "(a) → (b) → (d) → (c)"
+    ],
+    "answer": 1,
+    "evidence": "B(2004 목표) → D–E(실패와 귀환) → F(4주 후 우크라이나 팀) → F(2009·2012 Samokhin)",
+    "explain": "첫 탐사의 목표와 실패·귀환이 먼저 제시되고, 이전 팀의 경로를 활용한 후속 성공, 그 뒤 연도별 기록 경신으로 이어진다.",
+    "notes": [
+      "우크라이나 팀 성공은 2004년 팀 귀환 뒤다.",
+      "정답. 시간과 인과가 모두 자연스럽다.",
+      "목표 설정 a가 실패 b보다 먼저다.",
+      "우크라이나 팀 c가 최초 목표 설정보다 앞설 수 없다.",
+      "Samokhin 기록 d는 우크라이나 팀의 2,080미터 이후다."
+    ]
+  },
+  {
+    "q": "What is the best title for the passage?<span class=\"tag\">Title</span>",
+    "options": [
+      "How to Drain Every Underground Sump",
+      "The Fastest Way to Climb the Caucasus Mountains",
+      "Why Cave Exploration Ended in August 2004",
+      "Dark Descent: The Continuing Quest to Explore Krubera’s Depths",
+      "A Complete Guide to Naming Cave Passages"
+    ],
+    "answer": 3,
+    "evidence": "B·F. 탐사 목표와 실패·후속 성공·“And so the game goes on”",
+    "explain": "크루베라의 깊이를 탐험하려는 도전이 실패와 귀환에도 후속 팀과 기록 경신으로 계속된다는 내용이 중심이다.",
+    "notes": [
+      "sump의 물을 모두 빼는 방법이 성공 과정으로 제시되지 않았다.",
+      "등산은 비유일 뿐 산을 빨리 오르는 안내서가 아니다.",
+      "2004년 이후에도 탐사가 계속됐다.",
+      "정답. 하강의 어려움과 지속적 탐사를 포괄한다.",
+      "지점 명명법은 일부 사례일 뿐 주제가 아니다."
+    ]
+  },
+  {
+    "q": "Which sentence best expresses the purposes of the <b>ropes</b> and <b>phone lines</b> in paragraph C?<span class=\"tag\">Paraphrase</span>",
+    "options": [
+      "The ropes eased their return ascent, and the phone lines allowed them to communicate with people above.",
+      "The ropes made their return descent, so the phone lines communicated people above them.",
+      "The ropes were eased to return, and people above allowed the phone lines communicating.",
+      "The return ropes ascended easily, but the people above communicated the cavers to phone lines.",
+      "The phone lines eased their return ascent, and the ropes allowed them communicate people above."
+    ],
+    "answer": 0,
+    "evidence": "C. “rope … to ease their return ascent, and phone lines to communicate with people above.”",
+    "explain": "ropes–return ascent, phone lines–communicate with people above의 대응을 유지해야 한다. allow them to communicate 구조도 자연스럽다.",
+    "notes": [
+      "정답. 두 설비의 기능과 allow + 목적어 + to부정사가 정확하다.",
+      "귀환 상승을 descent로 바꿨고 communicate 구조도 어색하다.",
+      "수동태와 분사 구조가 어색해 원뜻을 전달하지 못한다.",
+      "주어·목적어 관계가 뒤바뀌어 의미가 이상하다.",
+      "밧줄과 전화선의 기능이 서로 바뀌었고 allow them communicate도 어색하다."
+    ]
+  },
+  {
+    "q": "Which inference is most reasonable based on the final sentence of the passage?<span class=\"tag\">Synthesis</span>",
+    "options": [
+      "The 2012 record will never be broken, so the name “Game Over” must be changed.",
+      "Deeper cave exploration involves no danger and can continue without preparation.",
+      "The desire to explore deeper will continue, and the current depth record may change in the future.",
+      "Unlike scientific research, searching for the deepest cave has nothing to do with competition or later investigation.",
+      "Only the Ukrainian team will be permitted to explore Krubera after Samokhin."
+    ],
+    "answer": 2,
+    "evidence": "F. “And so the game goes on, with deeper and deeper caves calling out to be explored.”",
+    "explain": "탐험이 계속되고 더 깊은 동굴이 탐사를 기다린다는 결말은 기록이 최종적이지 않으며 후속 도전이 이어질 가능성을 시사한다.",
+    "notes": [
+      "기록이 절대 갱신되지 않는다는 추론은 마지막 문장과 반대다.",
+      "본문은 오히려 극한 환경과 위험을 강조한다.",
+      "정답. 지속적 탐사와 기록 변경 가능성을 자연스럽게 추론했다.",
+      "여러 팀과 개인의 후속 성공이 나오므로 후속 도전과 무관하지 않다.",
+      "탐사 자격 제한은 본문 어디에도 없다."
+    ]
+  }
+];
+const written = [
+  {
+    "q": "Complete the following timeline <b>in English</b>, using information from the passage. Each entry should identify the <b>person or team, time, and depth or event</b>.<div class=\"mini-passage\">① August 2004 — international team: ____________________<br>② Immediately before the 2004 international team’s first return: ____________________<br>③ Four weeks later — Ukrainian team: ____________________<br>④ 2009 — Samokhin: ____________________<br>⑤ 2012 — Samokhin: ____________________</div>",
+    "model": "<p>① In August 2004, García-Dils’s international team of 56 cavers from seven countries set out to explore Krubera and become the first to reach 2,000 meters. In the third week, it reached 1,775 meters.</p><p>② After bypassing the first sump through the “Way to the Dream,” the team encountered another sump at 1,840 meters. Samokhin found a promising passage, but the team had to return because supplies were running low and time had run out.</p><p>③ Four weeks later, the Ukrainian team followed the established path, passed the 2,000-meter depth through Millennium Pit, reached 2,080 meters, and named that spot “Game Over.”</p><p>④ In 2009, Samokhin reached 2,191 meters. ⑤ In 2012, he dove six meters deeper than his previous record and reached a total depth of 2,197 meters.</p>",
+    "rubric": [
+      "2004년 목표와 1,775미터 도달 — 1점",
+      "1,840미터 두 번째 sump·유망한 통로·귀환 이유 — 1점",
+      "4주 후 우크라이나 팀의 2,080미터와 Game Over — 1점",
+      "2009년 Samokhin 2,191미터 — 1점",
+      "2012년 Samokhin 2,197미터(6미터 경신) — 1점"
+    ]
+  },
+  {
+    "q": "Explain <b>in English</b> why <b>“Game Over”</b> and <b>“the game goes on”</b> are not contradictory. Include at least two later record-breaking examples and explain what this contrast suggests about the cavers’ attitude toward exploration.",
+    "model": "<p>“Game Over” was simply the name given to the 2,080-meter spot reached by the Ukrainian team; it was not an actual declaration that exploration of Krubera had ended. Samokhin later reached 2,191 meters in 2009 and then dove to 2,197 meters in 2012, six meters deeper than his previous record. Thus, the name of one location does not contradict the continuation of exploration afterward.</p><p>The expression “the game goes on” uses this contrast to emphasize that one achievement is not the final endpoint of exploration. It highlights the cavers’ persistence, curiosity, and determination to continue investigating the unknown despite earlier failures, dangerous conditions, and temporary returns to the surface.</p>",
+    "rubric": [
+      "Game Over가 2,080미터 지점의 이름임을 설명 — 1점",
+      "2009년 2,191미터 기록 제시 — 1점",
+      "2012년 2,197미터 기록 제시 — 1점",
+      "실제 탐험이 끝나지 않았다는 대비·역설 설명 — 1점",
+      "끈기·호기심·도전 정신 등 탐험가 태도 연결 — 1점"
+    ]
+  }
+];
+const list = document.getElementById("mcq-list");
+list.innerHTML = questions.map((q,i)=>`<article class="question" id="question-${i+1}"><div class="q-title"><span class="q-number">${i+1}</span><div class="q-text">${q.q}</div></div><div class="options">${q.options.map((opt,j)=>`<label class="option" data-option="${j}"><input type="radio" name="question-${i}" value="${j}"><span class="choice">${circled[j]}</span><span>${opt}</span></label>`).join("")}</div><div class="feedback" id="feedback-${i}"></div><div class="explanation"><h4>정답과 해설</h4><div class="answer-key">정답 ${circled[q.answer]} · 5점</div><div>${q.explain}</div><div class="evidence"><b>본문 근거</b><br>${q.evidence}</div><b>선택지 분석</b><ol class="why">${q.notes.map((note,j)=>`<li class="${j===q.answer?'right':''}"><b>${circled[j]}</b> ${note}</li>`).join("")}</ol></div></article>`).join("");
+document.getElementById("written-list").innerHTML = written.map((w,i)=>`<article class="written-card"><h3>${i+19}. ${w.q}</h3><textarea aria-label="${i+19}번 서술형 답안" placeholder="여기에 답안을 작성하세요."></textarea><div class="model"><h4>모범답안</h4>${w.model}<b>채점 포인트 · 5점</b><ul class="rubric">${w.rubric.map(r=>`<li>${r}</li>`).join("")}</ul></div></article>`).join("");
+function clearMarking(){
+  document.body.classList.remove("graded");
+  questions.forEach((q,i)=>{
+    document.querySelectorAll(`input[name="question-${i}"]`).forEach(input=>{
+      input.closest(".option").classList.remove("answer-correct","answer-wrong");
+    });
+    const feedback=document.getElementById(`feedback-${i}`);feedback.className="feedback";feedback.textContent="";
+  });
+  document.getElementById("score").textContent="객관식은 90점 만점으로 자동 채점됩니다.";
+}
+document.getElementById("mcq-list").addEventListener("change",event=>{
+  const input=event.target;
+  if(!input.matches('input[type="radio"]'))return;
+  const index=Number(input.name.split("-")[1]);
+  document.querySelectorAll(`input[name="question-${index}"]`).forEach(el=>el.closest(".option").classList.remove("selected"));
+  input.closest(".option").classList.add("selected");
+  clearMarking();
+  document.querySelectorAll(`input[name="question-${index}"]`).forEach(el=>{if(el.checked)el.closest(".option").classList.add("selected")});
+});
+document.getElementById("grade").addEventListener("click",()=>{
+  clearMarking();
+  document.body.classList.add("graded");
+  let correct=0,answered=0;
+  questions.forEach((q,i)=>{
+    const selected=document.querySelector(`input[name="question-${i}"]:checked`);
+    const feedback=document.getElementById(`feedback-${i}`);
+    if(!selected){feedback.className="feedback wait";feedback.textContent="미응답 · 정답과 해설을 확인하세요.";return}
+    answered++;
+    const value=Number(selected.value);
+    if(value===q.answer){correct++;selected.closest(".option").classList.add("answer-correct");feedback.className="feedback ok";feedback.textContent=`정답입니다. +5점`;}
+    else{selected.closest(".option").classList.add("answer-wrong");feedback.className="feedback no";feedback.textContent=`오답입니다. 정답은 ${circled[q.answer]}입니다.`;}
+  });
+  const unanswered=questions.length-answered;
+  document.getElementById("score").textContent=`객관식 ${correct} / 18 · ${correct*5} / 90점${unanswered?` · 미응답 ${unanswered}문항`:""}`;
+  document.getElementById("score").scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("toggle-answers").addEventListener("click",event=>{
+  const show=document.body.classList.toggle("show-answers");
+  event.currentTarget.setAttribute("aria-pressed",String(show));
+  event.currentTarget.textContent=show?"전체 정답 숨기기":"전체 정답 보기";
+  questions.forEach((q,i)=>document.querySelectorAll(`input[name="question-${i}"]`).forEach(input=>input.closest(".option").classList.toggle("answer-reveal",show&&Number(input.value)===q.answer)));
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  const hasAnswers=document.querySelectorAll('input[type="radio"]:checked').length||[...document.querySelectorAll("textarea")].some(t=>t.value.trim());
+  if(hasAnswers&&!window.confirm("작성한 답안을 모두 지우고 다시 푸시겠습니까?"))return;
+  document.querySelectorAll('input[type="radio"]').forEach(input=>{input.checked=false;input.closest(".option").classList.remove("selected","answer-correct","answer-wrong","answer-reveal")});
+  document.querySelectorAll("textarea").forEach(t=>t.value="");
+  document.body.classList.remove("show-answers","graded");
+  const toggle=document.getElementById("toggle-answers");toggle.textContent="전체 정답 보기";toggle.setAttribute("aria-pressed","false");
+  clearMarking();window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("print-questions").addEventListener("click",()=>{document.body.classList.remove("print-answers");window.print()});
+document.getElementById("print-solutions").addEventListener("click",()=>{document.body.classList.add("print-answers");window.print()});
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-answers"));
+</script>
+</body>
+</html>

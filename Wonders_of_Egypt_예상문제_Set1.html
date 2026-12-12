@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wonders of Egypt — 예상문제 Set 1</title>
+<style>
+:root{--ink:#182235;--muted:#657084;--navy:#173d63;--blue:#eaf2fa;--paper:#fffdf8;--line:#dfe4eb;--red:#c92e38;--green:#16734b;--gold:#a36513;--shadow:0 12px 32px rgba(25,43,66,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5f8;color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.72}button,textarea,input{font:inherit}button{cursor:pointer}.top{background:linear-gradient(125deg,#102e4d,#245a82);color:#fff;padding:34px 24px 30px}.top-inner,.toolbar-inner,.layout,.footer{max-width:1500px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#bcd8ec;font-weight:800}.top h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4vw,48px);line-height:1.16;margin:7px 0 8px}.top p{margin:0;color:#dce9f3}.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.badge{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);border-radius:999px;padding:4px 11px;font-size:12px}.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 4px 15px rgba(25,43,66,.06)}.toolbar-inner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 20px}.toolbar button{border:1px solid #ccd5df;background:#fff;color:var(--navy);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700}.toolbar button:hover{background:var(--blue)}.toolbar button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.toolbar .spacer{flex:1}.score{font-size:13px;font-weight:800;color:var(--navy);min-width:180px;text-align:right}.layout{display:grid;grid-template-columns:minmax(360px,.9fr) minmax(520px,1.15fr);gap:24px;padding:24px 20px 50px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.passage{position:sticky;top:74px;max-height:calc(100vh - 94px);overflow:auto}.passage>summary{list-style:none;cursor:pointer;padding:16px 20px;background:#f8fafc;border-bottom:1px solid var(--line);font-weight:900;color:var(--navy);position:sticky;top:0;z-index:2}.passage>summary::-webkit-details-marker{display:none}.passage>summary:after{content:" 접기";float:right;color:var(--muted);font-size:11px;font-weight:500}.passage:not([open])>summary:after{content:" 펼치기"}.passage-body{padding:18px 22px 24px;background:var(--paper);font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.88}.passage-body h2{font-size:24px;margin:0 0 4px;color:#102e4d}.source-note{font-family:"Malgun Gothic",sans-serif;font-size:11px;color:var(--muted);margin-bottom:17px}.para{display:grid;grid-template-columns:25px 1fr;gap:6px;margin:0 0 15px}.para-label{font-family:"Malgun Gothic",sans-serif;font-size:11px;font-weight:900;color:#8a96a6;padding-top:5px}.para p{margin:0}.redline{color:var(--red);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:4px;font-weight:700}.footnotes{border-top:1px solid #e4ded2;padding-top:12px;font-family:"Malgun Gothic",sans-serif;font-size:11px;color:#5e6672;line-height:1.65}.footnotes b{color:#354255}.questions{padding:20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:18px}.section-head h2{font-size:21px;margin:0;color:var(--navy)}.section-head span{font-size:12px;color:var(--muted)}.question{padding:0 0 23px;margin:0 0 23px;border-bottom:1px solid var(--line);scroll-margin-top:80px}.q-title{display:flex;gap:10px;align-items:flex-start;margin-bottom:13px}.q-number{flex:0 0 31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:13px;font-weight:900;margin-top:1px}.q-text{font-size:15px;font-weight:700;line-height:1.65;padding-top:2px}.q-text .light{font-weight:400}.q-text em{font-weight:400}.tag{display:inline-block;font-size:10px;color:#536a82;background:#edf3f8;border-radius:4px;padding:1px 6px;margin-left:5px;vertical-align:1px;font-weight:800}.options{display:grid;gap:7px}.option{position:relative;display:flex;align-items:flex-start;gap:8px;border:1px solid #e1e6ec;border-radius:8px;padding:9px 11px;font-size:14px;line-height:1.55;cursor:pointer;transition:background .15s,border-color .15s}.option:hover{background:#f7fafe;border-color:#b9cbdc}.option input{position:absolute;opacity:0;pointer-events:none}.option:has(input:focus-visible){outline:3px solid #77a9d2;outline-offset:2px}.option .choice{font-family:"Malgun Gothic",sans-serif;color:#405671;min-width:20px;font-weight:700}.option.selected{border-color:#5284ae;background:#eef6fc}.option.answer-correct{border-color:#60a586;background:#edf9f3}.option.answer-wrong{border-color:#d66d74;background:#fff0f1}.option.answer-reveal{border-color:#60a586;background:#f2faf6}.mini-passage{background:#f7f8fa;border-left:3px solid #8ca4ba;padding:11px 14px;margin:4px 0 12px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.75;font-weight:400}.mini-passage p{margin:0 0 7px}.mini-passage p:last-child{margin-bottom:0}.blank{display:inline-block;min-width:90px;border-bottom:1px solid #354255;text-align:center}.feedback{display:none;margin-top:10px;padding:8px 11px;border-radius:7px;font-size:13px;font-weight:900}.feedback.ok{display:block;background:#e7f6ee;color:var(--green)}.feedback.no{display:block;background:#fff0f1;color:#a52b34}.feedback.wait{display:block;background:#fff7e8;color:#88540e}.explanation{display:none;margin-top:12px;padding:14px 15px;background:#f5f8fb;border:1px solid #d9e4ed;border-radius:9px;font-size:13px;line-height:1.7}.show-answers .explanation,.graded .explanation{display:block}.explanation h4{margin:0 0 7px;color:var(--navy);font-size:14px}.answer-key{font-weight:900;color:var(--green);margin-bottom:7px}.evidence{margin:7px 0;padding:8px 10px;background:#fff;border-left:3px solid #6b8daa;font-family:Georgia,"Times New Roman",serif}.why{margin:8px 0 0;padding-left:20px}.why li{margin:3px 0}.why .right{color:var(--green);font-weight:800}.written-wrap{margin-top:30px}.written-card{padding:18px;background:#fffdf9;border:1px solid #e7ddcb;border-radius:11px;margin-bottom:18px}.written-card h3{font-size:15px;margin:0 0 8px;color:#5e441b}.written-card textarea{width:100%;min-height:145px;resize:vertical;border:1px solid #d7d1c6;border-radius:8px;padding:12px;line-height:1.7;background:#fff;color:var(--ink);margin-top:12px}.model{display:none;margin-top:13px;padding:14px;background:#f7f4ed;border-radius:8px;font-size:13px}.show-answers .model,.graded .model{display:block}.model h4{margin:0 0 6px;color:var(--navy)}.model p{margin:6px 0}.rubric{padding-left:20px;margin:8px 0 0}.notice{font-size:12px;color:var(--muted);background:#f7f8fa;padding:10px 12px;border-radius:7px;margin-top:14px}.footer{padding:0 20px 35px;color:var(--muted);font-size:12px;text-align:center}.print-only{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.passage{position:static;max-height:none}.passage-body{font-size:15px}.questions{padding:18px}.toolbar .spacer{display:none}.score{width:100%;text-align:left;padding:3px}}
+@media(max-width:560px){.top{padding:25px 18px}.layout{padding:14px 10px 35px}.toolbar-inner{padding:8px 10px}.toolbar button{font-size:12px;padding:6px 9px}.passage-body{padding:15px 14px}.questions{padding:15px 12px}.q-text{font-size:14px}.option{font-size:13px;padding:9px}.section-head{align-items:start;flex-direction:column}.top h1{font-size:30px}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;font-size:10pt;color:#000}.top{padding:0 0 12px;background:#fff;color:#000;border-bottom:2px solid #000}.top h1{font-size:25px}.top p,.eyebrow{color:#333}.badge{color:#000;border-color:#999;background:#fff}.toolbar,.footer{display:none!important}.layout{display:block;padding:0;max-width:none}.panel{box-shadow:none;border:0;border-radius:0}.passage{position:static;max-height:none;overflow:visible;margin-bottom:14px}.passage>summary{display:none}.passage:not([open]) .passage-body{display:block!important}.passage-body{padding:0;background:#fff;font-size:10.5pt;line-height:1.55;column-count:2;column-gap:9mm}.passage-body h2{font-size:18px}.para{break-inside:avoid;margin-bottom:8px}.footnotes{font-size:8pt}.questions{padding:0}.section-head{margin-top:8px}.question{break-inside:avoid;margin-bottom:13px;padding-bottom:10px}.q-number{background:#fff;color:#000;border:1px solid #000;width:24px;height:24px;flex-basis:24px}.q-text{font-size:10pt}.option{break-inside:avoid;border:0;padding:2px 0;font-size:9.5pt}.option:hover{background:#fff}.mini-passage{font-size:9.5pt}.written-card{break-inside:avoid}.written-card textarea{border:0;border-bottom:1px solid #bbb;min-height:100px}.notice{display:none}.explanation,.model{display:none!important;font-size:8.5pt;background:#fff;border:0;padding:8px 0}.print-answers .explanation,.print-answers .model{display:block!important}.print-answers .why{columns:2}.print-answers .option.answer-reveal{border:0;background:#eef7f1}.print-answers .written-card textarea{display:none}.print-only{display:block}.score{display:none}.redline{color:#b02028}.page-break{break-before:page}}
+.keyword{color:var(--red);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="eyebrow">Middle School 3 · Lesson 12 · Reading & Language Use · Set 1</div>
+    <h1>Wonders of Egypt</h1>
+    <p>본문과 빨간색 핵심 어휘를 반영한 예상문제</p>
+    <div class="badges"><span class="badge">객관식 18문항 · 90점</span><span class="badge">서술형 2문항 · 10점</span><span class="badge">총 100점</span><span class="badge">권장 시간 45분</span></div>
+  </div>
+</header>
+<nav class="toolbar" aria-label="문제 도구">
+  <div class="toolbar-inner">
+    <button type="button" id="print-questions">문제만 인쇄/PDF</button>
+    <button type="button" id="print-solutions">정답·해설 포함 인쇄/PDF</button>
+    <button type="button" id="toggle-answers" aria-pressed="false">전체 정답 보기</button>
+    <button type="button" class="primary" id="grade">객관식 채점하기</button>
+    <button type="button" id="reset">다시 풀기</button>
+    <span class="spacer"></span><span class="score" id="score" aria-live="polite">객관식은 90점 만점으로 자동 채점됩니다.</span>
+  </div>
+</nav>
+<main class="layout">
+  <details class="passage panel" open><summary>Original Passage · 빨간색 핵심 어휘</summary><article class="passage-body"><h2>Wonders of Egypt</h2><div class="source-note">원문 문단 A–D · 빨간 굵은 글씨는 핵심 어휘이며 밑줄은 없습니다.</div><div class="para"><span class="para-label">A</span><p>Many people today think of the pyramids of Giza as the defining <span class="keyword">icon</span> of ancient Egyptian culture. But who actually built them? For years, we did not know for sure. Now, however, archeologists have discovered an ancient city near the pyramids. Close by, there is a cemetery where the pyramid builders were buried. From studying these places, archeologists can now <span class="keyword">confirm</span> that the pyramids were not built by slaves<sup>1</sup> or foreigners (or space aliens!). <span class="keyword">Ordinary</span> Egyptians built them.</p></div><div class="para"><span class="para-label">B</span><p>It took about 80 years to build the pyramids. Archeologists believe that about 20,000–30,000 people were <span class="keyword">involved</span> in the construction. The workers had different <span class="keyword">roles</span>. Some dug up the rock, some moved it, and some shaped it into <span class="keyword">blocks</span>. People also worked on different teams, each with its own name. Workers often <span class="keyword">competed</span> to see whose team could do a job faster.</p></div><div class="para"><span class="para-label">C</span><p>Life for these workers was hard. “We can see that in their skeletons,” says Azza Mohamed Sarry El-Din, a scientist studying bones found in the cemetery. <span class="keyword">According to</span> her research, the bones show signs of arthritis.<sup>2</sup> This probably developed from carrying heavy things for a long time. Archeologists have also found many female skeletons in the ancient city and cemetery. The damage to their bones is similar to that of the men. In fact, their lives may have been even tougher: Male workers generally lived to age 40–45, but women to only 30–35. However, workers usually had enough food, and they also received medical care if they got sick or hurt.</p></div><div class="para"><span class="para-label">D</span><p>The <span class="keyword">task</span> was challenging, but laborers were <span class="keyword">proud</span> of their work. On a wall in Khufu’s Great Pyramid, for example, a group of workers wrote Friends of Khufu. “It’s because they were not just building the tomb of their king,” says Egyptian archeologist Zahi Hawass. “They were building Egypt. It was a national project, and everyone was a participant.”</p></div><div class="footnotes"><b>1.</b> A <b>slave</b> is a person who is legally owned by someone else and has to work for that person. &nbsp; <b>2.</b> <b>Arthritis</b> is a medical condition that causes the hips, knees, and other joints in the body to hurt.</div></article></details>
+  <section class="questions panel" aria-label="예상문제">
+    <div class="section-head"><h2>객관식</h2><span>각 5점 · 정답은 하나만 선택하세요.</span></div>
+    <div id="mcq-list"></div>
+    <div class="written-wrap" id="written">
+      <div class="section-head"><h2>서술형</h2><span>각 5점 · 모범답안과 채점 기준으로 확인하세요.</span></div>
+      <div id="written-list"></div>
+      <div class="notice">서술형은 자동 채점하지 않습니다. ‘객관식 채점하기’를 누르면 모범답안과 채점 포인트도 함께 확인할 수 있습니다.</div>
+    </div>
+  </section>
+</main>
+<footer class="footer">Wonders of Egypt · 예상문제 Set 1 | 원본 학습 파일은 변경하지 않았습니다.</footer>
+<script>
+const circled = ["①","②","③","④","⑤"];
+const questions = [
+  {
+    "q": "What is the closest meaning of <u>icon</u> in paragraph A?<span class=\"tag\">Vocabulary</span>",
+    "options": [
+      "A written law",
+      "A religious ceremony",
+      "A widely recognized symbol",
+      "A type of ancient tool",
+      "A group of construction workers"
+    ],
+    "answer": 2,
+    "evidence": "A. “the pyramids of Giza as the defining icon of ancient Egyptian culture.”",
+    "explain": "icon은 어떤 문화나 대상을 대표하는 ‘상징’이라는 뜻이다. 피라미드가 고대 이집트 문화를 대표하는 이미지라는 문맥이다.",
+    "notes": [
+      "법률은 문화 대표 이미지라는 문맥과 무관하다.",
+      "종교 의식은 피라미드의 역할을 직접 설명하지 않는다.",
+      "정답. widely recognized symbol이 가장 가깝다.",
+      "건설 도구는 icon의 뜻이 아니다.",
+      "노동자 집단도 해당하지 않는다."
+    ]
+  },
+  {
+    "q": "Which phrase can replace <u>were involved in</u> in paragraph B without changing the meaning?<span class=\"tag\">Contextual Vocabulary</span>",
+    "options": [
+      "participated in",
+      "were delayed by",
+      "were opposed to",
+      "were paid by",
+      "were separated from"
+    ],
+    "answer": 0,
+    "evidence": "B. “about 20,000–30,000 people were involved in the construction.”",
+    "explain": "be involved in은 일이나 활동에 ‘참여하다, 관여하다’는 의미다. 따라서 participated in이 적절하다.",
+    "notes": [
+      "정답. 건설에 참여했다는 의미가 유지된다.",
+      "지연됐다는 뜻으로 바뀐다.",
+      "반대했다는 뜻은 반대다.",
+      "급여 지급 주체와 관계는 이 표현의 의미가 아니다.",
+      "분리됐다는 뜻으로 반대다."
+    ]
+  },
+  {
+    "q": "Which phrase best completes the sentence based on paragraph B?<div class=\"mini-passage\">The workers had different roles: some dug up the rock, some moved it, and others <span class=\"blank\"></span>.</div><span class=\"tag\">Blank · Detail</span>",
+    "options": [
+      "studied their skeletons",
+      "discovered a cemetery",
+      "received medical care",
+      "wrote a national law",
+      "shaped it into blocks"
+    ],
+    "answer": 4,
+    "evidence": "B. “Some dug up the rock, some moved it, and some shaped it into blocks.”",
+    "explain": "세 가지 작업 역할을 나열하는 문장이므로 마지막은 돌을 blocks로 다듬은 일이다.",
+    "notes": [
+      "뼈 연구는 작업자의 건설 역할이 아니라 현대 과학자의 연구다.",
+      "묘지 발견은 고고학자의 일이다.",
+      "의료 지원은 C의 복지 내용이다.",
+      "국가 법률 작성은 없다.",
+      "정답. shaped it into blocks가 원문과 일치한다."
+    ]
+  },
+  {
+    "q": "Which underlined part is <b>grammatically incorrect</b>?<span class=\"tag\">Grammar</span>",
+    "options": [
+      "About 20,000–30,000 people were <u>involved</u> in the construction.",
+      "It took about 80 years <u>build</u> the pyramids.",
+      "The pyramids were not <u>built</u> by slaves or foreigners.",
+      "Workers usually had enough food and <u>received</u> medical care when necessary.",
+      "Laborers were <u>proud</u> of their work."
+    ],
+    "answer": 1,
+    "evidence": "B. “It took about 80 years to build the pyramids.”",
+    "explain": "It takes/took + 시간 + to부정사 구조이므로 build 대신 to build가 필요하다.",
+    "notes": [
+      "be involved in에서 involved가 올바르다.",
+      "정답(어색한 부분). to build가 되어야 한다.",
+      "수동태 were built에서 과거분사 built가 맞다.",
+      "had와 병렬되는 과거형 received가 자연스럽다.",
+      "be proud of에서 proud가 맞다."
+    ]
+  },
+  {
+    "q": "What did archeologists confirm from the ancient city and cemetery?<span class=\"tag\">Detail · Evidence</span>",
+    "options": [
+      "The pyramids were constructed entirely by foreign kings.",
+      "The builders came from another planet.",
+      "No workers were buried near the pyramids.",
+      "Ordinary Egyptians, rather than slaves or foreigners, built the pyramids.",
+      "The pyramids took fewer than ten years to complete."
+    ],
+    "answer": 3,
+    "evidence": "A. “From studying these places, archeologists can now confirm … Ordinary Egyptians built them.”",
+    "explain": "고대 도시와 건설자들의 묘지에서 얻은 증거가 건설자의 정체에 대한 과거의 불확실성을 해소했다.",
+    "notes": [
+      "외국인이 아니라 ordinary Egyptians다.",
+      "space aliens는 가능성을 배제하기 위해 언급된 표현이다.",
+      "묘지에는 피라미드 건설자들이 묻혀 있다.",
+      "정답. 핵심 발견을 정확히 진술한다.",
+      "건설에는 약 80년이 걸렸다."
+    ]
+  },
+  {
+    "q": "What does Zahi Hawass mean by <u>“They were building Egypt”</u> in paragraph D?<span class=\"tag\">Implied Meaning</span>",
+    "options": [
+      "The workers were designing a new capital city instead of a pyramid.",
+      "The workers wanted to replace Khufu as the new rulers.",
+      "The project represented shared national achievement, not merely the construction of a royal tomb.",
+      "The builders were forced to construct an entire country from stone.",
+      "The pyramid was used as a map of Egypt."
+    ],
+    "answer": 2,
+    "evidence": "D. “They were building Egypt. It was a national project, and everyone was a participant.”",
+    "explain": "왕의 무덤을 넘어 국가 전체가 참여하는 공동 프로젝트였다는 함축이다. 노동자들의 자부심과 연결된다.",
+    "notes": [
+      "새 수도 설계는 언급되지 않았다.",
+      "왕권 교체 의도는 없다.",
+      "정답. national project와 everyone was a participant가 근거다.",
+      "문자 그대로 국가 전체를 돌로 만들었다는 뜻이 아니다.",
+      "피라미드가 지도로 사용됐다는 내용이 아니다."
+    ]
+  },
+  {
+    "q": "How did the workers’ teams operate according to paragraph B?<span class=\"tag\">Detail · Organization</span>",
+    "options": [
+      "Teams had their own names and often competed to complete a job faster.",
+      "Each worker performed every task alone without team names.",
+      "Teams competed to see which could use the fewest workers.",
+      "Workers changed teams every day to avoid construction.",
+      "Only foreign workers were allowed to shape blocks."
+    ],
+    "answer": 0,
+    "evidence": "B. “People also worked on different teams, each with its own name. Workers often competed to see whose team could do a job faster.”",
+    "explain": "팀 이름과 작업 속도 경쟁이 함께 제시된다. 역할 분담과 팀 활동을 혼동하지 않도록 한다.",
+    "notes": [
+      "정답. 이름과 속도 경쟁이 모두 일치한다.",
+      "혼자 모든 일을 했다는 내용과 반대다.",
+      "적은 인원 경쟁은 없다.",
+      "매일 팀 변경이나 작업 회피도 없다.",
+      "외국인 제한은 본문의 ordinary Egyptians와 반대다."
+    ]
+  },
+  {
+    "q": "Which comparison of male and female workers is supported by paragraph C?<span class=\"tag\">Comparison</span>",
+    "options": [
+      "Only female skeletons showed signs of physical damage.",
+      "Women generally lived longer because they avoided heavy work.",
+      "Male workers had arthritis, while female workers received complete medical protection from it.",
+      "Men and women performed no shared tasks and received no food.",
+      "Both groups showed similar bone damage, but women’s stated lifespan range was lower."
+    ],
+    "answer": 4,
+    "evidence": "C. “The damage to their bones is similar to that of the men … Male workers generally lived to age 40–45, but women to only 30–35.”",
+    "explain": "뼈 손상은 유사하고 여성의 수명 범위는 더 낮다. 여성의 삶이 더 힘들었을 수 있다는 추론의 근거다.",
+    "notes": [
+      "여성만 손상을 보인 것이 아니라 유사하다.",
+      "수명이 더 길었다는 말과 반대다.",
+      "여성도 같은 손상을 보였으므로 완전 보호는 틀렸다.",
+      "음식 부재나 공통 작업 부재는 본문에 없다.",
+      "정답. 유사한 손상과 낮은 수명을 정확히 비교했다."
+    ]
+  },
+  {
+    "q": "Which sequence best represents the organization of the passage?<span class=\"tag\">Sequence</span>",
+    "options": [
+      "Workers’ pride → construction roles → archeological evidence → physical hardship",
+      "Archeological evidence about the builders → construction roles and teamwork → evidence of hardship → pride in a national project",
+      "Physical hardship → workers’ pride → ancient city discovery → team competition",
+      "A history of slavery → a guide to Egyptian medicine → a list of foreign builders",
+      "The design of modern Egypt → the invention of writing → a description of Cairo"
+    ],
+    "answer": 1,
+    "evidence": "A(발견과 건설자) → B(역할과 팀) → C(힘든 삶) → D(자부심과 국가 프로젝트)",
+    "explain": "건설자 정체의 발견으로 시작해 작업 방식, 신체적 고충, 작업에 대한 자부심 순으로 전개된다.",
+    "notes": [
+      "자부심은 마지막 문단이지 처음이 아니다.",
+      "정답. A–D의 전개 순서와 일치한다.",
+      "발견이 글의 도입부다.",
+      "노예제 역사와 의학 안내가 중심 구성이 아니다.",
+      "현대 국가 설계나 문자 발명은 지문에 없다."
+    ]
+  },
+  {
+    "q": "What do <u>these places</u> refer to in paragraph A?<span class=\"tag\">Reference</span>",
+    "options": [
+      "The pyramids’ stone blocks and tools",
+      "The Mediterranean Sea and Cairo",
+      "The workers’ teams and their names",
+      "The ancient city near the pyramids and the nearby cemetery",
+      "The modern homes of archeologists"
+    ],
+    "answer": 3,
+    "evidence": "A. “archeologists have discovered an ancient city … Close by, there is a cemetery … From studying these places …”",
+    "explain": "직전에 제시된 두 장소인 ancient city와 cemetery를 함께 가리킨다.",
+    "notes": [
+      "건설 자재도 장소가 아니다.",
+      "지도 속 지명은 지시 대상이 아니다.",
+      "팀과 이름은 장소가 아니다.",
+      "정답. 두 장소를 모두 포함한다.",
+      "현대 고고학자의 집은 없다."
+    ]
+  },
+  {
+    "q": "What probably caused the arthritis described in paragraph C?<span class=\"tag\">Cause</span>",
+    "options": [
+      "Studying skeletons for many years",
+      "Competing in writing names on walls",
+      "Carrying heavy objects for a long time",
+      "Living near the Mediterranean Sea",
+      "Eating too much food before work"
+    ],
+    "answer": 2,
+    "evidence": "C. “the bones show signs of arthritis. This probably developed from carrying heavy things for a long time.”",
+    "explain": "This는 arthritis를 가리키고, developed from 뒤에 오랜 기간 무거운 물건을 운반한 일이 원인으로 제시된다.",
+    "notes": [
+      "뼈 연구는 과학자의 활동이지 작업자 관절염 원인이 아니다.",
+      "이름 쓰기 경쟁이 아니라 작업 속도 경쟁이다.",
+      "정답. 장기간 중량물 운반이다.",
+      "지중해 근접성은 원인으로 언급되지 않았다.",
+      "충분한 음식은 제공됐지만 과식이 원인이라는 내용은 없다."
+    ]
+  },
+  {
+    "q": "Which statement about the workers’ lives is <b>correct</b>?<span class=\"tag\">Detail · Contrast</span>",
+    "options": [
+      "Their work was physically easy and required no medical support.",
+      "They all lived to exactly the same age.",
+      "They received no food because the project lacked national support.",
+      "Their lives were hard only because of competition, not because of physical labor.",
+      "They faced physical hardship but usually had enough food and received medical care when sick or injured."
+    ],
+    "answer": 4,
+    "evidence": "C. “Life … was hard … However, workers usually had enough food, and they also received medical care if they got sick or hurt.”",
+    "explain": "힘든 노동과 However 뒤의 음식·의료 지원을 함께 읽어야 한다. 고충과 지원이 대비된다.",
+    "notes": [
+      "관절염 증거와 반대로 신체적으로 쉽지 않았다.",
+      "남녀 수명 범위가 다르며 모두 같은 나이가 아니다.",
+      "충분한 음식이 있었다.",
+      "무거운 물건 운반도 주요 원인이다.",
+      "정답. 고충과 지원을 모두 반영한다."
+    ]
+  },
+  {
+    "q": "Why is the phrase <b>Friends of Khufu</b> included in paragraph D?<span class=\"tag\">Purpose · Evidence</span>",
+    "options": [
+      "To provide evidence of the laborers’ pride and identification with the national project",
+      "To show that workers used foreign names to hide their identities",
+      "To prove that Khufu personally worked alongside every laborer",
+      "To demonstrate that workers were afraid of being punished",
+      "To explain how archeologists calculated the workers’ ages"
+    ],
+    "answer": 0,
+    "evidence": "D. “laborers were proud of their work. On a wall … a group of workers wrote Friends of Khufu.”",
+    "explain": "팀 이름의 예시가 자부심에 대한 설명 바로 뒤에 나온다. 자신들의 일을 국가적 작업으로 여겼던 태도를 뒷받침한다.",
+    "notes": [
+      "정답. 자부심과 소속감을 보여 주는 예다.",
+      "정체를 숨기기 위한 외국 이름이라는 내용이 아니다.",
+      "Khufu가 모든 노동자와 함께 일했다는 증거가 아니다.",
+      "처벌 공포는 오히려 자부심 설명과 맞지 않는다.",
+      "수명 계산 방법과 무관하다."
+    ]
+  },
+  {
+    "q": "What is the maximum possible age difference between the stated male and female lifespan ranges in paragraph C?<span class=\"tag\">Numerical Inference</span>",
+    "options": [
+      "5 years",
+      "15 years",
+      "10 years",
+      "30 years",
+      "45 years"
+    ],
+    "answer": 1,
+    "evidence": "C. Male workers: 40–45 / Female workers: 30–35",
+    "explain": "주어진 범위에서 가능한 최대 차이는 남성 상한 45세에서 여성 하한 30세를 뺀 15세다. 평균 수명 차이를 단정하는 계산이 아니다.",
+    "notes": [
+      "5년은 범위의 가능한 최소 차이(40−35)다.",
+      "정답. 45−30=15년이다.",
+      "10년은 범위의 중간값끼리 비교한 차이지만 최대는 아니다.",
+      "30년은 여성 하한이지 수명 차이가 아니다.",
+      "45년은 남성 상한이다."
+    ]
+  },
+  {
+    "q": "Which statement best describes the writer’s use of evidence throughout the passage?<span class=\"tag\">Organization · Evidence</span>",
+    "options": [
+      "The writer relies only on opinions without referring to any physical discoveries.",
+      "The writer rejects all evidence from female skeletons.",
+      "The writer uses modern slave records to calculate the exact number of foreigners.",
+      "The writer uses archeological sites, skeletons, and a wall inscription to support claims about the builders’ identity, work, hardship, and pride.",
+      "The writer presents a fictional diary written by Khufu."
+    ],
+    "answer": 3,
+    "evidence": "A(city/cemetery) → C(skeletons) → D(wall inscription)",
+    "explain": "고고학적 장소, 뼈, 벽의 글이라는 서로 다른 증거가 각 주장을 뒷받침하는 구조다.",
+    "notes": [
+      "의견만 제시한 것이 아니라 물리적 증거가 반복된다.",
+      "여성 뼈 증거도 적극적으로 사용한다.",
+      "현대 노예 기록이나 외국인 계산은 없다.",
+      "정답. 증거 종류와 뒷받침하는 내용이 모두 정확하다.",
+      "Khufu의 허구 일기는 제시되지 않았다."
+    ]
+  },
+  {
+    "q": "What is the best title for the passage?<span class=\"tag\">Title</span>",
+    "options": [
+      "A Complete History of Ancient Egyptian Medicine",
+      "Space Aliens: The True Builders of Giza",
+      "Wonders of Egypt: The Ordinary Workers Behind the Pyramids",
+      "Why Egyptian Workers Refused to Build Khufu’s Tomb",
+      "The Fastest Construction Teams in Modern Cairo"
+    ],
+    "answer": 2,
+    "evidence": "A. “Ordinary Egyptians built them.” + B–D. roles, hardship, pride",
+    "explain": "피라미드의 일반 이집트인 건설자들이 누구인지, 어떻게 일했고 어떤 삶과 자부심을 가졌는지가 중심이다.",
+    "notes": [
+      "의료는 세부 지원 내용일 뿐이다.",
+      "외계인 가능성은 유머러스하게 배제된다.",
+      "정답. 주제와 건설자 중심의 전개를 포괄한다.",
+      "노동자들은 작업을 자랑스러워했으며 거부하지 않았다.",
+      "현대 Cairo의 경쟁 기록이 주제가 아니다."
+    ]
+  },
+  {
+    "q": "Which sentence best paraphrases <u>“Workers often competed to see whose team could do a job faster”</u>?<span class=\"tag\">Paraphrase</span>",
+    "options": [
+      "The teams compared which one could move to a different country faster.",
+      "Workers competed to decide which team had the oldest members.",
+      "Each team slowed down so that every group could finish together.",
+      "Workers argued about who should receive medical care first.",
+      "Workers tried to discover which team could finish a task more quickly than the others."
+    ],
+    "answer": 4,
+    "evidence": "B. “competed to see whose team could do a job faster.”",
+    "explain": "do a job faster는 작업을 더 빨리 끝내는 것이고, whose team은 어느 팀인지를 나타낸다.",
+    "notes": [
+      "다른 나라로 이동하는 경쟁이 아니다.",
+      "나이 비교로 바뀌었다.",
+      "천천히 동시 완료는 반대다.",
+      "의료 지원 순서 경쟁은 없다.",
+      "정답. 경쟁 대상과 빠른 작업 완료가 유지된다."
+    ]
+  },
+  {
+    "q": "What can be inferred about the value of the archeological discoveries?<span class=\"tag\">Synthesis</span>",
+    "options": [
+      "They replaced uncertainty about the builders with evidence-based conclusions and revealed both working conditions and workers’ attitudes.",
+      "They proved that written legends are always more reliable than physical remains.",
+      "They showed that modern Egyptians constructed the pyramids recently.",
+      "They were useful only for determining the height of the pyramids.",
+      "They confirmed that no ordinary Egyptians participated in national projects."
+    ],
+    "answer": 0,
+    "evidence": "A. “For years, we did not know for sure … can now confirm” + C–D. skeleton and inscription evidence",
+    "explain": "발견은 건설자의 정체뿐 아니라 신체적 고충과 자부심까지 드러낸다. 과거의 불확실성을 증거 기반 결론으로 바꾼 가치가 있다.",
+    "notes": [
+      "정답. 정체·노동 조건·태도를 모두 포함한다.",
+      "물리적 유물보다 전설이 항상 우월하다는 내용이 아니다.",
+      "고대 프로젝트이며 최근 건설이 아니다.",
+      "높이 측정은 핵심 활용이 아니다.",
+      "ordinary Egyptians의 참여를 확인했으므로 반대다."
+    ]
+  }
+];
+const written = [
+  {
+    "q": "Explain how the ancient city, cemetery, and skeletons support the passage’s conclusions about <b>who built the pyramids</b> and <b>what their lives were like</b>. Include at least three specific details and respond <b>in English</b>.",
+    "model": "<p>The ancient city and nearby cemetery provided physical evidence about the pyramid builders. By studying these places, archeologists confirmed that ordinary Egyptians, rather than slaves, foreigners, or aliens, constructed the pyramids. The skeletons also revealed the workers’ difficult lives. Their bones showed signs of arthritis, probably caused by carrying heavy things for a long time. Female skeletons displayed damage similar to men’s, while women’s stated lifespan range of 30–35 was lower than men’s 40–45. Nevertheless, the workers usually had enough food and received medical care when they were sick or injured.</p>",
+    "rubric": [
+      "고대 도시와 묘지가 건설자 연구의 증거임을 설명 — 1점",
+      "ordinary Egyptians라는 결론과 노예·외국인 배제 — 1점",
+      "관절염과 장기간 중량물 운반의 관계 — 1점",
+      "여성 뼈 손상 또는 남녀 수명 비교 — 1점",
+      "음식·의료 지원을 포함해 영어로 논리적으로 서술 — 1점"
+    ]
+  },
+  {
+    "q": "Explain why the workers could feel <b>proud</b> despite their challenging task. Use the division of labor, team competition, the inscription <b>Friends of Khufu</b>, and the idea of a national project in your answer. Respond <b>in English</b>.",
+    "model": "<p>The workers’ pride came from both their skilled contribution and their shared purpose. They performed different roles: some dug up rock, some moved it, and others shaped it into blocks. Teams had their own names and competed to complete jobs faster, which could strengthen group identity and motivation. The inscription Friends of Khufu shows that one group identified proudly with its work. Most importantly, the laborers were not merely building a king’s tomb. As Zahi Hawass explains, they were “building Egypt.” The pyramid was a national project in which everyone participated, so difficult labor could be understood as a lasting contribution to their country.</p>",
+    "rubric": [
+      "돌 채굴·운반·가공의 역할 분담 — 1점",
+      "팀 이름과 작업 속도 경쟁이 소속감·동기에 미친 영향 — 1점",
+      "Friends of Khufu 비문과 자부심 연결 — 1점",
+      "왕의 무덤을 넘어선 national project 의미 — 1점",
+      "도전적 작업과 자부심의 관계를 영어로 일관되게 설명 — 1점"
+    ]
+  }
+];
+const list = document.getElementById("mcq-list");
+list.innerHTML = questions.map((q,i)=>`<article class="question" id="question-${i+1}"><div class="q-title"><span class="q-number">${i+1}</span><div class="q-text">${q.q}</div></div><div class="options">${q.options.map((opt,j)=>`<label class="option" data-option="${j}"><input type="radio" name="question-${i}" value="${j}"><span class="choice">${circled[j]}</span><span>${opt}</span></label>`).join("")}</div><div class="feedback" id="feedback-${i}"></div><div class="explanation"><h4>정답과 해설</h4><div class="answer-key">정답 ${circled[q.answer]} · 5점</div><div>${q.explain}</div><div class="evidence"><b>본문 근거</b><br>${q.evidence}</div><b>선택지 분석</b><ol class="why">${q.notes.map((note,j)=>`<li class="${j===q.answer?'right':''}"><b>${circled[j]}</b> ${note}</li>`).join("")}</ol></div></article>`).join("");
+document.getElementById("written-list").innerHTML = written.map((w,i)=>`<article class="written-card"><h3>${i+19}. ${w.q}</h3><textarea aria-label="${i+19}번 서술형 답안" placeholder="여기에 답안을 작성하세요."></textarea><div class="model"><h4>모범답안</h4>${w.model}<b>채점 포인트 · 5점</b><ul class="rubric">${w.rubric.map(r=>`<li>${r}</li>`).join("")}</ul></div></article>`).join("");
+function clearMarking(){
+  document.body.classList.remove("graded");
+  questions.forEach((q,i)=>{
+    document.querySelectorAll(`input[name="question-${i}"]`).forEach(input=>{
+      input.closest(".option").classList.remove("answer-correct","answer-wrong");
+    });
+    const feedback=document.getElementById(`feedback-${i}`);feedback.className="feedback";feedback.textContent="";
+  });
+  document.getElementById("score").textContent="객관식은 90점 만점으로 자동 채점됩니다.";
+}
+document.getElementById("mcq-list").addEventListener("change",event=>{
+  const input=event.target;
+  if(!input.matches('input[type="radio"]'))return;
+  const index=Number(input.name.split("-")[1]);
+  document.querySelectorAll(`input[name="question-${index}"]`).forEach(el=>el.closest(".option").classList.remove("selected"));
+  input.closest(".option").classList.add("selected");
+  clearMarking();
+  document.querySelectorAll(`input[name="question-${index}"]`).forEach(el=>{if(el.checked)el.closest(".option").classList.add("selected")});
+});
+document.getElementById("grade").addEventListener("click",()=>{
+  clearMarking();
+  document.body.classList.add("graded");
+  let correct=0,answered=0;
+  questions.forEach((q,i)=>{
+    const selected=document.querySelector(`input[name="question-${i}"]:checked`);
+    const feedback=document.getElementById(`feedback-${i}`);
+    if(!selected){feedback.className="feedback wait";feedback.textContent="미응답 · 정답과 해설을 확인하세요.";return}
+    answered++;
+    const value=Number(selected.value);
+    if(value===q.answer){correct++;selected.closest(".option").classList.add("answer-correct");feedback.className="feedback ok";feedback.textContent=`정답입니다. +5점`;}
+    else{selected.closest(".option").classList.add("answer-wrong");feedback.className="feedback no";feedback.textContent=`오답입니다. 정답은 ${circled[q.answer]}입니다.`;}
+  });
+  const unanswered=questions.length-answered;
+  document.getElementById("score").textContent=`객관식 ${correct} / 18 · ${correct*5} / 90점${unanswered?` · 미응답 ${unanswered}문항`:""}`;
+  document.getElementById("score").scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("toggle-answers").addEventListener("click",event=>{
+  const show=document.body.classList.toggle("show-answers");
+  event.currentTarget.setAttribute("aria-pressed",String(show));
+  event.currentTarget.textContent=show?"전체 정답 숨기기":"전체 정답 보기";
+  questions.forEach((q,i)=>document.querySelectorAll(`input[name="question-${i}"]`).forEach(input=>input.closest(".option").classList.toggle("answer-reveal",show&&Number(input.value)===q.answer)));
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  const hasAnswers=document.querySelectorAll('input[type="radio"]:checked').length||[...document.querySelectorAll("textarea")].some(t=>t.value.trim());
+  if(hasAnswers&&!window.confirm("작성한 답안을 모두 지우고 다시 푸시겠습니까?"))return;
+  document.querySelectorAll('input[type="radio"]').forEach(input=>{input.checked=false;input.closest(".option").classList.remove("selected","answer-correct","answer-wrong","answer-reveal")});
+  document.querySelectorAll("textarea").forEach(t=>t.value="");
+  document.body.classList.remove("show-answers","graded");
+  const toggle=document.getElementById("toggle-answers");toggle.textContent="전체 정답 보기";toggle.setAttribute("aria-pressed","false");
+  clearMarking();window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("print-questions").addEventListener("click",()=>{document.body.classList.remove("print-answers");window.print()});
+document.getElementById("print-solutions").addEventListener("click",()=>{document.body.classList.add("print-answers");window.print()});
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-answers"));
+</script>
+</body>
+</html>

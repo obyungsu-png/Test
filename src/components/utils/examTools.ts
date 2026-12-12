@@ -2,7 +2,7 @@
 //
 // 한국학교 내신 '모의고사' 탭의 HTML 시험지(시험지 .set + 정답·해설 .key)는 스크립트가 없는 인쇄용 문서라
 // 화면에서 펜으로 쓰거나 시험지만 따로 인쇄할 방법이 없었다.
-// → START 로 열 때만(저장된 파일은 그대로) 보조자료 HTML 과 같은 모양의 위젯 2개를 넣는다.
+// → START 로 열 때만(저장된 파일은 그대로) 보조자료 HTML 과 같은 모양의 위젯 3개를 넣는다.
 //   · 펜: 보조자료 HTML 의 펜과 같은 코드 모양(#tabs.fab · #pbar.pbar2 · #ink · strokes)이라
 //         htmlPenTools 의 공통 개선(작은 툴바·필기 저장·두 손가락 스크롤·확대·필기 포함 PDF)이 그대로 적용된다.
 //   · PDF: 📄 순수 시험지(정답·해설 빼고) / 📝 시험지 + 정답·해설 — 인쇄 창에서 'PDF로 저장' 하면 파일로 받음.
@@ -10,6 +10,7 @@
 //         사이트 화면 전체가 인쇄되는 브라우저가 있음).
 //   · SGR: 맨 위 탭 → 👩‍🏫 Teachers → 비밀번호를 넣은 사람만 보기 번호를 눌러 정답·오답을 확인(해설도 보임).
 //         정답은 시험지 뒤 정답표(.key 의 표)에서 읽음. 비밀번호는 글자 그대로 넣지 않고 해시값만 넣는다.
+//   · 펜 툴 바의 그리기 아래에 텍스트 형광펜이 항상 있으며(학생·Teachers 모두), 선택한 글과 색상은 다시 열어도 유지된다.
 // 자료에 펜 도구(#pbar · #ink · 오른쪽 위젯)가 이미 있으면 넣지 않는다.
 
 export const EXAM_TOOLS_STYLE_ID = "pnexam-css";
@@ -31,6 +32,7 @@ export const EXAM_TOOLS_CSS = [
   ".pbar2{position:absolute;right:calc(100% + 8px);bottom:0;display:grid;gap:2px;padding:5px;background:#25272c;border-radius:13px;box-shadow:0 8px 24px rgb(0 0 0/.28);color:#e9ebef}",
   ".pbar2 .pt{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:9px;color:#e9ebef;position:relative}",
   ".pbar2 .pt:hover{background:rgb(255 255 255/.08)}",
+  ".pbar2 .pt[hidden]{display:none}",
   ".pbar2 .pt.on{background:#1a73e8;color:#fff}",
   '.pbar2 .pt.opt::after{content:"";position:absolute;right:3px;bottom:3px;border:2.5px solid transparent;border-right-color:currentColor;border-bottom-color:currentColor;opacity:.7}',
   ".pbar2 .pt[disabled]{opacity:.35;cursor:default}",
@@ -70,19 +72,23 @@ export const EXAM_TOOLS_CSS = [
   ".pnx-sgr .pnx-pi:hover{background:rgb(255 255 255/.2)}",
   ".pnx-sgr .pnx-pi b{font-size:.9rem;font-weight:700;color:#fff}",
   ".pnx-sgr .pnx-pi small{font-size:.72rem;color:#aeb3bd}",
-  "body.pnx-t .op li{cursor:pointer;border-radius:5px}",
-  "body.pnx-t .op li:hover{background:rgb(22 163 74/.08)}",
+  "body.pnx-t .op li,body.pnx-t .opts li{cursor:pointer;border-radius:5px}",
+  "body.pnx-t .op li:hover,body.pnx-t .opts li:hover{background:rgb(22 163 74/.08)}",
   "body.pnx-t .op.nums li{padding:0 4px}",
-  ".op li.pnx-ok{background:#dcfce7!important;box-shadow:inset 0 0 0 2px #16a34a;font-weight:700}",
-  ".op li.pnx-no{background:#fee2e2!important;color:#b91c1c;text-decoration:line-through}",
+  ".op li.pnx-ok,.opts li.pnx-ok{background:#dcfce7!important;box-shadow:inset 0 0 0 2px #16a34a;font-weight:700}",
+  ".op li.pnx-no,.opts li.pnx-no{background:#fee2e2!important;color:#b91c1c;text-decoration:line-through}",
+  ".op li.pnx-sel,.opts li.pnx-sel{outline:1px dashed #64748b;outline-offset:-3px}",
   ".pnx-exp{margin:4px 0 2px;padding:6px 8px;border-left:3px solid #16a34a;background:#f0fdf4;font:400 9.5pt/1.5 'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#14532d}",
   ".pnx-exp b{color:#15803d}",
+  "mark.pnx-hl{color:inherit;border-radius:2px;padding:0 1px}mark.pnx-hl.y{background:#FFE866}mark.pnx-hl.b{background:#A9D4FF}mark.pnx-hl.r{background:#FFB3C1}",
+  ".pnx-hlpop{position:fixed;z-index:60;cursor:pointer;border:0;border-radius:999px;background:#17232d;color:#fff;padding:7px 13px;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 4px 14px rgb(0 0 0/.2)}",
+  ".pnx-hlpop[hidden]{display:none}.pnx-hlpop .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}",
   ".pnx-show{all:unset;cursor:pointer;display:inline-block;margin:2px 0;padding:2px 8px;border-radius:6px;background:#16a34a;color:#fff;font:700 9pt/1.4 system-ui,sans-serif}",
   "body:not(.pnx-t) .pnx-show,body:not(.pnx-t) .pnx-exp{display:none}",
   "/* 인쇄: 위젯·펜 선은 빼고, '순수 시험지'면 정답·해설도 뺌 */",
   "@media print{",
-  "#tabs,.fab,#ink,.pnx-exp,.pnx-show{display:none!important}",
-  ".op li.pnx-ok,.op li.pnx-no{background:none!important;box-shadow:none!important;color:inherit!important;text-decoration:none!important;font-weight:inherit!important}",
+  "#tabs,.fab,#ink,.pnx-exp,.pnx-show,.pnx-hlpop{display:none!important}",
+  ".op li.pnx-ok,.op li.pnx-no,.op li.pnx-sel,.opts li.pnx-ok,.opts li.pnx-no,.opts li.pnx-sel{background:none!important;box-shadow:none!important;outline:none!important;color:inherit!important;text-decoration:none!important;font-weight:inherit!important}",
   "body.pnx-plain .pnx-ans{display:none!important}",
   "body.pnx-plain .pnx-cut{break-after:auto!important;page-break-after:auto!important}",
   "}",
@@ -91,6 +97,7 @@ export const EXAM_TOOLS_CSS = [
 const ICON = {
   select: '<svg viewBox="0 0 24 24"><path d="M6 3l13 7.5-6 1.5-2.5 6z"/></svg>',
   draw: '<svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>',
+  hl: '<svg viewBox="0 0 24 24"><path d="M4 21h8"/><path d="M8 17l-2-2 9-9 4 4-9 9z"/><path d="M6 15l-2 3h4"/></svg>',
   eraser: '<svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/><path d="M9 10l6 6"/></svg>',
   undo: '<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>',
   redo: '<svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg>',
@@ -102,8 +109,9 @@ export const EXAM_TOOLS_HTML = `<nav class="fab" id="tabs" aria-label="시험지
   <button class="tab" data-t="pen" aria-pressed="false" type="button" title="펜으로 필기"><span class="ic">✏️</span>펜</button>
   <button class="tab" data-t="pdf" data-keep="1" aria-pressed="false" aria-haspopup="menu" aria-controls="pnxpdf" type="button" title="시험지 PDF · 인쇄"><span class="ic">🖨️</span>PDF</button>
   <div class="pbar2" id="pbar" hidden role="toolbar" aria-label="필기 도구">
-    <button class="pt" type="button" data-tool="none" title="선택 (필기 끄기)" aria-label="선택">${ICON.select}</button>
+    <button class="pt" type="button" data-tool="none" title="클릭: 필기 끄기 · 더블클릭: 툴 바 닫기" aria-label="클릭: 필기 끄기 · 더블클릭: 툴 바 닫기">${ICON.select}</button>
     <button class="pt opt" type="button" data-tool="draw" title="그리기 (한 번 더 누르면 옵션)" aria-label="그리기">${ICON.draw}</button>
+    <button class="pt opt" type="button" data-tool="hl" id="phl" title="텍스트 형광펜 (한 번 더 클릭하면 색)" aria-label="텍스트 형광펜">${ICON.hl}</button>
     <button class="pt opt" type="button" data-tool="eraser" title="지우개 (한 번 더 누르면 옵션)" aria-label="지우개">${ICON.eraser}</button>
     <span class="psep"></span>
     <button class="pt" type="button" id="pcolor" title="색상·두께" aria-label="색상"><i class="pdot" id="pdot"></i></button>
@@ -175,6 +183,7 @@ const $=id=>document.getElementById(id);
 /* ===== 펜 (위젯 옆 툴바) ===== */
 var penReady=false;
 let penOn=false, pc="#D32F2F", pw=2, pmode="pen", tool="none", barOpen=false, popKind=null;
+let hlOn=false, hlc="y", gid=0, pending=null;
 let strokes=[], curS=null, dpr=1, undoS=[], redoS=[], erasing=false, erased=false;
 const PCOL=[["#111111","검정"],["#1565C0","파랑"],["#D32F2F","빨강"],["#2E7D32","초록"],["#F9A825","노랑"]], PWID=[[2,"가늘게"],[4,"보통"],[8,"굵게"]];
 const cv=document.createElement("canvas"); cv.id="ink"; document.body.append(cv);
@@ -190,7 +199,7 @@ function size(){
   draw();
 }
 const sx=()=>window.scrollX||window.pageXOffset||0, sy=()=>window.scrollY||window.pageYOffset||0;
-function viewT(){ cx.setTransform(dpr,0,0,dpr,-sx()*dpr,-sy()*dpr); }
+function viewT(){ const r=cv.getBoundingClientRect(); cx.setTransform(dpr,0,0,dpr,-(r.left+sx())*dpr,-(r.top+sy())*dpr); }
 const segW=(s,a,b)=> s.m ? s.w : s.w*(0.55+0.9*(((a[2]||0.5)+(b[2]||0.5))/2));
 function strokeBox(s){ if(!s.box||s.box.n!==s.pts.length){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; s.pts.forEach(q=>{x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1]);}); s.box={x0,y0,x1,y1,n:s.pts.length}; } return s.box; }
 function visible(s){ const b=strokeBox(s), m=s.w*2+4, X=sx(), Y=sy(); return b.x1>=X-m && b.x0<=X+INKW+m && b.y1>=Y-m && b.y0<=Y+INKH+m; }
@@ -215,7 +224,7 @@ function strokeLine(s){
 }
 function draw(){ cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height); viewT(); strokes.forEach(s=>{ if(visible(s)) strokeLine(s); }); }
 let rafId=0; function drawSoon(){ if(!rafId) rafId=requestAnimationFrame(()=>{ rafId=0; draw(); }); }
-function penPt(e){ return [e.clientX+sx(), e.clientY+sy(), e.pointerType==="pen" && e.pressure>0 ? e.pressure : 0.5]; }
+function penPt(e){ return [typeof e.pageX==="number"?e.pageX:e.clientX+sx(), typeof e.pageY==="number"?e.pageY:e.clientY+sy(), e.pointerType==="pen" && e.pressure>0 ? e.pressure : 0.5]; }
 function snap(){ undoS.push(strokes.slice()); if(undoS.length>100) undoS.shift(); redoS=[]; }
 function undo(){ if(!undoS.length) return; redoS.push(strokes.slice()); strokes=undoS.pop(); curS=null; draw(); pbUI(); }
 function redo(){ if(!redoS.length) return; undoS.push(strokes.slice()); strokes=redoS.pop(); curS=null; draw(); pbUI(); }
@@ -267,13 +276,13 @@ function penUp(e){ delete touches[e.pointerId]; if(Object.keys(touches).length<2
 cv.addEventListener("pointerup",penUp); cv.addEventListener("pointercancel",penUp);
 window.addEventListener("scroll",drawSoon,{passive:true});
 window.addEventListener("resize",size);
-if(window.visualViewport) window.visualViewport.addEventListener("resize",size);
+if(window.visualViewport){ window.visualViewport.addEventListener("resize",size); window.visualViewport.addEventListener("scroll",drawSoon,{passive:true}); }
 size();
 
 /* 툴바 동작 */
 const ICO={pen:'<svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>',
   marker:'<svg viewBox="0 0 24 24"><path d="M9 15l-1-1 8-8 3 3-8 8z"/><path d="M8 14l-3 3 2 2 3-3"/><path d="M4 21h9" stroke-width="3" opacity=".6"/></svg>'};
-function setTool(t){ tool=t; setPen(t==="draw"||t==="eraser"); pbUI(); }
+function setTool(t){ tool=t; hlOn=t==="hl"; hlUI(); setPen(t==="draw"||t==="eraser"); pbUI(); }
 function openBar(){ closePdf(); closeSgr(); barOpen=true; $("pbar").hidden=false; setTool(tool==="none" ? "draw" : tool); }
 function closeBar(){ barOpen=false; closePop(); $("pbar").hidden=true; pbUI(); }
 function closePop(){ popKind=null; const p=$("ppop"); if(p){ p.hidden=true; p.innerHTML=""; } }
@@ -283,6 +292,8 @@ function openPop(kind){
     h='<div class="pph">그리기</div><div class="ppr">'+[["pen","펜"],["marker","마커"]].map(([m,n])=>'<button class="ppb '+(pmode===m?"on":"")+'" type="button" data-pm="'+m+'" title="'+n+'" aria-label="'+n+'">'+ICO[m]+'</button>').join("")+'</div>'+
       '<div class="pph">선 두께</div><div class="ppr">'+PWID.map(([w,n])=>'<button class="ppb '+(pw===w?"on":"")+'" type="button" data-pw="'+w+'" title="'+n+'" aria-label="'+n+'"><i style="height:'+w+'px"></i></button>').join("")+'</div>'+
       '<div class="pph">색상</div><div class="ppr">'+PCOL.map(([c,n])=>'<button class="ppb '+(pc===c?"on":"")+'" type="button" data-pc="'+c+'" title="'+n+'" aria-label="'+n+'"><span class="sw" style="background:'+c+'"></span></button>').join("")+'</div>';
+  } else if(kind==="hl"){
+    h='<div class="pph">텍스트 형광펜</div><div class="ppr">'+[["y","노랑"],["b","파랑"],["r","빨강"]].map(([c,n])=>'<button class="ppb '+(hlc===c?"on":"")+'" type="button" data-hc="'+c+'" title="'+n+'" aria-label="'+n+'"><span class="sw" style="background:'+({y:"#FFE866",b:"#A9D4FF",r:"#FFB3C1"}[c])+'"></span></button>').join("")+'</div><p class="pphint">본문을 드래그한 뒤 뜨는 ‘형광펜’ 버튼을 클릭하면 칠해지고, 칠한 곳을 클릭하면 지워집니다.</p><button class="ppbtn" type="button" data-act="hlclear">형광펜 모두 지우기</button>';
   } else if(kind==="eraser"){
     h='<div class="pph">지우개</div><p class="pphint">필기 위를 문지르면 그 선이 지워집니다.</p><button class="ppbtn" type="button" data-act="clear">필기 모두 지우기</button>';
   }
@@ -290,7 +301,9 @@ function openPop(kind){
   p.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{ pmode=b.dataset.pm; if(tool!=="draw") setTool("draw"); openPop("draw"); pbUI(); });
   p.querySelectorAll("[data-pw]").forEach(b=>b.onclick=()=>{ pw=+b.dataset.pw; if(tool!=="draw") setTool("draw"); openPop("draw"); });
   p.querySelectorAll("[data-pc]").forEach(b=>b.onclick=()=>{ pc=b.dataset.pc; if(tool!=="draw") setTool("draw"); openPop("draw"); pbUI(); });
+  p.querySelectorAll("[data-hc]").forEach(b=>b.onclick=()=>{ hlc=b.dataset.hc; setTool("hl"); openPop("hl"); pbUI(); });
   p.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.act==="hlclear"){ clearHL(); closePop(); return; }
     if(b.dataset.act==="clear"){ if(strokes.length){ snap(); strokes=[]; curS=null; draw(); pbUI(); } }
     closePop();
   });
@@ -301,9 +314,9 @@ function pbUI(){
     const on=b.dataset.tool===tool;
     b.classList.toggle("on",on); b.setAttribute("aria-pressed",String(on));
   });
-  $("pdot").style.background=pc;
+  $("pdot").style.background=tool==="hl"?({y:"#FFE866",b:"#A9D4FF",r:"#FFB3C1"}[hlc]):pc;
   $("pundo").disabled=!undoS.length; $("predo").disabled=!redoS.length;
-  const pt=document.querySelector('#tabs .tab[data-t="pen"]'); if(pt){ pt.setAttribute("aria-pressed",String(barOpen)); pt.classList.toggle("live", !barOpen && penOn); pt.title = !barOpen && penOn ? "필기 기능 켜짐 · 누르면 툴바 열기" : "펜으로 필기"; }
+  const pt=document.querySelector('#tabs .tab[data-t="pen"]'); if(pt){ pt.setAttribute("aria-pressed",String(barOpen)); pt.classList.toggle("live", !barOpen && (penOn||hlOn)); pt.title = !barOpen && (penOn||hlOn) ? "필기 기능 켜짐 · 누르면 툴바 열기" : "펜으로 필기"; }
 }
 $("pbar").querySelectorAll("[data-tool]").forEach(b=>b.onclick=e=>{
   e.stopPropagation();
@@ -312,7 +325,7 @@ $("pbar").querySelectorAll("[data-tool]").forEach(b=>b.onclick=e=>{
   if(tool===t){ popKind===t ? closePop() : openPop(t); }
   else { setTool(t); closePop(); }
 });
-$("pcolor").onclick=e=>{ e.stopPropagation(); popKind==="draw" ? closePop() : openPop("draw"); };
+$("pcolor").onclick=e=>{ e.stopPropagation(); const k=tool==="hl"?"hl":"draw"; popKind===k ? closePop() : openPop(k); };
 $("pundo").onclick=e=>{ e.stopPropagation(); undo(); };
 $("predo").onclick=e=>{ e.stopPropagation(); redo(); };
 $("pclose").onclick=e=>{ e.stopPropagation(); closeBar(); };
@@ -327,6 +340,61 @@ document.addEventListener("keydown",e=>{
 });
 penReady=true; pbUI();
 
+/* 텍스트 형광펜(누구나): 선택 글자의 문서 내 문자 위치를 저장해 다시 열 때 복원 */
+const main=document.querySelector("main")||document.body;
+const HLKEY="pnxhl:"+(/^(blob|about|data):$/.test(location.protocol)?"":location.pathname.split("/").pop())+":"+document.title;
+const HLBG={y:"#FFE866",b:"#A9D4FF",r:"#FFB3C1"};
+const HL_SKIP="script,style,svg,#tabs,.pnx-hlpop,.pnx-exp,.pnx-show";
+const hlpop=document.createElement("button"); hlpop.type="button"; hlpop.className="hlpop pnx-hlpop"; hlpop.hidden=true;
+hlpop.innerHTML='<span class="sw"></span>형광펜'; document.body.append(hlpop);
+let hlStore=[]; try{ hlStore=JSON.parse(localStorage.getItem(HLKEY)||"[]")||[]; }catch(e){}
+gid=hlStore.reduce((n,h)=>Math.max(n,+h.g||0),0);
+function hlSave(){ try{ localStorage.setItem(HLKEY,JSON.stringify(hlStore)); }catch(e){} }
+function hlUI(){ if(!hlOn) hlpop.hidden=true; hlpop.querySelector(".sw").style.background=HLBG[hlc]; }
+function hlWalker(){ return document.createTreeWalker(main,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest(HL_SKIP)?2:1}); }
+function hlOffset(node,offset){
+  if(node.nodeType===3){ const w=hlWalker(); let pos=0; while(w.nextNode()){ const n=w.currentNode; if(n===node) return pos+offset; pos+=n.nodeValue.length; } }
+  const r=document.createRange(); r.selectNodeContents(main); r.setEnd(node,offset); const box=document.createElement("div"); box.append(r.cloneContents()); box.querySelectorAll(HL_SKIP).forEach(el=>el.remove()); return box.textContent.length;
+}
+function hlWrap(start,end,c,g){
+  const w=hlWalker();
+  const nodes=[]; let pos=0;
+  while(w.nextNode()){
+    const n=w.currentNode, len=n.nodeValue.length, ns=pos, ne=pos+len; pos=ne;
+    if(ne<=start||ns>=end||!n.nodeValue.trim()||n.parentNode.closest("mark.pnx-hl")) continue;
+    nodes.push({n:n,s:Math.max(start,ns)-ns,e:Math.min(end,ne)-ns});
+  }
+  nodes.forEach(({n,s,e})=>{
+    if(s>=e) return;
+    let t=n; if(s>0) t=t.splitText(s); if(e-s<t.nodeValue.length) t.splitText(e-s);
+    const m=document.createElement("mark"); m.className="pnx-hl "+c; m.dataset.g=g; t.parentNode.insertBefore(m,t); m.appendChild(t);
+  });
+}
+function hlApply(r,c,g){
+  const start=hlOffset(r.startContainer,r.startOffset), end=hlOffset(r.endContainer,r.endOffset); if(start>=end) return;
+  hlWrap(start,end,c,g); hlStore.push({s:start,e:end,c:c,g:g}); hlSave();
+}
+function unwrapHL(m){ const p=m.parentNode; if(!p) return; while(m.firstChild) p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize(); }
+function clearHL(){ main.querySelectorAll("mark.pnx-hl").forEach(unwrapHL); hlStore=[]; hlSave(); }
+hlStore.forEach(h=>hlWrap(h.s,h.e,h.c,h.g));
+function checkHLSelection(){
+  const sel=getSelection();
+  if(!hlOn||!sel.rangeCount||sel.isCollapsed){ hlpop.hidden=true; pending=null; return; }
+  const r=sel.getRangeAt(0), rootN=r.commonAncestorContainer.nodeType===3?r.commonAncestorContainer.parentNode:r.commonAncestorContainer;
+  if(!main.contains(r.commonAncestorContainer)||rootN.closest(HL_SKIP)){ hlpop.hidden=true; pending=null; return; }
+  pending=r.cloneRange(); const box=r.getBoundingClientRect(); hlpop.hidden=false;
+  const w=hlpop.offsetWidth||80; hlpop.style.left=Math.max(8,Math.min(innerWidth-w-8,box.left+box.width/2-w/2))+"px"; hlpop.style.top=Math.max(8,box.top-44)+"px";
+}
+let hlSelT=0; document.addEventListener("selectionchange",()=>{ clearTimeout(hlSelT); hlSelT=setTimeout(checkHLSelection,120); });
+window.addEventListener("scroll",()=>{ hlpop.hidden=true; },{passive:true});
+hlpop.addEventListener("pointerdown",e=>e.preventDefault());
+hlpop.onclick=()=>{ if(!pending) return; hlApply(pending,hlc,++gid); pending=null; hlpop.hidden=true; getSelection().removeAllRanges(); };
+main.addEventListener("click",e=>{
+  const m=e.target.closest("mark.pnx-hl"); if(!hlOn||!m||!getSelection().isCollapsed) return;
+  e.stopPropagation(); e.preventDefault(); const g=m.dataset.g;
+  main.querySelectorAll('mark.pnx-hl[data-g="'+g+'"]').forEach(unwrapHL); hlStore=hlStore.filter(h=>String(h.g)!==String(g)); hlSave();
+},true);
+
 /* ===== 시험지 PDF · 인쇄: 순수 시험지 / 시험지 + 정답·해설 ===== */
 const pdfTab=document.querySelector('#tabs .tab[data-t="pdf"]'), menu=$("pnxpdf");
 function openPdf(){ if(barOpen) closeBar(); closeSgr(); menu.hidden=false; pdfTab.setAttribute("aria-pressed","true"); syncMenu(); }
@@ -337,7 +405,7 @@ document.addEventListener("click",e=>{ if(!menu.hidden && !e.target.closest("#ta
 document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !menu.hidden) closePdf(); });
 
 /* 위젯·사이트가 넣은 칸 등 본문이 아닌 것 */
-function isTool(el){ return /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META)$/.test(el.tagName) || el.id==="tabs" || el.id==="ink" || /^pnpdf-/.test(el.id||""); }
+function isTool(el){ return /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META)$/.test(el.tagName) || el.id==="tabs" || el.id==="ink" || el.classList.contains("pnx-hlpop") || /^pnpdf-/.test(el.id||""); }
 /* 정답·해설 부분: .key 같은 이름의 묶음, 없으면 '정답'·'해설' 제목부터 끝까지 */
 function ansParts(){
   let a=[].slice.call(document.querySelectorAll(".key,.answer,.answers,.answer-key,.answerkey,.anskey,.ans-key,[data-answer-key]")).filter(el=>!el.closest("#tabs"));
@@ -383,7 +451,7 @@ function printHere(kind,title){
 /* 휴대폰·태블릿: 시험지만 담은 새 창에서 인쇄 (자료 창 안에서 인쇄하면 사이트 화면 전체가 인쇄되는 브라우저가 있음) */
 function printNew(kind,title){
   const d=document.documentElement.cloneNode(true);
-  d.querySelectorAll("script,#tabs,#ink,[id^='pnpdf-']").forEach(el=>el.remove());
+  d.querySelectorAll("script,#tabs,#ink,.pnx-hlpop,[id^='pnpdf-']").forEach(el=>el.remove());
   if(kind==="plain") d.querySelectorAll(".pnx-ans").forEach(el=>el.remove());
   const body=d.querySelector("body"); if(!body) return false;
   body.classList.remove("pendraw","pnx-plain");
@@ -440,7 +508,7 @@ sgrForm.addEventListener("submit",e=>{
   sgrUI(); closeSgr();
 });
 function sgrClear(){
-  document.querySelectorAll(".pnx-ok,.pnx-no").forEach(el=>el.classList.remove("pnx-ok","pnx-no"));
+  document.querySelectorAll(".pnx-ok,.pnx-no,.pnx-sel").forEach(el=>el.classList.remove("pnx-ok","pnx-no","pnx-sel"));
   document.querySelectorAll(".pnx-exp").forEach(el=>el.remove());
 }
 sgrMenu.querySelector('[data-act="clear"]').addEventListener("click",()=>{ sgrClear(); closeSgr(); });
@@ -449,14 +517,33 @@ sgrMenu.querySelector('[data-act="off"]').addEventListener("click",()=>{
   sgrClear(); sgrUI(); closeSgr();
 });
 
-/* 정답표 읽기: 시험지 뒤에 오는 .key 의 표(번호 줄 · 정답 줄)와 해설(<p><b>번호. ③</b> …) */
+/* 정답표 읽기: .key 표(번호·정답·해설 3열 또는 번호 줄·정답 줄)와 문항별 해설 */
 const CIRC="①②③④⑤⑥⑦⑧⑨⑩";
-function ansNum(t){ t=(t||"").trim(); const c=CIRC.indexOf(t.charAt(0)); if(c>=0) return c+1; const m=t.match(/^\(?([1-9])\)?$/); return m ? +m[1] : 0; }
-function numOf(el){ const b=el && el.querySelector("b"); const m=b && (b.textContent||"").match(/^\s*(\d+)\s*\./); return m ? +m[1] : 0; }
+function ansNums(t){
+  const s=String(t||"").replace(/\s/g,""), out=[...s.matchAll(/[①②③④⑤⑥⑦⑧⑨⑩]/g)].map(m=>CIRC.indexOf(m[0])+1);
+  if(out.length) return out;
+  const m=s.match(/^\(?([1-9])\)?$/); return m ? [+m[1]] : [];
+}
+function numOf(el){
+  const b=el && el.querySelector("b,.num"), m=b && (b.textContent||"").match(/^\s*(\d+)\s*\./);
+  if(m) return +m[1];
+  const full=el && (el.textContent||"").match(/^\s*(\d+)\s*\./);
+  return full ? +full[1] : 0;
+}
 function readKey(key){
   const ans={}, exp={};
-  key.querySelectorAll("table").forEach(tb=>{
+  const tables=key.tagName==="TABLE"?[key]:[...key.querySelectorAll("table")];
+  tables.forEach(tb=>{
     const rows=[].slice.call(tb.rows);
+    if(tb.querySelector("th")){
+      rows.forEach(row=>{
+        const cells=[].slice.call(row.cells), n=parseInt(cells[0]?.textContent,10);
+        if(!n) return;
+        if(cells[1]) ans[n]=cells[1].textContent.trim();
+        if(cells[2]) exp[n]=cells[2];
+      });
+      return;
+    }
     for(let r=0;r+1<rows.length;r+=2){
       const ns=[].slice.call(rows[r].cells), as=[].slice.call(rows[r+1].cells);
       ns.forEach((c,i)=>{ const n=parseInt(c.textContent,10); if(n && as[i]) ans[n]=as[i].textContent.trim(); });
@@ -484,18 +571,28 @@ function showExp(q,data,n,after){
   after.after(box);
 }
 document.addEventListener("click",e=>{
-  if(!teacher || document.body.classList.contains("pendraw")) return;
-  const li=e.target.closest(".op li"); if(!li || li.closest("#tabs")) return;
+  if(!teacher || document.body.classList.contains("pendraw") || hlOn) return;
+  const li=e.target.closest(".op li,.opts li"); if(!li || li.closest("#tabs")) return;
   const ol=li.parentElement, q=li.closest(".q") || ol.parentElement, n=numOf(q.querySelector(".st")||q), data=keyFor(q);
   if(!n || !data || !data.ans[n]) return;
-  const right=ansNum(data.ans[n]); if(!right) return;
+  const right=ansNums(data.ans[n]); if(!right.length) return;
   const lis=[].slice.call(ol.children), pick=lis.indexOf(li)+1;
-  if(pick===right){ lis.forEach(x=>x.classList.remove("pnx-no")); li.classList.add("pnx-ok"); showExp(q,data,n,ol); }
-  else li.classList.toggle("pnx-no");
+  if(right.length>1){
+    li.classList.toggle("pnx-sel");
+    lis.forEach((x,i)=>{
+      const selected=x.classList.contains("pnx-sel");
+      x.classList.toggle("pnx-ok",selected&&right.includes(i+1));
+      x.classList.toggle("pnx-no",selected&&!right.includes(i+1));
+    });
+  } else {
+    if(pick===right[0]){ lis.forEach(x=>x.classList.remove("pnx-no")); li.classList.add("pnx-ok"); }
+    else li.classList.toggle("pnx-no");
+  }
+  showExp(q,data,n,ol);
 });
 /* 서술형(보기 없는 문제): Teachers 일 때만 보이는 '정답 보기' 버튼 */
 document.querySelectorAll(".q").forEach(q=>{
-  if(q.querySelector(".op") || q.closest("#tabs")) return;
+  if(q.querySelector(".op,.opts") || q.closest("#tabs")) return;
   const st=q.querySelector(".st"), n=numOf(st||q); if(!n) return;
   const btn=document.createElement("button"); btn.type="button"; btn.className="pnx-show"; btn.textContent="정답 보기";
   btn.addEventListener("click",e=>{
@@ -514,7 +611,7 @@ function hasOwnPen(html: string): boolean {
 }
 
 /**
- * 모의고사 시험지 HTML 에 오른쪽 위젯(✏️ 펜 · 🖨️ PDF)을 넣는다.
+ * 모의고사 시험지 HTML 에 오른쪽 위젯(🔑 SGR · ✏️ 펜 · 🖨️ PDF)을 넣는다.
  * 이미 넣었거나 자료에 펜 도구가 있으면 그대로 돌려준다.
  */
 export function addExamTools(html: string): string {

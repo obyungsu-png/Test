@@ -16,6 +16,7 @@ import {
 } from "../SGRVoca/csvUtils";
 import { downloadSGRVocaPdf } from "../SGRVoca/pdfUtils";
 import type { SGRSchool } from "../../utils/sgrSchool";
+import { SGRVocaHtmlPanel } from "../SGRVoca/SGRVocaHtmlPanel";
 
 type SubTab = "overview" | "wordlist" | "exerciseA" | "exerciseB" | "exerciseC" | "reading";
 
@@ -345,6 +346,11 @@ export default function LMSSGRVoca({ school = "korean" }: { school?: SGRSchool }
             <Save className="w-4 h-4" /> {dirty ? "저장" : "저장됨"}
           </button>
         </div>
+      </div>
+
+      {/* HTML 단어 학습 자료 — 서버에 올라가 모든 학생에게 보임 */}
+      <div className="mb-4">
+        <SGRVocaHtmlPanel school={school} manage />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-4">

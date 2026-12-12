@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 11A The Knowledge Illusion — 예상문제 Set 1</title>
+<style>
+:root{--ink:#182235;--muted:#657084;--navy:#173d63;--blue:#eaf2fa;--paper:#fffdf8;--line:#dfe4eb;--red:#c92e38;--green:#16734b;--gold:#a36513;--shadow:0 12px 32px rgba(25,43,66,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5f8;color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.72}button,textarea,input{font:inherit}button{cursor:pointer}.top{background:linear-gradient(125deg,#102e4d,#245a82);color:#fff;padding:34px 24px 30px}.top-inner,.toolbar-inner,.layout,.footer{max-width:1500px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#bcd8ec;font-weight:800}.top h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4vw,48px);line-height:1.16;margin:7px 0 8px}.top p{margin:0;color:#dce9f3}.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.badge{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);border-radius:999px;padding:4px 11px;font-size:12px}.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 4px 15px rgba(25,43,66,.06)}.toolbar-inner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 20px}.toolbar button{border:1px solid #ccd5df;background:#fff;color:var(--navy);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700}.toolbar button:hover{background:var(--blue)}.toolbar button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.toolbar .spacer{flex:1}.score{font-size:13px;font-weight:800;color:var(--navy);min-width:180px;text-align:right}.layout{display:grid;grid-template-columns:minmax(360px,.9fr) minmax(520px,1.15fr);gap:24px;padding:24px 20px 50px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.passage{position:sticky;top:74px;max-height:calc(100vh - 94px);overflow:auto}.passage>summary{list-style:none;cursor:pointer;padding:16px 20px;background:#f8fafc;border-bottom:1px solid var(--line);font-weight:900;color:var(--navy);position:sticky;top:0;z-index:2}.passage>summary::-webkit-details-marker{display:none}.passage>summary:after{content:" 접기";float:right;color:var(--muted);font-size:11px;font-weight:500}.passage:not([open])>summary:after{content:" 펼치기"}.passage-body{padding:18px 22px 24px;background:var(--paper);font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.88}.passage-body h2{font-size:24px;margin:0 0 4px;color:#102e4d}.source-note{font-family:"Malgun Gothic",sans-serif;font-size:11px;color:var(--muted);margin-bottom:17px}.para{display:grid;grid-template-columns:25px 1fr;gap:6px;margin:0 0 15px}.para-label{font-family:"Malgun Gothic",sans-serif;font-size:11px;font-weight:900;color:#8a96a6;padding-top:5px}.para p{margin:0}.redline{color:var(--red);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:4px;font-weight:700}.footnotes{border-top:1px solid #e4ded2;padding-top:12px;font-family:"Malgun Gothic",sans-serif;font-size:11px;color:#5e6672;line-height:1.65}.footnotes b{color:#354255}.questions{padding:20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:18px}.section-head h2{font-size:21px;margin:0;color:var(--navy)}.section-head span{font-size:12px;color:var(--muted)}.question{padding:0 0 23px;margin:0 0 23px;border-bottom:1px solid var(--line);scroll-margin-top:80px}.q-title{display:flex;gap:10px;align-items:flex-start;margin-bottom:13px}.q-number{flex:0 0 31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:13px;font-weight:900;margin-top:1px}.q-text{font-size:15px;font-weight:700;line-height:1.65;padding-top:2px}.q-text .light{font-weight:400}.q-text em{font-weight:400}.tag{display:inline-block;font-size:10px;color:#536a82;background:#edf3f8;border-radius:4px;padding:1px 6px;margin-left:5px;vertical-align:1px;font-weight:800}.options{display:grid;gap:7px}.option{position:relative;display:flex;align-items:flex-start;gap:8px;border:1px solid #e1e6ec;border-radius:8px;padding:9px 11px;font-size:14px;line-height:1.55;cursor:pointer;transition:background .15s,border-color .15s}.option:hover{background:#f7fafe;border-color:#b9cbdc}.option input{position:absolute;opacity:0;pointer-events:none}.option:has(input:focus-visible){outline:3px solid #77a9d2;outline-offset:2px}.option .choice{font-family:"Malgun Gothic",sans-serif;color:#405671;min-width:20px;font-weight:700}.option.selected{border-color:#5284ae;background:#eef6fc}.option.answer-correct{border-color:#60a586;background:#edf9f3}.option.answer-wrong{border-color:#d66d74;background:#fff0f1}.option.answer-reveal{border-color:#60a586;background:#f2faf6}.mini-passage{background:#f7f8fa;border-left:3px solid #8ca4ba;padding:11px 14px;margin:4px 0 12px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.75;font-weight:400}.mini-passage p{margin:0 0 7px}.mini-passage p:last-child{margin-bottom:0}.blank{display:inline-block;min-width:90px;border-bottom:1px solid #354255;text-align:center}.feedback{display:none;margin-top:10px;padding:8px 11px;border-radius:7px;font-size:13px;font-weight:900}.feedback.ok{display:block;background:#e7f6ee;color:var(--green)}.feedback.no{display:block;background:#fff0f1;color:#a52b34}.feedback.wait{display:block;background:#fff7e8;color:#88540e}.explanation{display:none;margin-top:12px;padding:14px 15px;background:#f5f8fb;border:1px solid #d9e4ed;border-radius:9px;font-size:13px;line-height:1.7}.show-answers .explanation,.graded .explanation{display:block}.explanation h4{margin:0 0 7px;color:var(--navy);font-size:14px}.answer-key{font-weight:900;color:var(--green);margin-bottom:7px}.evidence{margin:7px 0;padding:8px 10px;background:#fff;border-left:3px solid #6b8daa;font-family:Georgia,"Times New Roman",serif}.why{margin:8px 0 0;padding-left:20px}.why li{margin:3px 0}.why .right{color:var(--green);font-weight:800}.written-wrap{margin-top:30px}.written-card{padding:18px;background:#fffdf9;border:1px solid #e7ddcb;border-radius:11px;margin-bottom:18px}.written-card h3{font-size:15px;margin:0 0 8px;color:#5e441b}.written-card textarea{width:100%;min-height:145px;resize:vertical;border:1px solid #d7d1c6;border-radius:8px;padding:12px;line-height:1.7;background:#fff;color:var(--ink);margin-top:12px}.model{display:none;margin-top:13px;padding:14px;background:#f7f4ed;border-radius:8px;font-size:13px}.show-answers .model,.graded .model{display:block}.model h4{margin:0 0 6px;color:var(--navy)}.model p{margin:6px 0}.rubric{padding-left:20px;margin:8px 0 0}.notice{font-size:12px;color:var(--muted);background:#f7f8fa;padding:10px 12px;border-radius:7px;margin-top:14px}.footer{padding:0 20px 35px;color:var(--muted);font-size:12px;text-align:center}.print-only{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.passage{position:static;max-height:none}.passage-body{font-size:15px}.questions{padding:18px}.toolbar .spacer{display:none}.score{width:100%;text-align:left;padding:3px}}
+@media(max-width:560px){.top{padding:25px 18px}.layout{padding:14px 10px 35px}.toolbar-inner{padding:8px 10px}.toolbar button{font-size:12px;padding:6px 9px}.passage-body{padding:15px 14px}.questions{padding:15px 12px}.q-text{font-size:14px}.option{font-size:13px;padding:9px}.section-head{align-items:start;flex-direction:column}.top h1{font-size:30px}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;font-size:10pt;color:#000}.top{padding:0 0 12px;background:#fff;color:#000;border-bottom:2px solid #000}.top h1{font-size:25px}.top p,.eyebrow{color:#333}.badge{color:#000;border-color:#999;background:#fff}.toolbar,.footer{display:none!important}.layout{display:block;padding:0;max-width:none}.panel{box-shadow:none;border:0;border-radius:0}.passage{position:static;max-height:none;overflow:visible;margin-bottom:14px}.passage>summary{display:none}.passage:not([open]) .passage-body{display:block!important}.passage-body{padding:0;background:#fff;font-size:10.5pt;line-height:1.55;column-count:2;column-gap:9mm}.passage-body h2{font-size:18px}.para{break-inside:avoid;margin-bottom:8px}.footnotes{font-size:8pt}.questions{padding:0}.section-head{margin-top:8px}.question{break-inside:avoid;margin-bottom:13px;padding-bottom:10px}.q-number{background:#fff;color:#000;border:1px solid #000;width:24px;height:24px;flex-basis:24px}.q-text{font-size:10pt}.option{break-inside:avoid;border:0;padding:2px 0;font-size:9.5pt}.option:hover{background:#fff}.mini-passage{font-size:9.5pt}.written-card{break-inside:avoid}.written-card textarea{border:0;border-bottom:1px solid #bbb;min-height:100px}.notice{display:none}.explanation,.model{display:none!important;font-size:8.5pt;background:#fff;border:0;padding:8px 0}.print-answers .explanation,.print-answers .model{display:block!important}.print-answers .why{columns:2}.print-answers .option.answer-reveal{border:0;background:#eef7f1}.print-answers .written-card textarea{display:none}.print-only{display:block}.score{display:none}.redline{color:#b02028}.page-break{break-before:page}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="eyebrow">Unit 11A · Reading & Language Use · Set 1</div>
+    <h1>The Knowledge Illusion</h1>
+    <p>기출 유형과 본문 빨간 밑줄 표현을 반영한 예상문제</p>
+    <div class="badges"><span class="badge">객관식 18문항 · 90점</span><span class="badge">서술형 2문항 · 10점</span><span class="badge">총 100점</span><span class="badge">권장 시간 45분</span></div>
+  </div>
+</header>
+<nav class="toolbar" aria-label="문제 도구">
+  <div class="toolbar-inner">
+    <button type="button" id="print-questions">문제만 인쇄/PDF</button>
+    <button type="button" id="print-solutions">정답·해설 포함 인쇄/PDF</button>
+    <button type="button" id="toggle-answers" aria-pressed="false">전체 정답 보기</button>
+    <button type="button" class="primary" id="grade">객관식 채점하기</button>
+    <button type="button" id="reset">다시 풀기</button>
+    <span class="spacer"></span><span class="score" id="score" aria-live="polite">객관식은 90점 만점으로 자동 채점됩니다.</span>
+  </div>
+</nav>
+<main class="layout">
+  <details class="passage panel" open>
+    <summary>원문 · 빨간 밑줄 핵심 표현</summary>
+    <article class="passage-body">
+      <h2>The Knowledge Illusion</h2>
+      <div class="source-note">원문의 문단 A–J · 빨간 밑줄은 핵심 출제 대상 표현</div>
+      <div class="para"><span class="para-label">A</span><p>A bat and ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?</p></div>
+      <div class="para"><span class="para-label">B</span><p>If you answered 10 cents, <span class="redline">you’re not alone</span>—<span class="redline">most people give the same answer</span> (the correct answer is 5 cents). It’s an example of how we often <span class="redline">rely on</span> intuitive responses—answers we feel are true. People give answers that “<span class="redline">pop into</span> their mind,” says cognitive scientist<sup>1</sup> Steven Sloman. We don’t <span class="redline">spend</span> much time “reflecting and checking whether the answer … is right or wrong.”</p></div>
+      <div class="para"><span class="para-label">C</span><p>The bat and ball question helps explain why we often <span class="redline">believe in</span> fake news. It is part of human nature to believe, says Sloman. But “the trick with fake news is <span class="redline">to know to verify</span>”—in other words, to stop and question what you know.</p></div>
+      <div class="para"><span class="para-label">D</span><p><span class="redline">In one experiment</span>, Sloman and a colleague invented a discovery called helium<sup>2</sup> rain. They told a group of volunteers about it, but admitted they could not fully explain what it was. They then asked the volunteers to <span class="redline">rate</span> their own understanding of helium rain. Most volunteers rated themselves 1 out of 7, meaning they did not understand the concept.</p></div>
+      <div class="para"><span class="para-label">E</span><p>The researchers then told another group of volunteers about the discovery. This time, they said that scientists could fully explain how it works. When asked to rate their understanding, the volunteers gave an average answer of 2. The scientists’ confidence gave the volunteers an increased sense of their own understanding, Sloman says.</p></div>
+      <div class="para"><span class="para-label">F</span><p>According to Sloman, studies show that <span class="redline">knowledge spreads like a contagion</span>.<sup>3</sup> This idea can be seen in many fields, including politics. “If everyone around you is saying they understand why a politician is crooked,”<sup>4</sup> Sloman says, “then you’re going to start thinking that you understand, too.”</p></div>
+      <div class="para"><span class="para-label">G</span><p><span class="redline">Another explanation</span> for the spread of fake news is “motivated reasoning,” writes Adam Waytz, a management professor at the Kellogg School. We are <span class="redline">naturally more likely to believe things that confirm our existing opinions</span>. If you already have a negative opinion about someone, you’re more likely to trust damaging stories about them. Over time, Waytz argues, “<span class="redline">motivated reasoning can lead to a false social consensus</span>.”<sup>5</sup></p></div>
+      <div class="para"><span class="para-label">H</span><p>So, in a world where misleading information is common, is there a way to protect ourselves? “I don’t think it’s possible to train individuals to verify everything that they encounter,” Sloman admits. “<span class="redline">It is just too human to believe what you’re told</span>.”</p></div>
+      <div class="para"><span class="para-label">I</span><p>However, training people to care about <span class="redline">fact-checking is important</span>, he argues, especially in online communities. Think of the headlines and stories that are shared on your social media feed every day. Probably these fit in with your own worldview—but perhaps <span class="redline">not all of them are true</span>.</p></div>
+      <div class="para"><span class="para-label">J</span><p>“<span class="redline">Develop a norm</span> in your community that says, ‘We should <span class="redline">check things</span> and <span class="redline">not just take them at face value</span>,’” Sloman says. “<span class="redline">Verify before you believe</span>.”</p></div>
+      <div class="footnotes"><b>1.</b> cognitive scientist: 인지 과학자 &nbsp; <b>2.</b> helium: 헬륨 &nbsp; <b>3.</b> contagion: 전염병 &nbsp; <b>4.</b> crooked: 부패한, 부정직한 &nbsp; <b>5.</b> consensus: 합의, 의견 일치</div>
+    </article>
+  </details>
+  <section class="questions panel" aria-label="예상문제">
+    <div class="section-head"><h2>객관식</h2><span>각 5점 · 정답은 하나만 선택하세요.</span></div>
+    <div id="mcq-list"></div>
+    <div class="written-wrap" id="written">
+      <div class="section-head"><h2>서술형</h2><span>각 5점 · 모범답안과 채점 기준으로 확인하세요.</span></div>
+      <div id="written-list"></div>
+      <div class="notice">서술형은 자동 채점하지 않습니다. ‘객관식 채점하기’를 누르면 모범답안과 채점 포인트도 함께 확인할 수 있습니다.</div>
+    </div>
+  </section>
+</main>
+<footer class="footer">Unit 11A · The Knowledge Illusion · 예상문제 Set 1 | 원본 학습 파일은 변경하지 않았습니다.</footer>
+<script>
+const circled = ["①","②","③","④","⑤"];
+const questions = [
+  {
+    "q": "What is the closest meaning of <u>verify</u> as used in the passage?<span class=\"tag\">Vocabulary</span>",
+    "options": [
+      "To change information so that it supports your own opinion",
+      "To pass information on to others as quickly as possible",
+      "To examine evidence and check whether information is true",
+      "To memorize information from beginning to end",
+      "To compare information with what you already know"
+    ],
+    "answer": 2,
+    "evidence": "C. “the trick with fake news is to know to verify”—in other words, to stop and question what you know.",
+    "explain": "‘verify’는 멈추어서 자신이 아는 내용에 의문을 제기하고 사실 여부를 확인하는 것이다. 단순히 읽거나 믿는 단계를 넘어 근거를 점검하는 행위를 뜻한다.",
+    "notes": [
+      "의견에 맞게 바꾸는 것은 검증이 아니라 왜곡이다.",
+      "전달 속도는 사실 확인과 무관하다.",
+      "정답. ‘stop and question’이 힌트다.",
+      "암기는 정보의 진위를 확인하는 활동이 아니다.",
+      "기존 지식과 비교하는 것만으로 사실 여부가 확인되지는 않는다."
+    ]
+  },
+  {
+    "q": "Which word contains the prefix <b>mis-</b> with the same meaning as in <u>misleading</u>?<span class=\"tag\">Word Formation</span>",
+    "options": [
+      "preview",
+      "misinterpret",
+      "interact",
+      "subtitle",
+      "rebuild"
+    ],
+    "answer": 1,
+    "evidence": "H. “So, in a world where misleading information is common …”",
+    "explain": "misleading은 ‘잘못된 방향으로 이끄는, 오해의 소지가 있는’이라는 뜻으로, mis-는 ‘잘못, 나쁘게’라는 의미다. misinterpret도 ‘잘못 해석하다’라는 뜻이다.",
+    "notes": [
+      "pre-는 ‘미리, 먼저’라는 뜻이다.",
+      "정답. mis- + interpret(해석하다)의 결합이다.",
+      "inter-는 ‘사이에, 서로’라는 뜻이다.",
+      "sub-는 ‘아래에’라는 뜻이다.",
+      "re-는 ‘다시’라는 뜻이다."
+    ]
+  },
+  {
+    "q": "Which phrase best completes the sentence based on paragraph B?<div class=\"mini-passage\">People often accept answers that <span class=\"blank\"></span>, without spending enough time reflecting on whether those answers are right or wrong.</div><span class=\"tag\">Blank</span>",
+    "options": [
+      "are thoroughly verified",
+      "require complex calculations",
+      "contradict their existing opinions",
+      "are recommended by scientists",
+      "pop into their mind"
+    ],
+    "answer": 4,
+    "evidence": "B. “People give answers that ‘pop into their mind’ … We don’t spend much time ‘reflecting and checking …’”",
+    "explain": "직관적인 답은 머릿속에 불쑥 떠오르지만, 사람들은 그것이 맞는지 성찰하고 확인하는 데 충분한 시간을 쓰지 않는다는 대조가 핵심이다.",
+    "notes": [
+      "철저히 검증된 답을 받아들이는 태도는 뒤의 ‘확인하지 않음’과 어울리지 않는다.",
+      "야구공 문제는 복잡한 계산보다 직관적 반응을 보여 주는 예다.",
+      "기존 의견 반대는 motivated reasoning의 설명과 맞지 않는다.",
+      "과학자 추천은 헬륨 비 실험에는 관련되지만 이 빈칸의 근거는 아니다.",
+      "정답. ‘머릿속에 불쑥 떠오르다’가 문맥에 맞다."
+    ]
+  },
+  {
+    "q": "Which underlined part is <b>grammatically incorrect</b>?<span class=\"tag\">Grammar</span>",
+    "options": [
+      "It is part of human nature <u>to believe</u>.",
+      "They asked the volunteers <u>to rate</u> their own understanding.",
+      "<u>When asked</u> to rate their understanding, the volunteers gave an average answer of 2.",
+      "We believe things <u>who confirm</u> our existing opinions.",
+      "<u>Training</u> people to care about fact-checking is important."
+    ],
+    "answer": 3,
+    "evidence": "C–I. 가주어 구문, ask + 목적어 + to부정사, 분사구문, 관계대명사, 동명사 주어",
+    "explain": "선행사 things는 사물이므로 주격 관계대명사 who 대신 that 또는 which를 써야 한다.",
+    "notes": [
+      "가주어 It과 진주어 to believe의 구조로 자연스럽다.",
+      "ask + 사람 + to부정사 구조로 자연스럽다.",
+      "When they were asked가 줄어든 수동 분사구문으로 자연스럽다.",
+      "정답(어색한 부분). things that/which confirm이어야 한다.",
+      "동명사구 Training people …이 단수 주어로 쓰여 is와 수가 일치한다."
+    ]
+  },
+  {
+    "q": "Why did the second group in the helium rain experiment give higher average self-ratings than the first group?<span class=\"tag\">Inference</span>",
+    "options": [
+      "The claim that scientists could fully explain the phenomenon increased the volunteers’ confidence in their own understanding.",
+      "The second group received more scientific instruction about helium rain than the first group.",
+      "The second group observed helium rain directly and conducted an experiment on it.",
+      "The researchers gave the second group the correct answers before the self-rating.",
+      "The volunteers’ existing political beliefs happened to agree with the experiment."
+    ],
+    "answer": 0,
+    "evidence": "E. “The scientists’ confidence gave the volunteers an increased sense of their own understanding.”",
+    "explain": "달라진 것은 과학자들의 설명 능력에 대한 진술뿐이다. 실제 설명이 제공되었다는 내용은 없으며, 외부 전문가의 자신감이 ‘이해한다는 느낌’을 높인 것이다.",
+    "notes": [
+      "정답. scientists’ confidence가 직접적인 원인으로 제시된다.",
+      "실험에서 추가 과학 지식을 가르쳤다는 내용은 없다.",
+      "직접 관찰하거나 실험한 장면은 없다.",
+      "정답을 미리 알려 주었다는 사실도 없다.",
+      "정치적 신념은 뒤의 motivated reasoning 설명에 해당한다."
+    ]
+  },
+  {
+    "q": "Which statement is <b>NOT supported</b> by the passage?<span class=\"tag\">Detail</span>",
+    "options": [
+      "Most people intuitively answer that the ball costs 10 cents.",
+      "Most volunteers in the first helium rain experiment rated their understanding 1 out of 7.",
+      "Sloman and a colleague actually discovered helium rain and fully explained its principles to the volunteers.",
+      "People may think they understand an issue when everyone around them claims to understand it.",
+      "Sloman admits that individuals cannot be trained to verify every piece of information they encounter."
+    ],
+    "answer": 2,
+    "evidence": "D. “Sloman and a colleague invented a discovery called helium rain … admitted they could not fully explain what it was.”",
+    "explain": "헬륨 비는 실험을 위해 만들어 낸 가상의 발견이다. 연구자들은 실제 현상을 발견한 것도, 첫 집단에 완전한 원리를 설명한 것도 아니다.",
+    "notes": [
+      "B에서 대부분이 같은 오답을 낸다고 했으므로 일치한다.",
+      "D의 1 out of 7과 일치한다.",
+      "정답(불일치). invented와 could not fully explain을 놓치면 안 된다.",
+      "F의 사회적 전염 설명과 일치한다.",
+      "H에서 Sloman이 인정한 한계와 일치한다."
+    ]
+  },
+  {
+    "q": "What does <u>knowledge spreads like a contagion</u> mean in the passage?<span class=\"tag\">Implied Meaning</span>",
+    "options": [
+      "Knowledge is passed only from experts to other experts, not to ordinary people.",
+      "People automatically understand political facts correctly when they encounter them.",
+      "Like a disease, the content of knowledge always becomes worse over time.",
+      "The feeling of understanding can spread socially as people are influenced by others who claim to know.",
+      "People must be in physical contact with others in order to acquire knowledge."
+    ],
+    "answer": 3,
+    "evidence": "F. “If everyone around you is saying they understand … then you’re going to start thinking that you understand, too.”",
+    "explain": "비유의 핵심은 실제 지식의 정확한 전달이 아니라 ‘이해한다는 느낌’이 주변 사람들의 반응을 통해 퍼지는 현상이다.",
+    "notes": [
+      "전문가 독점은 본문의 비유와 무관하다.",
+      "자동으로 정확해진다는 말은 지식의 환상이라는 주제와 반대다.",
+      "지식의 질이 항상 나빠진다는 뜻은 없다.",
+      "정답. 주변의 이해 주장이 자기 이해감에 영향을 준다.",
+      "물리적 접촉은 전염병 비유의 표면적 특징을 잘못 적용한 것이다."
+    ]
+  },
+  {
+    "q": "Which situation is the best example of <b>motivated reasoning</b>?<span class=\"tag\">Application</span>",
+    "options": [
+      "Minsu notices a calculation error while solving a difficult math problem and corrects his answer.",
+      "Jimin accepts an unchecked negative story about a politician she dislikes but strictly examines a similar story about a politician she likes.",
+      "Seoyeon thinks she understands an event after all her friends say that they understand it.",
+      "Junho rates his own understanding more highly after hearing that scientists can explain a phenomenon.",
+      "Hana checks a story’s claims with two independent sources before sharing it."
+    ],
+    "answer": 1,
+    "evidence": "G. “We are naturally more likely to believe things that confirm our existing opinions.”",
+    "explain": "motivated reasoning은 기존 신념이나 감정에 맞는 정보를 선호하는 추론이다. 같은 종류의 기사에 서로 다른 검증 기준을 적용하는 지민의 태도가 이에 해당한다.",
+    "notes": [
+      "계산 실수를 바로잡은 것은 검증과 수정의 예다.",
+      "정답. 기존 호불호가 기사 신뢰와 검증 기준을 바꾼다.",
+      "F의 사회적 전염에 해당한다.",
+      "E의 과학자 자신감 효과에 해당한다.",
+      "본문이 권장하는 사실 확인 습관이다."
+    ]
+  },
+  {
+    "q": "Which process best explains how <u>a false social consensus</u> can develop?<span class=\"tag\">Logic</span>",
+    "options": [
+      "Every member independently repeats the same experiment and reaches one conclusion.",
+      "Only thoroughly fact-checked information is shared, producing agreement within a community.",
+      "Experts express conflicting views, causing the community’s consensus to disappear.",
+      "People trust information unrelated to their own opinions more strongly and discover new facts.",
+      "People accept and share claims that support their existing beliefs until a false idea appears widely accepted."
+    ],
+    "answer": 4,
+    "evidence": "G. “Over time … motivated reasoning can lead to a false social consensus.”",
+    "explain": "기존 의견을 확증하는 정보를 선호하는 개인들의 반응이 축적되면, 실제로는 거짓인 믿음이 사회적으로 널리 받아들여진 결론처럼 보일 수 있다.",
+    "notes": [
+      "독립적 실험과 반복 검증은 오히려 오류를 줄이는 방법이다.",
+      "검증된 정보만 공유된다면 false consensus의 설명이 되지 않는다.",
+      "전문가 의견 차이로 합의가 사라지는 과정은 본문 설명이 아니다.",
+      "기존 의견과 무관한 정보를 더 믿는 것은 motivated reasoning과 반대다.",
+      "정답. 확증 편향의 축적과 거짓된 공통 믿음을 연결했다."
+    ]
+  },
+  {
+    "q": "Where does the following sentence best fit?<div class=\"mini-passage\"><b>This does not mean, however, that individuals should give up checking information altogether.</b><p>① So, in a world where misleading information is common, is there a way to protect ourselves? ② “I don’t think it’s possible to train individuals to verify everything that they encounter,” Sloman admits. “It is just too human to believe what you’re told.” ③ However, training people to care about fact-checking is important, he argues, especially in online communities. ④ Think of the headlines and stories that are shared on your social media feed every day. ⑤ Probably these fit in with your own worldview—but perhaps not all of them are true.</p></div><span class=\"tag\">Sentence Insertion</span>",
+    "options": [
+      "Position 1",
+      "Position 2",
+      "Position 3",
+      "Position 4",
+      "Position 5"
+    ],
+    "answer": 2,
+    "evidence": "H–I. ‘모든 것을 검증할 수는 없다’ → ‘그러나 사실 확인을 중요하게 여기는 훈련은 필요하다’",
+    "explain": "‘모든 정보 검증은 불가능하다’는 한계 다음에 들어가야 ‘그렇다고 검증을 완전히 포기하라는 뜻은 아니다’가 자연스럽다. 이어지는 However 문장이 대안을 구체화한다.",
+    "notes": [
+      "아직 개인 검증의 한계가 제시되지 않아 this의 선행 내용이 없다.",
+      "질문 바로 뒤에 놓으면 Sloman의 답변 흐름을 끊는다.",
+      "정답. H의 한계 인정과 I의 대안 제시를 연결한다.",
+      "사실 확인 중요성을 이미 말한 뒤라 however의 대조가 반복된다.",
+      "SNS 사례 뒤에 놓으면 논리적 연결이 지나치게 늦어진다."
+    ]
+  },
+  {
+    "q": "Which statement best summarizes paragraphs H–J?<span class=\"tag\">Summary</span>",
+    "options": [
+      "Because individuals cannot verify everything, communities should develop a norm of checking facts instead of accepting claims at face value.",
+      "Because believing is human nature, it is unrealistic to attempt any information verification in online communities.",
+      "Individuals can verify information perfectly on their own, so community support does not need to become a norm.",
+      "Stories that fit one’s worldview are generally true, so only opposing stories need to be checked.",
+      "Communities should strengthen members’ existing opinions by giving them more supporting information."
+    ],
+    "answer": 0,
+    "evidence": "J. “Develop a norm in your community … We should check things and not just take them at face value.”",
+    "explain": "개인 검증의 한계를 인정하면서도 사실 확인을 포기하는 것이 아니라 공동체 차원의 규범으로 보완해야 한다는 것이 결론이다.",
+    "notes": [
+      "정답. H의 한계와 J의 해결책을 함께 담았다.",
+      "검증 불필요는 본문의 However와 Verify before you believe에 반한다.",
+      "Sloman은 모든 정보를 개인이 검증하는 것은 불가능하다고 했다.",
+      "세계관에 맞는 기사도 모두 사실인 것은 아니라고 했다.",
+      "기존 의견 강화는 오히려 false social consensus의 원인이다."
+    ]
+  },
+  {
+    "q": "Which sentence is closest in meaning to <u>not all of them are true</u>?<span class=\"tag\">Partial Negation</span>",
+    "options": [
+      "None of the stories are true.",
+      "All of the stories may be false.",
+      "Every story is probably true.",
+      "Some of the stories may not be true.",
+      "Only the stories in your feed are true."
+    ],
+    "answer": 3,
+    "evidence": "I. “Probably these fit in with your own worldview—but perhaps not all of them are true.”",
+    "explain": "not all은 ‘모두가 …인 것은 아니다’, 즉 일부는 그렇지 않을 수 있다는 부분 부정이다. 전부 부정하는 none으로 바꾸면 안 된다.",
+    "notes": [
+      "‘하나도 사실이 아니다’는 전체 부정으로 의미가 다르다.",
+      "모두 거짓일 가능성을 주장하는 표현으로 지나치게 강하다.",
+      "모든 기사가 사실일 가능성을 말하는 것은 부분 부정이 아니다.",
+      "정답. ‘일부는 사실이 아닐 수 있다’가 정확하다.",
+      "피드의 기사만 사실이라는 내용은 본문에 없다."
+    ]
+  },
+  {
+    "q": "What is implied by <u>It is just too human to believe what you’re told</u>?<span class=\"tag\">Interpretation</span>",
+    "options": [
+      "Because people naturally believe what they hear, developing verification habits is inhuman.",
+      "Because believing what one hears is a natural human tendency, it is difficult for individuals to verify every piece of information perfectly.",
+      "People always remember what they hear as fact, so they can never distinguish fake news from real news.",
+      "Humans have evolved to verify information more accurately than other animals.",
+      "People cannot resist believing information, so community norms are also ineffective."
+    ],
+    "answer": 1,
+    "evidence": "H. “I don’t think it’s possible to train individuals to verify everything … It is just too human to believe what you’re told.”",
+    "explain": "too human은 인간의 자연스러운 믿음 경향을 강조한다. 이는 검증의 불필요성이 아니라 개인 차원 완전 검증의 한계를 설명하는 말이다.",
+    "notes": [
+      "검증이 비인간적이라는 뜻이 아니며 뒤에서 검증 훈련을 강조한다.",
+      "정답. 자연스러운 경향과 현실적 한계를 함께 읽어야 한다.",
+      "항상 사실로 기억하거나 구별 자체가 불가능하다는 절대적 진술은 과하다.",
+      "동물과 비교하거나 진화를 논한 내용은 없다.",
+      "공동체 규범이 필요하다는 결론과 반대다."
+    ]
+  },
+  {
+    "q": "Why does the writer begin with the <b>bat-and-ball problem</b>?<span class=\"tag\">Organization</span>",
+    "options": [
+      "To explain how the prices of sporting goods change over time",
+      "To measure how quickly readers can solve mathematical problems",
+      "To prove that calculation ability has no relationship to news judgment",
+      "To present statistics showing that most people find mathematics difficult",
+      "To show how relying on intuition without verification can make a plausible but incorrect answer seem acceptable"
+    ],
+    "answer": 4,
+    "evidence": "B–C. “It’s an example of how we often rely on intuitive responses … The bat and ball question helps explain why we often believe in fake news.”",
+    "explain": "단순한 계산 문제에서도 나타나는 직관적 오류를 독자가 경험하게 하여, 가짜 뉴스를 믿는 심리로 논의를 확장하려는 장치다.",
+    "notes": [
+      "스포츠 용품 가격 변동은 글의 주제가 아니다.",
+      "응답 속도 측정 실험으로 제시된 것이 아니다.",
+      "계산 능력과 뉴스 판단의 무관함을 증명하려는 것이 아니다.",
+      "수학을 어려워한다는 통계는 제시되지 않았다.",
+      "정답. 직관의 그럴듯함과 검증 부재를 드러낸다."
+    ]
+  },
+  {
+    "q": "What is the best title for the passage?<span class=\"tag\">Title</span>",
+    "options": [
+      "The Knowledge Illusion: Why We Should Verify Before We Believe",
+      "How Scientists Proved That Helium Rain Is Real",
+      "Why Mathematical Ability Determines Political Judgment",
+      "The Best Ways to Avoid All Online Information",
+      "Social Media: A Reliable Source of Objective Truth"
+    ],
+    "answer": 0,
+    "evidence": "C·J. “to know to verify” / “Verify before you believe.”",
+    "explain": "이해한다는 착각과 가짜 뉴스를 믿는 심리를 설명한 뒤 믿기 전에 검증하라는 해결책을 제시하므로 두 요소를 모두 담은 제목이 적절하다.",
+    "notes": [
+      "정답. 지식의 환상과 검증이라는 주제·결론을 포괄한다.",
+      "헬륨 비는 실제 발견이 아니라 실험을 위해 만들어 낸 개념이다.",
+      "수학 능력이 정치 판단을 결정한다는 주장은 없다.",
+      "모든 온라인 정보를 피하라는 결론이 아니라 사실 확인 규범을 강조한다.",
+      "SNS 피드의 모든 정보가 사실은 아니라고 했다."
+    ]
+  },
+  {
+    "q": "Which sequence best represents the organization of the passage?<div class=\"mini-passage\">(a) Explaining how outside confidence and other people’s responses can increase one’s own sense of understanding<br>(b) Presenting a short calculation problem that commonly produces an intuitive wrong answer<br>(c) Explaining motivated reasoning, the tendency to believe information that supports existing beliefs<br>(d) Acknowledging the limits of individual verification and proposing a community norm of fact-checking</div><span class=\"tag\">Sequence</span>",
+    "options": [
+      "(b) → (c) → (a) → (d)",
+      "(a) → (b) → (d) → (c)",
+      "(c) → (a) → (b) → (d)",
+      "(b) → (a) → (c) → (d)",
+      "(d) → (b) → (c) → (a)"
+    ],
+    "answer": 3,
+    "evidence": "A–B(도입) → D–F(실험과 사회적 전염) → G(motivated reasoning) → H–J(한계와 해결책)",
+    "explain": "구체적 사례로 문제를 제기하고, 실험·사회적 심리로 원인을 확장한 뒤, 공동체 검증 규범으로 결론 내리는 구조다.",
+    "notes": [
+      "motivated reasoning은 실험과 사회적 전염 뒤에 제시된다.",
+      "야구공 문제가 도입부이고 결론이 c로 끝날 수 없다.",
+      "구체적 도입 문제 b가 c보다 먼저 나온다.",
+      "정답. 문제 제기 → 원인 분석 → 대안 제시다.",
+      "결론 d로 시작하지 않으며 마지막이 원인 분석 a로 끝나지 않는다."
+    ]
+  },
+  {
+    "q": "Which sentence best paraphrases the following idea from paragraph I?<div class=\"mini-passage\">Stories that fit in with your worldview are not necessarily true.</div><span class=\"tag\">Paraphrase</span>",
+    "options": [
+      "An article fitting your worldview, and the article is not guaranteed the truth.",
+      "Because an article fits in with your worldview, it guarantees to be true.",
+      "The fact that an article fits in with your worldview does not guarantee that it is true.",
+      "Your worldview fits the article, so not all true articles guarantee it.",
+      "That an article is true does not fit in with your worldview to guarantee the fact."
+    ],
+    "answer": 2,
+    "evidence": "I. “Probably these fit in with your own worldview—but perhaps not all of them are true.”",
+    "explain": "The fact that …를 주어로 하고 guarantee 뒤에 that절을 연결하면 ‘일치한다는 사실이 사실임을 보증하지 않는다’는 논리를 정확히 표현할 수 있다.",
+    "notes": [
+      "주어 구조가 불완전하고 guarantee the truth의 목적어 관계도 어색하다.",
+      "세계관과 일치한다는 이유로 사실이 보증된다는 반대 의미다.",
+      "정답. The fact that절과 guarantee that절이 모두 자연스럽다.",
+      "문장 성분 관계가 뒤섞여 원뜻이 성립하지 않는다.",
+      "‘기사가 사실이라는 것’과 ‘세계관 일치’의 논리가 뒤바뀌었다."
+    ]
+  },
+  {
+    "q": "Which action best applies the passage’s conclusion to an actual online community?<span class=\"tag\">Synthesis</span>",
+    "options": [
+      "Treat an article as true without further evidence when many people have shared it.",
+      "Check sources and evidence especially when an article supports your own opinion, and make asking verification questions a normal community practice.",
+      "Stop checking or sharing all articles because no individual can verify every piece of information.",
+      "Assume that you fully understand any claim that an expert states confidently, even without an explanation.",
+      "Check only articles that oppose your existing opinion while accepting favorable articles without question."
+    ],
+    "answer": 1,
+    "evidence": "G·I–J. 기존 의견을 확증하는 정보를 믿는 경향 + “Develop a norm … check things …”",
+    "explain": "확증 편향은 자신에게 유리한 정보에서 특히 강하게 작동하므로 그럴수록 검증이 필요하다. 공동체 구성원이 서로 근거를 묻는 규범은 본문의 결론과 일치한다.",
+    "notes": [
+      "공유 수는 진위를 보장하지 않는다.",
+      "정답. 확증 편향 보완과 공동체 검증 규범을 모두 적용했다.",
+      "완전한 검증 불가능은 검증 포기의 근거가 아니다.",
+      "과학자의 자신감이 실제 이해를 늘린다는 것은 지식의 환상이다.",
+      "자신에게 유리한 기사를 면제하는 것은 motivated reasoning을 강화한다."
+    ]
+  }
+];
+const written = [
+  {
+    "q": "Let <b>x</b> be the cost of the ball. Write an equation and show the calculation that produces the correct answer. Then explain <b>in English</b> how the popular answer of 10 cents illustrates the thinking habit described in the passage.",
+    "model": "<p><b>Calculation:</b> If the ball costs $x, the bat costs $x + $1.00. Therefore, x + (x + 1.00) = 1.10, so 2x = 0.10 and x = <b>$0.05 (5 cents)</b>. The bat then costs $1.05, and the two prices total $1.10.</p><p><b>Explanation:</b> The answer of 10 cents comes from simply subtracting $1.00 from $1.10. However, a $1.00 bat and a $0.10 ball differ by only $0.90, so this answer does not satisfy the second condition. The error shows how people rely on an intuitive answer that pops into their mind without spending enough time reflecting and checking whether it is right or wrong.</p>",
+    "rubric": [
+      "방망이 가격을 x + 1.00으로 설정한 식 — 1점",
+      "x = 0.05달러(5센트) 계산 — 1점",
+      "10센트 오답이 왜 조건에 맞지 않는지 확인 — 1점",
+      "직관적 반응에 의존하는 사고 습관 — 1점",
+      "반성·검증 없이 답을 받아들이는 경향 연결 — 1점"
+    ]
+  },
+  {
+    "q": "The helium rain experiment and motivated reasoning explain different ways in which false beliefs can arise. Explain both mechanisms and how the solution at the end of the passage can reduce these problems. Answer <b>in English</b>, using details from the passage.",
+    "model": "<p>In the helium rain experiment, volunteers rated their own understanding more highly simply because scientists were said to be able to explain the phenomenon fully. The scientists’ confidence increased the volunteers’ sense of understanding without giving them more actual knowledge. Motivated reasoning, by contrast, is the tendency to believe information that confirms one’s existing opinions. A false claim can therefore seem credible when it supports what a person already believes.</p><p>To reduce these problems, people should check sources and evidence instead of relying on expert confidence or existing opinions. Since no individual can verify everything, communities should develop a norm of asking for evidence, checking facts, and refusing to take claims at face value. This makes “Verify before you believe” a shared social practice.</p>",
+    "rubric": [
+      "헬륨 비 실험에서 전문가의 자신감이 자기 이해감을 높인 원리 — 2점",
+      "motivated reasoning에서 기존 의견 확증 정보를 선호하는 원리 — 2점",
+      "개인의 검증과 공동체의 사실 확인 규범을 해결책으로 연결 — 1점"
+    ]
+  }
+];
+const list = document.getElementById("mcq-list");
+list.innerHTML = questions.map((q,i)=>`<article class="question" id="question-${i+1}"><div class="q-title"><span class="q-number">${i+1}</span><div class="q-text">${q.q}</div></div><div class="options">${q.options.map((opt,j)=>`<label class="option" data-option="${j}"><input type="radio" name="question-${i}" value="${j}"><span class="choice">${circled[j]}</span><span>${opt}</span></label>`).join("")}</div><div class="feedback" id="feedback-${i}"></div><div class="explanation"><h4>정답과 해설</h4><div class="answer-key">정답 ${circled[q.answer]} · 5점</div><div>${q.explain}</div><div class="evidence"><b>본문 근거</b><br>${q.evidence}</div><b>선택지 분석</b><ol class="why">${q.notes.map((note,j)=>`<li class="${j===q.answer?'right':''}"><b>${circled[j]}</b> ${note}</li>`).join("")}</ol></div></article>`).join("");
+document.getElementById("written-list").innerHTML = written.map((w,i)=>`<article class="written-card"><h3>${i+19}. ${w.q}</h3><textarea aria-label="${i+19}번 서술형 답안" placeholder="여기에 답안을 작성하세요."></textarea><div class="model"><h4>모범답안</h4>${w.model}<b>채점 포인트 · 5점</b><ul class="rubric">${w.rubric.map(r=>`<li>${r}</li>`).join("")}</ul></div></article>`).join("");
+function clearMarking(){
+  document.body.classList.remove("graded");
+  questions.forEach((q,i)=>{
+    document.querySelectorAll(`input[name="question-${i}"]`).forEach(input=>{
+      input.closest(".option").classList.remove("answer-correct","answer-wrong");
+    });
+    const feedback=document.getElementById(`feedback-${i}`);feedback.className="feedback";feedback.textContent="";
+  });
+  document.getElementById("score").textContent="객관식은 90점 만점으로 자동 채점됩니다.";
+}
+document.getElementById("mcq-list").addEventListener("change",event=>{
+  const input=event.target;
+  if(!input.matches('input[type="radio"]'))return;
+  const index=Number(input.name.split("-")[1]);
+  document.querySelectorAll(`input[name="question-${index}"]`).forEach(el=>el.closest(".option").classList.remove("selected"));
+  input.closest(".option").classList.add("selected");
+  clearMarking();
+  document.querySelectorAll(`input[name="question-${index}"]`).forEach(el=>{if(el.checked)el.closest(".option").classList.add("selected")});
+});
+document.getElementById("grade").addEventListener("click",()=>{
+  clearMarking();
+  document.body.classList.add("graded");
+  let correct=0,answered=0;
+  questions.forEach((q,i)=>{
+    const selected=document.querySelector(`input[name="question-${i}"]:checked`);
+    const feedback=document.getElementById(`feedback-${i}`);
+    if(!selected){feedback.className="feedback wait";feedback.textContent="미응답 · 정답과 해설을 확인하세요.";return}
+    answered++;
+    const value=Number(selected.value);
+    if(value===q.answer){correct++;selected.closest(".option").classList.add("answer-correct");feedback.className="feedback ok";feedback.textContent=`정답입니다. +5점`;}
+    else{selected.closest(".option").classList.add("answer-wrong");feedback.className="feedback no";feedback.textContent=`오답입니다. 정답은 ${circled[q.answer]}입니다.`;}
+  });
+  const unanswered=questions.length-answered;
+  document.getElementById("score").textContent=`객관식 ${correct} / 18 · ${correct*5} / 90점${unanswered?` · 미응답 ${unanswered}문항`:""}`;
+  document.getElementById("score").scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("toggle-answers").addEventListener("click",event=>{
+  const show=document.body.classList.toggle("show-answers");
+  event.currentTarget.setAttribute("aria-pressed",String(show));
+  event.currentTarget.textContent=show?"전체 정답 숨기기":"전체 정답 보기";
+  questions.forEach((q,i)=>document.querySelectorAll(`input[name="question-${i}"]`).forEach(input=>input.closest(".option").classList.toggle("answer-reveal",show&&Number(input.value)===q.answer)));
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  const hasAnswers=document.querySelectorAll('input[type="radio"]:checked').length||[...document.querySelectorAll("textarea")].some(t=>t.value.trim());
+  if(hasAnswers&&!window.confirm("작성한 답안을 모두 지우고 다시 푸시겠습니까?"))return;
+  document.querySelectorAll('input[type="radio"]').forEach(input=>{input.checked=false;input.closest(".option").classList.remove("selected","answer-correct","answer-wrong","answer-reveal")});
+  document.querySelectorAll("textarea").forEach(t=>t.value="");
+  document.body.classList.remove("show-answers","graded");
+  const toggle=document.getElementById("toggle-answers");toggle.textContent="전체 정답 보기";toggle.setAttribute("aria-pressed","false");
+  clearMarking();window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("print-questions").addEventListener("click",()=>{document.body.classList.remove("print-answers");window.print()});
+document.getElementById("print-solutions").addEventListener("click",()=>{document.body.classList.add("print-answers");window.print()});
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-answers"));
+</script>
+</body>
+</html>

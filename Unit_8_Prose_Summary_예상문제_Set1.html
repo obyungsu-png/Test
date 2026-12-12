@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 8 Prose Summary — 예상문제 Set 1</title>
+<style>
+:root{--ink:#182235;--muted:#657084;--navy:#173d63;--blue:#eaf2fa;--paper:#fffdf8;--line:#dfe4eb;--red:#c92e38;--green:#16734b;--gold:#a36513;--shadow:0 12px 32px rgba(25,43,66,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5f8;color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.72}button,textarea,input{font:inherit}button{cursor:pointer}.top{background:linear-gradient(125deg,#102e4d,#245a82);color:#fff;padding:34px 24px 30px}.top-inner,.toolbar-inner,.layout,.footer{max-width:1500px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#bcd8ec;font-weight:800}.top h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4vw,48px);line-height:1.16;margin:7px 0 8px}.top p{margin:0;color:#dce9f3}.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.badge{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);border-radius:999px;padding:4px 11px;font-size:12px}.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 4px 15px rgba(25,43,66,.06)}.toolbar-inner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 20px}.toolbar button{border:1px solid #ccd5df;background:#fff;color:var(--navy);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700}.toolbar button:hover{background:var(--blue)}.toolbar button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.toolbar .spacer{flex:1}.score{font-size:13px;font-weight:800;color:var(--navy);min-width:180px;text-align:right}.layout{display:grid;grid-template-columns:minmax(360px,.9fr) minmax(520px,1.15fr);gap:24px;padding:24px 20px 50px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.passage{position:sticky;top:74px;max-height:calc(100vh - 94px);overflow:auto}.passage>summary{list-style:none;cursor:pointer;padding:16px 20px;background:#f8fafc;border-bottom:1px solid var(--line);font-weight:900;color:var(--navy);position:sticky;top:0;z-index:2}.passage>summary::-webkit-details-marker{display:none}.passage>summary:after{content:" 접기";float:right;color:var(--muted);font-size:11px;font-weight:500}.passage:not([open])>summary:after{content:" 펼치기"}.passage-body{padding:18px 22px 24px;background:var(--paper);font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.88}.passage-body h2{font-size:24px;margin:0 0 4px;color:#102e4d}.source-note{font-family:"Malgun Gothic",sans-serif;font-size:11px;color:var(--muted);margin-bottom:17px}.para{display:grid;grid-template-columns:25px 1fr;gap:6px;margin:0 0 15px}.para-label{font-family:"Malgun Gothic",sans-serif;font-size:11px;font-weight:900;color:#8a96a6;padding-top:5px}.para p{margin:0}.redline{color:var(--red);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:4px;font-weight:700}.footnotes{border-top:1px solid #e4ded2;padding-top:12px;font-family:"Malgun Gothic",sans-serif;font-size:11px;color:#5e6672;line-height:1.65}.footnotes b{color:#354255}.questions{padding:20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:18px}.section-head h2{font-size:21px;margin:0;color:var(--navy)}.section-head span{font-size:12px;color:var(--muted)}.question{padding:0 0 23px;margin:0 0 23px;border-bottom:1px solid var(--line);scroll-margin-top:80px}.q-title{display:flex;gap:10px;align-items:flex-start;margin-bottom:13px}.q-number{flex:0 0 31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:13px;font-weight:900;margin-top:1px}.q-text{font-size:15px;font-weight:700;line-height:1.65;padding-top:2px}.q-text .light{font-weight:400}.q-text em{font-weight:400}.tag{display:inline-block;font-size:10px;color:#536a82;background:#edf3f8;border-radius:4px;padding:1px 6px;margin-left:5px;vertical-align:1px;font-weight:800}.options{display:grid;gap:7px}.option{position:relative;display:flex;align-items:flex-start;gap:8px;border:1px solid #e1e6ec;border-radius:8px;padding:9px 11px;font-size:14px;line-height:1.55;cursor:pointer;transition:background .15s,border-color .15s}.option:hover{background:#f7fafe;border-color:#b9cbdc}.option input{position:absolute;opacity:0;pointer-events:none}.option:has(input:focus-visible){outline:3px solid #77a9d2;outline-offset:2px}.option .choice{font-family:"Malgun Gothic",sans-serif;color:#405671;min-width:20px;font-weight:700}.option.selected{border-color:#5284ae;background:#eef6fc}.option.answer-correct{border-color:#60a586;background:#edf9f3}.option.answer-wrong{border-color:#d66d74;background:#fff0f1}.option.answer-reveal{border-color:#60a586;background:#f2faf6}.mini-passage{background:#f7f8fa;border-left:3px solid #8ca4ba;padding:11px 14px;margin:4px 0 12px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.75;font-weight:400}.mini-passage p{margin:0 0 7px}.mini-passage p:last-child{margin-bottom:0}.blank{display:inline-block;min-width:90px;border-bottom:1px solid #354255;text-align:center}.feedback{display:none;margin-top:10px;padding:8px 11px;border-radius:7px;font-size:13px;font-weight:900}.feedback.ok{display:block;background:#e7f6ee;color:var(--green)}.feedback.no{display:block;background:#fff0f1;color:#a52b34}.feedback.wait{display:block;background:#fff7e8;color:#88540e}.explanation{display:none;margin-top:12px;padding:14px 15px;background:#f5f8fb;border:1px solid #d9e4ed;border-radius:9px;font-size:13px;line-height:1.7}.show-answers .explanation,.graded .explanation{display:block}.explanation h4{margin:0 0 7px;color:var(--navy);font-size:14px}.answer-key{font-weight:900;color:var(--green);margin-bottom:7px}.evidence{margin:7px 0;padding:8px 10px;background:#fff;border-left:3px solid #6b8daa;font-family:Georgia,"Times New Roman",serif}.why{margin:8px 0 0;padding-left:20px}.why li{margin:3px 0}.why .right{color:var(--green);font-weight:800}.written-wrap{margin-top:30px}.written-card{padding:18px;background:#fffdf9;border:1px solid #e7ddcb;border-radius:11px;margin-bottom:18px}.written-card h3{font-size:15px;margin:0 0 8px;color:#5e441b}.written-card textarea{width:100%;min-height:145px;resize:vertical;border:1px solid #d7d1c6;border-radius:8px;padding:12px;line-height:1.7;background:#fff;color:var(--ink);margin-top:12px}.model{display:none;margin-top:13px;padding:14px;background:#f7f4ed;border-radius:8px;font-size:13px}.show-answers .model,.graded .model{display:block}.model h4{margin:0 0 6px;color:var(--navy)}.model p{margin:6px 0}.rubric{padding-left:20px;margin:8px 0 0}.notice{font-size:12px;color:var(--muted);background:#f7f8fa;padding:10px 12px;border-radius:7px;margin-top:14px}.footer{padding:0 20px 35px;color:var(--muted);font-size:12px;text-align:center}.print-only{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.passage{position:static;max-height:none}.passage-body{font-size:15px}.questions{padding:18px}.toolbar .spacer{display:none}.score{width:100%;text-align:left;padding:3px}}
+@media(max-width:560px){.top{padding:25px 18px}.layout{padding:14px 10px 35px}.toolbar-inner{padding:8px 10px}.toolbar button{font-size:12px;padding:6px 9px}.passage-body{padding:15px 14px}.questions{padding:15px 12px}.q-text{font-size:14px}.option{font-size:13px;padding:9px}.section-head{align-items:start;flex-direction:column}.top h1{font-size:30px}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;font-size:10pt;color:#000}.top{padding:0 0 12px;background:#fff;color:#000;border-bottom:2px solid #000}.top h1{font-size:25px}.top p,.eyebrow{color:#333}.badge{color:#000;border-color:#999;background:#fff}.toolbar,.footer{display:none!important}.layout{display:block;padding:0;max-width:none}.panel{box-shadow:none;border:0;border-radius:0}.passage{position:static;max-height:none;overflow:visible;margin-bottom:14px}.passage>summary{display:none}.passage:not([open]) .passage-body{display:block!important}.passage-body{padding:0;background:#fff;font-size:10.5pt;line-height:1.55;column-count:2;column-gap:9mm}.passage-body h2{font-size:18px}.para{break-inside:avoid;margin-bottom:8px}.footnotes{font-size:8pt}.questions{padding:0}.section-head{margin-top:8px}.question{break-inside:avoid;margin-bottom:13px;padding-bottom:10px}.q-number{background:#fff;color:#000;border:1px solid #000;width:24px;height:24px;flex-basis:24px}.q-text{font-size:10pt}.option{break-inside:avoid;border:0;padding:2px 0;font-size:9.5pt}.option:hover{background:#fff}.mini-passage{font-size:9.5pt}.written-card{break-inside:avoid}.written-card textarea{border:0;border-bottom:1px solid #bbb;min-height:100px}.notice{display:none}.explanation,.model{display:none!important;font-size:8.5pt;background:#fff;border:0;padding:8px 0}.print-answers .explanation,.print-answers .model{display:block!important}.print-answers .why{columns:2}.print-answers .option.answer-reveal{border:0;background:#eef7f1}.print-answers .written-card textarea{display:none}.print-only{display:block}.score{display:none}.redline{color:#b02028}.page-break{break-before:page}}
+
+.source-nav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 16px;font-family:"Malgun Gothic",sans-serif}.source-nav a{font-size:10px;text-decoration:none;color:#355675;background:#edf3f8;border-radius:999px;padding:3px 8px}.source{margin:0 0 24px;padding:0 0 20px;border-bottom:1px solid #e4ded2;scroll-margin-top:65px}.source:last-of-type{border-bottom:0}.source-kicker{font-family:"Malgun Gothic",sans-serif;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a5d38;font-weight:800}.source h3{font-size:19px;line-height:1.35;margin:3px 0 9px;color:#173d63}.source p{margin:0 0 10px}.source p:last-child{margin-bottom:0}
+@media print{.source-nav{display:none}.source{margin-bottom:12px;padding-bottom:8px}.source h3{font-size:13px}.source p{margin-bottom:5px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="eyebrow">Unit 8 · Reading & Language Use · Set 1</div>
+    <h1>Prose Summary</h1>
+    <p>Key Ideas · Vocabulary · Grammar · Details · Summary · Inference · PDF 빨간 밑줄 중심 예상문제</p>
+    <div class="badges"><span class="badge">객관식 18문항 · 90점</span><span class="badge">서술형 2문항 · 10점</span><span class="badge">총 100점</span><span class="badge">권장 시간 60분</span></div>
+  </div>
+</header>
+<nav class="toolbar" aria-label="문제 도구">
+  <div class="toolbar-inner">
+    <button type="button" id="print-questions">문제만 인쇄/PDF</button>
+    <button type="button" id="print-solutions">정답·해설 포함 인쇄/PDF</button>
+    <button type="button" id="toggle-answers" aria-pressed="false">전체 정답 보기</button>
+    <button type="button" class="primary" id="grade">객관식 채점하기</button>
+    <button type="button" id="reset">다시 풀기</button>
+    <span class="spacer"></span><span class="score" id="score" aria-live="polite">객관식은 90점 만점으로 자동 채점됩니다.</span>
+  </div>
+</nav>
+<main class="layout">
+  <details class="passage panel" open><summary>Source Passages · 빨간 밑줄 핵심 표현</summary><article class="passage-body"><h2>Unit 8 Source Library</h2><div class="source-note">PDF 원문 · 위의 지문 링크로 이동할 수 있으며, 빨간 밑줄 표현을 중심으로 푸세요.</div><nav class="source-nav"><a href="#source-8-1">Steel-Frame Construction</a><a href="#source-8-2">Standard Time</a><a href="#source-8-3">Pesticide Resistance</a><a href="#source-8-4">Infrastructure of the Inca</a></nav><section class="source" id="source-8-1"><div class="source-kicker">Reading Practice 01</div><h3>Steel-Frame Construction</h3><p><span class="redline">Until the 1880s</span>, <span class="redline">the height of buildings was limited</span> due to the fact that structures’ <span class="redline">full weight</span> had to be <span class="redline">supported by lower stonewalls</span> – lower walls had to be made <span class="redline">thicker</span> as a building got higher. However, <span class="redline">this all changed with the arrival of steel-frame construction</span>: the necessity for very thick walls was eliminated, and instead, <span class="redline">a fixed steel skeleton supported a building’s weight</span> and <span class="redline">the outer walls just hung from the frame</span>.</p><p>Steel-frame construction was first employed <span class="redline">in 1885</span>, in Chicago, on <span class="redline">the 10-story Home Insurance Company Building</span>. The designer of this was William Jenney; he <span class="redline">put in place a framework of iron and steel</span> instead of the traditionally-used load-bearing walls, and he then <span class="redline">hung thin external walls</span> featuring a large number of windows.</p><p>Architects and builders from all over the world were immediately attracted by the <span class="redline">revolutionary structural formation</span> introduced by Jenney. This was because of the newfound potential to substantially increase the height of buildings due to the fact that iron-and-steel frames were <span class="redline">only one-third the weight</span> of frames made from brick and wood. In addition, there was the possibility of <span class="redline">reducing costs</span> in the construction process as iron and steel frames were cheaper than brick. As a consequence, following Jenney’s important contribution, the steel-frame method became one of the most widely used types of construction. Despite only standing 10 stories tall, the Home Insurance Company Building is often considered as being the first skyscraper in the world.</p></section><section class="source" id="source-8-2"><div class="source-kicker">Reading Practice 02</div><h3>The Creation of Standardized Time</h3><p><span class="redline">Before the nineteenth century</span>, time of day was a <span class="redline">local matter</span> as people measured time based on the position of the sun. Towns would set their clocks by their assumption that it was noon when the sun was at its highest point in the sky. “Official time” was provided by a clockmaker or town clock, and people would adjust their watches and clocks accordingly. As a result, every town would be on a slightly different time.</p><p>However, accurate time setting became a much more important issue <span class="redline">with the coming of railroads</span>. In the early years of rail, timetables caused a lot of confusion as each stop was based on a different local time. If railroads were to operate in an efficient manner, <span class="redline">the standardization of time was essential</span>. In 1878, Canadian Sir Sanford Fleming put forward the idea of a standard time. He divided the Earth into 24 time zones, each of which measured 15 degrees in width. As the Earth rotated once in a 24-hour time period and each rotation encompassed 360 degrees of longitude, every 15 degrees represented an hour. Fleming’s time zones were seen as an inspired solution to a worldwide problem.</p><p>On November 18, <span class="redline">1883</span>, <span class="redline">United States railroad companies</span> began utilizing <span class="redline">Fleming’s standard time zones</span> to tackle the confusion. They <span class="redline">reset every railroad station’s clock at noon on that day</span>. Due to its <span class="redline">practical advantages</span> for time and travel, the use of standard time <span class="redline">gradually increased</span>.</p><p><span class="redline">In 1884</span>, representatives from 27 nations met in Washington, D.C. for the <span class="redline">Meridian Conference</span>, where they established <span class="redline">the system of international standard time</span> that is still in use today. The conference chose Greenwich, England, as zero degrees longitude and established 24 time zones based on <span class="redline">the Prime Meridian</span>. The use of these time zones was enforced with the establishment of the Standard Time Act of March 19, <span class="redline">1918</span>.</p></section><section class="source" id="source-8-3"><div class="source-kicker">Reading Practice 03</div><h3>The Unexpected Problems of Pesticides</h3><p>Since the early 1940s, humans have been able to control pests with pesticides. This was made possible by the development of DDT, the first organic insecticide. In 1939 Paul Müller, a Swiss chemist, discovered its effectiveness in destroying pests. He was awarded the Nobel Prize in Physiology or Medicine for his effort. After World War II, DDT was used globally to kill mosquitoes that spread malaria and lice that carried typhus.</p><p>By the late 1940s, however, one major problem with DDT surfaced: pests were becoming increasingly resistant to it. A small minority of pests survive pesticide attacks because they are genetically programmed to be resistant to pesticide. The offspring of pesticide-resistant insects, for example, will have the same genetic makeup as their parents. Because these offspring reproduce very quickly in short periods of time, resistance among many multi-generational pest species develops rapidly. In this situation, a higher dose of pesticide is now required to control the pest populations, and even the highest practical dose will not kill all individual pests. This is extremely worrying in that some pests pose a dangerous threat to human health. For example, malaria-carrying mosquitoes are now resistant to all pesticides that have been used against them.</p><p>Pest resistance is also responsible for the emergence of secondary pests. Insects or mites that once had very low population levels are now seen in massive numbers because pesticides have killed other pests that kept these secondary pests in low numbers. The pest population can increase to problematic levels without these enemy pests. These secondary pests include spider mites and certain scale insects. Actually, secondary pests are often the most serious pests.</p><p>One approach to tackle the resistance problem is to use pesticides only when they are necessary, change between different chemical groups, and use amounts of pesticides within the recommended range. Another solution is to use the Integrated Pest Management (IPM) approach to control rather than eradicate this ecological problem. This approach includes monitoring pest populations and promoting beneficial insects that can eat target pests.</p></section><section class="source" id="source-8-4"><div class="source-kicker">iBT Practice</div><h3>The Amazing Infrastructure of the Inca</h3><p>The Inca were a Native American tribe from the desert-like region of the Southern Sierra. Between <span class="redline">1100 and 1300 AD</span>, <span class="redline">the Inca migrated to fertile Cuzco</span>, which is situated in the Peruvian highlands. From there they <span class="redline">expanded</span> to incorporate parts of neighboring countries, such as present-day Bolivia, Ecuador, Chile, and Argentina. At its height, between <span class="redline">1450 and 1532 AD</span>, the Inca <span class="redline">population</span> was between <span class="redline">3.5 and 7 million</span>.</p><p>The Inca are remembered for their advanced civilization and stunning cultural achievements. But it is for their engineering knowledge in <span class="redline">road construction</span> that the Inca are most famous. The main Incan road stretched the entire length of the South American Pacific coast, no easy task given the steep, sharp-rocked terrain of the Andes. Andean roads were paved with flat stones, and the Inca constructed stone walls to protect travelers from falling over cliffs. Small streams along Andean roads were bridged using stones, and long <span class="redline">suspended</span> rope bridges crossed large rivers. <span class="redline">Inca rulers could control their huge domains by this sophisticated network of roads, minimizing isolation by linking both mountain and coastal dwellers to the center of Cuzco</span>.</p><p>This well-developed road system also made communication efficient and fast. Using the profits from their road network, the Inca developed <span class="redline">a unique system of communication</span> whereby runners, or chasqui, were used to spread spoken messages throughout the empire. The young men, who were <span class="redline">trained from birth</span>, <span class="redline">relayed messages by running from post to post</span>, situated in convenient stages. This chain could go on for long distances until the final runner reached the end goal and relayed the message.</p><p>Another great development of the Inca was an elaborate system called quipus – a series of <span class="redline">knotted strings hanging from a main top string</span>. They <span class="redline">encoded numerical data</span> in the strings by <span class="redline">setting different spaces between the knots</span>. Different kinds of information were recorded by using <span class="redline">specific colors and strings</span>. For instance, <span class="redline">yellow strings</span> may have represented an inventory of corn or gold; or on a population quipu, men were signaled by the <span class="redline">first batch</span>, women by the <span class="redline">second batch</span>, and <span class="redline">children</span> by <span class="redline">the third</span>. The quipus could <span class="redline">only be made and interpreted by a specially trained record keeper</span>. Because the Inca <span class="redline">had no system of writing</span>, the quipus also acted as a method of <span class="redline">recording history</span> and were <span class="redline">passed on along generations</span>.</p></section><div class="footnotes">All questions are in English. Korean explanations and passage evidence are provided after grading.</div></article></details>
+  <section class="questions panel" aria-label="예상문제">
+    <div class="section-head"><h2>객관식</h2><span>각 5점 · 정답은 하나만 선택하세요.</span></div>
+    <div id="mcq-list"></div>
+    <div class="written-wrap" id="written">
+      <div class="section-head"><h2>서술형</h2><span>각 5점 · 모범답안과 채점 기준으로 확인하세요.</span></div>
+      <div id="written-list"></div>
+      <div class="notice">서술형은 자동 채점하지 않습니다. ‘객관식 채점하기’를 누르면 모범답안과 채점 포인트도 함께 확인할 수 있습니다.</div>
+    </div>
+  </section>
+</main>
+<footer class="footer">Unit 8 · Prose Summary · 예상문제 Set 1 | 원본 학습 파일은 변경하지 않았습니다.</footer>
+<script>
+const circled = ["①","②","③","④","⑤"];
+const questions = [
+  {
+    "q": "What is the closest meaning of <u>eliminated</u> in <b>Steel-Frame Construction</b>?<span class=\"tag\">Vocabulary</span>",
+    "options": [
+      "Changed",
+      "Appeared",
+      "Realized",
+      "Removed",
+      "Strengthened"
+    ],
+    "answer": 3,
+    "evidence": "Steel-Frame Construction, paragraph 1. “the necessity for very thick walls was eliminated”",
+    "explain": "eliminated는 ‘제거되었다’는 뜻이다. 강철 골조가 하중을 대신 지탱하게 되면서 매우 두꺼운 벽의 필요성이 사라졌다는 문맥이다.",
+    "notes": [
+      "changed는 변화이지 필요성 제거라는 뜻이 아니다.",
+      "appeared는 나타남으로 반대 방향이다.",
+      "realized는 깨달음 또는 실현으로 문맥에 맞지 않는다.",
+      "정답. removed가 ‘제거된’이라는 의미로 일치한다.",
+      "strengthened는 강화됨으로 정반대다."
+    ]
+  },
+  {
+    "q": "Why were building heights limited before steel-frame construction?<span class=\"tag\">Cause · Detail</span>",
+    "options": [
+      "Glass windows were too expensive to install in tall buildings.",
+      "Iron frames were heavier than any other available material.",
+      "Lower stonewalls had to support the full weight, so higher buildings required increasingly thick lower walls.",
+      "Architects were legally prohibited from constructing buildings above ten stories.",
+      "Outer walls were suspended from a fixed steel skeleton."
+    ],
+    "answer": 2,
+    "evidence": "Steel-Frame Construction. “full weight … supported by lower stonewalls – lower walls had to be made thicker as a building got higher.”",
+    "explain": "빨간 밑줄 full weight, supported by lower stonewalls, thicker의 인과관계가 핵심이다. 마지막 선택지는 제한의 원인이 아니라 이후 해결책이다.",
+    "notes": [
+      "창문 비용은 초기 높이 제한의 원인으로 제시되지 않았다.",
+      "철 골조는 오히려 기존 재료보다 가벼웠다.",
+      "정답. 하중 지지와 하부 벽의 두께 증가가 높이를 제한했다.",
+      "10층 초과 법적 금지는 없다.",
+      "강철 골조에 외벽을 거는 방식은 제한 이후의 혁신이다."
+    ]
+  },
+  {
+    "q": "Which statement about the <b>Home Insurance Company Building</b> is <b>correct</b>?<span class=\"tag\">Detail</span>",
+    "options": [
+      "It was designed by Sanford Fleming in 1884.",
+      "It was a 20-story brick building completed in the 1880s.",
+      "It was the tallest building ever constructed at the time.",
+      "It used traditional load-bearing stonewalls and had no windows.",
+      "It was built in Chicago in 1885 using William Jenney’s iron-and-steel framework and thin external walls with many windows."
+    ],
+    "answer": 4,
+    "evidence": "Steel-Frame Construction, paragraph 2. “in 1885, in Chicago … 10-story … William Jenney … framework of iron and steel … hung thin external walls … windows.”",
+    "explain": "연도·도시·설계자·구조·외벽을 모두 정확히 결합한 선택지다. 10층임에도 first skyscraper로 여겨진다는 점도 중요하다.",
+    "notes": [
+      "Sanford Fleming은 standard time 지문의 인물이다.",
+      "20층이 아니라 10층이며 철강 골조를 사용했다.",
+      "당시 최고층이라는 사실보다 최초 skyscraper로 평가된다는 내용이다.",
+      "전통 하중 벽 대신 골조를 사용했고 창문이 많았다.",
+      "정답. 빨간 밑줄의 세부 정보가 모두 일치한다."
+    ]
+  },
+  {
+    "q": "Which underlined part is <b>grammatically incorrect</b> in these sentences based on <b>Steel-Frame Construction</b>?<span class=\"tag\">Grammar</span>",
+    "options": [
+      "The structure’s full weight had to <u>be supported</u> by lower stonewalls.",
+      "Steel-frame construction was first <u>employed</u> in 1885.",
+      "Jenney put in place a framework and then <u>hung</u> thin external walls.",
+      "Iron-and-steel frames <u>was</u> only one-third the weight of traditional frames.",
+      "The outer walls <u>hung</u> from the frame."
+    ],
+    "answer": 3,
+    "evidence": "Steel-Frame Construction. “iron-and-steel frames were only one-third the weight …”",
+    "explain": "주어 frames가 복수이므로 was가 아니라 were를 써야 한다. had to be supported는 수동 to부정사, employed·hung은 각각 과거분사와 과거형으로 자연스럽다.",
+    "notes": [
+      "had to + be + 과거분사 구조로 올바르다.",
+      "was employed는 단수 주어 construction과 수동 관계가 맞다.",
+      "put과 병렬되는 hang의 과거형 hung이다.",
+      "정답(어색한 부분). frames were가 되어야 한다.",
+      "outer walls가 스스로 매달려 있는 상태를 나타내는 hung으로 자연스럽다."
+    ]
+  },
+  {
+    "q": "Which combination includes only <b>major ideas</b> suitable for a prose summary of <b>Steel-Frame Construction</b>?<span class=\"tag\">Prose Summary</span>",
+    "options": [
+      "Steel frames removed the need for thick load-bearing walls; their lighter weight and lower cost encouraged taller construction; Jenney’s Chicago building represented an early model.",
+      "Chicago has many windows; stone is a natural material; modern builders travel from all over the world.",
+      "Jenney had ten favorite buildings; brick became more expensive every year; the 1880s saw the end of all stonewalls.",
+      "Steel frames made outer walls unnecessary; the Home Insurance Company Building was the tallest ever built; all wood frames disappeared in 1885.",
+      "The passage mainly explains how to manufacture glass windows and calculate the exact price of a ten-story building."
+    ],
+    "answer": 0,
+    "evidence": "Steel-Frame Construction. “this all changed … steel-frame construction” / “only one-third the weight” / “reducing costs” / “first skyscraper.”",
+    "explain": "요약에는 기존 문제의 해결, 새 구조의 주요 장점, 대표 사례가 들어가야 한다. 창문 수나 개별 재료의 세부 묘사만으로는 주요 아이디어가 되지 않는다.",
+    "notes": [
+      "정답. 구조 혁신·장점·대표 사례를 포괄한다.",
+      "세부 사실이나 무관한 일반 진술만 나열했다.",
+      "본문에 없는 개인 선호와 절대적 변화다.",
+      "외벽 불필요·역대 최고층·모든 목조 소멸은 모두 과장이다.",
+      "유리 제조와 정확한 가격 계산은 글의 주제가 아니다."
+    ]
+  },
+  {
+    "q": "How did towns determine time before the nineteenth century in <b>The Creation of Standardized Time</b>?<span class=\"tag\">Detail</span>",
+    "options": [
+      "Every town followed Greenwich time without exception.",
+      "Railroad companies imposed one national clock on all communities.",
+      "Governments used the Standard Time Act to coordinate every town.",
+      "Each community used the sun’s position and assumed noon occurred when the sun was highest, producing slightly different local times.",
+      "All clocks were set exactly 15 degrees apart within each country."
+    ],
+    "answer": 3,
+    "evidence": "Standard Time, paragraph 1. “a local matter … based on the position of the sun … noon when the sun was at its highest point … every town … slightly different time.”",
+    "explain": "19세기 이전에는 지역마다 태양 위치를 기준으로 시각을 정했으므로 마을 간 시간이 조금씩 달랐다.",
+    "notes": [
+      "Greenwich 기준은 1884년 국제 회의에서 확립됐다.",
+      "철도 회사의 표준시는 1883년 이후다.",
+      "Standard Time Act는 1918년이다.",
+      "정답. 태양 기준과 지역별 차이를 함께 설명한다.",
+      "15도 시간대는 Fleming의 이후 제안이다."
+    ]
+  },
+  {
+    "q": "Which phrase best completes the sentence based on <b>The Creation of Standardized Time</b>?<div class=\"mini-passage\">With the coming of railroads, <span class=\"blank\"></span> was essential because different local times at each stop made timetables confusing.</div><span class=\"tag\">Blank · Purpose</span>",
+    "options": [
+      "the construction of lower stonewalls",
+      "the standardization of time",
+      "the elimination of all clocks",
+      "the invention of pesticide",
+      "the expansion of the Inca population"
+    ],
+    "answer": 1,
+    "evidence": "Standard Time. “with the coming of railroads … timetables caused a lot of confusion … the standardization of time was essential.”",
+    "explain": "철도 정거장마다 지역 시간이 달라 시간표가 혼란스러웠으므로 효율적 운행을 위해 시간 표준화가 필수였다.",
+    "notes": [
+      "석벽은 steel-frame 지문과 관련된다.",
+      "정답. 빨간 밑줄 the standardization of time was essential과 일치한다.",
+      "시계 제거는 오히려 정확한 시간 설정과 반대다.",
+      "살충제는 다른 지문이다.",
+      "잉카 인구는 이 문맥과 무관하다."
+    ]
+  },
+  {
+    "q": "Why did each of Fleming’s proposed time zones measure 15 degrees?<span class=\"tag\">Numerical Inference</span>",
+    "options": [
+      "Because 24 multiplied by 15 equals 360, so each 15-degree zone represented one of the 24 hours in a full rotation",
+      "Because each degree represented one complete day",
+      "Because there were 15 railroad stations in every country",
+      "Because Greenwich had exactly 15 degrees of longitude",
+      "Because the Standard Time Act required 15 separate time zones"
+    ],
+    "answer": 0,
+    "evidence": "Standard Time, paragraph 2. “24 time zones … 15 degrees … rotated once in a 24-hour … 360 degrees … every 15 degrees represented an hour.”",
+    "explain": "지구 자전 360도 ÷ 24시간 = 시간당 15도다. 24개 시간대 × 15도 = 360도라는 수치 관계를 추론하면 된다.",
+    "notes": [
+      "정답. 24시간과 360도를 15도로 연결했다.",
+      "1도가 하루라는 관계는 본문에 없다.",
+      "철도 정거장 수는 시간대 각도와 무관하다.",
+      "Greenwich는 0도 기준점이다.",
+      "1918년 법이 15개 시간대를 요구했다는 내용도 아니고 실제 제안은 24개다."
+    ]
+  },
+  {
+    "q": "Which sequence correctly orders the events in <b>The Creation of Standardized Time</b>?<span class=\"tag\">Sequence</span>",
+    "options": [
+      "Standard Time Act → Fleming’s proposal → U.S. railroads adopt time zones → Meridian Conference",
+      "U.S. railroads adopt time zones → Fleming’s proposal → Standard Time Act → Meridian Conference",
+      "Fleming’s proposal in 1878 → U.S. railroads adopt time zones in 1883 → Meridian Conference in 1884 → Standard Time Act in 1918",
+      "Meridian Conference → Fleming’s proposal → Standard Time Act → U.S. railroad adoption",
+      "Fleming’s proposal → Meridian Conference → U.S. railroad adoption → Standard Time Act"
+    ],
+    "answer": 2,
+    "evidence": "Standard Time. 1878 Fleming → November 18, 1883 U.S. railroad companies → 1884 Meridian Conference → March 19, 1918 Standard Time Act",
+    "explain": "빨간 밑줄 연도를 순서대로 연결하는 문제다. 국제 회의가 미국 철도 회사의 채택보다 1년 늦다는 점에 주의하자.",
+    "notes": [
+      "법 시행이 1878년 제안보다 앞설 수 없다.",
+      "철도 채택 전에 1878년 제안이 있었다.",
+      "정답. 네 사건의 연도와 주체가 정확하다.",
+      "국제 회의는 1884년으로 제안 이후다.",
+      "1884년 회의가 1883년 철도 채택보다 앞서 배열됐다."
+    ]
+  },
+  {
+    "q": "Which statement best describes the early success of DDT in <b>The Unexpected Problems of Pesticides</b>?<span class=\"tag\">Detail · Summary</span>",
+    "options": [
+      "It was developed before 1939 specifically to eliminate all secondary pests permanently.",
+      "Paul Müller discovered its pest-destroying effectiveness in 1939, and after World War II it was used globally against mosquitoes spreading malaria and lice carrying typhus.",
+      "It immediately replaced every other method of pest control and caused no resistance.",
+      "It was designed as an Integrated Pest Management strategy based on beneficial insects.",
+      "It increased the population of malaria-carrying mosquitoes worldwide."
+    ],
+    "answer": 1,
+    "evidence": "Pesticides, paragraph 1. “In 1939 Paul Müller … discovered its effectiveness … After World War II, DDT was used globally to kill mosquitoes that spread malaria and lice that carried typhus.”",
+    "explain": "초기 성공의 인물·연도·후기 사용 대상이 정확한 선택지다. 영구적 해결이나 저항성 부재는 뒤 문단과 반대다.",
+    "notes": [
+      "secondary pest 영구 제거 목적이나 시기 설명이 틀렸다.",
+      "정답. 1939년 발견과 전후 전 세계 사용이 일치한다.",
+      "저항성이 곧 나타났으므로 no resistance가 틀렸다.",
+      "IPM은 마지막 문단의 대안이다.",
+      "말라리아 모기를 죽이는 데 쓰였지 증가시키지 않았다."
+    ]
+  },
+  {
+    "q": "Why does pesticide resistance spread rapidly across generations?<span class=\"tag\">Cause · Process</span>",
+    "options": [
+      "Every pest is born resistant regardless of its parents’ genetic makeup.",
+      "Pesticides deliberately train pests to reproduce more slowly.",
+      "Higher doses immediately remove all resistant individuals from the population.",
+      "Beneficial insects transfer resistance to unrelated plant species.",
+      "Genetically resistant pests survive, their offspring inherit the same makeup, and rapid reproduction spreads that resistance."
+    ],
+    "answer": 4,
+    "evidence": "Pesticides, paragraph 2. “genetically programmed to be resistant … offspring … same genetic makeup … reproduce very quickly … resistance … develops rapidly.”",
+    "explain": "생존 → 유전 → 빠른 번식의 연쇄를 이해해야 한다. 모든 개체가 처음부터 저항성을 가지는 것은 아니며 소수가 살아남는다.",
+    "notes": [
+      "부모 유전과 무관한 전원 저항성은 본문과 반대다.",
+      "빠른 번식이지 느린 번식 훈련이 아니다.",
+      "최고 용량으로도 모든 개체를 죽이지 못한다.",
+      "유익한 곤충과 식물 종의 유전 전이는 없다.",
+      "정답. 유전적 생존자·자손·번식 속도를 정확히 연결했다."
+    ]
+  },
+  {
+    "q": "How do secondary pests emerge according to <b>The Unexpected Problems of Pesticides</b>?<span class=\"tag\">Cause · Inference</span>",
+    "options": [
+      "They arrive from another continent only when pesticides are unavailable.",
+      "Pesticides kill the enemy pests that once controlled their numbers, allowing previously uncommon insects or mites to multiply.",
+      "They become secondary pests because beneficial insects begin eating them.",
+      "They are created when resistant mosquitoes reproduce with scale insects.",
+      "Their population falls because spider mites consume all available pesticides."
+    ],
+    "answer": 1,
+    "evidence": "Pesticides, paragraph 3. “pesticides have killed other pests that kept these secondary pests in low numbers … increase to problematic levels without these enemy pests.”",
+    "explain": "기존에 개체 수를 억제하던 enemy pests가 살충제로 제거되면서 spider mites와 scale insects 같은 secondary pests가 급증한다.",
+    "notes": [
+      "다른 대륙에서 유입된다는 설명이 아니다.",
+      "정답. 천적 제거와 개체 급증의 인과가 정확하다.",
+      "beneficial insects가 먹는 것은 IPM의 해결책이지 발생 원인이 아니다.",
+      "모기와 scale insect의 교배는 본문에 없다.",
+      "개체 수 감소와 살충제 섭취는 반대거나 무관한 내용이다."
+    ]
+  },
+  {
+    "q": "Which action is consistent with the recommended approaches in <b>The Unexpected Problems of Pesticides</b>?<span class=\"tag\">Application · Summary</span>",
+    "options": [
+      "Use the maximum dose of one chemical every day until every pest is eradicated.",
+      "Avoid monitoring pest populations so that pesticide use can remain constant.",
+      "Use pesticides only when necessary, rotate chemical groups, monitor populations, and promote beneficial insects that eat target pests.",
+      "Eliminate all beneficial insects before applying DDT.",
+      "Replace all pesticides with suspended rope bridges and knotted strings."
+    ],
+    "answer": 2,
+    "evidence": "Pesticides, paragraph 4. “only when … necessary, change between different chemical groups … recommended range … IPM … monitoring … promoting beneficial insects.”",
+    "explain": "마지막 문단의 화학적 관리와 IPM을 함께 적용한 선택지다. 목표는 무조건 박멸보다 생태적 문제의 관리다.",
+    "notes": [
+      "최고 용량 반복 사용은 권장 범위와 저항성 관리에 반한다.",
+      "monitoring은 IPM의 필수 요소다.",
+      "정답. 필요 시 사용·교대·모니터링·천적 활용을 모두 포함한다.",
+      "유익한 곤충 제거는 IPM과 반대다.",
+      "Inca의 기술은 다른 지문의 내용이다."
+    ]
+  },
+  {
+    "q": "Which statement accurately describes the early history in <b>The Amazing Infrastructure of the Inca</b>?<span class=\"tag\">Detail · Time</span>",
+    "options": [
+      "The Inca migrated to Cuzco between 1100 and 1300 AD, expanded into neighboring regions, and had 3.5–7 million people at their height between 1450 and 1532 AD.",
+      "The Inca founded Cuzco in 1939 and remained an isolated group of fewer than one million people.",
+      "The Inca moved from Peru to Europe between 1450 and 1532 AD.",
+      "The Inca population reached exactly 15 million by 1100 AD.",
+      "The Inca never expanded beyond the desert-like Southern Sierra."
+    ],
+    "answer": 0,
+    "evidence": "Inca, paragraph 1. “Between 1100 and 1300 AD … migrated to fertile Cuzco … expanded … between 1450 and 1532 AD … between 3.5 and 7 million.”",
+    "explain": "이주 시기, 확장, 전성기 연도와 인구 범위를 모두 빨간 밑줄과 일치시켜야 한다.",
+    "notes": [
+      "정답. 모든 시간과 수치가 정확하다.",
+      "1939년은 DDT 지문이며 인구도 틀렸다.",
+      "남미 내부 확장이지 유럽 이주가 아니다.",
+      "인구와 연도가 모두 다르다.",
+      "neighboring countries 일부를 포함하도록 확장했다."
+    ]
+  },
+  {
+    "q": "How did Incan road construction help rulers govern their domains?<span class=\"tag\">Purpose · Inference</span>",
+    "options": [
+      "Roads eliminated the need for communication and replaced all runners.",
+      "Roads were built mainly to display gold inventories and population records.",
+      "Roads prevented travelers from crossing rivers or moving along the Pacific coast.",
+      "The sophisticated network reduced isolation by connecting mountain and coastal dwellers to Cuzco, helping rulers control huge domains.",
+      "Roads allowed only specially trained record keepers to travel between generations."
+    ],
+    "answer": 3,
+    "evidence": "Inca, paragraph 2. “control their huge domains … minimizing isolation by linking both mountain and coastal dwellers to the center of Cuzco.”",
+    "explain": "도로의 구조적 특징뿐 아니라 정치적 기능이 핵심이다. 산악·해안 거주자를 Cuzco와 연결해 고립을 줄이고 통치를 가능하게 했다.",
+    "notes": [
+      "도로는 오히려 chasqui 통신을 효율적으로 했다.",
+      "기록 기능은 quipu에 해당한다.",
+      "교량과 포장으로 이동을 가능하게 했지 막지 않았다.",
+      "정답. 연결·고립 감소·통치를 모두 포함한다.",
+      "기록 관리인과 세대는 quipu 내용이다."
+    ]
+  },
+  {
+    "q": "Which sentence best paraphrases the highlighted idea in <b>The Amazing Infrastructure of the Inca</b>?<div class=\"mini-passage\">Inca rulers could control their huge domains by this sophisticated network of roads, minimizing isolation by linking both mountain and coastal dwellers to the center of Cuzco.</div><span class=\"tag\">Paraphrase</span>",
+    "options": [
+      "Coastal residents built roads without the knowledge of Inca rulers.",
+      "By connecting mountain and coastal communities with Cuzco, the road network reduced isolation and helped rulers govern their extensive territory.",
+      "Mountain dwellers controlled Cuzco by preventing coastal residents from using roads.",
+      "The road network isolated the empire’s domains so that rulers could monitor quipus more easily.",
+      "Only people living in Cuzco benefited from roads, while other regions remained disconnected."
+    ],
+    "answer": 1,
+    "evidence": "Inca, paragraph 2. control huge domains / minimizing isolation / linking mountain and coastal dwellers to Cuzco",
+    "explain": "통치 가능, 고립 최소화, 두 지역과 Cuzco의 연결이라는 세 핵심을 유지해야 한다. 주체나 방향이 바뀌면 안 된다.",
+    "notes": [
+      "통치 주체와 도로 건설 지식을 왜곡했다.",
+      "정답. 세 핵심 정보를 모두 보존했다.",
+      "산악 주민이 Cuzco를 지배하거나 해안 주민을 막은 것이 아니다.",
+      "고립 최소화를 고립 강화로 바꿨다.",
+      "두 지역 연결을 반대로 해석했다."
+    ]
+  },
+  {
+    "q": "All of the following describe the <b>chasqui</b> system EXCEPT<span class=\"tag\">Detail · EXCEPT</span>",
+    "options": [
+      "Runners were trained from birth.",
+      "Spoken messages were relayed from post to post.",
+      "Convenient stages allowed messages to travel long distances.",
+      "A final runner delivered the message at the destination.",
+      "A single runner carried every message the entire distance without any relay."
+    ],
+    "answer": 4,
+    "evidence": "Inca, paragraph 3. “trained from birth … relayed messages by running from post to post … until the final runner reached the end goal.”",
+    "explain": "chasqui는 한 명이 전 구간을 달리는 방식이 아니라 여러 주자가 post to post로 메시지를 전달하는 relay 방식이다.",
+    "notes": [
+      "trained from birth가 명시되어 있다.",
+      "spoken messages와 post to post relay가 일치한다.",
+      "convenient stages와 long distances가 언급된다.",
+      "final runner의 도착 전달이 명시된다.",
+      "정답(EXCEPT). 단독 완주는 relay 구조와 반대다."
+    ]
+  },
+  {
+    "q": "Which statement best summarizes <b>quipus</b> in <b>The Amazing Infrastructure of the Inca</b>?<span class=\"tag\">Prose Summary · Synthesis</span>",
+    "options": [
+      "Quipus were written books printed in Cuzco for ordinary children to read.",
+      "Quipus were suspension bridges whose ropes showed travelers where to cross rivers.",
+      "Quipus used knotted strings, spacing, colors, and batches to encode numerical, inventory, population, and historical information, with trained record keepers making and interpreting them.",
+      "Quipus were spoken messages memorized exclusively by chasqui runners.",
+      "Quipus contained only random decorative knots and could be understood by anyone without training."
+    ],
+    "answer": 2,
+    "evidence": "Inca, paragraph 4. “knotted strings … encoded numerical data … spaces … specific colors and strings … population … trained record keeper … recording history.”",
+    "explain": "quipu의 물리적 구조, 부호화 방식, 정보 종류, 전문 기록가, 문자 대체 기능을 종합해야 한다. chasqui의 구두 메시지와 구별하자.",
+    "notes": [
+      "문자가 없는 사회에서 쓰인 매듭 끈이지 인쇄된 책이 아니다.",
+      "현수교는 road construction의 내용이다.",
+      "정답. 주요 특징과 목적을 모두 요약했다.",
+      "구두 메시지는 chasqui 체계다.",
+      "특정 규칙과 전문 기록가가 필요했으므로 무작위 장식이 아니다."
+    ]
+  }
+];
+const written = [
+  {
+    "q": "Write a prose summary of <b>The Creation of Standardized Time</b> in approximately 90–110 words. Include the problem before standardization, the role of railroads, Fleming’s proposal, the events of 1883 and 1884, and the legal enforcement of 1918. Respond <b>in English</b>.",
+    "model": "<p>Before the nineteenth century, time was a local matter based on the sun’s position, so neighboring towns often followed slightly different clocks. This created serious timetable confusion with the coming of railroads, making standardization essential for efficient travel. In 1878, Sir Sanford Fleming proposed dividing Earth’s 360 degrees into 24 time zones of 15 degrees, each representing one hour. On November 18, 1883, United States railroad companies adopted his zones and reset station clocks at noon. Representatives of 27 nations then established international standard time at the 1884 Meridian Conference, choosing Greenwich as zero degrees longitude and basing the zones on the Prime Meridian. Standard time was legally enforced through the Standard Time Act of March 19, 1918.</p>",
+    "rubric": [
+      "태양 기준 지역 시간과 지역별 차이 — 1점",
+      "철도 시간표 혼란과 표준화 필요성 — 1점",
+      "1878년 Fleming의 24개·15도 시간대 — 1점",
+      "1883년 미국 철도 채택과 1884년 Meridian Conference·Greenwich — 1점",
+      "1918년 법적 시행과 90–110단어의 영어 요약 구성 — 1점"
+    ]
+  },
+  {
+    "q": "Write an integrated prose summary of <b>The Amazing Infrastructure of the Inca</b> in approximately 110–130 words. Explain how roads, chasqui runners, and quipus each contributed to administration, communication, or record keeping. Use at least four red-underlined expressions accurately. Respond <b>in English</b>.",
+    "model": "<p>The Inca developed interconnected systems that helped them govern a large and geographically diverse empire. Their expertise in “road construction” included flat-stone paving, protective walls, stone bridges, and “suspended” rope bridges. This sophisticated network helped rulers control huge domains by “minimizing isolation” and linking mountain and coastal communities to Cuzco. Roads also supported “a unique system of communication”: chasqui runners, “trained from birth,” “relayed messages by running from post to post,” enabling spoken information to travel long distances. For record keeping, quipus used “knotted strings hanging from a main top string.” Their spacing, colors, and batches “encoded numerical data,” inventories, and population groups. Because the Inca “had no system of writing,” specially trained keepers also used quipus for “recording history” and passing information across generations.</p>",
+    "rubric": [
+      "도로의 공학적 특징과 고립 감소·통치 기능 — 1점",
+      "chasqui의 훈련·post-to-post 구두 메시지 전달 — 1점",
+      "quipu의 매듭·간격·색상을 통한 수치와 인구 기록 — 1점",
+      "전문 기록가와 문자 없는 사회의 역사 기록 기능 — 1점",
+      "빨간 밑줄 표현 4개 이상을 정확히 사용한 110–130단어 영어 요약 — 1점"
+    ]
+  }
+];
+const list = document.getElementById("mcq-list");
+list.innerHTML = questions.map((q,i)=>`<article class="question" id="question-${i+1}"><div class="q-title"><span class="q-number">${i+1}</span><div class="q-text">${q.q}</div></div><div class="options">${q.options.map((opt,j)=>`<label class="option" data-option="${j}"><input type="radio" name="question-${i}" value="${j}"><span class="choice">${circled[j]}</span><span>${opt}</span></label>`).join("")}</div><div class="feedback" id="feedback-${i}"></div><div class="explanation"><h4>정답과 해설</h4><div class="answer-key">정답 ${circled[q.answer]} · 5점</div><div>${q.explain}</div><div class="evidence"><b>본문 근거</b><br>${q.evidence}</div><b>선택지 분석</b><ol class="why">${q.notes.map((note,j)=>`<li class="${j===q.answer?'right':''}"><b>${circled[j]}</b> ${note}</li>`).join("")}</ol></div></article>`).join("");
+document.getElementById("written-list").innerHTML = written.map((w,i)=>`<article class="written-card"><h3>${i+19}. ${w.q}</h3><textarea aria-label="${i+19}번 서술형 답안" placeholder="여기에 답안을 작성하세요."></textarea><div class="model"><h4>모범답안</h4>${w.model}<b>채점 포인트 · 5점</b><ul class="rubric">${w.rubric.map(r=>`<li>${r}</li>`).join("")}</ul></div></article>`).join("");
+function clearMarking(){
+  document.body.classList.remove("graded");
+  questions.forEach((q,i)=>{
+    document.querySelectorAll(`input[name="question-${i}"]`).forEach(input=>{
+      input.closest(".option").classList.remove("answer-correct","answer-wrong");
+    });
+    const feedback=document.getElementById(`feedback-${i}`);feedback.className="feedback";feedback.textContent="";
+  });
+  document.getElementById("score").textContent="객관식은 90점 만점으로 자동 채점됩니다.";
+}
+document.getElementById("mcq-list").addEventListener("change",event=>{
+  const input=event.target;
+  if(!input.matches('input[type="radio"]'))return;
+  const index=Number(input.name.split("-")[1]);
+  document.querySelectorAll(`input[name="question-${index}"]`).forEach(el=>el.closest(".option").classList.remove("selected"));
+  input.closest(".option").classList.add("selected");
+  clearMarking();
+  document.querySelectorAll(`input[name="question-${index}"]`).forEach(el=>{if(el.checked)el.closest(".option").classList.add("selected")});
+});
+document.getElementById("grade").addEventListener("click",()=>{
+  clearMarking();
+  document.body.classList.add("graded");
+  let correct=0,answered=0;
+  questions.forEach((q,i)=>{
+    const selected=document.querySelector(`input[name="question-${i}"]:checked`);
+    const feedback=document.getElementById(`feedback-${i}`);
+    if(!selected){feedback.className="feedback wait";feedback.textContent="미응답 · 정답과 해설을 확인하세요.";return}
+    answered++;
+    const value=Number(selected.value);
+    if(value===q.answer){correct++;selected.closest(".option").classList.add("answer-correct");feedback.className="feedback ok";feedback.textContent=`정답입니다. +5점`;}
+    else{selected.closest(".option").classList.add("answer-wrong");feedback.className="feedback no";feedback.textContent=`오답입니다. 정답은 ${circled[q.answer]}입니다.`;}
+  });
+  const unanswered=questions.length-answered;
+  document.getElementById("score").textContent=`객관식 ${correct} / 18 · ${correct*5} / 90점${unanswered?` · 미응답 ${unanswered}문항`:""}`;
+  document.getElementById("score").scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("toggle-answers").addEventListener("click",event=>{
+  const show=document.body.classList.toggle("show-answers");
+  event.currentTarget.setAttribute("aria-pressed",String(show));
+  event.currentTarget.textContent=show?"전체 정답 숨기기":"전체 정답 보기";
+  questions.forEach((q,i)=>document.querySelectorAll(`input[name="question-${i}"]`).forEach(input=>input.closest(".option").classList.toggle("answer-reveal",show&&Number(input.value)===q.answer)));
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  const hasAnswers=document.querySelectorAll('input[type="radio"]:checked').length||[...document.querySelectorAll("textarea")].some(t=>t.value.trim());
+  if(hasAnswers&&!window.confirm("작성한 답안을 모두 지우고 다시 푸시겠습니까?"))return;
+  document.querySelectorAll('input[type="radio"]').forEach(input=>{input.checked=false;input.closest(".option").classList.remove("selected","answer-correct","answer-wrong","answer-reveal")});
+  document.querySelectorAll("textarea").forEach(t=>t.value="");
+  document.body.classList.remove("show-answers","graded");
+  const toggle=document.getElementById("toggle-answers");toggle.textContent="전체 정답 보기";toggle.setAttribute("aria-pressed","false");
+  clearMarking();window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("print-questions").addEventListener("click",()=>{document.body.classList.remove("print-answers");window.print()});
+document.getElementById("print-solutions").addEventListener("click",()=>{document.body.classList.add("print-answers");window.print()});
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-answers"));
+</script>
+</body>
+</html>
