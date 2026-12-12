@@ -31,7 +31,7 @@
 //     (A4 인쇄 폭이 약 700px 이라 머리글이 세로로 쌓이고 2단 문제가 1단이 되던 문제)
 // 파일 자체를 고칠 때 쓰는 안내: docs/HTML-필기도구-변경.md (이 파일의 코드와 같은 내용)
 
-import { addExamTools } from "./examTools";
+import { addExamTools, type ExamToolsMode } from "./examTools";
 
 export type HtmlToolOptions = {
   /** 올린 HTML 파일 이름 — PDF 저장 이름으로 씀 (확장자만 .pdf) */
@@ -39,13 +39,13 @@ export type HtmlToolOptions = {
   /** PDF 캡처 도구(html2canvas) 주소 — 사이트에 같이 올려 둔 파일 */
   html2canvasUrl?: string;
   /** 모의고사 시험지: 오른쪽 위젯(✏️ 펜 · 🖨️ PDF)을 넣음 (자료에 펜 도구가 없을 때만) */
-  examTools?: boolean;
+  examTools?: ExamToolsMode;
 };
 
 /** START 플레이어용: 필기 도구 개선을 적용한 HTML (해당 도구가 없으면 그대로) */
 export function upgradeHtmlTools(html: string, opts: HtmlToolOptions = {}): string {
   // 모의고사 위젯을 먼저 넣어야 아래 공통 개선(툴바 크기·필기 저장·두 손가락 스크롤 등)이 그 펜에도 적용됨
-  const base = opts.examTools ? addExamTools(html) : html;
+  const base = opts.examTools ? addExamTools(html, opts.examTools) : html;
   const withVariantBank = addMobileFit(addMobileViewStyle(addVariantBankStyle(upgradePasteNoteTool(base))));
   const withPenTools = addPenSelectClose(addPenScrollFix(addPenToolbarStyle(setThinPenDefault(withVariantBank))));
   const withCoordinates = addPenCoordinateFix(withPenTools);

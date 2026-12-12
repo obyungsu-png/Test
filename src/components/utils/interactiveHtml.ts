@@ -4,6 +4,7 @@
 // 사이트 안 전체화면 플레이어(InteractiveHtmlPlayer)에서 그대로 실행된다.
 
 import { HTML2CANVAS_PATH, upgradeHtmlTools } from "./htmlPenTools";
+import type { ExamToolsMode } from "./examTools";
 
 /** START 버튼만 보여 줄 탭 (원래 탭 이름 기준) */
 export const START_ONLY_TAB = "보조자료";
@@ -33,6 +34,16 @@ export function isMockExamMaterial(material: any): boolean {
 }
 
 /**
+ * START 할 때 넣을 오른쪽 위젯 — 모의고사 시험지는 exam(SGR · 펜 · PDF), 국제학교 HTML 은 study(펜 · PDF).
+ * SGR 자료(단어 카드 앱 등)는 같은 자리에서 화면이 계속 바뀌어 필기가 겹치므로 넣지 않는다.
+ */
+export function htmlToolsMode(material: any): ExamToolsMode | undefined {
+  if (isMockExamMaterial(material)) return "exam";
+  if (material?.schoolType === "international" && !/^SGR\b/.test(material.contentType || "")) return "study";
+  return undefined;
+}
+
+/**
  * PDF 저장 이름(확장자 없이) = 올린 HTML 파일 이름 — 예) "Unit10A_모의고사_Set1_중"
  * 💾 필기 저장과 인쇄 창의 'PDF로 저장'이 같은 이름을 쓴다. 파일 이름이 없으면 자료 제목.
  */
@@ -55,13 +66,13 @@ export async function loadHtmlBlob(fileData: string): Promise<Blob> {
  * 저장된 파일은 그대로 두고, 해당 도구가 없으면 원본 그대로 실행한다.
  * fileName: 올린 HTML 파일 이름 — 마무리 패널의 '필기 저장' 버튼이 이 이름(.pdf)으로 저장한다.
  */
-export async function loadHtmlForPlayer(fileData: string, fileName?: string, opts: { examTools?: boolean } = {}): Promise<Blob> {
+export async function loadHtmlForPlayer(fileData: string, fileName?: string, opts: { examTools?: ExamToolsMode } = {}): Promise<Blob> {
   const blob = await loadHtmlBlob(fileData);
   const html = await blob.text();
   const upgraded = upgradeHtmlTools(html, {
     fileName: fileName || undefined,
     html2canvasUrl: new URL(HTML2CANVAS_PATH, window.location.origin).href,
-    examTools: !!opts.examTools,
+    examTools: opts.examTools,
   });
   return upgraded === html ? blob : new Blob([upgraded], { type: "text/html;charset=utf-8" });
 }

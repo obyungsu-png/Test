@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Maximize2, Minimize2, X } from "lucide-react";
-import { canFullscreen, enterFullscreen, exitFullscreen, getFullscreenElement, isMockExamMaterial, loadHtmlForPlayer, materialPdfName } from "./utils/interactiveHtml";
+import { canFullscreen, enterFullscreen, exitFullscreen, getFullscreenElement, htmlToolsMode, loadHtmlForPlayer, materialPdfName } from "./utils/interactiveHtml";
 
 interface InteractiveHtmlPlayerProps {
   material: any;
@@ -30,8 +30,8 @@ export function InteractiveHtmlPlayer({ material, onClose }: InteractiveHtmlPlay
   // PDF 저장 이름 = 올린 HTML 파일 이름 (💾 필기 저장은 fileName 으로 이미 이 이름)
   // 인쇄 창의 'PDF로 저장'은 브라우저가 사이트 제목을 쓰므로, 열려 있는 동안 사이트 제목을 이 이름으로
   const pdfName = materialPdfName(material);
-  // 모의고사 시험지: 오른쪽 위젯(✏️ 펜 · 🖨️ PDF)을 넣어 실행
-  const examTools = isMockExamMaterial(material);
+  // 모의고사 시험지 · 국제학교 HTML: 오른쪽 위젯(✏️ 펜 · 🖨️ PDF)을 넣어 실행
+  const examTools = htmlToolsMode(material);
 
   const [src, setSrc] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -137,7 +137,7 @@ export function InteractiveHtmlPlayer({ material, onClose }: InteractiveHtmlPlay
     <div className="fixed inset-0 z-[10000] flex flex-col bg-white" role="dialog" aria-modal="true" aria-label={title}>
       {/* 헤더 */}
       <div className="h-12 shrink-0 bg-white border-b border-gray-200 flex items-center gap-2 sm:gap-3 px-3 sm:px-4">
-        <span className="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-cyan-600 text-white">{examTools ? "모의고사" : "보조자료"}</span>
+        <span className="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-cyan-600 text-white">{examTools === "exam" ? "모의고사" : "보조자료"}</span>
         <h2 className="flex-1 min-w-0 truncate text-sm font-semibold text-gray-800" title={title}>
           {title}
         </h2>
