@@ -29,6 +29,7 @@
 // 14) 모바일 필기는 문서 좌표(pageX/Y)로 저장하고 본문 영역을 함께 기억해, 다시 열거나 화면 폭이 바뀌어도 위치 보정
 // 15) 휴대폰용 '@media (max-width:…)' 규칙은 화면에서만 — 인쇄·PDF 는 항상 PC 모양
 //     (A4 인쇄 폭이 약 700px 이라 머리글이 세로로 쌓이고 2단 문제가 1단이 되던 문제)
+// 16) 따로 떠 있는 '📒 마무리' 버튼(.mm-fab)이 오른쪽 도구 줄과 겹치면 도구 줄의 맨 아래(단어 밑) 탭으로 옮김
 // 파일 자체를 고칠 때 쓰는 안내: docs/HTML-필기도구-변경.md (이 파일의 코드와 같은 내용)
 
 import { addExamTools, type ExamToolsMode } from "./examTools";
@@ -45,11 +46,24 @@ export type HtmlToolOptions = {
 /** START 플레이어용: 필기 도구 개선을 적용한 HTML (해당 도구가 없으면 그대로) */
 export function upgradeHtmlTools(html: string, opts: HtmlToolOptions = {}): string {
   // 모의고사 위젯을 먼저 넣어야 아래 공통 개선(툴바 크기·필기 저장·두 손가락 스크롤 등)이 그 펜에도 적용됨
-  const base = opts.examTools ? addExamTools(html, opts.examTools) : html;
+  const tidy = dockFinishTab(html);
+  const base = opts.examTools ? addExamTools(tidy, opts.examTools) : tidy;
   const withVariantBank = addMobileFit(addMobileViewStyle(addVariantBankStyle(upgradePasteNoteTool(base))));
   const withPenTools = addPenSelectClose(addPenScrollFix(addPenToolbarStyle(setThinPenDefault(withVariantBank))));
   const withCoordinates = addPenCoordinateFix(withPenTools);
   return screenOnlyNarrowMedia(addPdfTool(addPartTabs(addPenSave(addPageScript(withCoordinates))), opts));
+}
+
+// ── 16) 마무리 버튼을 오른쪽 도구 줄 안으로 ─────────────────────────────────
+// 일부 자료는 마무리 버튼이 화면 오른쪽 아래에 따로 떠 있어 같은 자리의 '단어' 탭을 가렸다.
+// 도구 줄(nav.fab)이 있으면 그 줄의 마지막 탭으로 옮긴다 (도구 줄이 없는 자료는 그대로).
+export function dockFinishTab(html: string): string {
+  const floating = html.match(/<button\b[^>]*\bclass=["']mm-fab["'][^>]*>[\s\S]*?<\/button>/i);
+  if (!floating) return html;
+  const tab = floating[0].replace(/class=["']mm-fab["']/i, 'class="tab mm-tab"');
+  const without = html.replace(floating[0], () => "");
+  const docked = without.replace(/<nav\b[^>]*\bclass=["']fab["'][^>]*>[\s\S]*?(?=<\/nav>)/i, (nav) => nav + tab);
+  return docked === without ? html : docked;
 }
 
 // ── 15) 좁은 화면(휴대폰) 모양은 화면에서만 — 인쇄·PDF 는 항상 PC 모양 ─────────────────
