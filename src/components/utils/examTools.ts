@@ -438,10 +438,13 @@ function baseName(){
 function touchFirst(){ try{ return window.matchMedia("(hover: none) and (pointer: coarse)").matches; }catch(e){ return false; } }
 /* PC: 이 창에서 바로 인쇄 */
 function printHere(kind,title){
+  /* 사이트 안에서 인쇄하면 브라우저는 사이트 창의 제목을 PDF 이름으로 쓴다 → 사이트 창 제목도 잠깐 바꿈 */
+  let top0=null; const topDoc=(()=>{ try{ return window.top!==window ? window.top.document : null; }catch(e){ return null; } })();
   const t0=document.title;
   document.body.classList.toggle("pnx-plain",kind==="plain");
   document.title=title;
-  const off=()=>{ document.title=t0; window.removeEventListener("afterprint",off); };
+  if(topDoc){ top0=topDoc.title; topDoc.title=title; }
+  const off=()=>{ document.title=t0; if(topDoc && top0!==null) topDoc.title=top0; window.removeEventListener("afterprint",off); };
   window.addEventListener("afterprint",off);
   window.print();
 }

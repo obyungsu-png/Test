@@ -27,6 +27,8 @@
 // 13) 펜 툴바의 화살표: 한 번 클릭하면 필기 끄기, 두 번 연속 클릭하면 X와 같은 툴바 닫기
 //
 // 14) 모바일 필기는 문서 좌표(pageX/Y)로 저장하고 본문 영역을 함께 기억해, 다시 열거나 화면 폭이 바뀌어도 위치 보정
+// 15) 휴대폰용 '@media (max-width:…)' 규칙은 화면에서만 — 인쇄·PDF 는 항상 PC 모양
+//     (A4 인쇄 폭이 약 700px 이라 머리글이 세로로 쌓이고 2단 문제가 1단이 되던 문제)
 // 파일 자체를 고칠 때 쓰는 안내: docs/HTML-필기도구-변경.md (이 파일의 코드와 같은 내용)
 
 import { addExamTools } from "./examTools";
@@ -47,7 +49,17 @@ export function upgradeHtmlTools(html: string, opts: HtmlToolOptions = {}): stri
   const withVariantBank = addMobileFit(addMobileViewStyle(addVariantBankStyle(upgradePasteNoteTool(base))));
   const withPenTools = addPenSelectClose(addPenScrollFix(addPenToolbarStyle(setThinPenDefault(withVariantBank))));
   const withCoordinates = addPenCoordinateFix(withPenTools);
-  return addPdfTool(addPartTabs(addPenSave(addPageScript(withCoordinates))), opts);
+  return screenOnlyNarrowMedia(addPdfTool(addPartTabs(addPenSave(addPageScript(withCoordinates))), opts));
+}
+
+// ── 15) 좁은 화면(휴대폰) 모양은 화면에서만 — 인쇄·PDF 는 항상 PC 모양 ─────────────────
+// A4 인쇄 칸은 폭이 약 700px 이라 '@media (max-width:760px)' 같은 휴대폰용 규칙이 인쇄 때도 켜져
+// 머리글이 세로로 쌓이고 2단 문제가 1단이 되었다. <style> 안의 '@media (max-width:…)' 를
+// '@media screen and (max-width:…)' 로 바꿔 휴대폰 화면은 그대로, 인쇄·PDF 는 PC 모양으로.
+const NARROW_MEDIA = /@media\s*(\(\s*max-width\s*:[^{,]*)\{/gi;
+export function screenOnlyNarrowMedia(html: string): string {
+  return html.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (_all, open: string, css: string, close: string) =>
+    open + css.replace(NARROW_MEDIA, (_m, q: string) => `@media screen and ${q}{`) + close);
 }
 
 // ── 12) 펜 기본 선 두께 = 가장 가는 것 ──────────────────────────────────────

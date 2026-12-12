@@ -159,8 +159,11 @@ export default function App() {
     return () => subscription.unsubscribe();
   }, []);
 
-  // 브라우저 탭 제목 설정
-  document.title = "AllMyExam";
+  // 브라우저 탭 제목 설정 (처음 한 번만 — 매번 다시 그릴 때 덮어쓰면
+  // 자료 플레이어가 열려 있는 동안의 제목 = PDF 저장 이름이 'AllMyExam' 으로 돌아가 버린다)
+  useEffect(() => {
+    document.title = "AllMyExam";
+  }, []);
 
   // 파비콘 설정 (번개 아이콘)
   useEffect(() => {

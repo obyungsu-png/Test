@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Maximize2, Minimize2, X } from "lucide-react";
-import { canFullscreen, enterFullscreen, exitFullscreen, getFullscreenElement, isMockExamMaterial, loadHtmlForPlayer } from "./utils/interactiveHtml";
+import { canFullscreen, enterFullscreen, exitFullscreen, getFullscreenElement, isMockExamMaterial, loadHtmlForPlayer, materialPdfName } from "./utils/interactiveHtml";
 
 interface InteractiveHtmlPlayerProps {
   material: any;
@@ -27,6 +27,9 @@ export function InteractiveHtmlPlayer({ material, onClose }: InteractiveHtmlPlay
   const fileData: string | undefined = material?.uploadData?.fileData;
   const fileName: string | undefined = material?.uploadData?.fileName;
   const title: string = material?.title || "보조자료";
+  // PDF 저장 이름 = 올린 HTML 파일 이름 (💾 필기 저장은 fileName 으로 이미 이 이름)
+  // 인쇄 창의 'PDF로 저장'은 브라우저가 사이트 제목을 쓰므로, 열려 있는 동안 사이트 제목을 이 이름으로
+  const pdfName = materialPdfName(material);
   // 모의고사 시험지: 오른쪽 위젯(✏️ 펜 · 🖨️ PDF)을 넣어 실행
   const examTools = isMockExamMaterial(material);
 
@@ -90,6 +93,15 @@ export function InteractiveHtmlPlayer({ material, onClose }: InteractiveHtmlPlay
       document.removeEventListener("webkitfullscreenchange", sync);
     };
   }, []);
+
+  // 열려 있는 동안 사이트 제목 = PDF 저장 이름 (닫으면 원래 제목)
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = pdfName;
+    return () => {
+      document.title = prevTitle;
+    };
+  }, [pdfName]);
 
   // 열려 있는 동안 뒤 페이지 스크롤 잠금, 닫히면 전체화면 해제
   useEffect(() => {
