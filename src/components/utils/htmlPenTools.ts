@@ -328,6 +328,32 @@ export function addPenSelectClose(html: string): string {
   return end >= 0 ? html.slice(0, end) + tag + html.slice(end) : html + tag;
 }
 
+/** SVG 그림을 CSS cursor 값으로. x·y 는 실제로 선이 시작되는 점 */
+const svgCursor = (size: number, body: string, x: number, y: number) =>
+  `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}' viewBox='0 0 ${size} ${size}'>${body}</svg>`,
+  )}") ${x} ${y}`;
+/** 연필: 흰 종이와 글자 사이에서 찾기 쉬운 주황색. 펜촉(옅은 동그라미 가운데)이 선이 시작되는 점 */
+const PEN_CURSOR = svgCursor(
+  28,
+  "<circle cx='7' cy='21' r='5' fill='#ffd400' fill-opacity='.25' stroke='#ff6a00' stroke-opacity='.5' stroke-width='1'/>" +
+    "<g stroke-linejoin='round'><path d='M7 21l2-6L20 4l4 4L13 19z' fill='#fff' stroke='#fff' stroke-width='3.5'/>" +
+    "<path d='M7 21l2-6L20 4l4 4L13 19z' fill='#ff6a00' stroke='#17232d' stroke-width='1.3'/>" +
+    "<path d='M7 21l1-3 2 2z' fill='#17232d'/></g>",
+  7,
+  21,
+);
+/** 지우개 (가운데가 지워지는 점) */
+const ERASER_CURSOR = svgCursor(
+  22,
+  "<circle cx='11' cy='11' r='7.5' fill='none' stroke='#fff' stroke-width='5'/>" +
+    "<circle cx='11' cy='11' r='7.5' fill='#ffd400' fill-opacity='.2' stroke='#17232d' stroke-width='3.4'/>" +
+    "<circle cx='11' cy='11' r='7.5' fill='none' stroke='#ff6a00' stroke-width='1.8'/>" +
+    "<circle cx='11' cy='11' r='1.4' fill='#17232d'/>",
+  11,
+  11,
+);
+
 export const PEN_TOOLBAR_STYLE_ID = "pentool-compact";
 export const PEN_TOOLBAR_CSS = [
   "#pbar.pbar2{gap:1px;padding:3px;border-radius:10px}",
@@ -349,6 +375,10 @@ export const PEN_TOOLBAR_CSS = [
   ".ppop:not(.npop) .ppb i{width:20px}",
   ".ppop:not(.npop) .pphint{font-size:.7rem;line-height:1.4}",
   ".ppop:not(.npop) .ppbtn{padding:6px 8px;font-size:.78rem}",
+  "/* 펜·지우개 마우스 커서: Windows 기본 십자는 흰 종이에서 안 보여서 흰 테두리를 두른 진한 모양으로 바꾼다.",
+  "   자료의 코드가 #ink 의 style 에 cursor 를 직접 쓰므로 !important 가 필요하고, 지우개는 그 값이 cell 이다. */",
+  `body.pendraw #ink{cursor:${PEN_CURSOR},crosshair!important}`,
+  `body.pendraw #ink[style*="cell"]{cursor:${ERASER_CURSOR},cell!important}`,
 ].join("\n");
 
 /** 펜 툴바가 있는 자료의 크기 스타일을 넣거나 최신 공통 크기로 교체한다 */
