@@ -179,6 +179,15 @@ function studyToolsHtml(): string {
     .replace('title="시험지 PDF · 인쇄"', 'title="자료 PDF · 인쇄"');
 }
 
+/** 채점된 보기를 다시 눌렀을 때의 처리 — 예전 도구가 파일 안에 들어 있는 시험지에도 addExamTools 가 끼워 넣는다 */
+const SGR_PICK = `const lis=[].slice.call(ol.children), pick=lis.indexOf(li)+1;`;
+const SGR_RESET = String.raw`  /* 표시된 보기를 다시 누르면 그 문제만 풀기 전 상태로 (정답이 여러 개면 마지막 하나를 취소할 때) */
+  if(/\bpnx-(ok|no|sel)\b/.test(li.className) && !(right.length>1 && ol.querySelectorAll(".pnx-sel").length>1)){
+    lis.forEach(x=>x.classList.remove("pnx-ok","pnx-no","pnx-sel"));
+    const ex=q.querySelector(".pnx-exp"); if(ex) ex.remove();
+    return;
+  }`;
+
 export const EXAM_TOOLS_SCRIPT = String.raw`(function(){
 /* pnexam v2 — 모의고사 시험지 도구: SGR(Teachers 정답 확인) · 펜(보조자료 HTML 펜과 같은 동작) · 시험지 PDF/인쇄 (AllMyExam) */
 if(window.__pnExam || !document.getElementById("tabs")) return; window.__pnExam=1;
@@ -557,7 +566,9 @@ function readKey(key){
   const tables=key.tagName==="TABLE"?[key]:[...key.querySelectorAll("table")];
   tables.forEach(tb=>{
     const rows=[].slice.call(tb.rows);
-    if(tb.querySelector("th")){
+    /* 번호 줄이 th 인 가로 표(1 2 3 … / ③ ⑤ …)는 아래의 번호 줄·정답 줄로 읽는다 */
+    const ths=[...tb.querySelectorAll("th")], wide=ths.length>0 && ths.every(c=>/^\d*$/.test(c.textContent.trim())) && rows[0].cells.length===rows[0].querySelectorAll("th").length;
+    if(ths.length && !wide){
       rows.forEach(row=>{
         const cells=[].slice.call(row.cells), n=parseInt(cells[0]?.textContent,10);
         if(!n) return;
@@ -599,6 +610,7 @@ document.addEventListener("click",e=>{
   if(!n || !data || !data.ans[n]) return;
   const right=ansNums(data.ans[n]); if(!right.length) return;
   const lis=[].slice.call(ol.children), pick=lis.indexOf(li)+1;
+${SGR_RESET}
   if(right.length>1){
     li.classList.toggle("pnx-sel");
     lis.forEach((x,i)=>{
@@ -637,7 +649,8 @@ function hasOwnPen(html: string): boolean {
  * 이미 넣었거나 자료에 펜 도구가 있으면 그대로 돌려준다.
  */
 export function addExamTools(html: string, mode: ExamToolsMode = "exam"): string {
-  if (html.includes(`id="${EXAM_TOOLS_SCRIPT_ID}"`) || hasOwnPen(html)) return html;
+  if (html.includes(`id="${EXAM_TOOLS_SCRIPT_ID}"`)) return html.includes(SGR_RESET) ? html : html.replace(SGR_PICK, () => `${SGR_PICK}\n${SGR_RESET}`);
+  if (hasOwnPen(html)) return html;
   const style = `<style id="${EXAM_TOOLS_STYLE_ID}">\n${EXAM_TOOLS_CSS}\n</style>\n`;
   const tail = `${mode === "study" ? studyToolsHtml() : EXAM_TOOLS_HTML}\n<script id="${EXAM_TOOLS_SCRIPT_ID}">\n${EXAM_TOOLS_SCRIPT}\n</script>\n`;
   let out = html;
