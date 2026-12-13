@@ -46,12 +46,19 @@ export type HtmlToolOptions = {
 /** START 플레이어용: 필기 도구 개선을 적용한 HTML (해당 도구가 없으면 그대로) */
 export function upgradeHtmlTools(html: string, opts: HtmlToolOptions = {}): string {
   // 모의고사 위젯을 먼저 넣어야 아래 공통 개선(툴바 크기·필기 저장·두 손가락 스크롤 등)이 그 펜에도 적용됨
-  const tidy = dockFinishTab(html);
+  const tidy = dropSavedInk(dockFinishTab(html));
   const base = opts.examTools ? addExamTools(tidy, opts.examTools) : tidy;
   const withVariantBank = addMobileFit(addMobileViewStyle(addVariantBankStyle(upgradePasteNoteTool(base))));
   const withPenTools = addPenSelectClose(addPenScrollFix(addPenToolbarStyle(setThinPenDefault(withVariantBank))));
   const withCoordinates = addPenCoordinateFix(withPenTools);
   return screenOnlyNarrowMedia(addPdfTool(addPartTabs(addPenSave(addPageScript(withCoordinates))), opts));
+}
+
+// ── 17) 파일에 같이 저장된 빈 필기판 지우기 ─────────────────────────────────
+// 열어 둔 화면을 그대로 저장한 자료에는 예전 필기판(canvas#ink)이 남아 있어, 새로 만든 필기판을 덮어 펜이 안 써졌다.
+export function dropSavedInk(html: string): string {
+  if (!/\.id\s*=\s*"ink"/.test(html)) return html;
+  return html.replace(/<canvas\b[^>]*\bid="ink"[^>]*><\/canvas>/g, "");
 }
 
 // ── 16) 마무리 버튼을 오른쪽 도구 줄 안으로 ─────────────────────────────────
@@ -591,59 +598,117 @@ export function addPageScript(html: string): string {
 // → 펜 선 선언 바로 다음 줄에 저장·복원 코드를 넣는다 (같은 범위라서 strokes 를 그대로 쓸 수 있음).
 //   문제 이동형 자료는 4) 가 문제·지문별로 저장하므로 넣지 않는다.
 export const PEN_SAVE_ANCHOR = "let strokes=[], curS=null, dpr=1, undoS=[], redoS=[], erasing=false, erased=false;";
-export const PEN_SAVE_CODE = String.raw`/* pnsave v2 — 문서 좌표 + 본문 기준 위치 보정: 모바일에서 다시 열어도 같은 자리 */
+export const PEN_SAVE_CODE = String.raw`/* pnsave v3 — 펜 선을 바로 옆 글줄(기준 글)에 붙여 둠: 정답·해설을 열고 닫아도, 모바일에서 다시 열어도 같은 글 옆에 */
 const PNSAVE_KEY="pnpen:"+(/^(blob|about|data):$/.test(location.protocol)?"":location.pathname.split("/").pop())+":"+document.title;
 try{ const d=JSON.parse(localStorage.getItem(PNSAVE_KEY)||"null"); if(Array.isArray(d)) strokes=d.filter(s=>s&&Array.isArray(s.pts)&&s.pts.length); }catch(e){}
-const PN_BLOCKS="main p,main li,main h1,main h2,main h3,main h4,main td,main th,main .question,main .q";
+const PN_OLD="main p,main li,main h1,main h2,main h3,main h4,main td,main th,main .question,main .q";
+const PN_SEL="p,li,h1,h2,h3,h4,h5,h6,td,th,dt,dd,pre,blockquote,figcaption,img,svg,canvas,summary,.cap,.qnum,.st,.box";
+const PN_OFF=1e6; /* 기준 글이 닫혀 안 보이는 동안 선을 화면 밖에 두는 거리 */
+const pnRoot=()=>document.querySelector("main")||document.body;
 function pnRect(el){ const r=el.getBoundingClientRect(); return {x:r.left+window.scrollX,y:r.top+window.scrollY,w:r.width,h:r.height}; }
-function pnRef(){ return pnRect(document.querySelector("main")||document.body); }
-function pnAnchorAt(cx,cy){
-  const els=document.elementsFromPoint?document.elementsFromPoint(cx,cy):[document.elementFromPoint(cx,cy)], list=[...document.querySelectorAll(PN_BLOCKS)];
-  for(const el of els){
-    if(!el||el.id==="ink"||el.closest("#pbar,.fab,.ppop")) continue;
-    const b=el.closest(PN_BLOCKS), i=b?list.indexOf(b):-1;
-    if(i>=0) return {i,...pnRect(b)};
+function pnList(){ return [...pnRoot().querySelectorAll(PN_SEL)].filter(el=>!el.closest("#ink,.bar,.fab,#pbar,.ppop,.modal,#mmodal,.pnote,#pnpdf-end,#savebox")&&!(el.parentElement&&el.parentElement.closest("svg"))); }
+/* 화면에 보이는 글인지: 크롬은 닫힌 해설(details) 속 글도 크기가 있는 것처럼 알려 주므로 직접 확인 */
+function pnShown(el,q){
+  if(!q.w&&!q.h) return false;
+  for(let d=el.closest("details:not([open])");d;d=d.parentElement&&d.parentElement.closest("details:not([open])")){
+    const m=el.closest("summary"); if(!m||m.parentElement!==d) return false;
   }
-  return null;
+  return true;
 }
-document.addEventListener("pointerdown",e=>{ if(curS&&!curS.a) curS.a=pnAnchorAt(e.clientX,e.clientY); });
+/* 화면에 고정된 것(도구 창 등)은 스크롤하면 자리가 달라지므로 기준으로 쓰지 않음 */
+function pnFixed(el){ for(let e=el;e&&e!==document.body;e=e.parentElement) if(/^(fixed|sticky)$/.test(getComputedStyle(e).position)) return true; return false; }
+const pnTag=el=>el.tagName+":"+(el.textContent||"").replace(/\s+/g,"").slice(0,24)+(/^(img|svg)$/i.test(el.tagName)?"|"+(el.getAttribute("aria-label")||el.getAttribute("alt")||el.getAttribute("viewBox")||""):"");
+/* 같은 글이 여러 번 나오면 그중 몇 번째인지(n)로 구분 — 도구 창이 늦게 만들어져 순번이 밀려도 안전 */
+const pnKey=(el,list)=>{ const f=pnTag(el); let n=0; for(const x of list){ if(x===el) break; if(x.tagName===el.tagName&&pnTag(x)===f) n++; } return {f,n}; };
+/* 문서 좌표 (x,y)에 쓴 글이 붙어 있을 기준 글: 그 자리의 가장 작은 칸 → 없으면 가장 가까운 글(위쪽 글 우선, 해설 속 글은 제외) */
+function pnPick(x,y,list){
+  let inB=null, inA=1e12, nb=null, nd=1e12;
+  (list||pnList()).forEach(el=>{
+    const r=pnRect(el); if(!r.w||!r.h||!pnShown(el,r)) return;
+    const dx=x<r.x?r.x-x:x>r.x+r.w?x-r.x-r.w:0, dy=y<r.y?r.y-y:y>r.y+r.h?y-r.y-r.h:0;
+    if(!dx&&!dy){ if(r.w*r.h<inA&&!pnFixed(el)){ inA=r.w*r.h; inB=el; } return; }
+    if(el.closest("details")&&!el.closest("summary")) return;
+    const d=(y<r.y?dy*2+8:dy)+dx*0.3; if(d<nd&&!pnFixed(el)){ nd=d; nb=el; }
+  });
+  return inB||nb;
+}
+/* 저장된 기준 글 찾기 (예전 v2 필기는 순번으로) */
+function pnFind(a,list){
+  if(!a) return null;
+  if(a.f===undefined) return typeof a.i==="number" ? document.querySelectorAll(PN_OLD)[a.i]||null : null;
+  const tag=a.f.split(":")[0], same=list.filter(el=>el.tagName===tag&&pnTag(el)===a.f);
+  return same[a.n||0]||same[same.length-1]||null;
+}
+function pnMove(s,f){ s.pts=s.pts.map(p=>{ const q=f(p); return [q[0],q[1],p[2]]; }); s.box=null; }
+function pnAttach(s,el){ s.el=el; s.a=el?pnRect(el):null; }
+/* 이어서 쓴 획(한 글자·한 낱말)은 앞 획과 같은 기준에 붙여 글자가 갈라지지 않게 */
+let pnLast=null;
+document.addEventListener("pointerdown",()=>{
+  if(!curS||curS.el) return;
+  const p=curS.pts[0], L=pnLast; let el=null;
+  if(L&&L.s!==curS&&!L.s.hid&&L.s.el&&L.s.el.isConnected&&Date.now()-L.t<1800&&strokes.includes(L.s)){
+    const b=strokeBox(L.s), r=pnRect(L.s.el);
+    if(r.h&&p[0]>b.x0-90&&p[0]<b.x1+90&&p[1]>b.y0-30&&p[1]<b.y1+30&&p[1]>r.y-60&&p[1]<r.y+r.h+60) el=L.s.el;
+  }
+  pnAttach(curS,el||pnPick(p[0],p[1])); curS.r=pnRect(pnRoot()); pnLast={s:curS,t:Date.now()};
+});
+document.addEventListener("pointerup",()=>{ if(pnLast) pnLast.t=Date.now(); },true);
+function pnAll(){ const a=new Set(strokes); [undoS,redoS].forEach(h=>h.forEach(l=>l.forEach(s=>a.add(s)))); return a; }
 function pnSync(){
-  const r=pnRef(); if(!r.w||!r.h) return false;
-  const blocks=[...document.querySelectorAll(PN_BLOCKS)];
-  let changed=false;
-  strokes.forEach(s=>{
-    const a=s.a, b=a&&blocks[a.i];
-    if(b&&a.w&&a.h){
-      const q=pnRect(b);
-      if(q.x!==a.x||q.y!==a.y||q.w!==a.w||q.h!==a.h){
-        const kx=q.w/a.w, ky=q.h/a.h;
-        s.pts=s.pts.map(p=>[q.x+(p[0]-a.x)*kx,q.y+(p[1]-a.y)*ky,p[2]]);
-        s.a=q; changed=true;
+  const r=pnRect(pnRoot()); if(!r.w||!r.h) return false;
+  const seen=new Map(), rectOf=el=>{ let q=seen.get(el); if(!q){ q=pnRect(el); seen.set(el,q); } return q; };
+  let list=null, changed=false;
+  pnAll().forEach(s=>{
+    if(s===curS) return;
+    if(s.el===undefined||(s.el&&!s.el.isConnected)){
+      list=list||pnList();
+      const el=s.a?pnFind(s.a,list):null;
+      if(el) s.el=el;
+      else {
+        if(s.hid){ s.hid=0; pnMove(s,p=>[p[0]+PN_OFF,p[1]]); }
+        /* 기준이 없는 예전 필기: 본문 폭이 달라졌으면 맞춘 뒤, 지금 자리의 글에 붙임 */
+        const o=s.r;
+        if(o&&o.w&&o.h&&Math.abs(o.w-r.w)>1){ const kx=r.w/o.w, ky=r.h/o.h; pnMove(s,p=>[r.x+(p[0]-o.x)*kx,r.y+(p[1]-o.y)*ky]); changed=true; }
+        s.r=r; pnAttach(s,pnPick(s.pts[0][0],s.pts[0][1],list)); return;
       }
-      s.r=r; s.box=null; return;
     }
-    const o=s.r;
-    if(!o||!o.w||!o.h){ s.r=r; return; }
-    if(o.x===r.x&&o.y===r.y&&o.w===r.w&&o.h===r.h) return;
-    const kx=r.w/o.w, ky=r.h/o.h;
-    s.pts=s.pts.map(p=>[r.x+(p[0]-o.x)*kx,r.y+(p[1]-o.y)*ky,p[2]]);
-    s.r=r; s.box=null; changed=true;
+    if(!s.el||!s.a){ s.r=r; return; }
+    const q=rectOf(s.el), a=s.a;
+    if(!pnShown(s.el,q)){
+      if(!s.hid){ s.hid=1; pnMove(s,p=>[p[0]-PN_OFF,p[1]]); s.a={...a,x:a.x-PN_OFF}; changed=true; }
+      return;
+    }
+    const reflow=s.r&&s.r.w&&Math.abs(s.r.w-r.w)>1&&a.w&&a.h, kx=reflow?q.w/a.w:1, ky=reflow?q.h/a.h:1;
+    if(s.hid||kx!==1||ky!==1||q.x!==a.x||q.y!==a.y){ pnMove(s,p=>[q.x+(p[0]-a.x)*kx,q.y+(p[1]-a.y)*ky]); changed=true; }
+    s.hid=0; s.a=q; s.r=r;
   });
   return changed;
 }
-function pnReposition(){ try{ pnSync(); draw(); }catch(e){} }
+/* 붙여넣기 글상자도 같은 방법으로 따라가도록 알려 줌 */
+window.__pnAnchor={ pick:(x,y)=>pnPick(x,y), save:el=>pnKey(el,pnList()), find:a=>pnFind(a,pnList()), rect:pnRect, shown:pnShown };
+function pnReposition(){ try{ if(pnSync()) draw(); document.dispatchEvent(new Event("pn:layout")); }catch(e){} }
 let pnposT=0;
 function pnRepositionSoon(){ clearTimeout(pnposT); pnposT=setTimeout(pnReposition,80); }
 window.addEventListener("load",pnReposition);
 window.addEventListener("resize",pnRepositionSoon);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pnReposition);
-setTimeout(pnReposition,0);
+setTimeout(()=>{
+  pnReposition();
+  /* 해설을 열고 닫아 본문 높이가 바뀌면 화면에 그려지기 전에 바로 맞춤 */
+  if(window.ResizeObserver) new ResizeObserver(pnReposition).observe(pnRoot());
+},0);
+document.addEventListener("toggle",pnReposition,true);
+document.addEventListener("click",()=>requestAnimationFrame(pnReposition));
 let pnsaveT=0;
 function pnsaveNow(){
   clearTimeout(pnsaveT);
   try{
-    pnSync();
-    if(strokes.length) localStorage.setItem(PNSAVE_KEY,JSON.stringify(strokes.map(s=>({c:s.c,w:s.w,m:s.m,r:s.r,a:s.a,pts:s.pts.map(p=>[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10,Math.round((p[2]==null?0.5:p[2])*100)/100])}))));
+    if(pnSync()) draw();
+    if(strokes.length){
+      const list=pnList(), keys=new Map(), r1=v=>Math.round(v*10)/10;
+      strokes.forEach(s=>{ if(s.el&&s.a&&!keys.has(s.el)&&s.el.isConnected) keys.set(s.el,pnKey(s.el,list)); });
+      localStorage.setItem(PNSAVE_KEY,JSON.stringify(strokes.map(s=>({c:s.c,w:s.w,m:s.m,r:s.r,hid:s.hid||undefined,a:keys.has(s.el)?{...s.a,...keys.get(s.el)}:undefined,pts:s.pts.map(p=>[r1(p[0]),r1(p[1]),Math.round((p[2]==null?0.5:p[2])*100)/100])}))));
+    }
     else localStorage.removeItem(PNSAVE_KEY);
   }catch(e){}
 }
@@ -654,10 +719,10 @@ document.addEventListener("keydown",()=>setTimeout(pnsaveSoon,0),true);
 window.addEventListener("pagehide",pnsaveNow);
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") pnsaveNow(); });`;
 
-/** 한 페이지 자료에 펜 필기 저장 코드를 넣는다. 예전 v1은 문서 좌표·본문 위치 보정 v2로 교체한다. */
-const OLD_PEN_SAVE_CODE = /\/\* pnsave v1[\s\S]*?document\.addEventListener\("visibilitychange",\(\)=>\{ if\(document\.visibilityState==="hidden"\) pnsaveNow\(\); \}\);/;
+/** 한 페이지 자료에 펜 필기 저장 코드를 넣는다. 예전 v1·v2는 글줄에 붙여 두는 v3로 교체한다. */
+const OLD_PEN_SAVE_CODE = /\/\* pnsave v[12] [\s\S]*?document\.addEventListener\("visibilitychange",\(\)=>\{ if\(document\.visibilityState==="hidden"\) pnsaveNow\(\); \}\);/;
 export function addPenSave(html: string): string {
-  if (isQuizTemplate(html) || html.includes("pnsave v2")) return html;
+  if (isQuizTemplate(html) || html.includes("pnsave v3")) return html;
   if (OLD_PEN_SAVE_CODE.test(html)) return html.replace(OLD_PEN_SAVE_CODE, () => PEN_SAVE_CODE);
   if (html.split(PEN_SAVE_ANCHOR).length !== 2) return html;
   return html.replace(PEN_SAVE_ANCHOR, () => PEN_SAVE_ANCHOR + "\n" + PEN_SAVE_CODE);
@@ -996,6 +1061,7 @@ async function wholePage(h2c){
   try{ window.dispatchEvent(new Event("pagehide")); }catch(e){}
   var list=readJSON("pnpen:"+TKEY,[]);
   if(!Array.isArray(list)) list=[];
+  list=list.filter(function(s){ return !s.hid; }); /* 닫힌 해설에 쓴 필기는 해설과 함께 숨김 */
   window.scrollTo(0,0); await wait(60);
   return shootArea(h2c,area(list,16),list,function(a,b){ return "PDF 만드는 중… "+a+" / "+b+" 쪽"; },list.length ? null : docLayer());
 }
@@ -1077,7 +1143,7 @@ const TOOL_MARKER = 'const KEY="pnotes:"';
  *  v3: 2026-11-28 안내 문서(긴 글 접기·펼치기) 버전 / v4: 2026-11-28 문제별 글상자 버전
  *  v5: 2026-11-28 위치별(지문·문제) 글상자 버전
  */
-const OLD_TOOL_HASHES = [0x1350815c, 0xede57128, 0xfe242bb1, 0xfc5047f4, 0xde8b8899];
+const OLD_TOOL_HASHES = [0x1350815c, 0xede57128, 0xfe242bb1, 0xfc5047f4, 0xde8b8899, 0x9c120ebc];
 
 export function fnv1a(text: string): number {
   let h = 0x811c9dc5;
@@ -1112,7 +1178,7 @@ export function upgradePasteNoteTool(html: string): string {
 //  - 문제 이동형 자료: 지문 위 글상자는 세트 공유, 문제 쪽 글상자는 그 문제에서만 (문제별 필기 스크립트 알림)
 export const PASTE_NOTE_TOOL = String.raw`(function(){
 "use strict";
-/* pnote v6 — 붙여넣기 글상자 (AllMyExam START 플레이어가 예전 버전을 이 코드로 바꿔 실행) */
+/* pnote v7 — 붙여넣기 글상자 (AllMyExam START 플레이어가 예전 버전을 이 코드로 바꿔 실행) */
 const bar=document.getElementById("pbar"), main=document.querySelector("main");
 if(!bar||!main) return;
 const FONTS=[["'Nanum Pen Script',cursive","펜글씨",1.25],["'Gaegu',cursive","개구",1],["'Gamja Flower',cursive","감자꽃",1],["'Hi Melody',cursive","멜로디",1.1],["'Nanum Brush Script',cursive","붓글씨",1.25],["'Caveat','Nanum Pen Script',cursive","Caveat",1.15]];
@@ -1172,7 +1238,7 @@ css.textContent=[
 document.body.append(css);
 
 /* ---- 저장/불러오기 ---- */
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify({style,notes})); }catch(e){} }
+function save(){ hookAll(); try{ localStorage.setItem(KEY,JSON.stringify({style,notes})); }catch(e){} }
 try{ const d=JSON.parse(localStorage.getItem(KEY)||"null"); if(d){ notes=d.notes||[]; Object.assign(style,d.style||{}); } }catch(e){}
 
 /* ---- 좌표: 본문(main) 왼쪽 기준이라 창 크기가 바뀌어도 따라감 ---- */
@@ -1184,6 +1250,33 @@ const noteOf=id=>notes.find(n=>n.id===id);
 const clamp=(v,a,b)=>Math.min(Math.max(v,a),Math.max(a,b));
 /* 붙여 넣은 글 다듬기: 앞뒤 빈 줄·공백 제거, 빈 줄 여러 개는 하나로 */
 const tidy=t=>String(t||"").replace(/\r\n?/g,"\n").replace(/[ \t ]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+
+/* ---- 글상자도 펜 선처럼 바로 옆 글줄을 따라감: 정답·해설을 열고 닫아도 같은 글 옆에 (펜 저장 코드의 __pnAnchor 사용) ---- */
+const at=new Map();
+function hook(n){
+  const A=window.__pnAnchor, el=A&&A.pick(mLeft()+n.x+4,n.y+8);
+  if(!el){ at.delete(n.id); delete n.a; return; }
+  const y=A.rect(el).y; at.set(n.id,{el,y,ny:n.y}); n.a={...A.save(el),y};
+}
+function hookAll(){ if(window.__pnAnchor) notes.forEach(n=>{ const h=at.get(n.id); if(!h||h.ny!==n.y) hook(n); else if(n.a) n.a.y=h.y; }); }
+function follow(){
+  const A=window.__pnAnchor; if(!A) return;
+  notes.forEach(n=>{
+    if(drag&&drag.n===n) return;
+    let h=at.get(n.id);
+    if(!h||!h.el.isConnected){
+      const el=n.a&&A.find(n.a); if(!el){ hook(n); return; }
+      h={el,y:n.a.y,ny:n.y}; at.set(n.id,h);
+    }
+    if(h.ny!==n.y){ hook(n); return; }
+    const q=A.rect(h.el), box=elOf(n.id), gone=!A.shown(h.el,q);
+    if(box) box.style.display=onPage(n)&&!gone?"":"none";
+    if(gone||q.y===h.y) return;
+    n.y+=q.y-h.y; h.y=q.y; h.ny=n.y; paint(n,box);
+  });
+  syncFrame();
+}
+document.addEventListener("pn:layout",follow);
 
 /* ---- 선택한 글상자의 손잡이: 오른쪽 가운데 = 줄 길이, 오른쪽 아래 = 크기 ---- */
 const frame=document.createElement("div"); frame.className="pnframe"; frame.hidden=true;
