@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { SelectionActionPopover } from "./SelectionActionPopover";
+import { attachTouchSelect } from "../utils/touchSelect";
 
 /** 최소 선택 길이 — 이보다 짧으면 무시 */
 const MIN_SELECTION_LENGTH = 2;
@@ -72,6 +73,27 @@ export function ReadingReviewPassage({
     });
   }, [toolsOpen]);
 
+  // 휴대폰·태블릿: 기본 글자 선택(메뉴가 뜸) 대신 손가락으로 문지른 범위를 씀
+  const clearTouch = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (!toolsOpen) return;
+    return attachTouchSelect({
+      active: () => true,
+      root: () => containerRef.current,
+      onEnd: (range, clear) => {
+        const text = range.toString().trim();
+        if (text.length < MIN_SELECTION_LENGTH) { clear(); return; }
+        const rect = range.getBoundingClientRect();
+        savedRange.current = range;
+        clearTouch.current = clear;
+        setPopover({ x: rect.left + rect.width / 2, y: rect.top, text });
+      },
+    });
+  }, [toolsOpen]);
+  useEffect(() => {
+    if (!popover) { clearTouch.current?.(); clearTouch.current = null; }
+  }, [popover]);
+
   // 하이라이트/밑줄 적용
   const applyMark = useCallback((type: "h" | "u", color: string) => {
     const range = savedRange.current;
@@ -115,7 +137,7 @@ export function ReadingReviewPassage({
   return (
     <div
       ref={containerRef}
-      className={className}
+      className={`${className} ${toolsOpen ? "touch-mark" : ""}`}
       onMouseUp={handleSelectionEnd}
       onTouchEnd={handleSelectionEnd}
     >

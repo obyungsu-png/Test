@@ -371,7 +371,7 @@ hlpop.innerHTML='<span class="sw"></span>형광펜'; document.body.append(hlpop)
 let hlStore=[]; try{ hlStore=JSON.parse(localStorage.getItem(HLKEY)||"[]")||[]; }catch(e){}
 gid=hlStore.reduce((n,h)=>Math.max(n,+h.g||0),0);
 function hlSave(){ try{ localStorage.setItem(HLKEY,JSON.stringify(hlStore)); }catch(e){} }
-function hlUI(){ if(!hlOn) hlpop.hidden=true; hlpop.querySelector(".sw").style.background=HLBG[hlc]; }
+function hlUI(){ document.body.classList.toggle("hlon",hlOn); if(!hlOn) hlpop.hidden=true; hlpop.querySelector(".sw").style.background=HLBG[hlc]; }
 function hlWalker(){ return document.createTreeWalker(main,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest(HL_SKIP)?2:1}); }
 function hlOffset(node,offset){
   if(node.nodeType===3){ const w=hlWalker(); let pos=0; while(w.nextNode()){ const n=w.currentNode; if(n===node) return pos+offset; pos+=n.nodeValue.length; } }
