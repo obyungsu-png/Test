@@ -306,7 +306,8 @@ export function Header({ selectedSubject, onSubjectChange, onUploadClick, onHome
       {/* Banner Section */}
       <div 
         className="relative hidden sm:block h-16 sm:h-19 lg:h-24 bg-cover bg-center overflow-hidden"
-        style={{ backgroundImage: `url('${imgRectangle3}')` }}
+        // 이미지가 늦거나 실패해도 흰 배경이 되지 않게 같은 색 그라데이션을 밑에 깐다
+        style={{ backgroundImage: `url('${imgRectangle3}'), linear-gradient(to right, #167d91, #13838e, #108c88, #0d937c, #0c9378)` }}
       >
         {/* Banner Text - positioned left */}
         <div className="absolute left-4 sm:left-6 lg:left-8 top-0 bottom-0 flex items-center">

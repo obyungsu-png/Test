@@ -6,6 +6,7 @@ import { BrandLogo, BrandIcon } from "./components/BrandLogo";
 import { LoginForm } from "./components/auth/LoginForm";
 import { supabase } from "./utils/supabase/client";
 import MobileAdBanner from "./components/MobileAdBanner";
+import { VideoAdPlayer } from "./components/VideoAds";
 import { useSession } from "./session/SessionContext";
 
 export default function LandingPage() {
@@ -157,100 +158,43 @@ export default function LandingPage() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-12 lg:py-20 pb-20 sm:pb-12">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-12 lg:py-14 pb-20 sm:pb-12">
         {/* Top Ad Banner */}
         <MobileAdBanner page="home" position="top" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
-          {/* Left side - Text content and image collage - hidden on mobile */}
-          <div className="hidden sm:block space-y-6 sm:space-y-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight">
-                Smarter Prep.<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-teal-400">Better Scores.</span>
-              </h1>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-6 sm:mb-8">
-                한국학교와 국제학교 학생들을 위한 맞춤형 교육 플랫폼<br />
-                체계적인 학습 자료와 효율적인 관리 시스템으로 성공적인 학습을 지원합니다
-              </p>
-            </motion.div>
+        {/* 제목 줄 - 전체 폭 */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="hidden sm:block mb-8 lg:mb-10"
+        >
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight">
+            Smarter Prep.{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-teal-400">Better Scores.</span>
+          </h1>
+          <p className="mt-3 text-base sm:text-lg text-gray-600 leading-relaxed">
+            한국학교와 국제학교 학생들을 위한 맞춤형 교육 플랫폼
+          </p>
+        </motion.div>
 
-            {/* Image collage section - hidden on mobile for cleaner look */}
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="relative w-full hidden sm:block mt-4"
-            >
-              <div className="relative h-56 lg:h-64">
-                {/* Background decorative shapes */}
-                <div className="absolute -top-5 -left-4 w-20 h-20 bg-gradient-to-br from-cyan-400 to-teal-400 rounded-full opacity-60"></div>
-                <div className="absolute top-10 right-[15%] w-7 h-7 bg-gradient-to-br from-cyan-400 to-teal-500 rotate-45 opacity-60"></div>
-                <div className="absolute bottom-2 left-[45%] w-9 h-9 bg-gradient-to-br from-cyan-400 to-teal-400 opacity-60" style={{clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)'}}></div>
-                <div className="absolute top-2 right-[5%] w-5 h-5 bg-cyan-300 rounded-full opacity-40"></div>
-                
-                {/* Main circular image - left */}
-                <motion.div 
-                  className="absolute top-2 left-2 w-36 h-36 lg:w-44 lg:h-44 rounded-full overflow-hidden border-4 border-white shadow-xl cursor-pointer z-10"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <img 
-                    src="https://images.unsplash.com/photo-1758685733633-a12889098460?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=400&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaGlsZHJlbiUyMHN0dWR5aW5nJTIwYnJpZ2h0JTIwY2xhc3Nyb29tfGVufDF8fHx8MTc3MjExOTMxOHww&ixlib=rb-4.1.0&q=80&w=500" 
-                    alt="Children studying in bright classroom" 
-                    className="w-full h-full object-cover"
-                  />
-                </motion.div>
-                
-                {/* Large rectangular image - center right, tilted */}
-                <motion.div 
-                  className="absolute -top-2 left-32 lg:left-40 w-56 h-40 lg:w-72 lg:h-48 rounded-2xl overflow-hidden border-4 border-white shadow-xl transform rotate-3 cursor-pointer z-20"
-                  whileHover={{ scale: 1.04, rotate: 5 }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <img 
-                    src="https://images.unsplash.com/photo-1574130303188-31a915382726?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=400&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmZW1hbGUlMjBzdHVkZW50cyUyMG5vdGVib29rJTIwcGVuJTIwY2xhc3Nyb29tJTIwY2hlZXJmdWx8ZW58MXx8fHwxNzcyMTIyNDkwfDA&ixlib=rb-4.1.0&q=80&w=700" 
-                    alt="Female students studying cheerfully in classroom" 
-                    className="w-full h-full object-cover"
-                  />
-                </motion.div>
-                
-                {/* Bottom circular image */}
-                <motion.div 
-                  className="absolute top-28 lg:top-32 left-20 lg:left-24 w-28 h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden border-4 border-white shadow-xl cursor-pointer z-30"
-                  whileHover={{ scale: 1.08 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <img 
-                    src="https://images.unsplash.com/photo-1646495785840-7ff6be438d63?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0ZWVuYWdlcnMlMjByZWFkaW5nJTIwZW5nbGlzaCUyMHRleHRib29rJTIwc2Nob29sfGVufDF8fHx8MTc3MjExOTMyM3ww&ixlib=rb-4.1.0&q=80&w=300" 
-                    alt="Teenagers reading English textbook" 
-                    className="w-full h-full object-cover"
-                  />
-                </motion.div>
-              </div>
-            </motion.div>
-          </div>
+        {/* 영상과 선택 카드 - 큰 화면에서는 위아래 끝이 맞고, 작은 화면에서는 카드가 먼저 나온다 */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 lg:gap-12 items-stretch">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="order-2 lg:order-1 min-w-0"
+          >
+            <VideoAdPlayer />
+          </motion.div>
 
-          {/* Right side - Sign up section */}
-          <div className="space-y-6">
+          <div className="order-1 lg:order-2 min-w-0">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
+              className="flex h-full flex-col"
             >
               {/* Mobile compact title */}
               <div className="sm:hidden mb-4">
@@ -258,22 +202,22 @@ export default function LandingPage() {
                 <p className="text-sm text-gray-500">맞춤형 교육 플랫폼으로 목표 점수를 달성하세요</p>
               </div>
 
-              <h2 className="text-2xl font-bold text-gray-900 mb-6 hidden sm:block">
+              <h2 className="text-xl font-bold text-gray-900 mb-4 hidden sm:block">
                 Start learning today by signing up!
               </h2>
               
-              <div className="flex flex-col gap-5 max-w-2xl mx-auto lg:mx-0">
+              <div className="flex flex-1 flex-col gap-4">
                 {/* 한국학교 */}
                 <motion.button
                   onClick={() => handleUserTypeSelect('learner')}
                   whileHover={{ 
-                    scale: 1.06,
-                    y: -10,
+                    scale: 1.02,
+                    y: -4,
                     boxShadow: '0 20px 40px rgba(0, 0, 0, 0.15)',
                     transition: { duration: 0.2 }
                   }}
                   whileTap={{ scale: 0.96 }}
-                  className="bg-white border border-gray-200 rounded-xl p-5 flex items-start gap-5 text-left transition-all hover:border-gray-300"
+                  className="bg-white border border-gray-200 rounded-xl p-5 flex flex-1 items-center gap-5 text-left transition-all hover:border-gray-300"
                 >
                   {/* Icon Box - Salmon/Orange */}
                   <div className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-orange-200 border border-black/5">
@@ -295,13 +239,13 @@ export default function LandingPage() {
                 <motion.button
                   onClick={() => navigate('/international')}
                   whileHover={{ 
-                    scale: 1.06,
-                    y: -10,
+                    scale: 1.02,
+                    y: -4,
                     boxShadow: '0 20px 40px rgba(0, 0, 0, 0.15)',
                     transition: { duration: 0.2 }
                   }}
                   whileTap={{ scale: 0.96 }}
-                  className="bg-white border border-gray-200 rounded-xl p-5 flex items-start gap-5 text-left transition-all hover:border-gray-300"
+                  className="bg-white border border-gray-200 rounded-xl p-5 flex flex-1 items-center gap-5 text-left transition-all hover:border-gray-300"
                 >
                   {/* Icon Box - Lavender/Purple */}
                   <div className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-purple-200 border border-black/5">
@@ -323,13 +267,13 @@ export default function LandingPage() {
                 <motion.button
                   onClick={() => handleUserTypeSelect('certification')}
                   whileHover={{ 
-                    scale: 1.06,
-                    y: -10,
+                    scale: 1.02,
+                    y: -4,
                     boxShadow: '0 20px 40px rgba(0, 0, 0, 0.15)',
                     transition: { duration: 0.2 }
                   }}
                   whileTap={{ scale: 0.96 }}
-                  className="bg-white border border-gray-200 rounded-xl p-5 flex items-start gap-5 text-left transition-all hover:border-gray-300"
+                  className="bg-white border border-gray-200 rounded-xl p-5 flex flex-1 items-center gap-5 text-left transition-all hover:border-gray-300"
                 >
                   {/* Icon Box - Green */}
                   <div className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-green-200 border border-black/5">
@@ -348,21 +292,20 @@ export default function LandingPage() {
                 </motion.button>
               </div>
               
-              <div className="mt-6 hidden sm:block">
-                <p className="text-sm text-gray-600">
-                  Are you a district admin? Learn more of our offerings on{" "}
-                  <button
-                    onClick={() => navigate('/international')}
-                    className="text-blue-600 hover:text-blue-700 hover:underline"
-                  >
-                    our district page
-                  </button>
-                  .
-                </p>
-              </div>
             </motion.div>
           </div>
         </div>
+
+        <p className="mt-6 hidden sm:block text-sm text-gray-600 lg:text-right">
+          Are you a district admin? Learn more of our offerings on{" "}
+          <button
+            onClick={() => navigate('/international')}
+            className="text-blue-600 hover:text-blue-700 hover:underline"
+          >
+            our district page
+          </button>
+          .
+        </p>
 
         {/* Middle Ad Banner */}
         <MobileAdBanner page="home" position="middle" />

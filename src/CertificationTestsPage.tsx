@@ -5,6 +5,7 @@ import { Search, ChevronRight, ArrowLeft, BookCheck, Languages, GraduationCap, G
 import { LoginModal } from "./components/auth/LoginModal";
 import { SignupModal } from "./components/auth/SignupModal";
 import MobileAdBanner from "./components/MobileAdBanner";
+import { VideoAdPlayer } from "./components/VideoAds";
 import { BrandLogo } from "./components/BrandLogo";
 
 export default function CertificationTestsPage() {
@@ -99,128 +100,43 @@ export default function CertificationTestsPage() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-12 lg:py-20 pb-20 sm:pb-12">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-12 lg:py-14 pb-20 sm:pb-12">
         {/* Top Ad Banner */}
         <MobileAdBanner page="certification" position="top" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
-          {/* Left side - Text content and image collage */}
-          <div className="hidden sm:block space-y-6 sm:space-y-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                Ace your certification tests!
-              </h1>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-6 sm:mb-8">
-                SAT, ACT, TOEFL, IELTS 인증시험을 위한 체계적인 학습 자료<br />
-                전문적인 문제 분석과 효과적인 학습 전략으로 목표 점수 달성을 지원합니다
-              </p>
-            </motion.div>
+        {/* 제목 줄 - 전체 폭 */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="hidden sm:block mb-8 lg:mb-10"
+        >
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+            Ace your certification tests!
+          </h1>
+          <p className="mt-3 text-base sm:text-lg text-gray-600 leading-relaxed">
+            SAT, ACT, TOEFL, IELTS 인증시험을 위한 체계적인 학습 자료
+          </p>
+        </motion.div>
 
-            {/* Image collage section - hidden on mobile */}
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="relative max-w-md mx-auto lg:mx-0 hidden sm:block"
-            >
-              <div className="relative">
-                {/* Background decorative shapes */}
-                <div className="absolute -top-6 -left-6 w-16 h-16 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full opacity-70"></div>
-                <div className="absolute top-8 -right-8 w-6 h-6 bg-gradient-to-br from-green-400 to-teal-500 rotate-45 opacity-70"></div>
-                <div className="absolute -bottom-8 left-1/3 w-8 h-8 bg-gradient-to-br from-purple-400 to-pink-500 opacity-70" style={{clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)'}}></div>
-                
-                {/* Main circular image */}
-                <motion.div 
-                  className="relative w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-lg cursor-pointer"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ 
-                    scale: 0.95,
-                    x: [0, -2, 2, -2, 2, 0],
-                    transition: { 
-                      x: { duration: 0.3, ease: "easeInOut" },
-                      scale: { duration: 0.1 }
-                    }
-                  }}
-                >
-                  <img 
-                    src="https://images.unsplash.com/photo-1758685848208-e108b6af94cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwZXhhbSUyMHRlc3QlMjBwcmVwYXJhdGlvbnxlbnwxfHx8fDE3NTg5NTcyMDV8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" 
-                    alt="Student exam test preparation" 
-                    className="w-full h-full object-cover"
-                  />
-                </motion.div>
-                
-                {/* Top right rectangular image */}
-                <motion.div 
-                  className="absolute -top-4 left-24 w-40 h-28 rounded-lg overflow-hidden border-4 border-white shadow-lg transform rotate-6 cursor-pointer"
-                  whileHover={{ scale: 1.05, rotate: 8 }}
-                  whileTap={{ 
-                    scale: 0.95,
-                    rotate: 4,
-                    y: [0, -1, 1, -1, 1, 0],
-                    transition: { 
-                      y: { duration: 0.25, ease: "easeInOut" },
-                      scale: { duration: 0.1 },
-                      rotate: { duration: 0.1 }
-                    }
-                  }}
-                >
-                  <img 
-                    src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb2xsZWdlJTIwc3R1ZGVudHMlMjBzdHVkeWluZ3xlbnwxfHx8fDE3NTg4NjU0Nzd8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" 
-                    alt="College students studying" 
-                    className="w-full h-full object-cover"
-                  />
-                </motion.div>
-                
-                {/* Bottom left circular image */}
-                <motion.div 
-                  className="absolute top-16 -left-8 w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-lg cursor-pointer"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ 
-                    scale: 0.9,
-                    x: [0, 1, -1, 1, -1, 0],
-                    y: [0, -1, 1, -1, 1, 0],
-                    transition: { 
-                      x: { duration: 0.2, ease: "easeInOut" },
-                      y: { duration: 0.2, ease: "easeInOut" },
-                      scale: { duration: 0.1 }
-                    }
-                  }}
-                >
-                  <img 
-                    src="https://images.unsplash.com/photo-1509062522246-3755977927d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMGNsYXNzcm9vbSUyMGxlYXJuaW5nfGVufDF8fHx8MTc1ODk1NzA3OXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" 
-                    alt="Students classroom learning" 
-                    className="w-full h-full object-cover"
-                  />
-                </motion.div>
-                
-                {/* Decorative line/squiggle */}
-                <div className="absolute bottom-4 left-20 w-20 h-8">
-                  <svg viewBox="0 0 80 32" className="w-full h-full text-gray-400">
-                    <path d="M5 16 Q 20 5, 40 16 T 75 16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round"/>
-                  </svg>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+        {/* 영상과 선택 카드 - 큰 화면에서는 위아래 끝이 맞고, 작은 화면에서는 카드가 먼저 나온다 */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 lg:gap-12 items-stretch">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="order-2 lg:order-1 min-w-0"
+          >
+            <VideoAdPlayer />
+          </motion.div>
 
           {/* Right side - Test selection section */}
-          <div className="space-y-6">
+          <div className="order-1 lg:order-2 flex min-w-0 flex-col">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-center lg:text-left"
+              className="mb-4"
             >
               {/* Mobile compact title */}
               <div className="sm:hidden mb-2">
@@ -228,19 +144,16 @@ export default function CertificationTestsPage() {
                 <p className="text-sm text-gray-500">SAT, TOEFL, ACT, IELTS 준비</p>
               </div>
 
-              <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2 hidden sm:block">
+              <h2 className="text-xl font-bold text-gray-900 hidden sm:block">
                 Choose your certification test
               </h2>
-              <p className="text-gray-600 hidden sm:block">
-                Select the test you want to prepare for
-              </p>
             </motion.div>
               
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="grid grid-cols-2 sm:grid-cols-2 gap-3 sm:gap-4"
+              className="grid flex-1 auto-rows-fr grid-cols-2 gap-3 sm:gap-4"
             >
               {/* SAT */}
               <motion.button
@@ -251,12 +164,12 @@ export default function CertificationTestsPage() {
                   boxShadow: '0 10px 25px rgba(0, 0, 0, 0.15)'
                 }}
                 whileTap={{ scale: 0.97 }}
-                className="bg-white border border-gray-200 rounded-xl p-3 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-5 text-center sm:text-left transition-all hover:border-gray-400"
+                className="bg-white border border-gray-200 rounded-xl p-3 sm:p-5 flex flex-col sm:flex-row lg:flex-col items-center justify-center sm:justify-start lg:justify-center gap-2 sm:gap-5 text-center sm:text-left lg:text-center transition-all hover:border-gray-400"
               >
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-blue-200 border border-black/5">
                   <BookCheck className="w-5 h-5 sm:w-6 sm:h-6 text-gray-900" />
                 </div>
-                <div className="flex-1 sm:pt-1">
+                <div className="sm:flex-1 lg:flex-none">
                   <h3 className="text-base sm:text-lg font-bold text-gray-900 sm:mb-1.5">
                     SAT
                   </h3>
@@ -275,12 +188,12 @@ export default function CertificationTestsPage() {
                   boxShadow: '0 10px 25px rgba(0, 0, 0, 0.15)'
                 }}
                 whileTap={{ scale: 0.97 }}
-                className="bg-white border border-gray-200 rounded-xl p-3 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-5 text-center sm:text-left transition-all hover:border-gray-400"
+                className="bg-white border border-gray-200 rounded-xl p-3 sm:p-5 flex flex-col sm:flex-row lg:flex-col items-center justify-center sm:justify-start lg:justify-center gap-2 sm:gap-5 text-center sm:text-left lg:text-center transition-all hover:border-gray-400"
               >
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-purple-200 border border-black/5">
                   <Languages className="w-5 h-5 sm:w-6 sm:h-6 text-gray-900" />
                 </div>
-                <div className="flex-1 sm:pt-1">
+                <div className="sm:flex-1 lg:flex-none">
                   <h3 className="text-base sm:text-lg font-bold text-gray-900 sm:mb-1.5">
                     TOEFL
                   </h3>
@@ -295,12 +208,12 @@ export default function CertificationTestsPage() {
                 onClick={() => {}}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.99 }}
-                className="bg-white border border-gray-200 rounded-xl p-3 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-5 text-center sm:text-left transition-all opacity-60 cursor-not-allowed relative"
+                className="bg-white border border-gray-200 rounded-xl p-3 sm:p-5 flex flex-col sm:flex-row lg:flex-col items-center justify-center sm:justify-start lg:justify-center gap-2 sm:gap-5 text-center sm:text-left lg:text-center transition-all opacity-60 cursor-not-allowed relative"
               >
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-green-200 border border-black/5">
                   <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-gray-900" />
                 </div>
-                <div className="flex-1 sm:pt-1">
+                <div className="sm:flex-1 lg:flex-none">
                   <h3 className="text-base sm:text-lg font-bold text-gray-900 sm:mb-1.5">
                     ACT
                   </h3>
@@ -318,12 +231,12 @@ export default function CertificationTestsPage() {
                 onClick={() => {}}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.99 }}
-                className="bg-white border border-gray-200 rounded-xl p-3 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-5 text-center sm:text-left transition-all opacity-60 cursor-not-allowed relative"
+                className="bg-white border border-gray-200 rounded-xl p-3 sm:p-5 flex flex-col sm:flex-row lg:flex-col items-center justify-center sm:justify-start lg:justify-center gap-2 sm:gap-5 text-center sm:text-left lg:text-center transition-all opacity-60 cursor-not-allowed relative"
               >
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-cyan-200 border border-black/5">
                   <Globe2 className="w-5 h-5 sm:w-6 sm:h-6 text-gray-900" />
                 </div>
-                <div className="flex-1 sm:pt-1">
+                <div className="sm:flex-1 lg:flex-none">
                   <h3 className="text-base sm:text-lg font-bold text-gray-900 sm:mb-1.5">
                     IELTS
                   </h3>
@@ -337,20 +250,21 @@ export default function CertificationTestsPage() {
               </motion.button>
             </motion.div>
             
-            <div className="mt-6 hidden sm:block">
-              <p className="text-sm text-gray-600 text-center lg:text-left">
-                Need help choosing the right test?{" "}
-                <button className="text-cyan-600 hover:text-cyan-700 hover:underline">
-                  Compare tests
-                </button>
-                {" "}or{" "}
-                <button className="text-cyan-600 hover:text-cyan-700 hover:underline">
-                  contact our advisors
-                </button>
-                .
-              </p>
-            </div>
           </div>
+        </div>
+
+        <div className="mt-6 hidden sm:block">
+          <p className="text-sm text-gray-600 lg:text-right">
+            Need help choosing the right test?{" "}
+            <button className="text-cyan-600 hover:text-cyan-700 hover:underline">
+              Compare tests
+            </button>
+            {" "}or{" "}
+            <button className="text-cyan-600 hover:text-cyan-700 hover:underline">
+              contact our advisors
+            </button>
+            .
+          </p>
         </div>
 
         {/* Middle Ad Banner */}
