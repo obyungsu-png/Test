@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vocabulary 22000 · Chapter __NO__ — __TITLE__</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <style>
 :root{
   --bg:#f6f5f1;--surface:#fff;--ink:#1f2328;--sub:#5f6670;--mute:#8d939b;--line:#e2dfd7;--line2:#d3cfc4;
@@ -347,7 +348,7 @@ function renderTop(){
   sndBtn();
   $('chips').innerHTML = GROUPS.map(g => {
     const mm = g.list.filter(x => wstate(x) === 2).length;
-    return `<button class="chip ${cur.g === g.group ? 'on' : ''} ${mm === g.list.length ? 'full' : ''}" data-g="${g.group}"><b>Group ${g.group}</b><i>${esc(g.unit.split('·')[0].trim())}</i><span title="외운 단어 / 전체">${mm}/${g.list.length}</span></button>`;
+    return `<button class="chip ${cur.g === g.group ? 'on' : ''} ${mm === g.list.length ? 'full' : ''}" data-g="${g.group}"><b>Group ${g.group}</b><i>${esc(g.unit.split('·')[0].trim())}</i><span title="외운 단어 / 전체">${mm}/${g.list.length}</span><u style="width:${Math.round(mm / g.list.length * 100)}%"></u></button>`;
   }).join('') + `<button class="chip star ${cur.g === 0 ? 'on' : ''}" data-g="0"><b>Chapter Test</b><i></i><span>${ALL.length}</span></button>`;
   document.querySelectorAll('.chip').forEach(b => b.onclick = () => { cur.g = +b.dataset.g; if (cur.g === 0) cur.tab = 'test'; listOpt.q = ''; listOpt.shuf = null; opt.test.n = 0; render(); b.scrollIntoView({ inline:'nearest', block:'nearest' }); });
 }

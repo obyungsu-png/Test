@@ -14,6 +14,12 @@ interface Props {
   onCount?: (n: number) => void;
 }
 
+/** "교재 · Chapter 01 — 제목" 을 나눔. 형식이 다르면 제목 그대로 */
+function splitTitle(title: string) {
+  const m = /^(.+?) · (Chapter \d+) — (.+)$/.exec(title || "");
+  return m ? { book: m[1], chapter: m[2], name: m[3] } : { book: "", chapter: "", name: title };
+}
+
 /** SGR Voca HTML 자료 목록 — 누르면 사이트 안 전체화면 플레이어로 실행 */
 export function SGRVocaHtmlPanel({ school, manage = false, onCount }: Props) {
   const [items, setItems] = useState<any[]>([]);
@@ -76,12 +82,17 @@ export function SGRVocaHtmlPanel({ school, manage = false, onCount }: Props) {
 
   if (!manage && !loading && items.length === 0) return null;
 
+  // 모두 같은 교재면 교재 이름은 맨 위 제목으로 한 번만
+  const books = new Set(items.map((m) => splitTitle(m.title).book));
+  const book = books.size === 1 ? [...books][0] : "";
+
   return (
-    <section aria-label="단어 학습 자료">
-      <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
-        <h2 className="flex items-center gap-3 text-xl sm:text-2xl font-medium text-gray-800">
-          단어 학습
-          {items.length > 0 && <span className="bg-cyan-100 text-cyan-700 px-3 py-1 text-sm rounded-full font-medium">총 {items.length}개</span>}
+    <section aria-label="단어 학습 자료" style={{ fontFamily: '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif' }}>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+      <div className="flex items-center justify-between gap-2 flex-wrap mt-2 sm:mt-4 mb-4 sm:mb-6">
+        <h2 className="flex items-baseline gap-2.5 text-2xl sm:text-[28px] font-bold tracking-tight text-gray-900">
+          {book || "단어 학습"}
+          {items.length > 0 && <span className="text-sm font-normal text-gray-500">{book ? `${items.length} Chapters` : `총 ${items.length}개`}</span>}
         </h2>
         {manage && (
           <>
@@ -89,7 +100,7 @@ export function SGRVocaHtmlPanel({ school, manage = false, onCount }: Props) {
               type="button"
               onClick={() => fileRef.current?.click()}
               disabled={busy}
-              className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-lg bg-cyan-600 text-white hover:bg-cyan-700 font-medium disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-full bg-cyan-700 text-white hover:bg-cyan-800 font-medium disabled:opacity-50"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />} HTML 올리기
             </button>
@@ -103,20 +114,25 @@ export function SGRVocaHtmlPanel({ school, manage = false, onCount }: Props) {
       ) : items.length === 0 ? (
         <p className="text-sm text-gray-500">아직 올린 HTML 자료가 없습니다. ‘HTML 올리기’로 단어 학습 HTML 파일을 추가하세요.</p>
       ) : (
-        <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-        <div className="flex items-center justify-between bg-gray-50 px-4 py-2 text-sm font-medium text-gray-700">
-          <span>제목</span>
-          <span className="w-24 sm:w-44 text-center">자료관리</span>
-        </div>
-        <ul>
-          {items.map((m) => (
-            <li key={m.id} className="flex items-center gap-3 border-t border-gray-100 px-4 py-2.5 hover:bg-gray-50 transition-colors">
-              <span className="min-w-0 flex-1 text-sm text-gray-800 break-words">{m.title}</span>
+        <ul className="border-t-2 border-gray-900">
+          {items.map((m) => {
+            const t = splitTitle(m.title);
+            return (
+            <li key={m.id} className="group flex items-center gap-4 border-b border-gray-200 py-4 sm:py-5 sm:px-2 hover:bg-gray-50 transition-colors">
+              {t.chapter && (
+                <span className="shrink-0 w-9 sm:w-16 text-2xl sm:text-3xl font-light tracking-tight text-cyan-700 tabular-nums" aria-label={t.chapter}>
+                  {t.chapter.replace("Chapter ", "")}
+                </span>
+              )}
+              <span className="min-w-0 flex-1 text-[15px] sm:text-[17px] font-medium tracking-tight text-gray-900 break-words">
+                {!book && t.book && <span className="block text-xs font-normal text-gray-500">{t.book}</span>}
+                {t.name}
+              </span>
               <button
                 type="button"
                 onClick={() => setPlaying(m)}
                 aria-label={`${m.title} START`}
-                className="shrink-0 flex items-center justify-center gap-1.5 w-24 sm:w-44 rounded bg-cyan-500 hover:bg-cyan-600 px-4 py-1.5 text-xs font-semibold tracking-wide text-white shadow-sm transition-colors"
+                className="shrink-0 flex items-center justify-center gap-1.5 rounded-full border border-cyan-700 px-4 sm:px-6 py-2 text-xs sm:text-[13px] font-semibold tracking-wide text-cyan-700 group-hover:bg-cyan-700 group-hover:text-white transition-colors"
               >
                 <Play className="w-3 h-3 fill-current" aria-hidden="true" /> START
               </button>
@@ -133,9 +149,9 @@ export function SGRVocaHtmlPanel({ school, manage = false, onCount }: Props) {
                 </button>
               )}
             </li>
-          ))}
+            );
+          })}
         </ul>
-        </div>
       )}
 
       {playing && <InteractiveHtmlPlayer key={playing.id} material={playing} onClose={() => setPlaying(null)} />}

@@ -117,6 +117,55 @@ b.t{color:var(--pri-ink);text-decoration:none}
 .type-in{border-radius:var(--r);height:56px}
 .sheet .why{font-size:14.5px}
 .miss,.done-box{border-radius:var(--r)}
+/* 모양: 흰 바탕 · 테두리 없는 틀 · 둥근 버튼 · 고른 것만 진한 청록 */
+:root{--bg:#fff;--line:#eceff2;--line2:#dbe0e6;--soft:#f4f6f8;--r:14px}
+body,button,input{font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+body{letter-spacing:-.012em}
+.top-in{padding-top:18px;padding-bottom:18px}
+.top h1{font-size:22px;letter-spacing:-.022em}.top h1 span{font-weight:400;opacity:.8}
+.top .prog-top .tr{border-radius:9px;overflow:hidden}
+.top .icon-btn{border:0;border-radius:99px;background:rgba(255,255,255,.16);padding:0 15px}
+.top .icon-btn:hover{background:rgba(255,255,255,.26)}
+.wrap{padding-top:30px;grid-template-columns:216px minmax(0,1fr);gap:44px}
+#main{border:0;border-radius:0;background:none}
+.chips{padding:0;border:0;border-radius:0;background:none;overflow:visible}
+.chip{position:relative;border-left:0;border-radius:10px;padding:10px 14px;margin-bottom:2px;overflow:hidden;transition:background .15s,color .15s}
+.chip b{font-weight:500;font-size:14.5px}
+.chip u{position:absolute;left:0;bottom:0;height:2px;background:var(--ok)}
+.chip.on,.chip.on:hover{background:var(--pri-ink)}
+.chip.on b,.chip.star.on b{color:#fff;font-weight:600}.chip.on i,.chip.on span{color:rgba(255,255,255,.85)}
+.chip.on u{background:#fff}
+.chip.star{margin-top:12px;padding-top:10px;border-top:0;background:var(--soft)}
+.chip.star.on{background:var(--pri-ink)}
+.hero{padding:2px 0 18px}
+.hero h2{font-size:26px;letter-spacing:-.028em;line-height:1.28}
+.hero .ko{font-size:15px;margin-top:5px}
+.hero .st,.tip{color:var(--mute)}
+.seg{display:inline-flex;gap:2px;padding:4px;border:0;border-radius:12px;background:var(--soft)}
+.seg button{margin:0;padding:8px 20px;border:0;border-radius:9px;font-size:14.5px;font-weight:500;color:var(--sub);transition:background .15s,color .15s}
+.seg button.on{background:#fff;color:var(--pri-ink);font-weight:700;box-shadow:0 1px 3px rgba(17,24,39,.12)}
+#pane{padding:20px 0 26px}
+.tools{gap:8px;margin-bottom:10px}
+.search{height:40px;padding:0 18px;border-radius:99px;border-color:transparent;background:var(--soft)}
+.search:focus{background:#fff;border-color:var(--pri)}
+.tools .pill,.pdf-btn{height:40px;padding:0 15px;border-radius:99px;font-weight:500}
+.pill{color:var(--sub)}
+.pdf-btn{padding:0 18px;background:var(--ink);font-weight:600}.pdf-btn:hover{background:#2b3442}
+.words{border:0;border-radius:0}
+.w-row{grid-template-columns:24px 224px minmax(0,1fr) 34px;padding:15px 10px 15px 12px;border-radius:10px;transition:background .15s}
+.w-row:hover{background:var(--soft)}
+.w-en{font-size:18px;font-weight:650;letter-spacing:-.018em;line-height:1.4}.w-en em{letter-spacing:0}
+.w-ko{font-size:15px}
+.w-more{padding:2px 14px 16px 48px}
+.btn{border-radius:99px}
+.fgo .btn{height:46px}
+.fc-btns{display:flex;gap:8px}.fc-btns .btn{flex:1;white-space:nowrap}.fc-btns .btn:first-child{flex:0 0 72px;padding:0}
+.form{border-top:0}.frow{padding:18px 0}
+.fval .num,.fval .quick .pill{border-radius:9px}
+.fc>div{border:0;background:var(--soft)}.fc .back{background:var(--soft)}
+.fc .big{letter-spacing:-.03em}
+.pdfdlg>form{border-radius:18px;padding:24px 26px}
+.pdfdlg .frow{padding:13px 0}.pdfdlg .frow:first-of-type{border-top:0}
 @media (max-width:860px){
   .top-in{padding:10px 14px;gap:8px 12px;flex-wrap:wrap}
   .top .t{flex-basis:100%}
@@ -128,13 +177,17 @@ b.t{color:var(--pri-ink);text-decoration:none}
   .chip i,.chip span{display:none}
   .chip.on{border-color:var(--pri)}
   .chip.star{margin:0;padding:7px 12px;border:1px solid var(--line2)}.chip.star.on{border-color:var(--pri)}
-  .hero{padding:14px 14px 10px}.hero h2{font-size:17px}.hero .st{margin-left:0;flex-basis:100%}
-  .seg{padding:0}.seg button{flex:1;padding:11px 2px 10px;font-size:14px}
-  #pane{padding:12px 12px 18px}
+  .chip{margin:0;border-radius:99px;padding:8px 15px;flex:none}.chip u{display:none}.chip.star{border-radius:99px;padding:8px 15px;background:#fff}.chip.on{border-color:var(--pri-ink)}
+  .hero{padding:10px 2px 14px}.hero h2{font-size:21px}.hero .st{margin-left:0;flex-basis:100%}
+  .seg{display:flex;padding:4px;gap:0}.seg button{flex:1;padding:9px 2px;font-size:14px}
+  #pane{padding:16px 0 18px}
+  .wrap{padding:16px 16px 56px}.chips{margin-right:-16px}
+  .top-in{padding:13px 16px}.top h1{font-size:19px}
+  .tools .pill,.pdf-btn{height:36px;padding:0 13px;font-size:13px}
 }
 @media (max-width:560px){
-  .search{flex-basis:100%}.tools .lab{margin-left:0}
-  .w-row{grid-template-columns:20px minmax(0,1fr) 30px;gap:2px 10px;padding:9px 8px 9px 10px}
+  .search{flex:1 1 230px;order:-2}.pdf-btn{order:-1}.tools .lab{margin-left:0}
+  .w-row{grid-template-columns:20px minmax(0,1fr) 30px;gap:3px 10px;padding:13px 0 13px 2px}
   .w-more{padding-left:40px}
   .frow{grid-template-columns:1fr;gap:6px;padding:12px 0}.pdfdlg .frow{grid-template-columns:56px minmax(0,1fr)}
   .fval{gap:6px 18px}
