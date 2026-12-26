@@ -34,7 +34,7 @@ function formatInline(text: string) {
   const patterns: Array<{ regex: RegExp; render: (m: string) => React.ReactNode }> = [
     {
       regex: /\*\*(.+?)\*\*/,
-      render: (m) => <strong className="text-rose-600 dark:text-rose-400 font-bold">{m}</strong>,
+      render: (m) => <strong className="text-cyan-600 dark:text-cyan-400 font-bold">{m}</strong>,
     },
     {
       regex: /__(.+?)__/,
@@ -76,9 +76,9 @@ function PageWordList({ lesson }: { lesson: SGRVocaLesson }) {
   return (
     <div className="max-w-[1100px] mx-auto p-6 lg:p-10">
       {/* Unit hero */}
-      <div className="relative mb-8 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-rose-700 to-rose-500 dark:from-gray-950 dark:to-rose-950">
+      <div className="relative mb-8 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-cyan-700 to-cyan-500 dark:from-gray-950 dark:to-cyan-950">
         <div className="relative flex items-center gap-5 p-6 lg:p-10">
-          <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-black flex items-center justify-center shadow-xl border-4 border-rose-300 shrink-0">
+          <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-black flex items-center justify-center shadow-xl border-4 border-cyan-300 shrink-0">
             <div className="text-center text-white">
               <div className="text-[9px] font-bold tracking-widest">UNIT</div>
               <div className="text-xl lg:text-2xl font-black leading-none">{lesson.unitNumber}</div>
@@ -106,13 +106,13 @@ function PageWordList({ lesson }: { lesson: SGRVocaLesson }) {
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-lg font-black text-rose-600 dark:text-rose-400">{w.word}</span>
+                <span className="text-lg font-black text-cyan-600 dark:text-cyan-400">{w.word}</span>
                 {w.pronunciation && (
                   <span className="text-sm text-gray-500 dark:text-gray-400">[{w.pronunciation}]</span>
                 )}
                 <button
                   onClick={() => speak(w.word)}
-                  className="p-1 text-gray-400 hover:text-rose-500 rounded transition-colors"
+                  className="p-1 text-gray-400 hover:text-cyan-500 rounded transition-colors"
                   title="발음 듣기"
                 >
                   <Volume2 className="w-4 h-4" />
@@ -158,7 +158,7 @@ function McqBlock({
         {questions.map((q, qi) => (
           <div key={q.id} className="p-5 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm">
             <div className="flex gap-3 mb-3">
-              <span className="font-bold text-rose-600 dark:text-rose-400 text-lg shrink-0">{qi + 1}.</span>
+              <span className="font-bold text-cyan-600 dark:text-cyan-400 text-lg shrink-0">{qi + 1}.</span>
               <p className="text-lg font-semibold text-gray-800 dark:text-gray-100 bg-gray-100 dark:bg-gray-900 px-2 rounded inline-block">
                 {q.prompt}
               </p>
@@ -178,8 +178,8 @@ function McqBlock({
                         : revealed && selected && !isAnswer
                         ? "border-red-400 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300"
                         : selected
-                        ? "border-rose-400 bg-rose-50 dark:bg-rose-950/30 text-gray-800 dark:text-gray-100"
-                        : "border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:border-rose-300"
+                        ? "border-cyan-400 bg-cyan-50 dark:bg-cyan-950/30 text-gray-800 dark:text-gray-100"
+                        : "border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:border-cyan-300"
                     }`}
                   >
                     <span className="font-bold mr-2">{String.fromCharCode(97 + oi)}.</span>
@@ -207,7 +207,7 @@ function PageExerciseAB({
 }) {
   return (
     <div className="max-w-[1100px] mx-auto p-6 lg:p-10">
-      <div className="relative mb-8 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-r from-rose-700 to-rose-500 dark:from-gray-950 dark:to-rose-950 px-8 py-6">
+      <div className="relative mb-8 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-r from-cyan-700 to-cyan-500 dark:from-gray-950 dark:to-cyan-950 px-8 py-6">
         <h1 className="text-3xl lg:text-4xl font-black text-white drop-shadow-lg tracking-tight">EXERCISES</h1>
       </div>
       <McqBlock
@@ -217,7 +217,7 @@ function PageExerciseAB({
         showAnswer={showAnswer}
         selections={selections}
         onSelect={onSelect}
-        badgeColor="bg-rose-600"
+        badgeColor="bg-cyan-600"
       />
       <McqBlock
         badge="B"
@@ -226,7 +226,7 @@ function PageExerciseAB({
         showAnswer={showAnswer}
         selections={selections}
         onSelect={onSelect}
-        badgeColor="bg-rose-600"
+        badgeColor="bg-cyan-600"
       />
     </div>
   );
@@ -244,7 +244,7 @@ function PageExerciseC({
   return (
     <div className="max-w-[1100px] mx-auto p-6 lg:p-10">
       <div className="flex items-center gap-3 mb-6">
-        <span className="w-10 h-10 rounded-lg bg-rose-600 text-white flex items-center justify-center text-xl font-black shadow-md">C</span>
+        <span className="w-10 h-10 rounded-lg bg-cyan-600 text-white flex items-center justify-center text-xl font-black shadow-md">C</span>
         <p className="text-lg lg:text-xl font-bold text-gray-800 dark:text-gray-100">
           Write a word that is similar in meaning to the underlined word(s).
         </p>
@@ -257,14 +257,14 @@ function PageExerciseC({
           return (
             <div key={fb.id} className="p-5 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm">
               <div className="flex gap-3">
-                <span className="font-bold text-rose-600 dark:text-rose-400 text-lg shrink-0">{i + 1}.</span>
+                <span className="font-bold text-cyan-600 dark:text-cyan-400 text-lg shrink-0">{i + 1}.</span>
                 <p className="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
                   {formatInline(fb.sentence)}
                 </p>
               </div>
               <div className="ml-8 mt-3 flex items-center gap-3 flex-wrap">
                 {showAnswer ? (
-                  <span className="px-3 py-1 border-b-2 border-rose-500 text-rose-600 dark:text-rose-300 font-bold text-xl tracking-wide">
+                  <span className="px-3 py-1 border-b-2 border-cyan-500 text-cyan-600 dark:text-cyan-300 font-bold text-xl tracking-wide">
                     {fb.answer}
                   </span>
                 ) : (
@@ -280,7 +280,7 @@ function PageExerciseC({
                       className={`w-44 px-3 py-1.5 rounded-lg border-2 bg-transparent font-bold focus:outline-none transition-colors ${
                         isRight
                           ? "border-green-400 text-green-600 dark:text-green-400"
-                          : "border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100 focus:border-rose-400"
+                          : "border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100 focus:border-cyan-400"
                       }`}
                     />
                     {isRight && <Check className="w-5 h-5 text-green-500" />}
@@ -316,7 +316,7 @@ function PageReading({
     return (
       <div key={q.id} className="p-5 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm">
         <div className="flex gap-3 mb-3">
-          <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-rose-600 text-white font-bold text-sm shrink-0">
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-cyan-600 text-white font-bold text-sm shrink-0">
             {qi + 1}
           </span>
           <p className="text-lg font-semibold text-gray-800 dark:text-gray-100 pt-0.5">{q.question}</p>
@@ -337,8 +337,8 @@ function PageReading({
                       : revealed && selected && !isAnswer
                       ? "border-red-400 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300"
                       : selected
-                      ? "border-rose-400 bg-rose-50 dark:bg-rose-950/30 text-gray-800 dark:text-gray-100"
-                      : "border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:border-rose-300"
+                      ? "border-cyan-400 bg-cyan-50 dark:bg-cyan-950/30 text-gray-800 dark:text-gray-100"
+                      : "border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:border-cyan-300"
                   }`}
                 >
                   <span className="font-bold mr-2">{String.fromCharCode(97 + oi)}.</span>
@@ -351,7 +351,7 @@ function PageReading({
         ) : (
           <div className="ml-11">
             {showAnswer ? (
-              <p className="px-3 py-2 border-b-2 border-rose-500 text-rose-600 dark:text-rose-300 font-bold inline-block">
+              <p className="px-3 py-2 border-b-2 border-cyan-500 text-cyan-600 dark:text-cyan-300 font-bold inline-block">
                 {String(q.answer)}
               </p>
             ) : (
@@ -360,7 +360,7 @@ function PageReading({
                 value={inputs[q.id] || ""}
                 onChange={(e) => onInput(q.id, e.target.value)}
                 placeholder="답을 입력하세요"
-                className="w-full max-w-md px-3 py-2 rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-transparent text-gray-800 dark:text-gray-100 focus:outline-none focus:border-rose-400"
+                className="w-full max-w-md px-3 py-2 rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-transparent text-gray-800 dark:text-gray-100 focus:outline-none focus:border-cyan-400"
               />
             )}
           </div>
@@ -372,7 +372,7 @@ function PageReading({
   return (
     <div className="max-w-[1100px] mx-auto p-6 lg:p-10">
       {/* Passage hero */}
-      <div className="relative mb-6 rounded-2xl overflow-hidden bg-gradient-to-r from-rose-600 to-rose-500 dark:from-rose-950 dark:to-gray-900 shadow-lg">
+      <div className="relative mb-6 rounded-2xl overflow-hidden bg-gradient-to-r from-cyan-600 to-cyan-500 dark:from-cyan-950 dark:to-gray-900 shadow-lg">
         <div className="px-8 py-5">
           <h1 className="text-3xl lg:text-4xl font-black text-white drop-shadow-lg leading-tight">
             {lesson.passage.title || lesson.passageTitle}
@@ -505,7 +505,7 @@ export default function SGRVocaViewer({ school = "korean" }: { school?: SGRSchoo
 
   return (
     <div className={dark ? "dark" : ""}>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-rose-50/40 dark:from-gray-950 dark:to-gray-900 transition-colors">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-cyan-50/40 dark:from-gray-950 dark:to-gray-900 transition-colors">
         {/* HTML 단어 학습 자료 (있을 때만) */}
         <div className="max-w-[1600px] mx-auto px-4 lg:px-6 pt-4 empty:hidden">
           <SGRVocaHtmlPanel school={school} />
@@ -538,8 +538,8 @@ export default function SGRVocaViewer({ school = "korean" }: { school?: SGRSchoo
                     onClick={() => setPageKey(p.key)}
                     className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold transition-all ${
                       active
-                        ? "bg-rose-600 text-white shadow-md"
-                        : "text-gray-600 dark:text-gray-300 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                        ? "bg-cyan-600 text-white shadow-md"
+                        : "text-gray-600 dark:text-gray-300 hover:bg-cyan-50 dark:hover:bg-cyan-950/30"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -555,7 +555,7 @@ export default function SGRVocaViewer({ school = "korean" }: { school?: SGRSchoo
                 title="정답 토글"
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${
                   showAnswer
-                    ? "bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300"
+                    ? "bg-cyan-100 dark:bg-cyan-900/40 text-cyan-700 dark:text-cyan-300"
                     : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300"
                 }`}
               >
@@ -576,7 +576,7 @@ export default function SGRVocaViewer({ school = "korean" }: { school?: SGRSchoo
                 title="Tools: drag to highlight/underline/dictionary"
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${
                   toolsOpen
-                    ? "bg-rose-600 text-white"
+                    ? "bg-cyan-600 text-white"
                     : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
                 }`}
               >
@@ -592,20 +592,20 @@ export default function SGRVocaViewer({ school = "korean" }: { school?: SGRSchoo
                 />
               )}
               <div className="relative group">
-                <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white">
+                <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold bg-cyan-600 hover:bg-cyan-700 text-white">
                   <Download className="w-4 h-4" />
                   <span className="hidden sm:inline">PDF</span>
                 </button>
                 <div className="absolute right-0 top-full mt-1 w-44 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg overflow-hidden opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity z-40">
                   <button
                     onClick={() => downloadSGRVocaPdf(selected, "question")}
-                    className="w-full text-left px-4 py-2 text-sm hover:bg-rose-50 dark:hover:bg-rose-950/30 text-gray-800 dark:text-gray-200"
+                    className="w-full text-left px-4 py-2 text-sm hover:bg-cyan-50 dark:hover:bg-cyan-950/30 text-gray-800 dark:text-gray-200"
                   >
                     📄 문제편
                   </button>
                   <button
                     onClick={() => downloadSGRVocaPdf(selected, "answer")}
-                    className="w-full text-left px-4 py-2 text-sm hover:bg-rose-50 dark:hover:bg-rose-950/30 text-gray-800 dark:text-gray-200 border-t border-gray-100 dark:border-gray-700"
+                    className="w-full text-left px-4 py-2 text-sm hover:bg-cyan-50 dark:hover:bg-cyan-950/30 text-gray-800 dark:text-gray-200 border-t border-gray-100 dark:border-gray-700"
                   >
                     ✅ 문제 + 해답편
                   </button>
@@ -688,7 +688,7 @@ export default function SGRVocaViewer({ school = "korean" }: { school?: SGRSchoo
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold ${
               currentIdx === PAGES.length - 1
                 ? "bg-gray-100 dark:bg-gray-800 text-gray-400 cursor-not-allowed"
-                : "bg-rose-600 hover:bg-rose-700 text-white shadow-md"
+                : "bg-cyan-600 hover:bg-cyan-700 text-white shadow-md"
             }`}
           >
             다음 <ChevronRight className="w-4 h-4" />

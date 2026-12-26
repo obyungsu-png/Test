@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FileCode2, Loader2, Play, Trash2, Upload } from "lucide-react";
+import { Loader2, Play, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { InteractiveHtmlPlayer } from "../InteractiveHtmlPlayer";
 import { MAX_HTML_BYTES, extractHtmlTitle, isHtmlFile } from "../utils/interactiveHtml";
@@ -77,11 +77,11 @@ export function SGRVocaHtmlPanel({ school, manage = false, onCount }: Props) {
   if (!manage && !loading && items.length === 0) return null;
 
   return (
-    <section className="rounded-2xl border border-rose-200 bg-white/90 p-4 sm:p-5 shadow-sm" aria-label="SGR Voca HTML 자료">
+    <section aria-label="단어 학습 자료">
       <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
-        <h2 className="flex items-center gap-2 text-base sm:text-lg font-bold text-gray-800">
-          <FileCode2 className="w-5 h-5 text-rose-600" aria-hidden="true" /> HTML 단어 학습
-          <span className="text-xs font-medium text-gray-400">단어 목록 · 연습 · 클릭 시험</span>
+        <h2 className="flex items-center gap-3 text-xl sm:text-2xl font-medium text-gray-800">
+          단어 학습
+          {items.length > 0 && <span className="bg-cyan-100 text-cyan-700 px-3 py-1 text-sm rounded-full font-medium">총 {items.length}개</span>}
         </h2>
         {manage && (
           <>
@@ -89,7 +89,7 @@ export function SGRVocaHtmlPanel({ school, manage = false, onCount }: Props) {
               type="button"
               onClick={() => fileRef.current?.click()}
               disabled={busy}
-              className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-lg bg-rose-600 text-white hover:bg-rose-700 font-bold disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-lg bg-cyan-600 text-white hover:bg-cyan-700 font-medium disabled:opacity-50"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />} HTML 올리기
             </button>
@@ -103,16 +103,22 @@ export function SGRVocaHtmlPanel({ school, manage = false, onCount }: Props) {
       ) : items.length === 0 ? (
         <p className="text-sm text-gray-500">아직 올린 HTML 자료가 없습니다. ‘HTML 올리기’로 단어 학습 HTML 파일을 추가하세요.</p>
       ) : (
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+        <div className="flex items-center justify-between bg-gray-50 px-4 py-2 text-sm font-medium text-gray-700">
+          <span>제목</span>
+          <span className="w-24 sm:w-44 text-center">자료관리</span>
+        </div>
+        <ul>
           {items.map((m) => (
-            <li key={m.id} className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5">
-              <span className="min-w-0 flex-1 text-sm font-semibold text-gray-800 break-words">{m.title}</span>
+            <li key={m.id} className="flex items-center gap-3 border-t border-gray-100 px-4 py-2.5 hover:bg-gray-50 transition-colors">
+              <span className="min-w-0 flex-1 text-sm text-gray-800 break-words">{m.title}</span>
               <button
                 type="button"
                 onClick={() => setPlaying(m)}
-                className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold"
+                aria-label={`${m.title} START`}
+                className="shrink-0 flex items-center justify-center gap-1.5 w-24 sm:w-44 rounded bg-cyan-500 hover:bg-cyan-600 px-4 py-1.5 text-xs font-semibold tracking-wide text-white shadow-sm transition-colors"
               >
-                <Play className="w-4 h-4" aria-hidden="true" /> START
+                <Play className="w-3 h-3 fill-current" aria-hidden="true" /> START
               </button>
               {manage && (
                 <button
@@ -129,6 +135,7 @@ export function SGRVocaHtmlPanel({ school, manage = false, onCount }: Props) {
             </li>
           ))}
         </ul>
+        </div>
       )}
 
       {playing && <InteractiveHtmlPlayer key={playing.id} material={playing} onClose={() => setPlaying(null)} />}

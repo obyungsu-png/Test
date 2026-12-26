@@ -1785,25 +1785,17 @@ ${(q.options||[]).map((o: string, j: number) => `<p>${String.fromCharCode(65+j)}
             className="fixed inset-0 z-[90] bg-white flex flex-col"
           >
             {/* Fullscreen Header */}
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-gray-200 bg-gradient-to-r from-rose-50 to-white shrink-0">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center shadow-md">
-                  <BookOpen className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h1 className="text-lg font-bold text-gray-800">SGR Voca</h1>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-sm">수업용</span>
-                  </div>
-                  <p className="text-xs text-gray-400">SGR Series · {SGR_SCHOOL_LABEL[sgrSchool]}</p>
-                </div>
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3 text-white shrink-0" style={{ backgroundImage: "linear-gradient(to right, #167d91, #13838e, #108c88, #0d937c, #0c9378)" }}>
+              <div>
+                <h1 className="text-lg font-bold">SGR Voca</h1>
+                <p className="text-xs opacity-90">SGR Series · {SGR_SCHOOL_LABEL[sgrSchool]}</p>
               </div>
               <button
                 onClick={() => {
                   setSgrVocaFullscreen(false);
                   onTabSelect(sgrHubTab);
                 }}
-                className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium text-gray-600 transition-colors"
+                className="flex items-center gap-2 px-3 py-1.5 border border-white/50 hover:bg-white/15 rounded-lg text-sm font-medium transition-colors"
               >
                 <X className="w-4 h-4" />
                 닫기
