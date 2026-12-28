@@ -4,5 +4,8 @@
       "**": false,
       "main": true
     }
-  }
+  },
+  "headers": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "exam.sinaview.com" }], "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
 }
