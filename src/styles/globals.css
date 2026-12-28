@@ -211,3 +211,21 @@
 html {
   font-size: var(--font-size);
 }
+
+/* 휴대폰·태블릿: 글자를 길게 누르면 뜨는 기본 메뉴(Translate·Copy·Select all) 끄기. 입력칸은 그대로 */
+@media (pointer: coarse) {
+  html, body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  html input, html textarea, html select, html [contenteditable]:not([contenteditable="false"]) {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+/* SGR 지문에서 손가락으로 문질러 고르기: 위아래는 스크롤, 옆으로는 고르기 */
+.touch-mark, .touch-mark * {
+  touch-action: pan-y pinch-zoom;
+}

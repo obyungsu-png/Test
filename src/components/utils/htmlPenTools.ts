@@ -33,6 +33,7 @@
 // 파일 자체를 고칠 때 쓰는 안내: docs/HTML-필기도구-변경.md (이 파일의 코드와 같은 내용)
 
 import { addExamTools, type ExamToolsMode } from "./examTools";
+import { addTouchHighlight } from "./touchSelect";
 
 export type HtmlToolOptions = {
   /** 올린 HTML 파일 이름 — PDF 저장 이름으로 씀 (확장자만 .pdf) */
@@ -51,7 +52,7 @@ export function upgradeHtmlTools(html: string, opts: HtmlToolOptions = {}): stri
   const withVariantBank = addMobileFit(addMobileViewStyle(addVariantBankStyle(upgradePasteNoteTool(base))));
   const withPenTools = addPenSelectClose(addPenScrollFix(addPenToolbarStyle(setThinPenDefault(withVariantBank))));
   const withCoordinates = addPenCoordinateFix(withPenTools);
-  return screenOnlyNarrowMedia(addPdfTool(addPartTabs(addPenSave(addPageScript(withCoordinates))), opts));
+  return addTouchHighlight(screenOnlyNarrowMedia(addPdfTool(addPartTabs(addPenSave(addPageScript(withCoordinates))), opts)));
 }
 
 // ── 17) 파일에 같이 저장된 빈 필기판 지우기 ─────────────────────────────────
